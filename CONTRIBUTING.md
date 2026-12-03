@@ -4,11 +4,30 @@ Thank you for your interest in contributing! We welcome contributions from the c
 
 ## How to contribute
 
-1. **Fork the repository** and create your branch from `main`.
+1. **Fork the repository** and create your branch from the release line you target, usually `main` (see [Release lines](#release-lines)).
 2. **Install dependencies** using `pnpm install`.
 3. **Make your changes** in a new branch.
 4. **Write and run tests** to ensure your changes are correct.
-5. **Submit a pull request** with a clear description of your changes.
+5. **Submit a pull request** against the same release line, with a clear description of your changes.
+
+## Release lines
+
+`main` carries the next major version. When work on a new major starts, the current major moves to a maintenance branch, `release/<N>.x`, which only takes fixes. The first one is `release/0.x`; until it exists, every change targets `main`.
+
+Pick the branch by what your change is:
+
+| Your change | Target branch |
+| --- | --- |
+| A feature, a breaking change, or anything for the next major | `main` |
+| A security fix, or a compatibility fix that Sitecore hosts need, for apps still on 0.x | `release/0.x` |
+
+On a maintenance line:
+
+- Changesets are `patch` or `minor`, and versions stay on that major. CI's release line check fails otherwise.
+- If the fix also applies to `main`, say so in the pull request. After it merges, the commit is cherry-picked into a pull request for `main`.
+- `main` is never merged into a maintenance line.
+
+How each line is published is in [RELEASING.md](RELEASING.md).
 
 ## Code style
 
