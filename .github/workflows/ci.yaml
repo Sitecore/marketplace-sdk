@@ -46,12 +46,14 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           # The pull request's target branch, or the pushed branch.
           RELEASE_LINE: ${{ github.base_ref || github.ref_name }}
-          BASE_REF: ${{ github.base_ref && format('origin/{0}', github.base_ref) || '' }}
         run: |
           if [ -n "$PR_NUMBER" ]; then
+            export IS_PR=true
+            # Pre mode on the target branch, to spot a pull request that leaves it.
+            BASE_PRE_MODE=$(git show "origin/$RELEASE_LINE:.changeset/pre.json" 2>/dev/null | jq -r '.mode // empty' || true)
             # Read the labels now rather than from the event, so a re-run sees a label added later.
             PR_LABELS=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json labels --jq '[.labels[].name] | join(",")')
-            export PR_LABELS
+            export BASE_PRE_MODE PR_LABELS
           fi
           node scripts/check-release-line.mjs
 
