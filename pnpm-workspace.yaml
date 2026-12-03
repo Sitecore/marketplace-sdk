@@ -13,6 +13,8 @@ auditConfig:
 overrides:
   '@types/node': '>=20.19.0'
   ajv: '>=8.18.0'
+  # Critical advisory fixed in 7.1.0. ESLint and @hey-api/openapi-ts still resolve 7.0.6.
+  'cross-spawn@>=7.0.0 <7.1.0': '^7.1.0'
   brace-expansion: '>=5.0.12'
   '@isaacs/brace-expansion': '>=5.0.1'
   defu: '>=6.1.5'
