@@ -1,0 +1,72 @@
+name: Release lines
+
+# Keeps every release line checked, including weeks with no commits (see RELEASING.md):
+# - Weekly, it starts CI (tests and the pnpm audit) and CodeQL on each release/<N>.x branch.
+#   main is covered already, by Dependabot and by CodeQL's own schedule.
+#   Each run uses that branch's own workflow files, so a maintenance line is checked with the
+#   toolchain it ships with.
+# - When CI or CodeQL fails on a release/<N>.x branch, it opens an issue for that line,
+#   or comments on the open one. Pull requests are not reported: their checks block the merge.
+
+on:
+  schedule:
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+  workflow_run:
+    workflows: [CI, CodeQL]
+    types: [completed]
+    branches: ['release/**']
+
+jobs:
+  start-checks:
+    name: Start checks on every maintenance line
+    if: ${{ github.event_name != 'workflow_run' }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Start CI and CodeQL on each maintenance line
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          lines=$(gh api "repos/$GITHUB_REPOSITORY/branches?per_page=100" --paginate \
+            --jq '.[].name | select(test("^release/[0-9]+[.]x$"))')
+          if [ -z "$lines" ]; then
+            echo "No release/<N>.x branch yet."
+            exit 0
+          fi
+          for branch in $lines; do
+            echo "Starting CI and CodeQL on $branch"
+            gh workflow run ci.yaml --repo "$GITHUB_REPOSITORY" --ref "$branch"
+            gh workflow run codeql.yml --repo "$GITHUB_REPOSITORY" --ref "$branch"
+          done
+
+  report-failure:
+    name: Report a failing release line
+    if: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'failure' }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the issue for this line
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          WORKFLOW: ${{ github.event.workflow_run.name }}
+          TRIGGER: ${{ github.event.workflow_run.event }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+        run: |
+          set -euo pipefail
+          title="$BRANCH is failing"
+          comment="$WORKFLOW failed on \`$BRANCH\` (trigger: $TRIGGER): $RUN_URL"
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title $title" --json number,title \
+            | jq -r --arg title "$title" 'map(select(.title == $title)) | .[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --repo "$GITHUB_REPOSITORY" --body "$comment"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$comment
+
+          A release line must stay green so a security fix can ship at any time. Close this issue once the line passes again. See RELEASING.md."
+          fi

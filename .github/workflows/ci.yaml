@@ -30,6 +30,31 @@ jobs:
               ".github/dependabot.yml"
             ]
 
+  release-line-check:
+    name: Release line check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Check the change fits its release line
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          # The pull request's target branch, or the pushed branch.
+          RELEASE_LINE: ${{ github.base_ref || github.ref_name }}
+          BASE_REF: ${{ github.base_ref && format('origin/{0}', github.base_ref) || '' }}
+        run: |
+          if [ -n "$PR_NUMBER" ]; then
+            # Read the labels now rather than from the event, so a re-run sees a label added later.
+            PR_LABELS=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json labels --jq '[.labels[].name] | join(",")')
+            export PR_LABELS
+          fi
+          node scripts/check-release-line.mjs
+
   unit-test:
     uses: ./.github/workflows/unit-test.yaml
     secrets: inherit
@@ -44,6 +69,7 @@ jobs:
     name: CI Status
     needs:
       - evaluate-ci-scope
+      - release-line-check
       - unit-test
       - pnpm-dependencies-scan
     if: ${{ github.event_name == 'pull_request' && always() && !cancelled() }}
