@@ -1,4 +1,10 @@
 /**
+ * The handshake protocol this version of core can speak. Protocol 2 adds the SDK versions and
+ * the host's capabilities to the handshake. SDKs that send no protocol count as protocol 1.
+ */
+export const PROTOCOL_VERSION = 2;
+
+/**
  * @deprecated Use AllowedExtensionPoints instead
  */
 export enum AllowedTouchpoints {

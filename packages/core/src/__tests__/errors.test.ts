@@ -56,4 +56,34 @@ describe('CoreError', () => {
     expect(error.message).toBe('Method execution failed');
     expect(error.details).toBe(underlyingError);
   });
+
+  it('creates a not supported error with the action and a suggestion', () => {
+    const error = CoreError.notSupported('pages.reloadCanvas', 'Check client.supports() first.');
+    expect(error).toBeInstanceOf(CoreError);
+    expect(error.code).toBe(ErrorCode.NOT_SUPPORTED);
+    expect(error.message).toBe('"pages.reloadCanvas" is not supported here.');
+    expect(error.action).toBe('pages.reloadCanvas');
+    expect(error.suggestion).toBe('Check client.supports() first.');
+    expect(error).not.toHaveProperty('docsUrl');
+  });
+
+  it('takes suggestion, action and docsUrl as options', () => {
+    const error = new CoreError(ErrorCode.TIMEOUT, 'timed out', { reason: 'slow' }, {
+      suggestion: 'Raise the timeout.',
+      action: 'pages.context',
+      docsUrl: 'https://example.com/errors#TIMEOUT',
+    });
+    expect(error).toMatchObject({
+      code: ErrorCode.TIMEOUT,
+      details: { reason: 'slow' },
+      suggestion: 'Raise the timeout.',
+      action: 'pages.context',
+      docsUrl: 'https://example.com/errors#TIMEOUT',
+    });
+  });
+
+  it('adds no context properties when none are given, as before', () => {
+    const error = new CoreError(ErrorCode.TIMEOUT, 'timed out');
+    expect(Object.keys(error)).toEqual(['code', 'details', 'name']);
+  });
 });
