@@ -18,12 +18,13 @@ Pick the branch by what your change is:
 
 | Your change | Target branch |
 | --- | --- |
-| A feature, a breaking change, or anything for the next major | `main` |
+| A feature, a breaking change, or anything for the next major | `main`. A breaking change (a `major` changeset) is accepted once `main` is in pre mode for the next major. |
 | A security fix, or a compatibility fix that Sitecore hosts need, for apps still on 0.x | `release/0.x` |
 
 On a maintenance line:
 
 - Changesets are `patch` or `minor`, and versions stay on that major. CI's release line check fails otherwise.
+- A minor that moves a package out of another package's peer range (for example `client` 0.6.0 while `xmc` expects `^0.5.0`) widens that range in the same pull request.
 - If the fix also applies to `main`, say so in the pull request. After it merges, the commit is cherry-picked into a pull request for `main`.
 - `main` is never merged into a maintenance line.
 
