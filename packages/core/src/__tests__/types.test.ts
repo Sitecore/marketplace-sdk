@@ -11,7 +11,7 @@ import {
   AdditionalData,
 } from '../types';
 import { ErrorCode } from '../errors';
-import { describe, test, beforeEach, afterEach, expect, vi, Mock } from 'vitest';
+import { describe, test, expect } from 'vitest';
 import { UserInfo } from '../shared-types';
 
 describe('Types', () => {

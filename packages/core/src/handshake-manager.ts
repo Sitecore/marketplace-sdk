@@ -1,6 +1,6 @@
 import { EventEmitter } from './event-emitter';
 import { CoreError, ErrorCode } from './errors';
-import { HandshakeConfig, HandshakeMessage, HandshakeResponseMessage } from './types';
+import { HandshakeMessage, HandshakeResponseMessage } from './types';
 
 const HANDSHAKE_INIT_EVENT = 'handshake:init';
 const HANDSHAKE_RESPONSE_EVENT = 'handshake:response';

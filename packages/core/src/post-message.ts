@@ -306,7 +306,7 @@ export class PostMessageBridge {
 
     // Determine the expected origin.
     try {
-      let isValidOrigin = this.isValidOrigin(event, message);
+      const isValidOrigin = this.isValidOrigin(event, message);
       if (!isValidOrigin) {
         const error = this.formatError(CoreError.invalidOrigin(event.origin));
         console.warn(error);
@@ -357,7 +357,7 @@ export class PostMessageBridge {
   }
 
   private isValidOrigin(event: MessageEvent, message: Message): boolean {
-    let isValidOrigin = false;
+    let isValidOrigin: boolean;
 
     // For client SDK, we need to validate the origin during the handshake.
     if (this.sdkType === 'client' && message.type === 'handshake' && this.isNullOrEmpty(this.config.targetOrigin)) {
@@ -374,7 +374,7 @@ export class PostMessageBridge {
         this.config.targetOrigin = event.origin;
       }
     } else {
-      let expectedOrigin = this.config.targetOrigin!;
+      const expectedOrigin = this.config.targetOrigin!;
       const eventOriginUrl = new URL(event.origin);
       const expectedOriginUrl = new URL(expectedOrigin);
 
@@ -394,9 +394,9 @@ export class PostMessageBridge {
    * Processes a message after origin validation.
    * 
    * @param message - The message to process
-   * @param origin - The origin the message came from
+   * @param _origin - The origin the message came from, already validated by the caller
    */
-  private processMessage(message: Message, origin: string): void {
+  private processMessage(message: Message, _origin: string): void {
     // Handle handshake messages
     if (message.type === 'handshake') {
       if (this.handshakeManager) {

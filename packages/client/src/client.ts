@@ -336,7 +336,7 @@ export class ClientSDK {
     onSuccess?: (data: QueryMap[K]['response']) => void,
     onError?: (error: Error) => void,
   ): () => void {
-    let stateChangeUnsubscribe = this.stateManager.subscribe(hashedKey, (state) => {
+    const stateChangeUnsubscribe = this.stateManager.subscribe(hashedKey, (state) => {
       if (state.data) {
         onSuccess?.(state.data as QueryMap[K]['response']);
       }

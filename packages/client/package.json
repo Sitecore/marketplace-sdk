@@ -12,7 +12,6 @@
     "build:types": "tsc --emitDeclarationOnly",
     "build:watch": "node scripts/build.js --watch",
     "clean": "rimraf dist tsconfig.tsbuildinfo",
-    "lint": "eslint src --ext .ts",
     "test": "vitest",
     "coverage": "vitest run --coverage",
     "generate:docs": "npx typedoc --options ../../typedoc.json --out ../../docs/client src/index.ts"

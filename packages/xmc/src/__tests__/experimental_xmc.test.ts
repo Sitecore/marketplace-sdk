@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { experimental_XMC, type experimental_XMCConfig } from '../experimental_xmc';
+import { experimental_XMC } from '../experimental_xmc';
 
 // Mock the HTTP client
 vi.mock('../../../shared/src/http', () => ({
