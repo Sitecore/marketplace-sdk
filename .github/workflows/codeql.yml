@@ -4,12 +4,15 @@ on:
   push:
     branches:
       - main
+      - 'release/**'
   pull_request:
   schedule:
     - cron: "44 20 * * 3"
 
 concurrency:
-  group: ${{ github.workflow }}=${{ github.head_ref }}
+  # head_ref is empty outside pull requests, so pushes fall back to their branch.
+  # Without the fallback, a push to one release line cancels the other line's scan.
+  group: ${{ github.workflow }}=${{ github.head_ref || github.ref }}
   cancel-in-progress: true
 
 jobs:
