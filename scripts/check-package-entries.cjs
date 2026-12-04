@@ -6,7 +6,7 @@ let failed = 0;
 for (const name of packages) {
   const dir = path.resolve(__dirname, '..', 'packages', name);
   const label = `@sitecore-marketplace-sdk/${name}`;
-  let resolved = '';
+  let resolved;
   try {
     resolved = require.resolve(dir);
   } catch (error) {

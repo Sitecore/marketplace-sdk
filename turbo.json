@@ -9,9 +9,6 @@
       "dependsOn": ["build"],
       "outputs": []
     },
-    "lint": {
-      "outputs": []
-    },
     "coverage": {
       "cache": false,
       "dependsOn": ["build"],

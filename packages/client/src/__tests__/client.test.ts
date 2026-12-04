@@ -53,8 +53,7 @@ describe('ClientSDK', () => {
   });
 
   it('should initialize ClientSDK instance', async () => {
-    let consoleSpyInit: ReturnType<typeof vi.spyOn>;
-    consoleSpyInit = vi.spyOn(ClientSDK.prototype, 'initialize').mockImplementation(async () => {});
+    const consoleSpyInit = vi.spyOn(ClientSDK.prototype, 'initialize').mockImplementation(async () => {});
 
     client = await ClientSDK.init(config);
     expect(client).toBeInstanceOf(ClientSDK);
@@ -454,8 +453,6 @@ describe('ClientSDK', () => {
   });
 
   it('should unsubscribe correctly', async () => {
-    const key = 'host.user';
-    const options = { subscribe: true };
     const hashedKey = 'host.user_12345';
     StateManager.prototype.getQueryState = vi.fn().mockReturnValue({
       unsubscribe: vi.fn(),
