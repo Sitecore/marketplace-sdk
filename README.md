@@ -36,6 +36,8 @@ Then, refer to the READMEs of the installed packages, the reference documentatio
 ### Contribute to the SDK 
 This section describes how to work with the monorepo so you can contribute to the SDK development.
 
+Which branch to target is in [CONTRIBUTING.md](CONTRIBUTING.md#release-lines), and how releases are published in [RELEASING.md](RELEASING.md).
+
 #### Monorepo structure
 
 The repository is structured as follows:

@@ -7,6 +7,10 @@ jobs:
   unit-tests:
     runs-on: ubuntu-latest
     name: run-unit-tests
+    env:
+      # The release line this change belongs to: the PR's target branch, or the pushed
+      # release branch. Any other run compares with main, as before.
+      BASE_BRANCH: ${{ github.base_ref || (startsWith(github.ref_name, 'release/') && github.ref_name) || 'main' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -22,8 +26,10 @@ jobs:
       - name: Install dependencies
         run: pnpm i
       - name: Ensure changesets included
-        if: ${{ !(github.event.pull_request.title && contains(github.event.pull_request.title, 'Version Packages')) }}
-        run: pnpm changeset status --since=origin/main
+        # Version Packages PRs consume the changesets, so they have none. Match on the branch
+        # changesets/action pushes to, not on the title, which any PR can copy.
+        if: ${{ !startsWith(github.head_ref, 'changeset-release/') }}
+        run: pnpm changeset status --since="origin/$BASE_BRANCH"
       - name: Setup bc
         run: |
           sudo apt-get update
@@ -57,4 +63,4 @@ jobs:
         run: ./scripts/publish-preview-packages.sh
         env:
           LERNA_SINCE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
-          TURBO_SCM_BASE: origin/main
+          TURBO_SCM_BASE: origin/${{ env.BASE_BRANCH }}
