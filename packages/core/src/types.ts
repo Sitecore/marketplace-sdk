@@ -13,6 +13,36 @@ export interface CoreSDKConfig {
   selfOrigin: string;
   /** Optional timeout for requests in milliseconds (default: 30000) */
   timeout?: number;
+  /**
+   * Core's own console output. `true` logs everything, `false` logs warnings and errors only.
+   * Left unset, core logs as before. Debug lines include message payloads.
+   */
+  debug?: boolean;
+}
+
+/**
+ * Name and version of the SDK on one side of the connection, sent in the handshake.
+ */
+export interface SdkInfo {
+  /** For example `client` or `host-sdk` */
+  name: string;
+  /** For example `1.0.0` */
+  version: string;
+}
+
+/**
+ * What the other side reported in its handshake.
+ */
+export interface PeerInfo {
+  /** Handshake protocol of the other side: 1 when it sent none (SDKs from before handshake v2) */
+  protocol: number;
+  /** The other side's SDK, when it sent it */
+  sdk?: SdkInfo;
+  /**
+   * Sent by hosts only: the wire actions whose answer depends on a host method the integrator
+   * supplied. Empty for clients and for hosts that sent none.
+   */
+  capabilities: string[];
 }
 
 /**
@@ -27,6 +57,15 @@ export interface HandshakeConfig {
   selfOrigin: string;
   /** Version of the SDK for compatibility checking */
   version: string;
+  /**
+   * Handshake protocol this side speaks, usually {@link PROTOCOL_VERSION}. Sent only when set,
+   * so the other side counts an SDK that leaves it unset as protocol 1.
+   */
+  protocol?: number;
+  /** This side's SDK name and version, sent in the handshake when set */
+  sdk?: SdkInfo;
+  /** Host only: the wire actions it can answer, sent in the handshake response when set */
+  capabilities?: string[];
 }
 
 /**
@@ -57,6 +96,10 @@ export interface HandshakeMessage extends BaseMessage {
   sdkType: 'host' | 'client';
   /** Version of the SDK for compatibility checking */
   version: string;
+  /** Handshake protocol of the sender. Missing means protocol 1. */
+  protocol?: number;
+  /** The sender's SDK name and version */
+  sdk?: SdkInfo;
 }
 
 /**
@@ -67,6 +110,8 @@ export interface HandshakeResponseMessage extends HandshakeMessage {
   handshakeType: 'response';
   /** Indicates whether the handshake was successful */
   success: boolean;
+  /** The wire actions the host can answer (see {@link PeerInfo.capabilities}) */
+  capabilities?: string[];
   /** Error information if the handshake failed */
   error?: {
     /** Error code */
@@ -104,6 +149,10 @@ export interface ResponseMessage<T = unknown> extends BaseMessage {
     code: ErrorCode;
     /** Error message */
     message: string;
+    /** What the developer can do about the error */
+    suggestion?: string;
+    /** The action the error belongs to */
+    action?: string;
     /** Optional additional details about the error */
     details?: unknown;
   };
