@@ -9,7 +9,9 @@ for (const name of packages) {
   const dir = path.resolve(import.meta.dirname, '..', 'packages', name);
   const label = `@sitecore-marketplace-sdk/${name}`;
   const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8'));
-  const specifier = manifest.exports['.'].import;
+  // `import` is a string, or conditions with the types first and the file under `default`.
+  const target = manifest.exports['.'].import;
+  const specifier = typeof target === 'string' ? target : target.default;
   const file = path.resolve(dir, specifier);
 
   try {

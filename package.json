@@ -11,6 +11,7 @@
     "build:serial": "pnpm -r --stream build",
     "clean": "turbo run clean",
     "lint": "eslint .",
+    "check:types": "attw --pack packages/core && attw --pack packages/client",
     "test:all": "turbo run test",
     "test:shared": "cd packages/xmc && pnpm exec vitest run --config ../shared/vitest.config.ts --root ../shared",
     "coverage": "turbo run coverage",
@@ -32,6 +33,7 @@
   "license": "Apache-2.0",
   "description": "Marketplace SDK",
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
     "@changesets/cli": "3.0.3",
     "@eslint/js": "^10.0.1",
     "eslint": "^10.16.0",

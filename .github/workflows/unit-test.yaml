@@ -40,6 +40,8 @@ jobs:
         run: node scripts/check-package-entries.mjs
       - name: Require built packages
         run: node scripts/check-package-entries.cjs
+      - name: Check package types
+        run: pnpm check:types
       - name: Run unit tests
         run: pnpm coverage
       - name: Run generator plugin tests
