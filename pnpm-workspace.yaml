@@ -6,9 +6,10 @@ packages:
   - 'packages/ai'
   - 'packages/*'
 
-auditConfig:
-  ignoreCves:
-    - CVE-2025-69873
+# pnpm 11 fails the install when a dependency has a build script that is not listed here.
+# esbuild's postinstall only checks its binary; pnpm 10 skipped it too.
+allowBuilds:
+  esbuild: false
 
 overrides:
   '@types/node': '>=20.19.0'
@@ -31,8 +32,12 @@ overrides:
   fast-uri: '>=4.1.3'
   'ajv>fast-uri': '>=4.1.3'
   js-yaml: '^5.4.1'
-  linkify-it: '5.0.2'
-  markdown-it: '>=15.0.3'
+  # Bounded per major: typedoc needs markdown-it 14, so an open '>=15' range breaks it
+  # (markdown-it 15 needs linkify-it 6, which the exact linkify-it pin held at 5).
+  # markdown-it 14.3.3 fixes GHSA-gfr2-rv44-r23c and GHSA-r7fv-28h4-cvq7;
+  # linkify-it 5.0.2 fixes GHSA-v245-v573-v5vm.
+  'linkify-it@<5.0.2': '^5.0.2'
+  'markdown-it@<14.3.3': '^14.3.3'
   minimatch: '>=10.2.3'
   nanoid: '^5.1.9'
   '@tootallnate/once': '>=3.0.1'

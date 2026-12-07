@@ -58,8 +58,8 @@ The repository is structured as follows:
 
 #### Prerequisites
 
-- Node.js 16 or later. Check your installed version by using the `node --version` command.
-- pnpm 10 or later. Check your installed version by using the `pnpm --version` command.
+- Node.js 24.15 or later, the major CI runs. On Node.js 22, use 22.22.2 or later. Check your installed version by using the `node --version` command.
+- pnpm 11. The version is pinned in the root `package.json` (`packageManager`), so Corepack and pnpm itself switch to it. Check your installed version by using the `pnpm --version` command.
 
 #### Installation
 
