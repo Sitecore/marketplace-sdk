@@ -6,7 +6,8 @@
   "devDependencies": {
     "@hey-api/openapi-ts": "0.99.0",
     "@hey-api/shared": "0.5.0",
-    "typescript": "^5.9.2",
+    "@types/node": "^20.17.19",
+    "typescript": "~6.0.3",
     "vitest": "^3.0.8"
   }
 }
