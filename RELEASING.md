@@ -60,12 +60,12 @@ Dependabot raises security updates for the default branch only. On a maintenance
 
 ## Opening a maintenance line: the 0.x cut
 
-Right after core 0.6.0 is published, in this order:
+`release/0.x` was cut on 8 Dec 2026 at the merge of core 0.6 (#195), before core 0.6.0 was published, so core 0.6.0 and client 0.5.2 are released from `release/0.x`. The steps, in order:
 
 1. A repo admin protects `release/**` like `main`: the same pull request, linear history and required checks (`CI Status`, `Analyze (javascript)`), either by adding `refs/heads/release/**` to the `main` ruleset or with a copy of it. The admin also limits who can create `release/**` branches, and protects the release tags (`@sitecore-marketplace-sdk/*@*`) from deletion and updates.
-2. Create `release/0.x` from the merge commit of the Version Packages pull request that released core 0.6.0.
+2. Create `release/0.x` from `main`. The `main` ruleset's linear-history rule rejects a new branch whose history has a merge commit, and `main`'s history has one from 2025 (#2). So an admin adds "Repository admin" to the ruleset's bypass list, creates the branch, and removes the bypass again.
 3. In a pull request into `release/0.x`, set `"baseBranch": "release/0.x"` in `.changeset/config.json`. The release line check requires it.
-4. In a pull request into `main`, run `pnpm changeset pre enter next`, commit `.changeset/pre.json`, and add `core` and `client` to a `fixed` group in `.changeset/config.json` (`"fixed": [["@sitecore-marketplace-sdk/core", "@sitecore-marketplace-sdk/client"]]`). `api` joins the group in the pull request that adds it. This must be the first pull request merged into `main` after the cut: the release line check holds every other one until it lands.
+4. In a pull request into `main`, delete the pending changesets, which are released from `release/0.x`, run `pnpm changeset pre enter next`, commit `.changeset/pre.json`, and add `core` and `client` to a `fixed` group in `.changeset/config.json` (`"fixed": [["@sitecore-marketplace-sdk/core", "@sitecore-marketplace-sdk/client"]]`). `api` joins the group in the pull request that adds it. This must be the first pull request merged into `main` after the cut: the release line check holds every other one until it lands.
 5. Run the Release lines workflow by hand. It starts CI and CodeQL on `release/0.x`; both must pass.
 6. Before the first release from `release/0.x`, check that the release workflow publishes the line you choose, with that line's dist-tag.
 

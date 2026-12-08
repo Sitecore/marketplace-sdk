@@ -10,6 +10,8 @@ This mono-repository manages the following Marketplace SDK packages:
 
 The packages expose uniform, type-safe, and developer-friendly APIs to speed up your Marketplace app development work.
 
+> **`main` is work in progress on v1.** Previews are published to npm under the `next` tag. The 0.x packages, which `npm install` gives you, are maintained on [`release/0.x`](https://github.com/Sitecore/marketplace-sdk/tree/release/0.x). See [Release lines](CONTRIBUTING.md#release-lines).
+
 ## Getting started
 
 ### Use the SDK in your app
