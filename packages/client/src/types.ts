@@ -8,50 +8,25 @@ import {
   SDKModule,
 } from './sdk-types';
 
-export type QueryStatus = 'idle' | 'loading' | 'error' | 'success';
-
-export interface BaseQueryOptions<TParams = {}> {
-  /** Additional parameters for the query; always includes headers, query and body */
-  params?: TParams;
-  /** Custom timeout in milliseconds */
+/**
+ * Options of `client.query()`.
+ */
+export interface QueryOptions<K extends QueryKey> {
+  /** The parameters of the query, when it takes any */
+  params?: QueryMap[K]['params'];
+  /** How long to wait for the host's answer, in milliseconds, instead of the client's `timeout` */
   timeoutMs?: number;
 }
 
-export interface QueryOptions<K extends QueryKey> extends BaseQueryOptions<QueryMap[K]['params']> {}
-
-export interface BaseQueryResult<TData = unknown, TError extends Error = Error> {
-  /** The current data value */
-  data: TData | undefined;
-  /** The current error if any */
-  error: TError | undefined;
-  /** The current status of the query */
-  status: QueryStatus;
-  /** Whether the query is currently loading */
-  isLoading: boolean;
-  /** Whether the query has errored */
-  isError: boolean;
-  /** Whether the query was successful */
-  isSuccess: boolean;
-  /** Function to manually trigger a refetch */
-  refetch: () => Promise<BaseQueryResult<TData, TError>>;
-}
-
-export interface QueryResult<K extends QueryKey>
-  extends BaseQueryResult<QueryMap[K]['response'], Error> {}
-
-export interface BaseMutationOptions<TData = unknown, TError extends Error = Error, TParams = {}> {
-  /** Called when the mutation successfully completes */
-  onSuccess?: (data: TData) => void;
-  /** Called when the mutation encounters an error */
-  onError?: (error: TError) => void;
-  /** Additional parameters for the mutation */
-  params?: TParams;
-  /** Custom timeout in milliseconds */
+/**
+ * Options of `client.mutate()`.
+ */
+export interface MutationOptions<K extends MutationKey> {
+  /** The parameters of the mutation, when it takes any */
+  params?: MutationMap[K]['params'];
+  /** How long to wait for the host's answer, in milliseconds, instead of the client's `timeout` */
   timeoutMs?: number;
 }
-
-export interface MutationOptions<K extends MutationKey>
-  extends BaseMutationOptions<MutationMap[K]['response'], Error, MutationMap[K]['params']> {}
 
 /**
  * Options of `client.on()`.

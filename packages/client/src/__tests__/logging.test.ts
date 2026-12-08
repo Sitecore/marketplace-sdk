@@ -47,17 +47,28 @@ describe('client logging', () => {
     for (const level of LEVELS) expect(consoleSpies[level]).not.toHaveBeenCalled();
   });
 
-  it('still reports a failed request as an error by default', async () => {
+  it('leaves a failed request to its caller: nothing on the console by default', async () => {
     const consoleSpies = spyOnConsole();
     const { client, request } = clientWith();
     const failure = new Error('host failed');
     request.mockRejectedValue(failure);
 
-    await client.query('application.context');
+    await expect(client.query('application.context')).rejects.toBe(failure);
+    await expect(client.mutate('pages.reloadCanvas')).rejects.toBe(failure);
 
-    expect(consoleSpies.error).toHaveBeenCalledExactlyOnceWith('Query (application.context) error:', failure);
-    expect(consoleSpies.debug).not.toHaveBeenCalled();
-    expect(consoleSpies.info).not.toHaveBeenCalled();
+    for (const level of LEVELS) expect(consoleSpies[level]).not.toHaveBeenCalled();
+  });
+
+  it('with debug: true logs a failed request, at debug level', async () => {
+    const consoleSpies = spyOnConsole();
+    const { client, request } = clientWith({ debug: true });
+    const failure = new Error('host failed');
+    request.mockRejectedValue(failure);
+
+    await expect(client.query('application.context')).rejects.toBe(failure);
+
+    expect(consoleSpies.debug).toHaveBeenCalledWith('Query (application.context) error:', failure);
+    expect(consoleSpies.error).not.toHaveBeenCalled();
   });
 
   it('with debug: true logs the answers, at debug level only', async () => {

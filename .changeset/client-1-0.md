@@ -11,6 +11,14 @@ Client 1.0: one way to hear from the host, requests that return data and throw, 
 - **Removed:** `client.subscribe()`. Use `client.on()`.
 - **Removed:** `client.query(key, { subscribe, onSuccess, onError })`. Use `client.watch()` for `pages.context`. `host.state` can still be read with `client.query('host.state')`; no host sends updates for it.
 - **Removed:** the `events` option of `ClientSDK.init()` (`onPageContextUpdate`, `onRouteUpdate`). After `init`, use `client.on('pages.context', …)` for the updates only, as `onPageContextUpdate` got them, or `client.watch('pages.context', …)` to also get the current value; and `client.on('host.route', ({ route }) => …)`.
-- **Removed types:** `SubscribeOptions`, `SubscribeMap`, `SubscribeKey`, `StateQueryResult`, the `subscribe` flag of every `QueryMap` and `MutationMap` entry, and `unsubscribe` on the result of a query. `BaseQueryOptions` takes the type of the params only.
+- **Removed types:** `SubscribeOptions`, `SubscribeMap`, `SubscribeKey`, `StateQueryResult`, the `subscribe` flag of every `QueryMap` and `MutationMap` entry, and `unsubscribe` on the result of a query.
 - `client.destroy()` removes every listener that `on()` and `watch()` added.
 - The names on the wire are the same, so this works in every host that is deployed today.
+
+**Requests return the data and throw**
+
+- **Changed:** `client.query()` resolves with the host's answer itself and rejects with a `CoreError` when the request fails. In 0.x it resolved with `{ data, error, isError, isSuccess, isLoading, status, refetch }`, also for a failure. Read the answer directly (`const app = await client.query('application.context')`) and catch the error.
+- **Changed:** `client.mutate()` no longer takes `onSuccess` and `onError`. It resolves with the answer and rejects with the error, as before; await it instead.
+- **Removed types:** `QueryResult`, `BaseQueryResult`, `QueryStatus`, `BaseQueryOptions` and `BaseMutationOptions`. `QueryOptions` and `MutationOptions` hold `params` and `timeoutMs`. Loading state belongs to the app.
+- `navigateToExternalUrl('')` rejects with a `CoreError` (`INVALID_REQUEST`); it was a plain `Error` with the same message.
+- A failed query or mutation is no longer logged as an error: the caller gets the error. With `debug: true` it is logged at debug level.

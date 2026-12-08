@@ -2,7 +2,7 @@ import { webcrypto } from 'node:crypto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // The core that host-sdk 2.6.0 and 2.7.0 bundle, as deployed hosts run it.
 import * as core050 from 'core-0.5.0';
-import { ErrorCode } from '@sitecore-marketplace-sdk/core';
+import { CoreError, ErrorCode } from '@sitecore-marketplace-sdk/core';
 import { ClientSDK } from '../client';
 import {
   HOST_ORIGIN,
@@ -89,9 +89,9 @@ describe.each(RELEASED_HOST_CORES)('client 1.0 in a protocol-1 host on $label', 
 
   it('still asks the host, although it lists no capabilities', async () => {
     const client = await init();
-    const result = await client.query('application.context');
 
-    expect(result.data).toEqual(APP_CONTEXT);
+    // The answer is the data itself.
+    await expect(client.query('application.context')).resolves.toEqual(APP_CONTEXT);
   });
 
   it('turns "method is not implemented" into NOT_SUPPORTED', async () => {
@@ -103,8 +103,10 @@ describe.each(RELEASED_HOST_CORES)('client 1.0 in a protocol-1 host on $label', 
     });
     const client = await init();
 
-    const result = await client.query('pages.context');
-    expect(result.error).toMatchObject({ code: ErrorCode.NOT_SUPPORTED, action: 'pages.context' });
+    await expect(client.query('pages.context')).rejects.toMatchObject({
+      code: ErrorCode.NOT_SUPPORTED,
+      action: 'pages.context',
+    });
     await expect(client.getValue()).rejects.toMatchObject({
       code: ErrorCode.NOT_SUPPORTED,
       action: 'pages.getValue',
@@ -117,10 +119,12 @@ describe.each(RELEASED_HOST_CORES)('client 1.0 in a protocol-1 host on $label', 
     });
     const client = await init();
 
-    const result = await client.query('pages.context');
-    expect(result.error).toMatchObject({
+    const failure = await client.query('pages.context').catch((error) => error);
+    expect(failure).toBeInstanceOf(CoreError);
+    expect(failure).toMatchObject({
       code: ErrorCode.EXECUTION_ERROR,
       message: expect.stringContaining('The page could not be loaded'),
+      action: 'pages.context:query',
     });
   });
 
@@ -145,8 +149,9 @@ describe.each(RELEASED_HOST_CORES)('client 1.0 in a protocol-1 host on $label', 
     await expect(
       client.mutate('application.urlState', { params: { state: { tab: 'seo' } } }),
     ).rejects.toMatchObject({ code: ErrorCode.NOT_SUPPORTED, action: 'application.urlState' });
-    const result = await client.query('application.urlState');
-    expect(result.error).toMatchObject({ code: ErrorCode.NOT_SUPPORTED });
+    await expect(client.query('application.urlState')).rejects.toMatchObject({
+      code: ErrorCode.NOT_SUPPORTED,
+    });
   });
 
   it('reads and saves URL state in a host that has it', async () => {
@@ -161,7 +166,7 @@ describe.each(RELEASED_HOST_CORES)('client 1.0 in a protocol-1 host on $label', 
     await expect(
       client.mutate('application.urlState', { params: { state: { tab: 'seo' } } }),
     ).resolves.toEqual({ ok: true });
-    expect((await client.query('application.urlState')).data).toEqual({ state: { tab: 'seo' } });
+    await expect(client.query('application.urlState')).resolves.toEqual({ state: { tab: 'seo' } });
   });
 
   it('sends the top-bar items, as the host has no way to say it has no top bar', async () => {
@@ -300,8 +305,9 @@ describe.each(RELEASED_HOST_CORES.filter((released) => released.handshakeV2))(
       await expect(
         client.mutate('application.urlState', { params: { state: { tab: 'seo' } } }),
       ).rejects.toMatchObject({ code: ErrorCode.NOT_SUPPORTED, action: 'application.urlState' });
-      const result = await client.query('application.urlState');
-      expect(result.error).toMatchObject({ code: ErrorCode.NOT_SUPPORTED });
+      await expect(client.query('application.urlState')).rejects.toMatchObject({
+        code: ErrorCode.NOT_SUPPORTED,
+      });
 
       await settle();
       expect(pair.toHost.length).toBe(sent);
@@ -313,7 +319,7 @@ describe.each(RELEASED_HOST_CORES.filter((released) => released.handshakeV2))(
       pair.host.onRequest('pages.getValue', () => 'value');
       const client = await init();
 
-      expect((await client.query('pages.context')).data).toEqual({ pageInfo: { id: 'page-1' } });
+      await expect(client.query('pages.context')).resolves.toEqual({ pageInfo: { id: 'page-1' } });
       await expect(client.getValue()).resolves.toBe('value');
     });
 

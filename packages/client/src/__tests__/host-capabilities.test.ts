@@ -99,10 +99,12 @@ describe('requests to a protocol-2 host', () => {
     expect(request).not.toHaveBeenCalled();
   });
 
-  it('reports an unlisted query as a NOT_SUPPORTED result', async () => {
-    const result = await client.query('site.context');
+  it('fail an unlisted query with NOT_SUPPORTED too', async () => {
 
-    expect(result.error).toMatchObject({ code: ErrorCode.NOT_SUPPORTED, action: 'site.context' });
+    await expect(client.query('site.context')).rejects.toMatchObject({
+      code: ErrorCode.NOT_SUPPORTED,
+      action: 'site.context',
+    });
     expect(request).not.toHaveBeenCalled();
   });
 

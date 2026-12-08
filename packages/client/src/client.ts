@@ -19,6 +19,7 @@
 import {
   CoreError,
   CoreSDK,
+  ErrorCode,
   ExternalUrlPayload,
   GenericRequestData,
   GenericResponseData,
@@ -37,7 +38,6 @@ import {
   ListenerOptions,
   MutationOptions,
   QueryOptions,
-  QueryResult,
   WatchOptions,
 } from './types'; // This might be adjusted if you merge config changes
 import { CLIENT_SDK } from './version';
@@ -288,46 +288,27 @@ export class ClientSDK {
   }
 
   /**
-   * Asks the host for a value, once. To follow a value the host updates, use `watch()`.
+   * Asks the host for a value, once, and resolves with it. To follow a value the host updates,
+   * use `watch()`.
    *
    * @param key - The query key identifying the resource (e.g. 'host.state', 'application.context')
    * @param options - Configuration for the query
    * @param options.params - Request parameters (headers, query, body)
    * @param options.timeoutMs - Custom timeout in milliseconds
+   * @returns The host's answer
+   * @throws {CoreError} When the host can't answer or fails. `code` says which; an action the
+   * host does not have is `NOT_SUPPORTED`.
    *
    * @example
    * ```typescript
-   * const { data } = await client.query('application.context');
+   * try {
+   *   const app = await client.query('application.context');
+   * } catch (error) {
+   *   if (isCoreError(error)) showError(error.message, error.suggestion);
+   * }
    * ```
    */
-  async query<K extends QueryKey>(key: K, queryOptions?: QueryOptions<K>): Promise<QueryResult<K>> {
-    const refetch = () => this.query(key, queryOptions);
-    try {
-      const data = await this.ask(key, queryOptions);
-      return {
-        data,
-        error: undefined,
-        status: 'success',
-        isLoading: false,
-        isError: false,
-        isSuccess: true,
-        refetch,
-      };
-    } catch (error) {
-      return {
-        data: undefined,
-        error: error as Error,
-        status: 'error',
-        isLoading: false,
-        isError: true,
-        isSuccess: false,
-        refetch,
-      };
-    }
-  }
-
-  /** Sends a query and resolves with the host's answer, or rejects with its error. */
-  private async ask<K extends QueryKey>(
+  async query<K extends QueryKey>(
     key: K,
     queryOptions?: QueryOptions<K>,
   ): Promise<QueryMap[K]['response']> {
@@ -346,29 +327,25 @@ export class ClientSDK {
       this.logger.debug(`Query (${key}) success:`, loggable(key, data));
       return data;
     } catch (error) {
-      this.logger.error(`Query (${key}) error:`, error);
+      // The caller gets the error, so it is not also reported as one on the console.
+      this.logger.debug(`Query (${key}) error:`, error);
       throw error;
     }
   }
 
   /**
-   * Executes a mutation against the host application. Mutations trigger host-side state changes or HTTP requests.
+   * Asks the host to change something, and resolves with its answer.
    *
-   * @param key - The mutation key identifying the resource (e.g. 'host.update', 'host.delete')
+   * @param key - The mutation key identifying the resource (e.g. 'pages.context', 'application.urlState')
    * @param options - Configuration for the mutation
    * @param options.params - Request parameters (headers, query, body)
    * @param options.timeoutMs - Custom timeout in milliseconds
-   * @param options.onSuccess - Callback when mutation succeeds
-   * @param options.onError - Callback when mutation fails
+   * @returns The host's answer
+   * @throws {CoreError} When the host can't perform the change or fails
    *
    * @example
    * ```typescript
-   * // Mutation with key
-   * const response = await client.mutate('host.update', {
-   *   params: { id: 1, name: 'New Name' },
-   *   onSuccess: (data) => console.log('Update successful:', data),
-   *   onError: (error) => console.error('Update failed:', error),
-   * });
+   * await client.mutate('application.urlState', { params: { state: { tab: 'seo' } } });
    * ```
    */
   async mutate<K extends MutationKey>(
@@ -376,7 +353,7 @@ export class ClientSDK {
     mutationOptions?: MutationOptions<K>,
   ): Promise<MutationMap[K]['response']> {
     const { request, operation } = this.resolveOperation(key as string, 'mutation');
-    const { onSuccess, onError, params, timeoutMs } = mutationOptions || {};
+    const { params, timeoutMs } = mutationOptions || {};
     this.logger.debug(
       `Mutation (${key}) initiated with params:`,
       loggable(key, params),
@@ -388,11 +365,10 @@ export class ClientSDK {
         operation, params, ...(timeoutMs === undefined ? [] : [{ timeoutMs }]),
       )) as MutationMap[K]['response'];
       this.logger.debug(`Mutation (${key}) success:`, loggable(key, data));
-      onSuccess?.(data);
       return data;
     } catch (error) {
-      this.logger.error(`Mutation (${key}) error:`, error);
-      onError?.(error as Error);
+      // The caller gets the error, so it is not also reported as one on the console.
+      this.logger.debug(`Mutation (${key}) error:`, error);
       throw error;
     }
   }
@@ -472,7 +448,7 @@ export class ClientSDK {
 
     const ask = () => {
       if (stopped) return;
-      this.ask(key).then(
+      this.query(key).then(
         (value) => {
           if (stopped || updated) return;
           try {
@@ -560,7 +536,9 @@ export class ClientSDK {
 
   async navigateToExternalUrl(url: string, newTab: boolean = true): Promise<void> {
     if (!url) {
-      throw new Error('URL is required for navigateToExternalUrl');
+      throw new CoreError(ErrorCode.INVALID_REQUEST, 'URL is required for navigateToExternalUrl', undefined, {
+        action: 'host.navigateTo.externalUrl',
+      });
     }
 
     const payload: ExternalUrlPayload = { url, newTab };

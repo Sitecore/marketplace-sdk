@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { CoreSDK } from '@sitecore-marketplace-sdk/core';
+import { CoreError, CoreSDK, ErrorCode } from '@sitecore-marketplace-sdk/core';
 import { ClientSDK } from '../client';
 import { testClient } from './test-client';
 
@@ -106,22 +106,13 @@ describe('modules', () => {
 });
 
 describe('client.query()', () => {
-  it('asks the host and returns its answer', async () => {
+  it('asks the host and resolves with its answer', async () => {
     const { client, request } = testClient();
     const state = { organizationId: 'org-1' };
     request.mockResolvedValue(state);
 
-    const result = await client.query('host.state');
-
+    await expect(client.query('host.state')).resolves.toBe(state);
     expect(request).toHaveBeenCalledExactlyOnceWith('host.state:query', undefined);
-    expect(result).toMatchObject({
-      data: state,
-      error: undefined,
-      status: 'success',
-      isLoading: false,
-      isError: false,
-      isSuccess: true,
-    });
   });
 
   it('passes the timeout of the call to the bridge', async () => {
@@ -133,65 +124,53 @@ describe('client.query()', () => {
     });
   });
 
-  it('returns a failure as an error result', async () => {
+  it('rejects with the error of a failed request, and never resolves with it', async () => {
     const { client, request } = testClient();
-    const failure = new Error('Query failed');
+    const failure = new CoreError(ErrorCode.EXECUTION_ERROR, 'The page could not be loaded');
     request.mockRejectedValue(failure);
+    const resolved = vi.fn();
 
-    const result = await client.query('host.state');
-
-    expect(result).toMatchObject({
-      data: undefined,
-      error: failure,
-      status: 'error',
-      isLoading: false,
-      isError: true,
-      isSuccess: false,
-    });
-    expect(console.error).toHaveBeenCalledWith('Query (host.state) error:', failure);
-  });
-
-  it('asks again on refetch()', async () => {
-    const { client, request } = testClient();
-    request.mockResolvedValueOnce({ organizationId: 'org-1' }).mockResolvedValueOnce({ organizationId: 'org-2' });
-
-    const first = await client.query('host.state');
-    const second = await first.refetch();
-
-    expect(second.data).toEqual({ organizationId: 'org-2' });
-    expect(request).toHaveBeenCalledTimes(2);
+    await expect(client.query('pages.context').then(resolved)).rejects.toBe(failure);
+    expect(resolved).not.toHaveBeenCalled();
   });
 });
 
 describe('client.mutate()', () => {
   it('sends the mutation and resolves with the answer', async () => {
     const { client, request } = testClient();
-    const onSuccess = vi.fn();
-    const onError = vi.fn();
+    request.mockResolvedValueOnce(undefined).mockResolvedValueOnce({ ok: true });
 
-    await client.mutate('pages.reloadCanvas', { onSuccess, onError });
-    await client.mutate('pages.context', { params: { itemId: 'page-2', language: 'en' } });
+    await expect(client.mutate('pages.reloadCanvas')).resolves.toBeUndefined();
+    await expect(
+      client.mutate('pages.context', { params: { itemId: 'page-2', language: 'en' } }),
+    ).resolves.toEqual({ ok: true });
 
     expect(request.mock.calls).toEqual([
       ['pages.reloadCanvas:mutation', undefined],
       ['pages.context:mutation', { itemId: 'page-2', language: 'en' }],
     ]);
-    expect(onSuccess).toHaveBeenCalledExactlyOnceWith(undefined);
-    expect(onError).not.toHaveBeenCalled();
   });
 
-  it('rejects when the host fails', async () => {
+  it('rejects with the error of a failed request', async () => {
     const { client, request } = testClient();
-    const failure = new Error('Mutation failed');
+    const failure = new CoreError(ErrorCode.NOT_SUPPORTED);
     request.mockRejectedValue(failure);
+
+    await expect(client.mutate('pages.reloadCanvas')).rejects.toBe(failure);
+  });
+
+  it('does not take the 0.x callbacks: they are never called', async () => {
+    const { client, request } = testClient();
     const onSuccess = vi.fn();
     const onError = vi.fn();
+    const options = { onSuccess, onError } as object;
 
-    await expect(client.mutate('pages.reloadCanvas', { onSuccess, onError })).rejects.toThrow(failure);
+    await client.mutate('pages.reloadCanvas', options);
+    request.mockRejectedValue(new CoreError(ErrorCode.TIMEOUT));
+    await expect(client.mutate('pages.reloadCanvas', options)).rejects.toThrow();
 
-    expect(console.error).toHaveBeenCalledWith('Mutation (pages.reloadCanvas) error:', failure);
     expect(onSuccess).not.toHaveBeenCalled();
-    expect(onError).toHaveBeenCalledExactlyOnceWith(failure);
+    expect(onError).not.toHaveBeenCalled();
   });
 });
 
@@ -225,7 +204,12 @@ describe('the direct methods', () => {
   it('navigateToExternalUrl() needs a URL', async () => {
     const { client, request } = testClient();
 
-    await expect(client.navigateToExternalUrl('')).rejects.toThrow('URL is required for navigateToExternalUrl');
+    const failure = await client.navigateToExternalUrl('').catch((error) => error);
+    expect(failure).toBeInstanceOf(CoreError);
+    expect(failure).toMatchObject({
+      code: ErrorCode.INVALID_REQUEST,
+      message: 'URL is required for navigateToExternalUrl',
+    });
     expect(request).not.toHaveBeenCalled();
   });
 
