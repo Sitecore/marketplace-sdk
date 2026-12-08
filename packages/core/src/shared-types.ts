@@ -117,23 +117,6 @@ export interface ApplicationResourceContext {
     live: string;
     preview: string;
   };
-  [key: string]: any;
-}
-
-/**
- * Represents a touchpoint metadata in an application runtime context.
- * @deprecated Use ApplicationExtensionPointMetaContext instead
- */
-export interface ApplicationTouchpointMetaContext {
-  route: string;
-  id: string;
-  title?: string;
-  description?: string;
-  iconUrl?: string;
-  pictureUrl?: string;
-  developerName?: string;
-  display?: string;
-  [key: string]: any;
 }
 
 /**
@@ -148,18 +131,6 @@ export interface ApplicationExtensionPointMetaContext {
   pictureUrl?: string;
   developerName?: string;
   display?: string;
-  [key: string]: any;
-}
-
-/**
- * Represents a touchpoint in an application runtime context.
- * @deprecated Use ApplicationExtensionPointContext instead
- */
-export interface ApplicationTouchpointContext {
-  touchpointId: string;
-  route?: string;
-  meta?: ApplicationTouchpointMetaContext[];
-  [key: string]: any;
 }
 
 /**
@@ -169,9 +140,13 @@ export interface ApplicationExtensionPointContext {
   extensionPointId: string;
   route?: string;
   meta?: ApplicationExtensionPointMetaContext[];
-  [key: string]: any;
 }
 
+/**
+ * What an app gets from `client.query('application.context')`: the host sends the
+ * {@link ApplicationRuntimeContext} it was given, with the fields of `application` at the top
+ * level.
+ */
 export interface ApplicationContext {
   id: string;
   url: string;
@@ -180,24 +155,19 @@ export interface ApplicationContext {
   iconUrl?: string;
   state?: string;
   installationId?: string;
-  MarketplaceAppTenantId?: string;
+  marketplaceAppTenantId?: string;
   organizationId?: string;
-  permissions?: Permissions;
-  /** @deprecated Use resourceAccess instead */
-  resources?: ApplicationResourceContext[];
-  /** @deprecated Use extensionPoints instead */
-  touchpoints?: ApplicationTouchpointContext[];
+  permissions?: AppPermissions;
   resourceAccess?: ApplicationResourceContext[];
   extensionPoints?: ApplicationExtensionPointContext[];
-  [key: string]: any;
+  developer?: DeveloperInfo;
 }
 
 /**
  * Represents a collection of permission settings for different contexts.
  */
-export interface Permissions {
+export interface AppPermissions {
   iframe?: IFramePermission;
-  [key: string]: any;
 }
 
 /**
@@ -208,7 +178,6 @@ export interface IFramePermission {
   sandbox?: string[];
   /** Array of allow permissions (e.g., "clipboard-write", "clipboard-read") */
   allow?: string[];
-  [key: string]: any;
 }
 
 /**
@@ -216,7 +185,7 @@ export interface IFramePermission {
  */
 export interface ApplicationRuntimeContext {
   installationId: string;
-  MarketplaceAppTenantId?: string;
+  marketplaceAppTenantId?: string;
   organizationId?: string;
   application: {
     id: string;
@@ -225,17 +194,11 @@ export interface ApplicationRuntimeContext {
     url: string;
     iconUrl?: string;
     state: string;
-    [key: string]: any;
   };
-  permissions?: Permissions;
-  /** @deprecated Use resourceAccess instead */
-  resources?: ApplicationResourceContext[];
-  /** @deprecated Use extensionPoints instead */
-  touchpoints?: ApplicationTouchpointContext[];
+  permissions?: AppPermissions;
   resourceAccess?: ApplicationResourceContext[];
   extensionPoints?: ApplicationExtensionPointContext[];
   developer?: DeveloperInfo;
-  [key: string]: any;
 }
 
 /**

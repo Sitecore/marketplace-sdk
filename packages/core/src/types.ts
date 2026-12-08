@@ -1,5 +1,4 @@
 import { ErrorCode } from './errors';
-import { UserInfo } from './shared-types';
 
 /**
  * Configuration for the Core SDK.
@@ -174,48 +173,3 @@ export interface EventMessage<T = unknown> extends BaseMessage {
  * Union type of all possible message types.
  */
 export type Message = RequestMessage | ResponseMessage | EventMessage | HandshakeMessage;
-
-export interface MessageHandler {
-  onRequest: (message: RequestMessage) => Promise<unknown>;
-  onEvent: (message: EventMessage) => void;
-}
-
-export interface HandshakeResponse {
-  success: boolean;
-  error?: Error;
-  sessionId?: string;
-}
-
-// Base interfaces for Host Schema
-export interface IframeMetadata {
-  width: string;
-  height: string;
-  sandbox: string;
-}
-
-export interface BaseHostSchema {
-  version: string;
-  iframeMetadata: IframeMetadata;
-  methods: {
-    getUserInfo: () => Promise<UserInfo>;
-  };
-}
-
-// Security Types
-export interface SecurityConfig {
-  trustedOrigins: string[];
-  encryptionKey?: string;
-}
-
-// Extended Schema Types (for specific implementations)
-export interface PortalSchema extends BaseHostSchema {
-  methods: BaseHostSchema['methods'] & {
-    getAdditionalData: () => Promise<AdditionalData>;
-  };
-}
-
-export interface AdditionalData {
-  featureFlag: boolean;
-
-  [key: string]: unknown;
-}
