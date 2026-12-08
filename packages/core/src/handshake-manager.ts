@@ -5,6 +5,8 @@ import { CoreLogger, createCoreLogger } from './logger';
 
 const HANDSHAKE_INIT_EVENT = 'handshake:init';
 const HANDSHAKE_RESPONSE_EVENT = 'handshake:response';
+/** Internal only, never sent: the host answered an init with `success: false`. */
+const HANDSHAKE_REFUSED_EVENT = 'handshake:refused';
 const RETRY_DELAY = 2000; // 2 seconds between retries
 const MAX_RETRIES = 5;
 
@@ -35,6 +37,8 @@ export class HandshakeManager {
   private retryCount = 0;
   private retryTimeout: NodeJS.Timeout | null = null;
   private pendingInitMessage: HandshakeMessage | null = null;
+  /** IDs of the inits this client has sent. A host echoes the ID of the init it answers. */
+  private sentInitIds = new Set<string>();
   private logger: CoreLogger;
 
   constructor(private config: HandshakeManagerConfig) {
@@ -65,16 +69,27 @@ export class HandshakeManager {
         }
       }, RETRY_DELAY);
 
-      // Listen for handshake response
-      const unsubscribe = this.eventEmitter.on(HANDSHAKE_RESPONSE_EVENT, () => {
+      const stopWaiting = () => {
         clearTimeout(initTimeout);
         if (this.retryTimeout) {
           clearTimeout(this.retryTimeout);
           this.retryTimeout = null;
         }
-        this.handshakeComplete = true;
         unsubscribe();
+        unsubscribeRefused();
+      };
+
+      // Listen for handshake response
+      const unsubscribe = this.eventEmitter.on(HANDSHAKE_RESPONSE_EVENT, () => {
+        stopWaiting();
+        this.handshakeComplete = true;
         resolve();
+      });
+
+      // A host that answers `success: false` has refused: retrying would not change its answer.
+      const unsubscribeRefused = this.eventEmitter.on<CoreError>(HANDSHAKE_REFUSED_EVENT, (error) => {
+        stopWaiting();
+        reject(error);
       });
 
       // Send handshake init message
@@ -88,7 +103,8 @@ export class HandshakeManager {
         ...this.ownFields(),
         timestamp: Date.now(),
       };
-      
+
+      this.sentInitIds.add(handshakeMessage.id);
       sendMessage(handshakeMessage);
     });
   }
@@ -122,6 +138,20 @@ export class HandshakeManager {
     // Client received a handshake response from host
     if (this.config.type === 'client' && message.handshakeType === 'response') {
       this.logger.debug('[client SDK] Received handshake response:', message);
+      // Every host echoes the ID of the init it answers. A response with another ID answers
+      // someone else's init: a second client in this window, or the page that was here before a
+      // reload.
+      if (!this.sentInitIds.has(message.id)) {
+        this.logger.debug('[client SDK] Ignoring a handshake response to an init this client did not send');
+        return;
+      }
+      const response = message as HandshakeResponseMessage;
+      if (response.success === false) {
+        if (!this.handshakeComplete) {
+          this.eventEmitter.emit(HANDSHAKE_REFUSED_EVENT, HandshakeManager.refusal(response));
+        }
+        return;
+      }
       const first = !this.handshakeComplete;
       this.eventEmitter.emit(HANDSHAKE_RESPONSE_EVENT, message);
       this.handshakeComplete = true;
@@ -203,6 +233,16 @@ export class HandshakeManager {
     };
   }
 
+  /** The error a client gets when the host answers its init with `success: false`. */
+  private static refusal(response: HandshakeResponseMessage): CoreError {
+    const reason = typeof response.error?.message === 'string' ? response.error.message : undefined;
+    return new CoreError(
+      ErrorCode.HANDSHAKE_FAILED,
+      reason ? `The host refused the handshake: ${reason}` : 'The host refused the handshake.',
+      typeof response.error?.code === 'string' ? { reason: response.error.code } : undefined,
+    );
+  }
+
   /** What the other side sent. Malformed fields are ignored, and a missing protocol means 1. */
   private static peerFrom(message: HandshakeMessage | HandshakeResponseMessage): PeerInfo {
     const protocol = typeof message.protocol === 'number' ? message.protocol : 1;
@@ -229,6 +269,7 @@ export class HandshakeManager {
     this.handshakeComplete = false;
     this.retryCount = 0;
     this.pendingInitMessage = null;
+    this.sentInitIds.clear();
     if (this.retryTimeout) {
       clearTimeout(this.retryTimeout);
       this.retryTimeout = null;

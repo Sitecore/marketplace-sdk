@@ -17,11 +17,11 @@
 import {
   CoreError,
   CoreSDK,
-  ErrorCode,
   ExternalUrlPayload,
   GenericRequestData,
   GenericResponseData,
   JsonObject,
+  PROTOCOL_VERSION,
   URL_STATE_ACTION,
   UrlStateSetPayload,
   encodeUrlState,
@@ -29,6 +29,7 @@ import {
 import {
   ClientSDKConfig,
   ClientSDKInitConfig,
+  HostInfo,
   MutationOptions,
   QueryOptions,
   QueryResult,
@@ -36,6 +37,8 @@ import {
 } from './types'; // This might be adjusted if you merge config changes
 import { StateManager } from './state';
 import { logger } from './logger';
+import { CLIENT_SDK } from './version';
+import { fromProtocol1Host, isUrlStateAnswer, notSupportedByHost } from './compat/protocol-1';
 import type {
   QueryKey,
   QueryMap,
@@ -131,7 +134,9 @@ export class ClientSDK {
         type: 'client',
         targetOrigin: this.config.targetOrigin,
         selfOrigin: this.config.selfOrigin || window.location.origin,
-        version: '1', // TODO: update to use the npm package version from package.json
+        version: '1',
+        protocol: PROTOCOL_VERSION,
+        sdk: CLIENT_SDK,
       });
 
       logger.info('Client SDK initialized, performing handshake...');
@@ -143,6 +148,72 @@ export class ClientSDK {
     } catch (error) {
       logger.error('Client handshake failed:', error);
       throw error;
+    }
+  }
+
+  /**
+   * What the host reported in the handshake. A host on host-sdk 2.7 or earlier reports nothing:
+   * `{ protocol: 1, version: undefined, capabilities: [] }`.
+   */
+  get host(): HostInfo {
+    const peer = this.coreSdk.getPeer();
+    return {
+      protocol: peer?.protocol ?? 1,
+      version: peer?.sdk?.version,
+      capabilities: [...(peer?.capabilities ?? [])],
+    };
+  }
+
+  /**
+   * Whether the host lists an action in its capabilities, by the action's wire name: the key for
+   * a query (`'application.urlState'`, `'pages.context'`), `'<key>:mutation'` for the mutation of
+   * a key that also has a query (`'pages.context:mutation'`), and the action a direct method
+   * sends (`'pages.getValue'` for `getValue()`).
+   *
+   * A host on protocol 1 lists nothing, so this is `false` there even for actions that work:
+   * call the action and handle `NOT_SUPPORTED` instead.
+   *
+   * @example
+   * ```typescript
+   * if (client.supports('application.urlState')) {
+   *   await client.mutate('application.urlState', { params: { state } });
+   * }
+   * ```
+   */
+  supports(action: string): boolean {
+    return this.host.capabilities.includes(action);
+  }
+
+  /**
+   * Whether the host has said what it supports: it is on protocol 2 or later and sent a list. A
+   * host that sent no list, or an empty one, has said nothing, so it is asked like a host on
+   * protocol 1: a missing list must not turn every call into `NOT_SUPPORTED`.
+   */
+  private get hostListsCapabilities(): boolean {
+    const { protocol, capabilities } = this.host;
+    return protocol >= 2 && capabilities.length > 0;
+  }
+
+  /**
+   * Sends a request to the host. A host that has said what it supports is not asked for an
+   * action it doesn't list: the call fails here with `NOT_SUPPORTED`, without a round trip. The
+   * lookup is the host's own: the action as sent, then the action without its `:query` or
+   * `:mutation` suffix. A host on protocol 1 is asked, and its answer is read by
+   * `compat/protocol-1.ts`.
+   */
+  private async request<T, R>(action: string, payload?: T, options?: { timeoutMs?: number }): Promise<R> {
+    const { protocol, capabilities } = this.host;
+    const key = action.split(':')[0];
+    if (this.hostListsCapabilities && !capabilities.includes(action) && !capabilities.includes(key)) {
+      throw CoreError.notSupported(
+        key,
+        `This host does not list "${action}" in its capabilities. Check client.supports() before calling it, or handle this error.`,
+      );
+    }
+    try {
+      return await this.coreSdk.request<T, R>(action, payload, ...(options === undefined ? [] : [options]));
+    } catch (error) {
+      throw protocol < 2 ? fromProtocol1Host(action, error) : error;
     }
   }
 
@@ -159,7 +230,7 @@ export class ClientSDK {
   }
 
   private resolveOperation(keyOrOperationKey: string, type: 'query' | 'mutation'): { request: Function; operation: string } {
-    let request = this.coreSdk.request.bind(this.coreSdk); // Bind to preserve context
+    let request = this.request.bind(this); // Bind to preserve context
     let operation = keyOrOperationKey + ':' + type; // Default operation name
 
     if (keyOrOperationKey.includes('.')) {
@@ -188,12 +259,10 @@ export class ClientSDK {
 
   /**
    * Checks the state before it's sent, so the app gets the same errors as from the host instead of
-   * a `DataCloneError`. Hosts without URL state support answer with no data, with a "No schema
-   * available" error or with METHOD_NOT_FOUND; all three become a clear "not supported" error.
+   * a `DataCloneError`. A host on protocol 1 that doesn't know URL state can answer with no data
+   * instead of an error; that becomes `NOT_SUPPORTED` too.
    */
   private urlStateRequest<F extends (...args: any[]) => Promise<any>>(request: F): F {
-    const notSupported = () =>
-      new CoreError(ErrorCode.METHOD_NOT_FOUND, `${URL_STATE_ACTION} is not supported by this host`);
     return (async (operation: string, params?: UrlStateSetPayload) => {
       if (operation.endsWith(':mutation')) {
         if (params?.state !== null) await encodeUrlState(params?.state as JsonObject);
@@ -202,18 +271,8 @@ export class ClientSDK {
         const { state } = params!;
         params = { state: state === null ? null : JSON.parse(JSON.stringify(state)) };
       }
-      let data: unknown;
-      try {
-        data = await request(operation, params);
-      } catch (error) {
-        const { code, message } = (error ?? {}) as Partial<CoreError>;
-        const unknownToHost =
-          code === ErrorCode.METHOD_NOT_FOUND ||
-          (code === ErrorCode.EXECUTION_ERROR &&
-            message?.includes(`No schema available for key: ${URL_STATE_ACTION}`));
-        throw unknownToHost ? notSupported() : error;
-      }
-      if (data === null || typeof data !== 'object') throw notSupported();
+      const data: unknown = await request(operation, params);
+      if (this.host.protocol < 2 && !isUrlStateAnswer(data)) throw notSupportedByHost(operation);
       return data;
     }) as F;
   }
@@ -495,8 +554,7 @@ export class ClientSDK {
       requiresAuth: true,
     };
 
-    return this.coreSdk
-      .request<GenericRequestData, GenericResponseData>('host.request', genericRequest, options)
+    return this.request<GenericRequestData, GenericResponseData>('host.request', genericRequest, options)
       .then((response) => {
         const init: ResponseInit = {
           headers: response.headers || {},
@@ -508,11 +566,11 @@ export class ClientSDK {
   }
 
   async logout(): Promise<void> {
-    await this.coreSdk.request('host.logout');
+    await this.request('host.logout');
   }
 
   async openProfile(): Promise<void> {
-    await this.coreSdk.request('host.openProfile');
+    await this.request('host.openProfile');
   }
 
   async navigateToExternalUrl(url: string, newTab: boolean = true): Promise<void> {
@@ -521,7 +579,7 @@ export class ClientSDK {
     }
 
     const payload: ExternalUrlPayload = { url, newTab };
-    await this.coreSdk.request('host.navigateTo.externalUrl', payload);
+    await this.request('host.navigateTo.externalUrl', payload);
   }
 
   /**
@@ -552,7 +610,7 @@ export class ClientSDK {
    * @returns A Promise resolving to the value returned by the host.
    */
   async getValue(): Promise<any> {
-    return this.coreSdk.request('pages.getValue', {});
+    return this.request('pages.getValue', {});
   }
 
   /**
@@ -560,7 +618,7 @@ export class ClientSDK {
    * @returns A Promise resolving to the page HTML returned by the host.
    */
   async getPageHTML(): Promise<string> {
-    return this.coreSdk.request('pages.getPageHTML', {});
+    return this.request('pages.getPageHTML', {});
   }
 
   /**
@@ -570,7 +628,7 @@ export class ClientSDK {
    * @returns A Promise that resolves when the operation is complete.
    */
   async setValue(value: string, canvasReload?: boolean): Promise<void> {
-    await this.coreSdk.request('pages.setValue', { value, canvasReload });
+    await this.request('pages.setValue', { value, canvasReload });
   }
 
   /**
@@ -578,13 +636,18 @@ export class ClientSDK {
    * @returns A Promise that resolves when the operation is complete.
    */
   async closeApp(): Promise<void> {
-    await this.coreSdk.request('pages.closeApp', {});
+    await this.request('pages.closeApp', {});
   }
 
+  /**
+   * Sends the app's top-bar items to the host. A host that has said what it supports and doesn't
+   * list `host.setNavbarItems` has no top bar for apps, so nothing is sent. Any other host is
+   * asked; one without a top bar answers with an empty success.
+   */
   private async setNavbarItems(navbarItems?: NavbarItemsProps): Promise<void> {
-    if (navbarItems) {
-      await this.coreSdk.request('host.setNavbarItems', navbarItems);
-    }
+    if (!navbarItems) return;
+    if (this.hostListsCapabilities && !this.supports('host.setNavbarItems')) return;
+    await this.request('host.setNavbarItems', navbarItems);
   }
 
   private _unsubscribe(key: string): void {

@@ -38,10 +38,12 @@
   },
   "devDependencies": {
     "@rollup/plugin-node-resolve": "^16.0.0",
+    "@rollup/plugin-replace": "^6.0.3",
     "@rollup/plugin-terser": "^1.0.0",
     "@rollup/plugin-typescript": "^12.1.2",
     "@types/node": "^24.19.4",
     "@vitest/coverage-v8": "^5.1.2",
+    "core-0.5.0": "npm:@sitecore-marketplace-sdk/core@0.5.0",
     "jsdom": "^31.0.1",
     "prettier": "^3.5.1",
     "rimraf": "^6.0.1",

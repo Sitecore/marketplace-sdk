@@ -95,6 +95,24 @@ export interface ClientSDKConfig extends CoreSDKConfig {
   navbarItems?: NavbarItemsProps;
 }
 
+/**
+ * What the host reported in the handshake.
+ */
+export interface HostInfo {
+  /**
+   * The handshake protocol of the host: 2 for hosts on host-sdk 2.8 or later, which send their
+   * version and capabilities; 1 for older hosts, which send neither.
+   */
+  protocol: number;
+  /** The version of the host's SDK, or `undefined` when the host did not send it */
+  version: string | undefined;
+  /**
+   * The actions the host supports, by wire name (see `ClientSDK.supports`). Empty when the host
+   * did not send them: an empty list from a protocol-1 host says nothing about what works there.
+   */
+  capabilities: string[];
+}
+
 export type ClientSDKInitConfig = {
   origin?: string;
   target: Window;

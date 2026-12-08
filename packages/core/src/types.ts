@@ -38,8 +38,10 @@ export interface PeerInfo {
   /** The other side's SDK, when it sent it */
   sdk?: SdkInfo;
   /**
-   * Sent by hosts only: the wire actions whose answer depends on a host method the integrator
-   * supplied. Empty for clients and for hosts that sent none.
+   * Sent by hosts only: the wire actions this host supports, named without `:query` or
+   * `:mutation`. A key with both a query and a mutation lists the mutation as `<key>:mutation`
+   * (`pages.context` and `pages.context:mutation`). Empty for clients and for hosts that sent
+   * none, which is every host on protocol 1.
    */
   capabilities: string[];
 }
@@ -63,7 +65,7 @@ export interface HandshakeConfig {
   protocol?: number;
   /** This side's SDK name and version, sent in the handshake when set */
   sdk?: SdkInfo;
-  /** Host only: the wire actions it can answer, sent in the handshake response when set */
+  /** Host only: the wire actions it supports (see {@link PeerInfo.capabilities}), sent in the handshake response when set */
   capabilities?: string[];
 }
 
@@ -109,7 +111,7 @@ export interface HandshakeResponseMessage extends HandshakeMessage {
   handshakeType: 'response';
   /** Indicates whether the handshake was successful */
   success: boolean;
-  /** The wire actions the host can answer (see {@link PeerInfo.capabilities}) */
+  /** The wire actions the host supports (see {@link PeerInfo.capabilities}) */
   capabilities?: string[];
   /** Error information if the handshake failed */
   error?: {

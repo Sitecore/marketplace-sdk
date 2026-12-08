@@ -1,6 +1,9 @@
 import { defineConfig } from 'vitest/config';
+import pkg from './package.json';
 
 export default defineConfig({
+    // The version this SDK reports in the handshake (src/version.ts).
+    define: { __CLIENT_SDK_VERSION__: JSON.stringify(pkg.version) },
     test: {
         globals: true,
         environment: 'jsdom',

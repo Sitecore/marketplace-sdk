@@ -115,6 +115,131 @@ describe('handshake v2 fields', () => {
       expect(connectedInHandler).toBe(true);
     });
 
+    test('ignores a response to an init it did not send', async () => {
+      bridge.initialize({ type: 'client', targetOrigin, selfOrigin, version: '1' });
+      const onHandshake = vi.fn();
+      bridge.onHandshake(onHandshake);
+      const connected = bridge.connect();
+      const init = lastSent(target);
+
+      // The host's answer to another client in this window, or to the page before a reload.
+      dispatch(hostResponse('someone-elses-init', { protocol: 2, capabilities: ['host.request'] }));
+      await tick();
+      expect(bridge.isConnected()).toBe(false);
+      expect(onHandshake).not.toHaveBeenCalled();
+
+      dispatch(hostResponse(init.id));
+      await connected;
+      expect(bridge.getPeer()).toEqual({ protocol: 1, capabilities: [] });
+    });
+
+    test('accepts the response to an earlier init after it has sent another', async () => {
+      vi.useFakeTimers();
+      try {
+        bridge.initialize({ type: 'client', targetOrigin, selfOrigin, version: '1' });
+        const connected = bridge.connect();
+        const first = lastSent(target);
+        await vi.advanceTimersByTimeAsync(4100);
+        const second = lastSent(target);
+        expect(second.id).not.toBe(first.id);
+
+        dispatch(hostResponse(first.id));
+        await connected;
+        expect(bridge.isConnected()).toBe(true);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    test('fails with HANDSHAKE_FAILED when the host answers success: false, and stops retrying', async () => {
+      vi.useFakeTimers();
+      try {
+        bridge.initialize({ type: 'client', targetOrigin, selfOrigin, version: '1' });
+        const onHandshake = vi.fn();
+        bridge.onHandshake(onHandshake);
+        const connected = bridge.connect().catch((error) => error);
+        const init = lastSent(target);
+
+        dispatch(
+          hostResponse(init.id, {
+            success: false,
+            error: { code: 'INVALID_ORIGIN', message: 'This app is not installed here' },
+          }),
+        );
+        const error = await connected;
+        expect(error).toBeInstanceOf(CoreError);
+        expect(error).toMatchObject({
+          code: ErrorCode.HANDSHAKE_FAILED,
+          message: expect.stringContaining('This app is not installed here'),
+        });
+        expect(bridge.isConnected()).toBe(false);
+        expect(bridge.getPeer()).toBeNull();
+        expect(onHandshake).not.toHaveBeenCalled();
+
+        const sent = (target.postMessage as Mock).mock.calls.length;
+        await vi.advanceTimersByTimeAsync(30000);
+        expect((target.postMessage as Mock).mock.calls.length).toBe(sent);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    // A host on protocol 2 asks the page whether it is connected straight after it has answered
+    // the handshake, with a request no client handles. An answer means "connected".
+    test('answers a request that arrives right after the handshake response', async () => {
+      bridge.initialize({ type: 'client', targetOrigin, selfOrigin, version: '1' });
+      const connected = bridge.connect();
+      const init = lastSent(target);
+
+      // Both are handled before connect() resumes.
+      dispatch(hostResponse(init.id));
+      dispatch({ id: 'ping-1', type: 'request', action: 'host.ping', timestamp: Date.now() });
+      await tick();
+
+      expect(lastSent(target)).toMatchObject({
+        id: 'ping-1',
+        type: 'response',
+        success: false,
+        error: { code: ErrorCode.METHOD_NOT_FOUND, action: 'host.ping' },
+      });
+      await connected;
+    });
+
+    test('a second client in the same window answers only after its own handshake is answered', async () => {
+      vi.spyOn(console, 'warn').mockImplementation(() => {});
+      // Two clients on one page, as React StrictMode creates them in development.
+      const otherTarget = { postMessage: vi.fn() } as unknown as Window;
+      const other = new PostMessageBridge({ target: otherTarget, targetOrigin, selfOrigin, debug: false });
+      try {
+        bridge.initialize({ type: 'client', targetOrigin, selfOrigin, version: '1' });
+        other.initialize({ type: 'client', targetOrigin, selfOrigin, version: '1' });
+        const connected = Promise.all([bridge.connect(), other.connect()]);
+        const firstInit = lastSent(target);
+        const secondInit = lastSent(otherTarget);
+        const answers = (to: Window) =>
+          (to.postMessage as Mock).mock.calls.map(([message]) => message).filter((m) => m.type === 'response');
+
+        // The host answers the first init, and checks the connection.
+        dispatch(hostResponse(firstInit.id));
+        dispatch({ id: 'ping-1', type: 'request', action: 'host.ping', timestamp: Date.now() });
+        await tick();
+        expect(bridge.isConnected()).toBe(true);
+        expect(other.isConnected()).toBe(false);
+        expect(answers(target).map((m) => m.id)).toEqual(['ping-1']);
+        expect(answers(otherTarget)).toEqual([]);
+
+        // Then the second, and checks again.
+        dispatch(hostResponse(secondInit.id));
+        dispatch({ id: 'ping-2', type: 'request', action: 'host.ping', timestamp: Date.now() });
+        await tick();
+        await connected;
+        expect(answers(target).map((m) => m.id)).toEqual(['ping-1', 'ping-2']);
+        expect(answers(otherTarget).map((m) => m.id)).toEqual(['ping-2']);
+      } finally {
+        other.destroy();
+      }
+    });
+
     test('ignores malformed handshake fields', async () => {
       bridge.initialize({ type: 'client', targetOrigin, selfOrigin, version: '1' });
       const connected = bridge.connect();

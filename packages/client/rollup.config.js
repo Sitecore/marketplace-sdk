@@ -1,7 +1,11 @@
+import { readFileSync } from 'node:fs';
+import replace from '@rollup/plugin-replace';
 import typescript from '@rollup/plugin-typescript';
 import resolve from '@rollup/plugin-node-resolve';
 import terser from '@rollup/plugin-terser';
 import dts from 'rollup-plugin-dts';
+
+const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
 
 export default [
   {
@@ -27,6 +31,11 @@ export default [
         declaration: false,
         declarationMap: false,
         composite: false,
+      }),
+      // The version this SDK reports in the handshake (src/version.ts).
+      replace({
+        preventAssignment: true,
+        values: { __CLIENT_SDK_VERSION__: JSON.stringify(version) },
       }),
       terser(), // Minify the output
     ],

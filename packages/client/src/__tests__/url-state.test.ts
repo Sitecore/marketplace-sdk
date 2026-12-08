@@ -65,8 +65,8 @@ describe('application.urlState', () => {
     ).rejects.toBe(hostError);
   });
 
-  // Hosts without URL state support answer application.* with an empty success, a "No schema"
-  // execution error, or METHOD_NOT_FOUND.
+  // Hosts on protocol 1 without URL state support answer application.* with an empty success, a
+  // "No schema" execution error, or METHOD_NOT_FOUND.
   it.each([
     ['an empty response', () => Promise.resolve(undefined)],
     [
@@ -86,13 +86,14 @@ describe('application.urlState', () => {
     await expect(
       client.mutate('application.urlState', { params: { state: null } }),
     ).rejects.toMatchObject({
-      code: ErrorCode.METHOD_NOT_FOUND,
-      message: expect.stringContaining('not supported by this host'),
+      code: ErrorCode.NOT_SUPPORTED,
+      action: 'application.urlState',
+      message: expect.stringContaining('is not supported'),
     });
 
     const result = await client.query('application.urlState');
     expect(result.isError).toBe(true);
-    expect(result.error?.message).toContain('not supported by this host');
+    expect(result.error).toMatchObject({ code: ErrorCode.NOT_SUPPORTED });
   });
 
   it('keeps empty responses a success for other keys', async () => {
