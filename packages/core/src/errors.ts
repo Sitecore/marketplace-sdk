@@ -13,6 +13,8 @@ export enum ErrorCode {
   // Request/Response Errors
   INVALID_REQUEST = 'INVALID_REQUEST',
   METHOD_NOT_FOUND = 'METHOD_NOT_FOUND',
+  /** The other side knows the action but can't perform it, for example a host without the method it needs. */
+  NOT_SUPPORTED = 'NOT_SUPPORTED',
   EXECUTION_ERROR = 'EXECUTION_ERROR',
 
   // State/Event Errors
@@ -41,6 +43,22 @@ export enum ErrorCode {
 export interface SDKError extends Error {
   code: ErrorCode;
   details?: unknown;
+  /** What the developer can do about the error */
+  suggestion?: string;
+  /** The action the error belongs to, such as `pages.context` */
+  action?: string;
+  /** A page that explains the error */
+  docsUrl?: string;
+}
+
+/**
+ * Optional context for a {@link CoreError}. `suggestion` and `action` also cross to the other
+ * window when a request handler throws the error.
+ */
+export interface CoreErrorOptions {
+  suggestion?: string;
+  action?: string;
+  docsUrl?: string;
 }
 
 /**
@@ -57,13 +75,21 @@ export interface SDKError extends Error {
  * ```
  */
 export class CoreError extends Error implements SDKError {
+  declare suggestion?: string;
+  declare action?: string;
+  declare docsUrl?: string;
+
   constructor(
     public code: ErrorCode,
     message: string,
     public details?: unknown,
+    options?: CoreErrorOptions,
   ) {
     super(message);
     this.name = 'CoreError';
+    if (options?.suggestion !== undefined) this.suggestion = options.suggestion;
+    if (options?.action !== undefined) this.action = options.action;
+    if (options?.docsUrl !== undefined) this.docsUrl = options.docsUrl;
   }
 
   /**
@@ -110,6 +136,20 @@ export class CoreError extends Error implements SDKError {
    */
   static methodNotFound(method: string): CoreError {
     return new CoreError(ErrorCode.METHOD_NOT_FOUND, `Method not found: ${method}`, { method });
+  }
+
+  /**
+   * Creates a not supported error: the action exists, but this side can't perform it.
+   * @param action - The action that isn't supported, such as `pages.reloadCanvas`
+   * @param suggestion - Optional advice for the developer
+   */
+  static notSupported(action: string, suggestion?: string): CoreError {
+    return new CoreError(
+      ErrorCode.NOT_SUPPORTED,
+      `"${action}" is not supported here.`,
+      undefined,
+      { action, suggestion },
+    );
   }
 
   /**

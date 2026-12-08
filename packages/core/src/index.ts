@@ -6,7 +6,7 @@ export * from './constants';
 export * from './url-state';
 
 import { PostMessageBridge } from './post-message';
-import { CoreSDKConfig, HandshakeConfig } from './types';
+import { CoreSDKConfig, HandshakeConfig, PeerInfo } from './types';
 
 /**
  * Core SDK for managing communication between host and client applications.
@@ -84,6 +84,23 @@ export class CoreSDK {
    */
   isInListenerMode(): boolean {
     return this.bridge.isInListenerMode();
+  }
+
+  /**
+   * What the other side sent in the last completed handshake: its protocol, SDK and, for a host,
+   * its capabilities. `null` before the first handshake.
+   */
+  getPeer(): PeerInfo | null {
+    return this.bridge.getPeer();
+  }
+
+  /**
+   * Calls `handler` each time a handshake completes, with what the other side sent. A host sees
+   * one call per handshake it answers, including a new one after the app reloads in its iframe.
+   * @returns Function that removes the handler
+   */
+  onHandshake(handler: (peer: PeerInfo) => void): () => void {
+    return this.bridge.onHandshake(handler);
   }
 
   /**
