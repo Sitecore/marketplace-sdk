@@ -173,13 +173,84 @@ describe.each(RELEASED_HOST_CORES)('client 1.0 in a protocol-1 host on $label', 
     expect(received).toHaveBeenCalledExactlyOnceWith(NAVBAR);
   });
 
-  it('receives the events the host emits', async () => {
-    const onPageContextUpdate = vi.fn();
-    await init({ events: { onPageContextUpdate } });
+  it('receives each event the host emits through on(), under its wire name', async () => {
+    const client = await init();
+    const onContext = vi.fn();
+    const onFields = vi.fn();
+    const onLayout = vi.fn();
+    const onRoute = vi.fn();
+    client.on('pages.context', onContext);
+    client.on('pages.content.fieldsUpdated', onFields);
+    client.on('pages.content.layoutUpdated', onLayout);
+    const offRoute = client.on('host.route', onRoute);
 
+    const item = { itemId: 'item-1', language: 'en', itemVersion: 1 };
     pair.host.emit('pages.context', { pageInfo: { id: 'page-1' } });
+    pair.host.emit('pages.content.fieldsUpdated', { ...item, fields: [{ fieldId: 'f1', value: 'v' }] });
+    pair.host.emit('pages.content.layoutUpdated', { ...item, layout: { type: 'FINAL' } });
+    pair.host.emit('host.route', { route: '/settings' });
     await settle();
-    expect(onPageContextUpdate).toHaveBeenCalledExactlyOnceWith({ pageInfo: { id: 'page-1' } });
+
+    expect(onContext).toHaveBeenCalledExactlyOnceWith({ pageInfo: { id: 'page-1' } });
+    expect(onFields).toHaveBeenCalledExactlyOnceWith({ ...item, fields: [{ fieldId: 'f1', value: 'v' }] });
+    expect(onLayout).toHaveBeenCalledExactlyOnceWith({ ...item, layout: { type: 'FINAL' } });
+    expect(onRoute).toHaveBeenCalledExactlyOnceWith({ route: '/settings' });
+
+    // A removed listener gets nothing more.
+    offRoute();
+    pair.host.emit('host.route', { route: '/reports' });
+    await settle();
+    expect(onRoute).toHaveBeenCalledTimes(1);
+  });
+
+  it('watch() gets the current value, then each update, in order', async () => {
+    let page = { pageInfo: { id: 'page-1' } };
+    pair.host.onRequest('pages.context', () => page);
+    const client = await init();
+    const pages: unknown[] = [];
+    client.watch('pages.context', (context) => pages.push(context.pageInfo?.id));
+    await settle();
+
+    for (const id of ['page-2', 'page-3']) {
+      page = { pageInfo: { id } };
+      pair.host.emit('pages.context', page);
+    }
+    await settle();
+
+    expect(pages).toEqual(['page-1', 'page-2', 'page-3']);
+    // One query, sent with the suffix every released host accepts.
+    expect(pair.toHost.filter((message) => message.type === 'request').map((m) => m.action)).toEqual([
+      'pages.context:query',
+    ]);
+  });
+
+  it('watch() drops the answer when the host sent an update while it was working on it', async () => {
+    // The host reads the page, the user moves on, and the answer still names the old page.
+    pair.host.onRequest('pages.context', async () => {
+      const answer = { pageInfo: { id: 'page-1' } };
+      pair.host.emit('pages.context', { pageInfo: { id: 'page-2' } });
+      return answer;
+    });
+    const client = await init();
+    const pages: unknown[] = [];
+    client.watch('pages.context', (context) => pages.push(context.pageInfo?.id));
+    await settle();
+
+    expect(pages).toEqual(['page-2']);
+  });
+
+  it('watch() reports a host without the value through onError, as NOT_SUPPORTED', async () => {
+    pair.host.onRequest('pages.context', () => {
+      throw new Error('getPagesContext method is not implemented.');
+    });
+    const client = await init();
+    const onError = vi.fn();
+    client.watch('pages.context', vi.fn(), { onError });
+    await settle();
+
+    expect(onError).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ code: ErrorCode.NOT_SUPPORTED, action: 'pages.context' }),
+    );
   });
 });
 

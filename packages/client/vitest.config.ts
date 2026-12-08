@@ -15,6 +15,12 @@ export default defineConfig({
             exclude: ['src/index.ts']
         },
         watch: false,
-        setupFiles: 'vitest.setup.ts'
+        setupFiles: 'vitest.setup.ts',
+        // Type-level tests (*.test-d.ts) run through tsc, so a broken public type fails CI.
+        typecheck: {
+            enabled: true,
+            include: ['src/__tests__/**/*.test-d.ts'],
+            tsconfig: './tsconfig.test.json',
+        },
     },
 });

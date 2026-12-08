@@ -1,9 +1,11 @@
 /**
  * Client SDK provides high-level abstractions for interacting with the host application
- * via the Core SDK. It exposes a query/mutation API similar to React Query.
+ * via the Core SDK.
  *
- * - Queries support one-off data requests and (optionally) subscriptions for live updates.
+ * - Queries ask the host for a value once.
  * - Mutations trigger host-side state changes or HTTP requests.
+ * - `on()` listens for an event the host sends, and `watch()` follows a value the host both
+ *   answers and updates.
  *
  * Usage example:
  *   const client = await ClientSDK.init({
@@ -11,7 +13,7 @@
  *     target: window.parent,
  *     timeout: 5000
  *   });
- * const { data } = await client.query('host.user');
+ *   const stop = client.watch('pages.context', render);
  */
 
 import {
@@ -32,23 +34,24 @@ import {
   ClientSDKConfig,
   ClientSDKInitConfig,
   HostInfo,
+  ListenerOptions,
   MutationOptions,
   QueryOptions,
   QueryResult,
-  SubscribeOptions,
+  WatchOptions,
 } from './types'; // This might be adjusted if you merge config changes
-import { StateManager } from './state';
 import { CLIENT_SDK } from './version';
 import { fromProtocol1Host, isUrlStateAnswer, notSupportedByHost } from './compat/protocol-1';
 import type {
+  EventMap,
+  EventName,
   QueryKey,
   QueryMap,
   MutationKey,
   MutationMap,
   NavbarItemsProps,
   SDKModule,
-  SubscribeKey,
-  SubscribeMap,
+  WatchKey,
 } from './sdk-types';
 
 /** A value as logged: URL state is never logged. */
@@ -56,15 +59,17 @@ const loggable = (key: string, value: unknown) =>
   key === URL_STATE_ACTION && value !== undefined ? '[redacted]' : value;
 
 export class ClientSDK {
-  private stateManager: StateManager;
   private coreSdk: CoreSDK;
   private modules: Map<string, SDKModule> = new Map();
   /** Core's logger with this instance's `debug` and `logger` options. Core logs through the same options. */
   private logger: Logger;
+  /** One entry per listener that `on()` or `watch()` added: the function that removes it. */
+  private listeners = new Set<() => void>();
+  /** What watches that started before the handshake do once it completes: ask for their value. */
+  private afterConnect: Array<() => void> = [];
 
   constructor(private config: ClientSDKConfig) {
     this.logger = createLogger(config);
-    this.stateManager = new StateManager();
     // Instantiate CoreSDK internally with the provided configuration.
     this.coreSdk = new CoreSDK(this.config);
   }
@@ -99,7 +104,6 @@ export class ClientSDK {
       timeout: config.timeout,
       debug: config.debug,
       logger: config.logger,
-      events: config.events,
       navbarItems: config.navbarItems,
     };
     const client = new ClientSDK(coreConfig);
@@ -120,10 +124,6 @@ export class ClientSDK {
       (window as any).sitecore_marketplace__clientSdk = client;
     } else {
       client.logger.debug('window is not available. Not assigning client to window');
-    }
-    // Register handlers using the provided client events.
-    if (config.events) {
-      client.registerHandlers();
     }
     return client;
   }
@@ -151,6 +151,8 @@ export class ClientSDK {
       await this.coreSdk.connect();
 
       this.logger.info('Client handshake successful.');
+      // The watches that were waiting for the connection ask for their value now.
+      for (const ask of this.afterConnect.splice(0)) ask();
     } catch (error) {
       this.logger.error('Client handshake failed:', error);
       // Nothing can use this instance: stop listening, so a late answer finds nobody.
@@ -285,106 +287,33 @@ export class ClientSDK {
     }) as F;
   }
 
-  private registerHandlers(): void {
-    if (!this.coreSdk) return;
-    const events = this.config.events || {};
-
-    // Handle "pages.context" requests using the new on subscription.
-    this.coreSdk.on('pages.context', async (payload: any) => {
-      this.logger.debug('Received pages.context request:', payload);
-      if (!events.onPageContextUpdate) {
-        this.logger.debug('onPageContextUpdate event listener is not set.');
-        return;
-      }
-      events.onPageContextUpdate(payload);
-      this.logger.debug('Processed pages.context request.');
-    });
-
-    this.coreSdk.on('host.route', (payload: any) => {
-      if (this.config.events?.onRouteUpdate) {
-        this.config.events.onRouteUpdate(payload.route);
-      }
-    });
-  }
-
   /**
-   * Executes a query against the host application. Queries can be one-off requests
-   * or subscriptions that receive live updates.
+   * Asks the host for a value, once. To follow a value the host updates, use `watch()`.
    *
-   * @param key - The query key identifying the resource (e.g. 'host.state', 'host.user')
+   * @param key - The query key identifying the resource (e.g. 'host.state', 'application.context')
    * @param options - Configuration for the query
    * @param options.params - Request parameters (headers, query, body)
-   * @param options.subscribe - Whether to subscribe to live updates
    * @param options.timeoutMs - Custom timeout in milliseconds
-   * @param options.onSuccess - Callback when query succeeds
-   * @param options.onError - Callback when query fails
    *
    * @example
    * ```typescript
-   * // One-off query
-   * const { data } = await client.query('host.user');
-   *
-   * // Query with subscription
-   * const { data, unsubscribe } = await client.query('host.state', {
-   *   subscribe: true,
-   *   onSuccess: (newState) => console.log('State updated:', newState)
-   * });
-   *
-   * // Later: cleanup subscription
-   * unsubscribe?.();
+   * const { data } = await client.query('application.context');
    * ```
    */
-
   async query<K extends QueryKey>(key: K, queryOptions?: QueryOptions<K>): Promise<QueryResult<K>> {
-    const { request, operation } = this.resolveOperation(key as string, 'query');
-
-    const { subscribe, onSuccess, onError, params, timeoutMs } = queryOptions || {};
-    const hashedKey = subscribe ? key : await this.generateKeyWithHash(key, queryOptions);
-    this.logger.debug(
-      `Query (${key}) initiated with params:`,
-      loggable(key, params),
-      `timeoutMs: ${timeoutMs}`,
-    );
-
-    let unsubscribe: (() => void) | undefined;
+    const refetch = () => this.query(key, queryOptions);
     try {
-      if (subscribe) {
-        unsubscribe = this.handleSubscription(hashedKey, onSuccess, onError);
-      }
-
-      this.stateManager.updateQueryState(hashedKey, { status: 'loading' });
-
-      const data = (await request(
-        operation, params, ...(timeoutMs === undefined ? [] : [{ timeoutMs }]),
-      )) as QueryMap[K]['response'];
-      this.logger.debug(`Query (${key}) success:`, loggable(key, data));
-
-      this.stateManager.updateQueryState(hashedKey, {
-        status: 'success',
-        data,
-      });
-
-      const state = this.stateManager.getQueryState(hashedKey);
-
+      const data = await this.ask(key, queryOptions);
       return {
-        data: state.data as QueryMap[K]['response'] | undefined,
+        data,
         error: undefined,
-        status: state.status,
-        isLoading: state.status === 'loading',
+        status: 'success',
+        isLoading: false,
         isError: false,
         isSuccess: true,
-        refetch: () => this.query(key, queryOptions),
-        unsubscribe: subscribe ? unsubscribe : undefined,
+        refetch,
       };
     } catch (error) {
-      this.logger.error(`Query (${key}) error:`, error);
-      this.stateManager.updateQueryState(hashedKey, {
-        status: 'error',
-        error: error as Error,
-      });
-
-      onError?.(error as Error);
-
       return {
         data: undefined,
         error: error as Error,
@@ -392,53 +321,34 @@ export class ClientSDK {
         isLoading: false,
         isError: true,
         isSuccess: false,
-        refetch: () => this.query(key, queryOptions),
-        unsubscribe: subscribe ? unsubscribe : undefined,
+        refetch,
       };
     }
   }
 
-  private handleSubscription<K extends QueryKey>(
-    hashedKey: string,
-    onSuccess?: (data: QueryMap[K]['response']) => void,
-    onError?: (error: Error) => void,
-  ): () => void {
-    const stateChangeUnsubscribe = this.stateManager.subscribe(hashedKey, (state) => {
-      if (state.data) {
-        onSuccess?.(state.data as QueryMap[K]['response']);
-      }
-      if (state.error) {
-        onError?.(state.error);
-      }
-    });
-
-    this.stateManager.incrementSubscriptionCount(hashedKey);
-    if (this.stateManager.getSubscriptionCount(hashedKey) === 1) {
-      const coreUnsubscribe = this.coreSdk.on(hashedKey, (updatedData) => {
-        this.stateManager.updateQueryState(hashedKey, {
-          status: 'success',
-          data: updatedData,
-        });
-      });
-      this.stateManager.updateQueryState(hashedKey, { unsubscribe: coreUnsubscribe });
-    }
-
-    return () => {
-      stateChangeUnsubscribe?.();
-      this._unsubscribe(hashedKey);
-    };
-  }
-
-  private async generateKeyWithHash<K extends QueryKey>(
+  /** Sends a query and resolves with the host's answer, or rejects with its error. */
+  private async ask<K extends QueryKey>(
     key: K,
-    options?: QueryOptions<K>,
-  ): Promise<string> {
-    const encoder = new TextEncoder();
-    const data = encoder.encode(JSON.stringify(options || {}));
-    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-    const hashArray = Array.from(new Uint8Array(hashBuffer));
-    const hashHex = hashArray.map((byte) => byte.toString(16).padStart(2, '0')).join('');
-    return `${key}_${hashHex}`;
+    queryOptions?: QueryOptions<K>,
+  ): Promise<QueryMap[K]['response']> {
+    const { request, operation } = this.resolveOperation(key as string, 'query');
+    const { params, timeoutMs } = queryOptions || {};
+    this.logger.debug(
+      `Query (${key}) initiated with params:`,
+      loggable(key, params),
+      `timeoutMs: ${timeoutMs}`,
+    );
+
+    try {
+      const data = (await request(
+        operation, params, ...(timeoutMs === undefined ? [] : [{ timeoutMs }]),
+      )) as QueryMap[K]['response'];
+      this.logger.debug(`Query (${key}) success:`, loggable(key, data));
+      return data;
+    } catch (error) {
+      this.logger.error(`Query (${key}) error:`, error);
+      throw error;
+    }
   }
 
   /**
@@ -488,62 +398,129 @@ export class ClientSDK {
   }
 
   /**
-   * Subscribes to events from the host application. This is a dedicated API for event-based subscriptions,
-   * separate from the query API. Use this when you want to listen to specific events like content updates.
+   * Listens for an event the host sends. The events and their payloads are in `EventMap`.
    *
-   * @param eventKey - The event key identifying the event to subscribe to, using format '<resource>.<eventAction>'
-   * @param options - Configuration for the subscription
-   * @param options.onData - Callback when event data is received
-   * @param options.onError - Optional callback when subscription encounters an error
+   * A listener can be added before the client is connected. Each call adds a listener of its
+   * own, also for a handler that is already listening.
    *
-   * @returns A function to unsubscribe from the event
+   * @param event - The event's name, such as `'pages.content.fieldsUpdated'` or `'host.route'`
+   * @param handler - Called with the payload each time the host sends the event
+   * @param options.signal - Removes the listener when it aborts
+   * @returns A function that removes the listener. Calling it again does nothing.
    *
    * @example
    * ```typescript
-   * // Subscribe to specific event using format <resource>.<eventAction>
-   * const unsubscribe = client.subscribe('pages.content.layoutUpdated', {
-   *   onData: (data) => {
-   *     console.log('Layout updated:', data);
-   *   },
-   *   onError: (error) => {
-   *     console.error('Subscription error:', error);
-   *   }
-   * });
-   *
-   * // Later: cleanup subscription
-   * unsubscribe();
+   * const off = client.on('pages.content.fieldsUpdated', ({ itemId, fields }) => refresh(itemId, fields));
+   * // Later:
+   * off();
    * ```
    */
-  subscribe<K extends SubscribeKey>(eventKey: K, options: SubscribeOptions<K>): () => void {
-    const { onData, onError } = options;
-    this.logger.debug(`Subscribing to event: ${eventKey}`);
+  on<E extends EventName>(
+    event: E,
+    handler: (data: EventMap[E]) => void,
+    options?: ListenerOptions,
+  ): () => void {
+    return this.listen<EventMap[E]>(event, handler, options?.signal);
+  }
 
-    try {
-      // Subscribe to the event using core SDK
-      const unsubscribe = this.coreSdk.on<SubscribeMap[K]['data']>(
-          eventKey, (data: SubscribeMap[K]['data']) => {
-            try {
-              this.logger.debug(`Received event data for ${eventKey}:`, data);
-              onData(data);
-            } catch (error) {
-              this.logger.error(`Error in onData callback for ${eventKey}:`, error);
-              onError?.(error as Error);
-            }
-          });
+  /**
+   * Follows a value the host both answers and updates: `handler` gets the current value, then
+   * each update, in order.
+   *
+   * It listens first and asks second, so no update is missed in between. An answer that arrives
+   * after an update is dropped: the update is the newer value. Asking is also what gives the app
+   * the current value in a host that sent an update before the app was connected and does not
+   * send it again (host-sdk 2.7 and earlier).
+   *
+   * A watch can start before the client is connected; it asks once the handshake completes.
+   *
+   * @param key - What to follow. Only `'pages.context'` is both a query and an event today.
+   * @param handler - Called with the current value, then with each update
+   * @param options.signal - Stops the watch when it aborts
+   * @param options.onError - Called when the host could not be asked for the current value
+   * @returns A function that stops the watch. Calling it again does nothing.
+   *
+   * @example
+   * ```typescript
+   * const stop = client.watch('pages.context', (context) => render(context.pageInfo));
+   * // React: useEffect(() => client.watch('pages.context', setContext), [client]);
+   * ```
+   */
+  watch<K extends WatchKey>(
+    key: K,
+    handler: (value: QueryMap[K]['response']) => void,
+    options: WatchOptions = {},
+  ): () => void {
+    const { signal, onError } = options;
+    if (signal?.aborted) return () => {};
 
-      this.logger.info(`Successfully subscribed to event: ${eventKey}`);
+    let stopped = false;
+    /** An update has arrived: it is newer than an answer that is still on its way. */
+    let updated = false;
 
-      // Return unsubscribe function
-      return () => {
-        this.logger.debug(`Unsubscribing from event: ${eventKey}`);
-        unsubscribe();
-      };
-    } catch (error) {
-      this.logger.error(`Failed to subscribe to event ${eventKey}:`, error);
-      onError?.(error as Error);
-      // Return a no-op unsubscribe function if subscription fails
-      return () => {};
-    }
+    const stop = this.listen<QueryMap[K]['response']>(
+      key,
+      (value) => {
+        updated = true;
+        handler(value);
+      },
+      signal,
+      () => {
+        stopped = true;
+      },
+    );
+
+    const ask = () => {
+      if (stopped) return;
+      this.ask(key).then(
+        (value) => {
+          if (stopped || updated) return;
+          try {
+            handler(value);
+          } catch (error) {
+            this.logger.error(`Error in the watch handler for ${key}:`, error);
+          }
+        },
+        (error) => {
+          if (stopped) return;
+          if (onError) onError(error as Error);
+          else this.logger.warn(`watch('${key}') could not read the current value:`, error);
+        },
+      );
+    };
+    if (this.coreSdk.isConnected()) ask();
+    else this.afterConnect.push(ask);
+
+    return stop;
+  }
+
+  /**
+   * Adds one listener for an event and returns the function that removes it. `onRemove` runs when
+   * the listener is removed, whoever removes it: the caller, the signal or `destroy()`.
+   */
+  private listen<T>(
+    event: string,
+    handler: (data: T) => void,
+    signal?: AbortSignal,
+    onRemove?: () => void,
+  ): () => void {
+    if (signal?.aborted) return () => {};
+
+    // A function of its own per call: core keeps one entry per function, so two listeners with
+    // the same handler would otherwise be one, and removing either would remove both.
+    const removeFromCore = this.coreSdk.on<T>(event, (data) => handler(data));
+    let listening = true;
+    const off = () => {
+      if (!listening) return;
+      listening = false;
+      removeFromCore();
+      this.listeners.delete(off);
+      signal?.removeEventListener('abort', off);
+      onRemove?.();
+    };
+    this.listeners.add(off);
+    signal?.addEventListener('abort', off, { once: true });
+    return off;
   }
 
   private async _fetch(input: globalThis.Request, options?: { timeoutMs?: number }): Promise<Response> {
@@ -658,24 +635,12 @@ export class ClientSDK {
     await this.request('host.setNavbarItems', navbarItems);
   }
 
-  private _unsubscribe(key: string): void {
-    const state = this.stateManager.getQueryState(key);
-    this.stateManager.decrementSubscriptionCount(key);
-    if (this.stateManager.getSubscriptionCount(key) === 0) {
-      state.unsubscribe?.();
-      this.stateManager.removeQuery(key);
-    }
-  }
-
   /**
-   * Cleans up all active subscriptions and resources.
+   * Removes every listener that `on()` and `watch()` added.
    * Call this when the SDK instance is no longer needed.
    */
   destroy(): void {
-    // Clean up all queries
-    const keys = this.stateManager.getQueryKeys();
-    for (const key of keys) {
-      this._unsubscribe(key);
-    }
+    for (const off of [...this.listeners]) off();
+    this.afterConnect = [];
   }
 }

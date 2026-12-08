@@ -3,18 +3,20 @@ import {
   ApplicationContext,
   UserInfo,
   PagesContextParams,
-  ContentLayoutUpdatedData,
-  ContentFieldsUpdatedData,
+  EventName,
   PagesContext,
   UrlStateGetResponse,
   UrlStateSetPayload,
   UrlStateSetResponse
 } from '@sitecore-marketplace-sdk/core';
 
-// Re-export event data and Pages context types from core
+// Re-export the events, their payloads and the Pages context types from core
 export type {
   ContentLayoutUpdatedData,
   ContentFieldsUpdatedData,
+  EventMap,
+  EventName,
+  HostRouteEventData,
   PagesContext,
   PagesContextSiteInfo
 } from '@sitecore-marketplace-sdk/core';
@@ -140,34 +142,28 @@ export interface QueryMap {
   'host.user': {
     params: void;
     response: UserInfo;
-    subscribe: false;
   };
   'host.state': {
     params: void;
     // In a real implementation the response depends on the configured app type.
     // For now, we use the generic HostState type.
     response: HostState;
-    subscribe: true;
   };
   'pages.context': {
     params: void;
     response: PagesContext;
-    subscribe: true;
   };
   'application.context': {
     params: void;
     response: ApplicationContext;
-    subscribe: false;
   };
   'site.context': {
     params: void;
     response: SiteContext;
-    subscribe: false;
   };
   'host.route': {
     params: void;
     response: string;
-    subscribe: false; // subscribe feature isn't working properly, setting subscribable to false
   };
   /**
    * Current URL state of this app instance, or `null`. Always asks the host for its latest value.
@@ -175,7 +171,6 @@ export interface QueryMap {
   'application.urlState': {
     params: void;
     response: UrlStateGetResponse;
-    subscribe: false;
   };
 }
 
@@ -183,12 +178,10 @@ export interface MutationMap {
   'pages.reloadCanvas': {
     params: void;
     response: void;
-    subscribe: false;
   };
   'pages.context': {
     params: PagesContextParams;
     response: void;
-    subscribe: false;
   };
   /**
    * Saves this app instance's state in the host URL. `state: null` clears it.
@@ -197,23 +190,17 @@ export interface MutationMap {
   'application.urlState': {
     params: UrlStateSetPayload;
     response: UrlStateSetResponse;
-    subscribe: false;
-  };
-}
-
-export interface SubscribeMap {
-  'pages.content.layoutUpdated': {
-    data: ContentLayoutUpdatedData;
-  };
-  'pages.content.fieldsUpdated': {
-    data: ContentFieldsUpdatedData;
   };
 }
 
 // Utility types for keys
 export type QueryKey = keyof QueryMap;
 export type MutationKey = keyof MutationMap;
-export type SubscribeKey = keyof SubscribeMap;
+/**
+ * The keys `client.watch()` takes: what a host both answers as a query and sends as an event when
+ * it changes. `host.route` is not one of them: no host answers it as a query.
+ */
+export type WatchKey = Exclude<Extract<QueryKey, EventName>, 'host.route'>;
 
 export interface SDKModule {
   namespace: string;

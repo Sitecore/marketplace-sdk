@@ -72,23 +72,19 @@ describe('sdk-types', () => {
       'host.user': {
         params: undefined,
         response: { userId: 'user1', userName: 'User One' },
-        subscribe: false,
       },
-      'host.state': { params: undefined, response: null, subscribe: true },
+      'host.state': { params: undefined, response: null },
       'pages.context': {
         params: undefined,
         response: { siteInfo: { id: 'site1' }, pageInfo: { id: 'page1' } },
-        subscribe: true,
       },
       'application.metadata': {
         params: undefined,
         response: { resources: [], appId: 'app1', appType: 'portal' },
-        subscribe: false,
       },
       'xmc.publishing.status': {
         params: { id: '123' },
         response: { status: 'published' },
-        subscribe: false,
       },
     };
     expect(queryMap).toBeDefined();
@@ -119,12 +115,10 @@ describe('sdk-types', () => {
       'pages.reloadCanvas': {
         params: undefined,
         response: undefined,
-        subscribe: false,
       },
       'pages.context': {
         params: { itemId: 'item1', language: 'en', itemVersion: '2' },
         response: undefined,
-        subscribe: false,
       },
     };
     expect(mutationMap['pages.context'].params).toEqual({ itemId: 'item1', language: 'en', itemVersion: '2' });
@@ -388,14 +382,12 @@ describe('sdk-types', () => {
           },
           customProperty: 'custom-value',
         },
-        subscribe: true,
       };
 
       expect(queryMapEntry.response).toBeDefined();
       expect(queryMapEntry.response.siteInfo?.id).toBe('site-123');
       expect(queryMapEntry.response.pageInfo?.id).toBe('page-456');
       expect(queryMapEntry.response.customProperty).toBe('custom-value');
-      expect(queryMapEntry.subscribe).toBe(true);
     });
 
     it('should validate PagesContext with partial siteInfo and pageInfo', () => {

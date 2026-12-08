@@ -4,6 +4,11 @@
  * Such a host doesn't say what it supports and has no `NOT_SUPPORTED` error, so the client reads
  * "this host can't do that" from the host's answers. Nothing here runs for a host that reports
  * protocol 2 or later. Delete this file when no deployed host is on protocol 1.
+ *
+ * One thing such a host can't do is not handled here, because nothing differs by host: it does
+ * not keep an event it sent before the app was connected, so the app never gets it. `watch()`
+ * asks for the current value after it starts listening, in every host, and that answer is what
+ * makes up for the lost event.
  */
 
 import { CoreError, ErrorCode, URL_STATE_ACTION } from '@sitecore-marketplace-sdk/core';

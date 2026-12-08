@@ -6,27 +6,18 @@ import {
   QueryKey,
   QueryMap,
   SDKModule,
-  SubscribeKey,
-  SubscribeMap,
 } from './sdk-types';
 
 export type QueryStatus = 'idle' | 'loading' | 'error' | 'success';
 
-export interface BaseQueryOptions<TData = unknown, TError extends Error = Error, TParams = {}> {
-  /** Whether to subscribe to updates for this query */
-  subscribe?: boolean;
-  /** Called when the query successfully completes */
-  onSuccess?: (data: TData) => void;
-  /** Called when the query encounters an error */
-  onError?: (error: TError) => void;
+export interface BaseQueryOptions<TParams = {}> {
   /** Additional parameters for the query; always includes headers, query and body */
   params?: TParams;
   /** Custom timeout in milliseconds */
   timeoutMs?: number;
 }
 
-export interface QueryOptions<K extends QueryKey>
-  extends BaseQueryOptions<QueryMap[K]['response'], Error, QueryMap[K]['params']> {}
+export interface QueryOptions<K extends QueryKey> extends BaseQueryOptions<QueryMap[K]['params']> {}
 
 export interface BaseQueryResult<TData = unknown, TError extends Error = Error> {
   /** The current data value */
@@ -43,15 +34,10 @@ export interface BaseQueryResult<TData = unknown, TError extends Error = Error> 
   isSuccess: boolean;
   /** Function to manually trigger a refetch */
   refetch: () => Promise<BaseQueryResult<TData, TError>>;
-  /** Function to unsubscribe if subscribed */
-  unsubscribe?: () => void;
 }
 
 export interface QueryResult<K extends QueryKey>
   extends BaseQueryResult<QueryMap[K]['response'], Error> {}
-
-export interface StateQueryResult<TData = unknown, TError extends Error = Error>
-  extends BaseQueryResult<TData, TError> {}
 
 export interface BaseMutationOptions<TData = unknown, TError extends Error = Error, TParams = {}> {
   /** Called when the mutation successfully completes */
@@ -68,12 +54,22 @@ export interface MutationOptions<K extends MutationKey>
   extends BaseMutationOptions<MutationMap[K]['response'], Error, MutationMap[K]['params']> {}
 
 /**
- * Options for subscribing to events
+ * Options of `client.on()`.
  */
-export interface SubscribeOptions<K extends SubscribeKey> {
-  /** Called when data is received for the subscription */
-  onData: (data: SubscribeMap[K]['data']) => void;
-  /** Called when the subscription encounters an error */
+export interface ListenerOptions {
+  /** Removes the listener when the signal aborts, like the function `on()` returns */
+  signal?: AbortSignal;
+}
+
+/**
+ * Options of `client.watch()`.
+ */
+export interface WatchOptions extends ListenerOptions {
+  /**
+   * Called when the host could not be asked for the current value, for example with
+   * `NOT_SUPPORTED` in a host that doesn't have it. Updates the host sends are still delivered.
+   * Without it, the failure is logged as a warning.
+   */
   onError?: (error: Error) => void;
 }
 
@@ -87,11 +83,6 @@ export interface ClientSDKConfig extends CoreSDKConfig {
   targetOrigin?: string;
   /** Our own origin – this defaults to the value of window.location.origin */
   selfOrigin: string;
-  /** Events that the SDK can listen for */
-  events?: {
-    onRouteUpdate?: (route: string) => void;
-    onPageContextUpdate?: (data: any) => void;
-  };
   navbarItems?: NavbarItemsProps;
 }
 
@@ -125,7 +116,6 @@ export type ClientSDKInitConfig = {
   /** Receives the SDK's log lines instead of `console`. The `debug` switch still applies. */
   logger?: Logger;
   modules?: SDKModule[];
-  events?: ClientSDKConfig['events'];
   navbarItems?: NavbarItemsProps;
 };
 
