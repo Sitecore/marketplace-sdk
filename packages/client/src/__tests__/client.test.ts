@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CoreError, CoreSDK, ErrorCode } from '@sitecore-marketplace-sdk/core';
 import { ClientSDK } from '../client';
-import { testClient } from './test-client';
+import { resetInit, testClient } from './test-client';
 
 const config = { origin: 'https://host.app', target: window.parent };
 
@@ -12,7 +12,10 @@ function quietConsole() {
 }
 
 beforeEach(quietConsole);
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  resetInit();
+  vi.restoreAllMocks();
+});
 
 describe('ClientSDK.init()', () => {
   /** A host that answers the handshake, and every request with nothing. */

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CoreSDK } from '@sitecore-marketplace-sdk/core';
 import { ClientSDK } from '../client';
+import { resetInit } from './test-client';
 
 const LEVELS = ['debug', 'info', 'warn', 'error', 'log'] as const;
 const ANSWER = { id: 'app-1', url: 'https://app.example.com', organizationId: 'org-secret' };
@@ -19,18 +20,14 @@ function spyOnConsole() {
 const clients: ClientSDK[] = [];
 
 function clientWith(config: { debug?: boolean; logger?: ReturnType<typeof sink> } = {}) {
-  const client = new ClientSDK({
-    target: window.parent,
-    targetOrigin: 'https://host.app',
-    selfOrigin: 'https://app.example.com',
-    ...config,
-  });
+  const client = new ClientSDK({ target: window.parent, origin: 'https://host.app', ...config });
   clients.push(client);
   const request = vi.spyOn(client['coreSdk'], 'request');
   return { client, request };
 }
 
 afterEach(() => {
+  resetInit();
   clients.splice(0).forEach((client) => client['coreSdk'].destroy());
   vi.restoreAllMocks();
 });
@@ -119,7 +116,7 @@ describe('client logging', () => {
 
     clients.push(client);
 
-    expect(client['config']).toMatchObject({ debug: true, logger });
+    expect(client['options']).toMatchObject({ debug: true, logger });
     expect(logger.info).toHaveBeenCalledWith('Client handshake successful.');
   });
 });

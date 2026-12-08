@@ -13,6 +13,16 @@ export function deferred<T>() {
   return { promise, resolve, reject };
 }
 
+/**
+ * Forgets the client `ClientSDK.init()` created, and stops it, so the next test starts without
+ * one.
+ */
+export function resetInit(): void {
+  const scope = ClientSDK as unknown as { initialized?: { client: ClientSDK } };
+  scope.initialized?.client['coreSdk'].destroy();
+  scope.initialized = undefined;
+}
+
 /** Lets the promise callbacks that are already queued run. */
 export const flush = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 
@@ -21,11 +31,7 @@ export const flush = () => new Promise<void>((resolve) => setTimeout(resolve, 0)
  * events with `emit`, and decides with `connected` whether the handshake has completed.
  */
 export function testClient(options: { connected?: boolean; peer?: PeerInfo | null } = {}) {
-  const client = new ClientSDK({
-    target: window.parent,
-    targetOrigin: 'https://host.app',
-    selfOrigin: 'https://app.example.com',
-  });
+  const client = new ClientSDK({ target: window.parent, origin: 'https://host.app' });
   const core = client['coreSdk'];
   const state = { connected: options.connected ?? true };
   const handlers = new Map<string, Set<(payload: unknown) => void>>();
@@ -56,11 +62,10 @@ export function testClient(options: { connected?: boolean; peer?: PeerInfo | nul
     listenerCount: (event: string) => handlers.get(event)?.size ?? 0,
     /** Completes the handshake, as `ClientSDK.init()` does. */
     connect: async () => {
-      vi.spyOn(core, 'initialize').mockImplementation(() => {});
       vi.spyOn(core, 'connect').mockImplementation(async () => {
         state.connected = true;
       });
-      await client.initialize();
+      await client.connect();
     },
   };
 }

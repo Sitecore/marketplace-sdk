@@ -8,11 +8,7 @@
  *   answers and updates.
  *
  * Usage example:
- *   const client = await ClientSDK.init({
- *     origin: 'https://host.app',
- *     target: window.parent,
- *     timeout: 5000
- *   });
+ *   const client = await ClientSDK.init();
  *   const stop = client.watch('pages.context', render);
  */
 
@@ -32,7 +28,6 @@ import {
   encodeUrlState,
 } from '@sitecore-marketplace-sdk/core';
 import {
-  ClientSDKConfig,
   ClientSDKInitConfig,
   HostInfo,
   ListenerOptions,
@@ -42,6 +37,7 @@ import {
 } from './types'; // This might be adjusted if you merge config changes
 import { CLIENT_SDK } from './version';
 import { fromProtocol1Host, isUrlStateAnswer, notSupportedByHost } from './compat/protocol-1';
+import { resolveOrigin, sameOptions } from './options';
 import type {
   EventMap,
   EventName,
@@ -59,6 +55,13 @@ const loggable = (key: string, value: unknown) =>
   key === URL_STATE_ACTION && value !== undefined ? '[redacted]' : value;
 
 export class ClientSDK {
+  /** The client `init()` created, kept so that a second `init()` gets the same one. */
+  private static initialized?: {
+    options: ClientSDKInitConfig;
+    client: ClientSDK;
+    promise: Promise<ClientSDK>;
+  };
+
   private coreSdk: CoreSDK;
   private modules: Map<string, SDKModule> = new Map();
   /** Core's logger with this instance's `debug` and `logger` options. Core logs through the same options. */
@@ -67,92 +70,142 @@ export class ClientSDK {
   private listeners = new Set<() => void>();
   /** What watches that started before the handshake do once it completes: ask for their value. */
   private afterConnect: Array<() => void> = [];
+  /** The handshake, once `connect()` has started it. */
+  private connecting?: Promise<void>;
 
-  constructor(private config: ClientSDKConfig) {
-    this.logger = createLogger(config);
-    // Instantiate CoreSDK internally with the provided configuration.
-    this.coreSdk = new CoreSDK(this.config);
+  /**
+   * Creates a client that is not connected yet. `ClientSDK.create()` does the same; most apps
+   * call `ClientSDK.init()`, which also connects.
+   *
+   * @throws {CoreError} `INVALID_ORIGIN` when `origin` is not a URL, or can never be accepted
+   */
+  constructor(private options: ClientSDKInitConfig = {}) {
+    this.logger = createLogger(options);
+    const { targetOrigin, allowedOrigins } = resolveOrigin(options.origin, options.debug);
+    const selfOrigin = window.location.origin;
+    this.coreSdk = new CoreSDK({
+      target: options.target ?? window.parent,
+      targetOrigin,
+      allowedOrigins,
+      selfOrigin,
+      timeout: options.timeout,
+      debug: options.debug,
+      logger: options.logger,
+    });
+    for (const module of options.modules ?? []) this.registerModule(module);
+
+    // From here on the client takes nothing from the host until its handshake is answered.
+    this.coreSdk.initialize({
+      type: 'client',
+      targetOrigin,
+      selfOrigin,
+      version: '1',
+      protocol: PROTOCOL_VERSION,
+      sdk: CLIENT_SDK,
+    });
   }
 
   /**
-   * Creates and initializes a ClientSDK instance.
-   *
-   * This static method encapsulates the logic that was formerly in create-client.ts.
-   * It builds the necessary configuration, instantiates the ClientSDK, performs the handshake,
-   * and returns an instance that is ready to execute requests.
-   *
-   * @param config - The configuration for the client SDK.
-   *                 Includes the host origin, the target window (typically window.parent),
-   *                 and an optional timeout.
-   * @returns A Promise that resolves with an initialized and ready-to-use ClientSDK instance.
+   * Creates a client without connecting it, for an app that wants its listeners in place before
+   * the first event can arrive. Call `connect()` afterwards.
    *
    * @example
    * ```typescript
-   * const client = await ClientSDK.init({
-   *   origin: 'https://host.app',
-   *   target: window.parent,
-   *   timeout: 5000
-   * });
+   * const client = ClientSDK.create();
+   * client.on('pages.content.fieldsUpdated', onFields);
+   * client.watch('pages.context', render);
+   * await client.connect();
    * ```
    */
-  static async init(config: ClientSDKInitConfig): Promise<ClientSDK> {
-    // Build core configuration based on the provided parameters.
-    const coreConfig: ClientSDKConfig = {
-      target: config.target || window.parent, // Default to window.parent if not provided
-      targetOrigin: config.origin, // Host's origin
-      selfOrigin: window.location.origin, // Automatically derived client SDK origin
-      timeout: config.timeout,
-      debug: config.debug,
-      logger: config.logger,
-      navbarItems: config.navbarItems,
-    };
-    const client = new ClientSDK(coreConfig);
-    // Run the handshake. If this throws, the promise is rejected.
-    await client.initialize();
-
-    await client.setNavbarItems(config.navbarItems);
-
-    // Register modules if provided
-    if (config.modules) {
-      for (const module of config.modules) {
-        client.registerModule(module);
-      }
-    }
-
-    if (window) {
-      client.logger.debug('window is available. Assigning client to window');
-      (window as any).sitecore_marketplace__clientSdk = client;
-    } else {
-      client.logger.debug('window is not available. Not assigning client to window');
-    }
-    return client;
+  static create(options: ClientSDKInitConfig = {}): ClientSDK {
+    return new ClientSDK(options);
   }
 
   /**
-   * Initializes the client SDK by performing a handshake with the host application.
-   * Must be called after the client script loads (when running inside an iframe).
-   * @returns A Promise that resolves once the handshake is successfully completed.
+   * Creates a client, connects it to the host and resolves with it.
+   *
+   * Without `origin` the client accepts a production Sitecore host. See `ClientSDKInitConfig` for
+   * the other options.
+   *
+   * A second call with the same options resolves with the same client, also while the first call
+   * is still connecting, so an app that initializes twice (React StrictMode mounts twice in
+   * development) gets one connection. A call with other options rejects with
+   * `ALREADY_INITIALIZED`: call `destroy()` on the first client before that, or use
+   * `ClientSDK.create()` for a second client.
+   *
+   * @returns A Promise that resolves with the connected client
+   * @throws {CoreError} `HANDSHAKE_FAILED` when no host answers within `timeout`
+   *
+   * @example
+   * ```typescript
+   * const client = await ClientSDK.init();
+   * // Stricter: only this host
+   * const client = await ClientSDK.init({ origin: 'https://pages.sitecorecloud.io' });
+   * ```
    */
-  async initialize(): Promise<void> {
+  static init(options: ClientSDKInitConfig = {}): Promise<ClientSDK> {
+    const current = ClientSDK.initialized;
+    if (current) {
+      if (sameOptions(current.options, options)) return current.promise;
+      return Promise.reject(
+        new CoreError(
+          ErrorCode.ALREADY_INITIALIZED,
+          'ClientSDK.init() was already called with other options',
+          undefined,
+          {
+            suggestion:
+              'Call ClientSDK.init() once and share the client. To change the options, call destroy() on the first client before; for a second client next to it, use ClientSDK.create().',
+          },
+        ),
+      );
+    }
+
+    let client: ClientSDK;
     try {
-      // Step 1: Initialize the core SDK with basic configuration
-      this.coreSdk.initialize({
-        type: 'client',
-        targetOrigin: this.config.targetOrigin,
-        selfOrigin: this.config.selfOrigin || window.location.origin,
-        version: '1',
-        protocol: PROTOCOL_VERSION,
-        sdk: CLIENT_SDK,
-      });
+      client = new ClientSDK(options);
+    } catch (error) {
+      return Promise.reject(error);
+    }
+    const entry = {
+      options,
+      client,
+      promise: client.connect().then(() => {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        (window as any).sitecore_marketplace__clientSdk = client;
+        return client;
+      }),
+    };
+    ClientSDK.initialized = entry;
+    // A client that could not connect is gone: the next init() starts again.
+    entry.promise.catch(() => {
+      if (ClientSDK.initialized === entry) ClientSDK.initialized = undefined;
+    });
+    return entry.promise;
+  }
 
+  /**
+   * Connects the client to the host: the handshake, then the top-bar items if there are any.
+   * `ClientSDK.init()` calls it. Calling it again returns the same promise.
+   *
+   * A client that could not connect stops listening and can't be used; create a new one.
+   *
+   * @returns A Promise that resolves once the client is connected
+   * @throws {CoreError} `HANDSHAKE_FAILED` when no host answers within `timeout`
+   */
+  connect(): Promise<void> {
+    this.connecting ??= this.handshake();
+    return this.connecting;
+  }
+
+  private async handshake(): Promise<void> {
+    try {
       this.logger.info('Client SDK initialized, performing handshake...');
-
-      // Step 2: Connect by performing the handshake
       await this.coreSdk.connect();
-
       this.logger.info('Client handshake successful.');
+
       // The watches that were waiting for the connection ask for their value now.
       for (const ask of this.afterConnect.splice(0)) ask();
+      await this.setNavbarItems(this.options.navbarItems);
     } catch (error) {
       this.logger.error('Client handshake failed:', error);
       // Nothing can use this instance: stop listening, so a late answer finds nobody.
@@ -620,5 +673,7 @@ export class ClientSDK {
   destroy(): void {
     for (const off of [...this.listeners]) off();
     this.afterConnect = [];
+    // The next ClientSDK.init() creates a new client.
+    if (ClientSDK.initialized?.client === this) ClientSDK.initialized = undefined;
   }
 }

@@ -7,7 +7,7 @@ const NAVBAR = { appLogo: 'logo.svg', appName: 'App', menu: [], helpLinks: [] };
 
 /** A client whose host answered the handshake with `peer`. */
 function clientWith(peer: PeerInfo | null) {
-  const client = new ClientSDK({ target: window.parent, targetOrigin: 'https://host.app', selfOrigin: '' });
+  const client = new ClientSDK({ target: window.parent, origin: 'https://host.app' });
   vi.spyOn(client['coreSdk'], 'getPeer').mockReturnValue(peer);
   const request = vi.spyOn(client['coreSdk'], 'request').mockResolvedValue(undefined);
   return { client, request };
@@ -26,7 +26,7 @@ describe('the handshake', () => {
   it('sends the client’s protocol, name and version', async () => {
     const initialize = vi.spyOn(CoreSDK.prototype, 'initialize').mockImplementation(() => {});
     vi.spyOn(CoreSDK.prototype, 'connect').mockResolvedValue();
-    await new ClientSDK({ target: window.parent, targetOrigin: 'https://host.app', selfOrigin: '' }).initialize();
+    await new ClientSDK({ target: window.parent, origin: 'https://host.app' }).connect();
 
     expect(initialize).toHaveBeenCalledWith(
       expect.objectContaining({

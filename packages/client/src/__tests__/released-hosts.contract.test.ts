@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as core050 from 'core-0.5.0';
 import { CoreError, ErrorCode } from '@sitecore-marketplace-sdk/core';
 import { ClientSDK } from '../client';
+import { resetInit } from './test-client';
 import {
   HOST_ORIGIN,
   releasedHost,
@@ -67,6 +68,7 @@ describe.each(RELEASED_HOST_CORES)('client 1.0 in a protocol-1 host on $label', 
   });
 
   afterEach(() => {
+    resetInit();
     pair.close();
     vi.restoreAllMocks();
   });
@@ -244,6 +246,52 @@ describe.each(RELEASED_HOST_CORES)('client 1.0 in a protocol-1 host on $label', 
     expect(pages).toEqual(['page-2']);
   });
 
+  it('watch() gives the app the page of an update the host sent before the app was connected', async () => {
+    // A host on protocol 1 does not keep such an update for later: the client drops it, with a
+    // warning. Asking after the handshake is what gets the app the value.
+    pair.host.onRequest('pages.context', () => ({ pageInfo: { id: 'page-1' } }));
+    const client = ClientSDK.create({ target: pair.target, origin: HOST_ORIGIN });
+    const pages: unknown[] = [];
+    client.watch('pages.context', (context) => pages.push(context.pageInfo?.id));
+    pair.host.emit('pages.context', { pageInfo: { id: 'page-1' } });
+    await settle();
+    expect(pages).toEqual([]);
+    expect(console.warn).toHaveBeenCalledWith(expect.stringContaining('Ignoring event "pages.context"'));
+
+    await client.connect();
+    await settle();
+    expect(pages).toEqual(['page-1']);
+    client['coreSdk'].destroy();
+  });
+
+  it('keeps a listener that was added before connect(), and delivers what the host sends afterwards', async () => {
+    const client = ClientSDK.create({ target: pair.target, origin: HOST_ORIGIN });
+    const onLayout = vi.fn();
+    client.on('pages.content.layoutUpdated', onLayout);
+    await client.connect();
+
+    const layout = { itemId: 'item-1', language: 'en', itemVersion: 1, layout: { type: 'SHARED' } };
+    pair.host.emit('pages.content.layoutUpdated', layout);
+    await settle();
+
+    expect(onLayout).toHaveBeenCalledExactlyOnceWith(layout);
+    client['coreSdk'].destroy();
+  });
+
+  it('connects without an origin: the host is on a production Sitecore domain', async () => {
+    const client = await ClientSDK.init({ target: pair.target });
+
+    await expect(client.query('application.context')).resolves.toEqual(APP_CONTEXT);
+    // The init went out before the host was known; everything after it goes to the host's origin.
+    expect(pair.toHost[0]).toMatchObject({ type: 'handshake' });
+  });
+
+  it('does not connect to that host when the app names another one', async () => {
+    await expect(
+      ClientSDK.init({ target: pair.target, origin: 'https://portal.sitecorecloud.io', timeout: 100 }),
+    ).rejects.toMatchObject({ code: ErrorCode.HANDSHAKE_FAILED });
+  });
+
   it('watch() reports a host without the value through onError, as NOT_SUPPORTED', async () => {
     pair.host.onRequest('pages.context', () => {
       throw new Error('getPagesContext method is not implemented.');
@@ -276,6 +324,7 @@ describe.each(RELEASED_HOST_CORES.filter((released) => released.handshakeV2))(
     beforeEach(quietConsole);
 
     afterEach(() => {
+      resetInit();
       pair.close();
       vi.restoreAllMocks();
     });

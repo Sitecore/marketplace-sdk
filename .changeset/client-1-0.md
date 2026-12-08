@@ -1,4 +1,5 @@
 ---
+'@sitecore-marketplace-sdk/core': major
 '@sitecore-marketplace-sdk/client': major
 ---
 
@@ -22,3 +23,15 @@ Client 1.0: one way to hear from the host, requests that return data and throw, 
 - **Removed types:** `QueryResult`, `BaseQueryResult`, `QueryStatus`, `BaseQueryOptions` and `BaseMutationOptions`. `QueryOptions` and `MutationOptions` hold `params` and `timeoutMs`. Loading state belongs to the app.
 - `navigateToExternalUrl('')` rejects with a `CoreError` (`INVALID_REQUEST`); it was a plain `Error` with the same message.
 - A failed query or mutation is no longer logged as an error: the caller gets the error. With `debug: true` it is logged at debug level.
+
+**Connecting: a safe default for `origin`, `create()` and `connect()`**
+
+- **Changed:** without `origin`, the client accepts a host on the production Sitecore domains only: `sitecorecloud.io` and `sitecorecloud.app`, and their subdomains. In 0.x it also accepted `sitecore-staging.cloud`, in every build. The staging domain is now accepted only when `debug` is on or the app itself runs on `localhost`. **An app that is shown in a staging host from a deployed build must pass that host's URL as `origin`, or turn on `debug`.** Apps in production hosts need no change.
+- `origin` can be `'sitecore'` (the default, as above), the URL of one host, an array of URLs, or `'self'` for a host that runs in the app's own page during development. `'sitecore'` can be an entry of the array. A value that is not a URL fails at once with `INVALID_ORIGIN`.
+- `ClientSDK.init()` can be called without arguments: `target` is optional and defaults to `window.parent`.
+- New `ClientSDK.create(options)` creates a client without connecting it, and `client.connect()` connects it, for an app that wants its listeners in place before the first event can arrive. `new ClientSDK(options)` takes the same options as `ClientSDK.init()`.
+- **Changed:** a second `ClientSDK.init()` with the same options resolves with the same client, also while the first call is still connecting. It used to create a second connection. With other options it rejects with `ALREADY_INITIALIZED`; call `destroy()` on the first client before, or use `ClientSDK.create()` for a second client. After a failed `init()`, or after `destroy()`, `init()` starts again.
+- **Removed:** `client.initialize()` (use `client.connect()`), and the `ClientSDKConfig` type with its `targetOrigin` and `selfOrigin` (use `ClientSDKInitConfig`).
+- A client that is created and not yet connected takes nothing from the host: an event that arrives before the handshake is answered is dropped with a warning. A `watch()` that started before asks for its value once the client is connected.
+- The top-bar items are sent by `connect()`, after the handshake. When the host fails that request, `connect()` rejects and the client stops listening.
+- Core: new `allowedOrigins` option for a client that is given no `targetOrigin`, and the lists `SITECORE_ORIGINS` and `SITECORE_STAGING_ORIGINS`. **Changed:** such a client no longer accepts the staging domain by default, and it takes the host's origin only from a handshake of its `target` window: another frame on an allowed domain can no longer set it.

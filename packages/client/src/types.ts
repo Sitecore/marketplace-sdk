@@ -1,4 +1,4 @@
-import { CoreSDKConfig, Logger } from '@sitecore-marketplace-sdk/core';
+import { Logger } from '@sitecore-marketplace-sdk/core';
 import {
   MutationKey,
   MutationMap,
@@ -49,19 +49,6 @@ export interface WatchOptions extends ListenerOptions {
 }
 
 /**
- * ClientSDKConfig is the configuration used by the Client SDK.
- * Instead of exposing a CoreSDK instance, users should provide the
- * configuration needed to initialize CoreSDK internally.
- */
-export interface ClientSDKConfig extends CoreSDKConfig {
-  /** The origin of the remote endpoint (e.g. client for the host, or host for the client) */
-  targetOrigin?: string;
-  /** Our own origin – this defaults to the value of window.location.origin */
-  selfOrigin: string;
-  navbarItems?: NavbarItemsProps;
-}
-
-/**
  * What the host reported in the handshake.
  */
 export interface HostInfo {
@@ -79,9 +66,26 @@ export interface HostInfo {
   capabilities: string[];
 }
 
+/**
+ * The options of `ClientSDK.init()` and `ClientSDK.create()`. All are optional.
+ */
 export type ClientSDKInitConfig = {
-  origin?: string;
-  target: Window;
+  /**
+   * The host this app may talk to:
+   * - `'sitecore'`, the default: a Sitecore host in production, on `sitecorecloud.io` or
+   *   `sitecorecloud.app`. Sitecore's staging domain, `sitecore-staging.cloud`, is accepted too
+   *   when `debug` is on or the app itself runs on `localhost`.
+   * - A URL, such as `'https://pages.sitecorecloud.io'`: only that host.
+   * - An array of URLs: any of those hosts. `'sitecore'` can be one of the entries.
+   * - `'self'`: the app's own origin, for a host that runs in the same page during development.
+   */
+  origin?: 'sitecore' | 'self' | (string & {}) | readonly string[];
+  /** The window of the host. Default: `window.parent`. */
+  target?: Window;
+  /**
+   * How long to wait for the host, in milliseconds: for each request, and for the handshake.
+   * Default: 30000.
+   */
   timeout?: number;
   /**
    * `true` logs everything the SDK does, including requests and their answers. `false`, the
@@ -91,6 +95,7 @@ export type ClientSDKInitConfig = {
   /** Receives the SDK's log lines instead of `console`. The `debug` switch still applies. */
   logger?: Logger;
   modules?: SDKModule[];
+  /** The app's items for the top bar of a host that has one. Sent once the client is connected. */
   navbarItems?: NavbarItemsProps;
 };
 
