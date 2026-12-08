@@ -5,7 +5,7 @@
   "fixed": [],
   "linked": [],
   "access": "public",
-  "baseBranch": "main",
+  "baseBranch": "release/0.x",
   "updateInternalDependencies": "patch",
   "ignore": ["@sitecore-marketplace-sdk/shared"],
   "bumpVersionsWithWorkspaceProtocolOnly": true

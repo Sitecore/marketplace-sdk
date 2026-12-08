@@ -10,6 +10,8 @@ This mono-repository manages the following Marketplace SDK packages:
 
 The packages expose uniform, type-safe, and developer-friendly APIs to speed up your Marketplace app development work.
 
+> **This is `release/0.x`, the maintenance line for 0.x.** It takes security fixes, and compatibility fixes that Sitecore hosts need, for apps on 0.x. New work goes to `main`. See [Release lines](CONTRIBUTING.md#release-lines).
+
 ## Getting started
 
 ### Use the SDK in your app
