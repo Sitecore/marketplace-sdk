@@ -14,13 +14,3 @@ export interface ExperimentalClientConfig {
   getAccessToken: () => Promise<string>;
   timeout?: number;
 }
-
-/**
- * Locally-defined SDKModule interface, structurally compatible with
- * `@sitecore-marketplace-sdk/client`'s `SDKModule` so that consumers
- * can assign the result of `createSDKModule` directly.
- */
-export interface SDKModuleDefinition {
-  namespace: string;
-  invokeOperation: (operation: string, ...args: any[]) => any;
-}
