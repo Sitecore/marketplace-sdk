@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const packages = ['core', 'client', 'xmc', 'ai'];
+const packages = ['core', 'client', 'api'];
 let failed = 0;
 
 for (const name of packages) {

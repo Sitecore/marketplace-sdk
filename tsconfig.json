@@ -20,7 +20,7 @@
   "references": [
     { "path": "packages/core" },
     { "path": "packages/client" },
-    { "path": "packages/ai" },
+    { "path": "packages/api" },
   ],
   "files": [],
   "exclude": [

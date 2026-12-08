@@ -2,7 +2,7 @@
 
 ## Background
 
-This repo publishes `@sitecore-marketplace-sdk/core`, `client`, `xmc` and `ai` to npm with [changesets](https://github.com/changesets/changesets). It has **release lines**: `main` carries the next major version, and a `release/<N>.x` branch keeps an older major alive for fixes after its successor ships.
+This repo publishes `@sitecore-marketplace-sdk/core`, `client` and `api` from `main`, and `core`, `client`, `xmc` and `ai` 0.x from `release/0.x`, to npm with [changesets](https://github.com/changesets/changesets). It has **release lines**: `main` carries the next major version, and a `release/<N>.x` branch keeps an older major alive for fixes after its successor ships.
 
 This page is for maintainers. It covers how each line publishes, the checks that keep the lines apart, and the steps to open a line, ship a major and close a line. Contributors only need [Release lines in CONTRIBUTING.md](CONTRIBUTING.md#release-lines).
 

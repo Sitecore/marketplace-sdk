@@ -50,8 +50,8 @@ jobs:
         run: |
           pnpm generate:module
           pnpm generate:module:experimental
-          git diff --exit-code -- packages/xmc/src packages/ai/src
-          untracked=$(git ls-files --others --exclude-standard -- packages/xmc/src packages/ai/src)
+          git diff --exit-code -- packages/api/src
+          untracked=$(git ls-files --others --exclude-standard -- packages/api/src)
           if [ -n "$untracked" ]; then
             echo "Unexpected generated files:"
             echo "$untracked"

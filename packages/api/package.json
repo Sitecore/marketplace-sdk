@@ -1,23 +1,29 @@
 {
-  "name": "@sitecore-marketplace-sdk/xmc",
-  "version": "0.6.0",
-  "description": "",
+  "name": "@sitecore-marketplace-sdk/api",
+  "version": "0.0.0",
+  "description": "Type-safe access to Sitecore APIs for Marketplace apps",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.esm.js",
-  "types": "./dist/xmc/src/index.d.ts",
+  "types": "./dist/index.d.ts",
   "files": [
     "dist",
     "THIRD-PARTY-NOTICES.md"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "vitest",
     "build": "pnpm run clean && rollup -c",
     "clean": "rimraf dist tsconfig.tsbuildinfo",
-    "generate:module": "tsx generate-xmc.ts",
-    "generate:module:experimental": "tsx generate-xmc-experimental.ts",
+    "generate:module": "tsx generate-xmc.ts && tsx generate-ai.ts",
+    "generate:module:experimental": "tsx generate-xmc-experimental.ts && tsx generate-ai-experimental.ts",
     "coverage": "vitest --coverage",
-    "generate:docs": "npx typedoc --options ../../typedoc.json --out ../../docs/modules/xmc src/index.ts"
+    "generate:docs": "npx typedoc --options ../../typedoc.json --out ../../docs/api src/index.ts"
   },
   "author": {
     "name": "Sitecore Corporation"
@@ -31,9 +37,7 @@
     "sitecore",
     "marketplace",
     "sdk",
-    "xmc",
-    "xmcloud",
-    "sai",
+    "api",
     "sitecoreai"
   ],
   "peerDependencies": {
@@ -50,6 +54,7 @@
     "prettier": "^3.5.1",
     "rimraf": "^6.0.1",
     "rollup": "^4.34.8",
+    "rollup-plugin-dts": "^6.5.1",
     "tslib": "^2.8.1",
     "tsx": "^4.19.3",
     "typescript": "~6.0.3",
@@ -57,9 +62,14 @@
   },
   "exports": {
     ".": {
-      "types": "./dist/xmc/src/index.d.ts",
-      "import": "./dist/index.esm.js",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.esm.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     }
   }
 }

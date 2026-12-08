@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { handler as schemaPatcherHandler } from '../schema-patcher/plugin';
-import skillsSpec from '../../../ai/schema/skills.json';
+import skillsSpec from '../../../api/schema/skills.json';
 
 // ─── Plugin handler tests (IR-level) ─────────────────────────────────────────
 
