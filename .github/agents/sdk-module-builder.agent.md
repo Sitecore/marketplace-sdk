@@ -27,7 +27,7 @@ If `folder` or `namespace` is missing, derive one from the other (`content-trans
 ## Steps
 1. **Schema.** Put the schema in `packages/api/schema/<file>`. For a URL, download it as it is. Do not reformat an existing schema: change only what the task asks for, so the diff stays readable.
 2. **Security scheme.** The schema must declare the bearer scheme and use it, as every schema in `packages/api/schema` does. A client with an access token then sends it, and a client without one, as through the host, sends none. For a hand-written schema, copy the `security` and `components.securitySchemes` block from `schema/authoring.yaml`.
-3. **Generator row.** Add one row to the `apis` table in `packages/api/generate.ts`: `{ folder, schema, namespace, basePath }`, in alphabetical order of `folder`. Change nothing else in that file.
+3. **Generator row and base path.** Add one row to the `apis` table in `packages/api/generate.ts`: `{ folder, schema, namespace }`, in alphabetical order of `folder`, and one entry to `basePaths` in `packages/api/src/base-paths.ts`: `<folder>: '<basePath>'`. Change nothing else in those files.
 4. **Generate.** From the repository root run `pnpm generate`. It writes `packages/api/src/<folder>/` with `sdk.gen.ts`, `types.gen.ts`, `index.ts` and, when the schema has components, `schemas.gen.ts`. If it fails, read the `openapi-ts-error-*.log` it leaves in `packages/api`, fix the schema or the row, delete the log and run it again. A schema with no operation left crashes the generator.
 5. **Export the types.** Add `export * from './<folder>/types.gen';` to `packages/api/src/index.ts`, in alphabetical order, and add the namespace to the comment above the exports.
 6. **Tests.** In `packages/api/src/__tests__`:

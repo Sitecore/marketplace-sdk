@@ -3,38 +3,33 @@ import { generatorOutput } from '../shared/generator-output';
 import { defineHttpClientConfig } from '../shared/plugins/http-client';
 import { defineNamespaceTransformerConfig } from '../shared/plugins/namespace-transformer';
 import { defineSchemaPatcherConfig } from '../shared/plugins/schema-patcher';
+import { basePaths } from './src/base-paths';
 
 /**
  * One entry per schema. Each schema is generated once, into `src/<folder>`:
  * - `schema`: the file in `./schema`.
  * - `namespace`: the TypeScript namespace that wraps the generated types.
- * - `basePath`: where the API lives behind the Edge Platform proxy.
  *
- * The content schema serves both the Preview and the Delivery API: the same
- * operations, told apart by the Sitecore context ID of the call.
+ * Where the API lives behind the Edge Platform proxy is in `src/base-paths.ts`, which the
+ * clients read at run time too.
  */
 const apis = [
-  { folder: 'agent', schema: 'agent.json', namespace: 'Agent', basePath: '/stream/ai-agent-api/' },
-  { folder: 'authoring', schema: 'authoring.yaml', namespace: 'Authoring', basePath: '/v1/authoring' },
-  { folder: 'content', schema: 'content.yaml', namespace: 'Content', basePath: '/content/api' },
-  {
-    folder: 'content-transfer',
-    schema: 'content-transfer.yaml',
-    namespace: 'ContentTransfer',
-    basePath: '/authoring/transfer',
-  },
-  { folder: 'pages', schema: 'pages.json', namespace: 'Pages', basePath: '/authoring' },
-  { folder: 'search', schema: 'search.json', namespace: 'Search', basePath: '/search' },
-  { folder: 'sites', schema: 'sites.json', namespace: 'Sites', basePath: '/authoring' },
-  { folder: 'skills', schema: 'skills.json', namespace: 'Skills', basePath: '/stream/ai-skills-api/' },
-];
+  { folder: 'agent', schema: 'agent.json', namespace: 'Agent' },
+  { folder: 'authoring', schema: 'authoring.yaml', namespace: 'Authoring' },
+  { folder: 'content', schema: 'content.yaml', namespace: 'Content' },
+  { folder: 'content-transfer', schema: 'content-transfer.yaml', namespace: 'ContentTransfer' },
+  { folder: 'pages', schema: 'pages.json', namespace: 'Pages' },
+  { folder: 'search', schema: 'search.json', namespace: 'Search' },
+  { folder: 'sites', schema: 'sites.json', namespace: 'Sites' },
+  { folder: 'skills', schema: 'skills.json', namespace: 'Skills' },
+] as const;
 
 for (const api of apis) {
   await createClient({
     input: `./schema/${api.schema}`,
     output: generatorOutput(`./src/${api.folder}`),
     plugins: [
-      defineSchemaPatcherConfig({ basePath: api.basePath }),
+      defineSchemaPatcherConfig({ basePath: basePaths[api.folder] }),
       defineHttpClientConfig(),
       '@hey-api/schemas',
       // No default client: every generated function takes the client that sends

@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 import * as agent from '../agent/sdk.gen';
 import * as authoring from '../authoring/sdk.gen';
+import { basePaths } from '../base-paths';
 import * as content from '../content/sdk.gen';
 import * as contentTransfer from '../content-transfer/sdk.gen';
 import * as pages from '../pages/sdk.gen';
@@ -35,6 +36,15 @@ const generatedFolders = () =>
 describe('generated code', () => {
   it('has one folder per schema, and no browser, experimental or xmapp copy', () => {
     expect(generatedFolders()).toEqual(Object.keys(apis).sort());
+  });
+
+  it('has a base path for every folder, in the module the generator reads', () => {
+    expect(Object.keys(basePaths).sort()).toEqual(Object.keys(apis).sort());
+    for (const folder of Object.keys(apis) as Array<keyof typeof basePaths>) {
+      // The generator stamps the base path into the types of the API.
+      const types = readFileSync(join(src, folder, 'types.gen.ts'), 'utf8');
+      expect(types, folder).toContain("'https://example.com" + basePaths[folder] + "'");
+    }
   });
 
   it.each(Object.keys(apis))('%s holds only the generated files', (folder) => {

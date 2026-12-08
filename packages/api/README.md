@@ -38,7 +38,7 @@ Coming from 0.x:
 
 ## Generating the code
 
-Each schema is generated once, into its own folder under `src`. The list of schemas, with the namespace and the path of each API behind the Edge Platform proxy, is in [`generate.ts`](generate.ts).
+Each schema is generated once, into its own folder under `src`. The list of schemas, with the namespace of each API, is in [`generate.ts`](generate.ts). The path of each API behind the Edge Platform proxy is in [`src/base-paths.ts`](src/base-paths.ts), which the generator reads.
 
 A generated folder holds one function per operation (`sdk.gen.ts`) and the types (`types.gen.ts`). The functions create no client of their own: each one takes the client that sends the request as an option. The package doesn't export them yet.
 
