@@ -3,7 +3,6 @@ import { XMC } from '../index';
 import * as authoring from '../client-authoring/sdk.gen';
 import * as content from '../client-content/sdk.gen';
 import * as contentTransfer from '../client-content-transfer/sdk.gen';
-import * as xmapp from '../client-xmapp/sdk.gen';
 
 describe('XMC', () => {
     beforeEach(() => {
@@ -56,12 +55,9 @@ describe('XMC', () => {
         expect(mockOperation).toHaveBeenCalledWith('arg1', 'arg2');
     });
 
-    it('should invoke the correct operation in the xmapp namespace', () => {
-        const mockOperation = vi.fn();
-        xmapp['someOperation'] = mockOperation;
-
-        XMC.invokeOperation('xmapp.someOperation', 'arg1', 'arg2');
-
-        expect(mockOperation).toHaveBeenCalledWith('arg1', 'arg2');
+    it('should not have the removed xmapp namespace', () => {
+        expect(() => XMC.invokeOperation('xmapp.listSites')).toThrow(
+            "Namespace 'xmapp' not found"
+        );
     });
 });

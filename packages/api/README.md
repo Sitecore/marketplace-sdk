@@ -22,7 +22,6 @@ Each API has its own namespace. The table lists the namespaces and the schema ea
 | `search` | Search API | `schema/search.json` |
 | `sites` | Sites API | `schema/sites.json` |
 | `skills` | AI skills API | `schema/skills.json` |
-| `xmapp` | XM Apps API, deprecated: use `sites` and `pages` | `schema/xmapp.yaml` |
 
 ## Generating the code
 

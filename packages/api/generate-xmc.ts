@@ -6,31 +6,6 @@ import { defineNamespaceTransformerConfig } from '../shared/plugins/namespace-tr
 import { defineSchemaPatcherConfig } from '../shared/plugins/schema-patcher';
 
 createClient({
-  input: './schema/xmapp.yaml',
-  output: generatorOutput('./src/client-xmapp'),
-  plugins: [
-    defineSchemaPatcherConfig({
-      basePath: '/authoring',
-    }),
-    defineHttpClientConfig({ runtimeConfigPath: './src/client-sdk-fetch' }),
-    '@hey-api/schemas',
-    '@hey-api/sdk',
-    {
-      enums: 'javascript',
-      name: '@hey-api/typescript',
-    },
-    defineAugmentationConfig({
-      namespaces: ['xmc.xmapp'],
-      deprecated: true,
-      deprecationMessage: `The 'xmc.xmapp' namespace is deprecated. Use 'xmc.sites' or 'xmc.pages' instead. Will be removed in later version.`,
-    }),
-    defineNamespaceTransformerConfig({
-      namespace: 'Xmapp',
-    }),
-  ],
-});
-
-createClient({
   input: './schema/authoring.yaml',
   output: generatorOutput('./src/client-authoring'),
   plugins: [
