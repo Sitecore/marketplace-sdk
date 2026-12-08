@@ -20,7 +20,9 @@ describe('PostMessageBridge', () => {
       target: mockTarget,
       targetOrigin: mockTargetOrigin,
       selfOrigin: testSelfOrigin,
-      timeout: 5000
+      timeout: 5000,
+      // Several tests below read the debug lines.
+      debug: true,
     });
   });
 
@@ -277,6 +279,7 @@ describe('PostMessageBridge', () => {
         targetOrigin: 'https://trusted-origin.com',
         selfOrigin: 'https://self-origin.com',
         timeout: 5000,
+        debug: true,
       });
 
       bridge['connected'] = true;
@@ -310,6 +313,7 @@ describe('PostMessageBridge', () => {
         targetOrigin: 'https://trusted-origin.com',
         selfOrigin: 'https://self-origin.com',
         timeout: 5000,
+        debug: true,
       });
 
       bridge['connected'] = true;

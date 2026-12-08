@@ -21,9 +21,11 @@ import {
   GenericRequestData,
   GenericResponseData,
   JsonObject,
+  Logger,
   PROTOCOL_VERSION,
   URL_STATE_ACTION,
   UrlStateSetPayload,
+  createLogger,
   encodeUrlState,
 } from '@sitecore-marketplace-sdk/core';
 import {
@@ -36,7 +38,6 @@ import {
   SubscribeOptions,
 } from './types'; // This might be adjusted if you merge config changes
 import { StateManager } from './state';
-import { logger } from './logger';
 import { CLIENT_SDK } from './version';
 import { fromProtocol1Host, isUrlStateAnswer, notSupportedByHost } from './compat/protocol-1';
 import type {
@@ -58,8 +59,11 @@ export class ClientSDK {
   private stateManager: StateManager;
   private coreSdk: CoreSDK;
   private modules: Map<string, SDKModule> = new Map();
+  /** Core's logger with this instance's `debug` and `logger` options. Core logs through the same options. */
+  private logger: Logger;
 
   constructor(private config: ClientSDKConfig) {
+    this.logger = createLogger(config);
     this.stateManager = new StateManager();
     // Instantiate CoreSDK internally with the provided configuration.
     this.coreSdk = new CoreSDK(this.config);
@@ -93,6 +97,8 @@ export class ClientSDK {
       targetOrigin: config.origin, // Host's origin
       selfOrigin: window.location.origin, // Automatically derived client SDK origin
       timeout: config.timeout,
+      debug: config.debug,
+      logger: config.logger,
       events: config.events,
       navbarItems: config.navbarItems,
     };
@@ -110,10 +116,10 @@ export class ClientSDK {
     }
 
     if (window) {
-      logger.info('window is available. Assigning client to window');
+      client.logger.debug('window is available. Assigning client to window');
       (window as any).sitecore_marketplace__clientSdk = client;
     } else {
-      logger.info('window is not available. Not assigning client to window');
+      client.logger.debug('window is not available. Not assigning client to window');
     }
     // Register handlers using the provided client events.
     if (config.events) {
@@ -139,14 +145,14 @@ export class ClientSDK {
         sdk: CLIENT_SDK,
       });
 
-      logger.info('Client SDK initialized, performing handshake...');
+      this.logger.info('Client SDK initialized, performing handshake...');
 
       // Step 2: Connect by performing the handshake
       await this.coreSdk.connect();
 
-      logger.info('Client handshake successful.');
+      this.logger.info('Client handshake successful.');
     } catch (error) {
-      logger.error('Client handshake failed:', error);
+      this.logger.error('Client handshake failed:', error);
       throw error;
     }
   }
@@ -283,13 +289,13 @@ export class ClientSDK {
 
     // Handle "pages.context" requests using the new on subscription.
     this.coreSdk.on('pages.context', async (payload: any) => {
-      logger.debug('Received pages.context request:', payload);
+      this.logger.debug('Received pages.context request:', payload);
       if (!events.onPageContextUpdate) {
-        logger.debug('onPageContextUpdate event listener is not set.');
+        this.logger.debug('onPageContextUpdate event listener is not set.');
         return;
       }
       events.onPageContextUpdate(payload);
-      logger.debug('Processed pages.context request.');
+      this.logger.debug('Processed pages.context request.');
     });
 
     this.coreSdk.on('host.route', (payload: any) => {
@@ -332,7 +338,7 @@ export class ClientSDK {
 
     const { subscribe, onSuccess, onError, params, timeoutMs } = queryOptions || {};
     const hashedKey = subscribe ? key : await this.generateKeyWithHash(key, queryOptions);
-    logger.debug(
+    this.logger.debug(
       `Query (${key}) initiated with params:`,
       loggable(key, params),
       `timeoutMs: ${timeoutMs}`,
@@ -349,7 +355,7 @@ export class ClientSDK {
       const data = (await request(
         operation, params, ...(timeoutMs === undefined ? [] : [{ timeoutMs }]),
       )) as QueryMap[K]['response'];
-      logger.info(`Query (${key}) success:`, loggable(key, data));
+      this.logger.debug(`Query (${key}) success:`, loggable(key, data));
 
       this.stateManager.updateQueryState(hashedKey, {
         status: 'success',
@@ -369,7 +375,7 @@ export class ClientSDK {
         unsubscribe: subscribe ? unsubscribe : undefined,
       };
     } catch (error) {
-      logger.error(`Query (${key}) error:`, error);
+      this.logger.error(`Query (${key}) error:`, error);
       this.stateManager.updateQueryState(hashedKey, {
         status: 'error',
         error: error as Error,
@@ -459,7 +465,7 @@ export class ClientSDK {
   ): Promise<MutationMap[K]['response']> {
     const { request, operation } = this.resolveOperation(key as string, 'mutation');
     const { onSuccess, onError, params, timeoutMs } = mutationOptions || {};
-    logger.debug(
+    this.logger.debug(
       `Mutation (${key}) initiated with params:`,
       loggable(key, params),
       `timeoutMs: ${timeoutMs}`,
@@ -469,11 +475,11 @@ export class ClientSDK {
       const data = (await request(
         operation, params, ...(timeoutMs === undefined ? [] : [{ timeoutMs }]),
       )) as MutationMap[K]['response'];
-      logger.info(`Mutation (${key}) success:`, loggable(key, data));
+      this.logger.debug(`Mutation (${key}) success:`, loggable(key, data));
       onSuccess?.(data);
       return data;
     } catch (error) {
-      logger.error(`Mutation (${key}) error:`, error);
+      this.logger.error(`Mutation (${key}) error:`, error);
       onError?.(error as Error);
       throw error;
     }
@@ -508,30 +514,30 @@ export class ClientSDK {
    */
   subscribe<K extends SubscribeKey>(eventKey: K, options: SubscribeOptions<K>): () => void {
     const { onData, onError } = options;
-    logger.debug(`Subscribing to event: ${eventKey}`);
+    this.logger.debug(`Subscribing to event: ${eventKey}`);
 
     try {
       // Subscribe to the event using core SDK
       const unsubscribe = this.coreSdk.on<SubscribeMap[K]['data']>(
           eventKey, (data: SubscribeMap[K]['data']) => {
             try {
-              logger.debug(`Received event data for ${eventKey}:`, data);
+              this.logger.debug(`Received event data for ${eventKey}:`, data);
               onData(data);
             } catch (error) {
-              logger.error(`Error in onData callback for ${eventKey}:`, error);
+              this.logger.error(`Error in onData callback for ${eventKey}:`, error);
               onError?.(error as Error);
             }
           });
 
-      logger.info(`Successfully subscribed to event: ${eventKey}`);
+      this.logger.info(`Successfully subscribed to event: ${eventKey}`);
 
       // Return unsubscribe function
       return () => {
-        logger.debug(`Unsubscribing from event: ${eventKey}`);
+        this.logger.debug(`Unsubscribing from event: ${eventKey}`);
         unsubscribe();
       };
     } catch (error) {
-      logger.error(`Failed to subscribe to event ${eventKey}:`, error);
+      this.logger.error(`Failed to subscribe to event ${eventKey}:`, error);
       onError?.(error as Error);
       // Return a no-op unsubscribe function if subscription fails
       return () => {};
@@ -599,7 +605,7 @@ export class ClientSDK {
     if (!route) {
       throw new Error('Route is required for sendRouteEvent');
     }
-    logger.debug(`Sending route event: ${route}`);
+    this.logger.debug(`Sending route event: ${route}`);
 
     const payload = { route };
     this.coreSdk.emit('client.route', payload);

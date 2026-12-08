@@ -272,6 +272,16 @@ For an overview of all the possible values, refer to the [`MutationMap` interfac
 > [!NOTE]
 > Behind the scenes, the Host SDK (integrated via the internal `core` package) attaches the required user token and performs the HTTP request on behalf of the Marketplace app (the client).
 
+### See what the SDK does
+
+By default the SDK logs warnings and errors only. Pass `debug: true` to log every request, answer and event, with their payloads. Leave it off in production: the payloads can contain user data.
+
+```typescript
+const client = await ClientSDK.init({ target: window.parent, debug: true });
+```
+
+To send the log lines somewhere other than the console, pass a `logger` with `debug`, `info`, `warn` and `error` methods. The `debug` switch still decides which lines it gets.
+
 ### Save view state in the URL
 
 Use `application.urlState` to save a small piece of view state (filters, selected item, tab) in the host's URL, so a reload or a shared link reopens your app in the same view. The host updates its URL without a reload or a new history entry, and keeps a separate state for each app instance.

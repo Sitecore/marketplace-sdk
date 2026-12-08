@@ -601,9 +601,9 @@ describe('debug switch', () => {
     expect(debug).not.toHaveBeenCalled();
   });
 
-  test('unset keeps the 0.5 output', () => {
+  test('unset is quiet too: 1.0 logs warnings and errors only by default', () => {
     run({});
-    expect(debug).toHaveBeenCalled();
+    expect(debug).not.toHaveBeenCalled();
   });
 
   test('debug: true logs', () => {

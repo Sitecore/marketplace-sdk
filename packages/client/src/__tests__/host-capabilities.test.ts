@@ -3,8 +3,6 @@ import { CoreError, CoreSDK, ErrorCode, type PeerInfo } from '@sitecore-marketpl
 import { ClientSDK } from '../client';
 import pkg from '../../package.json';
 
-vi.mock('../logger');
-
 const NAVBAR = { appLogo: 'logo.svg', appName: 'App', menu: [], helpLinks: [] };
 
 /** A client whose host answered the handshake with `peer`. */

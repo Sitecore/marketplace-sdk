@@ -1,7 +1,7 @@
 import { EventEmitter } from './event-emitter';
 import { CoreError } from './errors';
 import { HandshakeMessage, HandshakeResponseMessage, PeerInfo, SdkInfo } from './types';
-import { CoreLogger, createCoreLogger } from './logger';
+import { createLogger, type Logger } from './logger';
 
 const HANDSHAKE_INIT_EVENT = 'handshake:init';
 const HANDSHAKE_RESPONSE_EVENT = 'handshake:response';
@@ -24,7 +24,7 @@ export interface HandshakeManagerConfig {
   sdk?: SdkInfo;
   /** Host only: sent in the handshake response only when set */
   capabilities?: string[];
-  logger?: CoreLogger;
+  logger?: Logger;
   /** Called with what the other side sent, each time a handshake completes */
   onComplete?: (peer: PeerInfo) => void;
 }
@@ -34,17 +34,18 @@ export interface HandshakeManagerConfig {
  * It abstracts the complexity of establishing a secure connection between the two sides.
  */
 export class HandshakeManager {
-  private eventEmitter = new EventEmitter();
+  private eventEmitter: EventEmitter;
   private handshakeComplete = false;
   private retryCount = 0;
   private retryTimeout: NodeJS.Timeout | null = null;
   private pendingInitMessage: HandshakeMessage | null = null;
   /** IDs of the inits this client has sent. A host echoes the ID of the init it answers. */
   private sentInitIds = new Set<string>();
-  private logger: CoreLogger;
+  private logger: Logger;
 
   constructor(private config: HandshakeManagerConfig) {
-    this.logger = config.logger ?? createCoreLogger();
+    this.logger = config.logger ?? createLogger();
+    this.eventEmitter = new EventEmitter(this.logger);
   }
 
   /**

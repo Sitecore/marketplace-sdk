@@ -1,4 +1,5 @@
 import { ErrorCode } from './errors';
+import type { Logger } from './logger';
 
 /**
  * Configuration for the Core SDK.
@@ -13,10 +14,12 @@ export interface CoreSDKConfig {
   /** Optional timeout for requests in milliseconds (default: 30000) */
   timeout?: number;
   /**
-   * Core's own console output. `true` logs everything, `false` logs warnings and errors only.
-   * Left unset, core logs as before. Debug lines include message payloads.
+   * `true` logs everything, including the payload of every message. `false`, the default, logs
+   * warnings and errors only.
    */
   debug?: boolean;
+  /** Receives core's log lines instead of `console`. The `debug` switch still applies. */
+  logger?: Logger;
 }
 
 /**

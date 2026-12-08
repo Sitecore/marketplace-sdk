@@ -1,4 +1,4 @@
-import { CoreSDKConfig } from '@sitecore-marketplace-sdk/core';
+import { CoreSDKConfig, Logger } from '@sitecore-marketplace-sdk/core';
 import {
   MutationKey,
   MutationMap,
@@ -117,6 +117,13 @@ export type ClientSDKInitConfig = {
   origin?: string;
   target: Window;
   timeout?: number;
+  /**
+   * `true` logs everything the SDK does, including requests and their answers. `false`, the
+   * default, logs warnings and errors only.
+   */
+  debug?: boolean;
+  /** Receives the SDK's log lines instead of `console`. The `debug` switch still applies. */
+  logger?: Logger;
   modules?: SDKModule[];
   events?: ClientSDKConfig['events'];
   navbarItems?: NavbarItemsProps;
@@ -131,6 +138,7 @@ export type {
   JsonObject,
   JsonPrimitive,
   JsonValue,
+  Logger,
   UrlStateGetResponse,
   UrlStateSetPayload,
   UrlStateSetResponse,

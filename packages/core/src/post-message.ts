@@ -12,7 +12,7 @@ import {
   HandshakeConfig,
   PeerInfo,
 } from './types';
-import { CoreLogger, createCoreLogger } from './logger';
+import { createLogger, type Logger } from './logger';
 import { AllowedOrigins } from './allowed-origins';
 import { URL_STATE_ACTION } from './url-state';
 import { createUuid } from './uuid';
@@ -30,7 +30,7 @@ const REDACTED = '[redacted]';
  * - Handshake protocol for secure initialization
  */
 export class PostMessageBridge {
-  private eventEmitter = new EventEmitter();
+  private eventEmitter: EventEmitter;
   private handshakeManager: HandshakeManager | null = null;
 
   /**
@@ -64,13 +64,14 @@ export class PostMessageBridge {
   private listenerMode = false;
   private sessionId?: string;
   private sdkType: 'host' | 'client' | undefined;
-  private logger: CoreLogger;
+  private logger: Logger;
   /** What the other side sent in the last completed handshake. */
   private peer: PeerInfo | null = null;
   private handshakeListeners = new Set<(peer: PeerInfo) => void>();
 
   constructor(private config: CoreSDKConfig) {
-    this.logger = createCoreLogger(config.debug);
+    this.logger = createLogger(config);
+    this.eventEmitter = new EventEmitter(this.logger);
     window.addEventListener('message', this.handleMessage);
     
     // If no target is provided, we're in listener mode
@@ -330,7 +331,7 @@ export class PostMessageBridge {
       try {
         handler(peer);
       } catch (error) {
-        console.error(`[${this.sdkType} PostMessageBridge] Error in handshake handler:`, error);
+        this.logger.error(`[${this.sdkType} PostMessageBridge] Error in handshake handler:`, error);
       }
     }
   }
@@ -454,9 +455,21 @@ export class PostMessageBridge {
       return;
     }
 
-    // Don't process other message types until connected
+    // A client handles nothing until its own handshake is answered.
     if (!this.connected && this.sdkType === 'client') {
-      this.logger.warn(`[${this.sdkType} PostMessageBridge] Ignoring message, not connected yet:`, message);
+      // An event that comes earlier is one the app misses: a warning, without the payload.
+      // A request that comes earlier is expected. A host asks the page whether it is connected,
+      // and no answer is the answer; with two clients on one page, the question that follows the
+      // first client's handshake reaches the second one too.
+      if (message.type === 'event') {
+        this.logger.warn(
+          `[${this.sdkType} PostMessageBridge] Ignoring event "${message.event}", not connected yet`,
+        );
+      }
+      this.logger.debug(
+        `[${this.sdkType} PostMessageBridge] Ignoring ${message.type}, not connected yet:`,
+        this.loggable(message),
+      );
       return;
     }
 

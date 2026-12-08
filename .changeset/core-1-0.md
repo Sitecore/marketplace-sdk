@@ -31,3 +31,11 @@ Core 1.0: the deprecated types are gone, and the context types only accept the f
 - `CoreError.timeout()` takes `{ action, timeoutMs }`, `CoreError.handshakeFailed()` takes `{ timeoutMs, reason }`, `CoreError.methodNotFound()` takes the action, and `CoreError.tokenError()` is new. The message of a `CoreError` is optional: each code has one.
 - New `isCoreError(error)`, also exported by the client. It recognises an SDK error created by another bundled copy of core, where `instanceof CoreError` is `false`.
 - Removed the error codes nothing ever raised: `CONNECTION_ERROR`, `SUBSCRIPTION_ERROR`, `HOST_NOT_READY` and `CLIENT_NOT_READY`.
+
+**Logging: quiet by default**
+
+- Core and the client log through one logger, exported by core as `createLogger`. By default they log warnings and errors only. `debug: true` in `ClientSDK.init()`, or in the core config, logs everything. In 0.x the client logged every request, and core every message, with their payloads.
+- Answers to queries and mutations are logged at debug level only. They were logged at info level.
+- New `logger` option: an object with `debug`, `info`, `warn` and `error` receives the lines instead of `console`. The `Logger` type is exported by core and by the client.
+- A message that reaches a client before its handshake is answered is logged without its payload: an event as a warning, a request at debug level only. A host that checks the connection with a request, or a second client on the same page, no longer puts a warning in the console.
+- Log lines of the client no longer start with `DEBUG:`, `INFO:`, `WARN:` or `ERROR:`.

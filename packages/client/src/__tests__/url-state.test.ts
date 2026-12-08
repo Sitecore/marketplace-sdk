@@ -1,17 +1,22 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CoreError, ErrorCode } from '@sitecore-marketplace-sdk/core';
 import { ClientSDK } from '../client';
-import { logger } from '../logger';
 import * as clientExports from '../index';
 
-vi.mock('../logger');
+/** Receives everything the client logs, with `debug` on. */
+const logger = { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() };
 
 describe('application.urlState', () => {
   let client: ClientSDK;
   let request: ReturnType<typeof vi.spyOn>;
 
   beforeEach(() => {
-    client = new ClientSDK({ target: window.parent, targetOrigin: 'https://host.app' });
+    client = new ClientSDK({
+      target: window.parent,
+      targetOrigin: 'https://host.app',
+      debug: true,
+      logger,
+    });
     request = vi.spyOn(client['coreSdk'], 'request');
   });
 
@@ -143,10 +148,7 @@ describe('application.urlState', () => {
     await client.mutate('application.urlState', { params: { state: { secret: 'saved' } } });
     await client.query('application.urlState');
 
-    const logged = JSON.stringify([
-      vi.mocked(logger.debug).mock.calls,
-      vi.mocked(logger.info).mock.calls,
-    ]);
+    const logged = JSON.stringify([logger.debug.mock.calls, logger.info.mock.calls]);
     expect(logged).not.toContain('secret');
     expect(logged).toContain('[redacted]');
   });

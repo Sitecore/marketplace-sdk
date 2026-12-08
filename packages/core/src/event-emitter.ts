@@ -1,3 +1,5 @@
+import { createLogger, type Logger } from './logger';
+
 type EventHandler<T = any> = (data: T) => void;
 
 /**
@@ -8,6 +10,11 @@ type EventHandler<T = any> = (data: T) => void;
 export class EventEmitter {
   /** Map of event names to their set of handlers */
   private handlers = new Map<string, Set<EventHandler>>();
+
+  /**
+   * @param logger - Where an error thrown by a handler is reported
+   */
+  constructor(private logger: Pick<Logger, 'error'> = createLogger()) {}
 
   /**
    * Subscribes to an event.
@@ -60,7 +67,7 @@ export class EventEmitter {
       try {
         handler(data);
       } catch (error) {
-        console.error('Error in event handler for %s:', event, error);
+        this.logger.error('Error in event handler for %s:', event, error);
       }
     });
 
@@ -70,7 +77,7 @@ export class EventEmitter {
         // Wildcard handler signature: (data: { event: string; payload: T }) => void
         (handler as any)({ event, payload: data });
       } catch (error) {
-        console.error('Error in wildcard handler for %s:', event, error);
+        this.logger.error('Error in wildcard handler for %s:', event, error);
       }
     });
   }

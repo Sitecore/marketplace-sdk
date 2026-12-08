@@ -5,6 +5,8 @@ export type { CoreErrorOptions, HandshakeFailureContext, SDKError, TimeoutContex
 export * from './shared-types';
 export * from './constants';
 export * from './url-state';
+export { createLogger } from './logger';
+export type { Logger, LoggerOptions } from './logger';
 
 import { PostMessageBridge } from './post-message';
 import { CoreSDKConfig, HandshakeConfig, PeerInfo } from './types';
