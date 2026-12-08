@@ -1,4 +1,4 @@
-import { CoreError, ErrorCode } from './errors';
+import { CoreError, ErrorCode, defaultSuggestion, isCoreError } from './errors';
 import { EventEmitter } from './event-emitter';
 import { HandshakeManager } from './handshake-manager';
 import {
@@ -43,6 +43,8 @@ export class PostMessageBridge {
       resolve: (value: any) => void;
       reject: (error: Error) => void;
       timeout: NodeJS.Timeout;
+      /** The action as it was sent, for errors that arrive without one. */
+      action: string;
     }
   >();
 
@@ -244,17 +246,11 @@ export class PostMessageBridge {
         if (this.pendingRequests.has(id)) {
           this.pendingRequests.delete(id);
           this.urlStateRequestIds.delete(id);
-          reject(
-            this.formatError(
-              CoreError.timeout(
-                `Request for action "${action}" timed out after ${timeoutMs} ms.`,
-              ),
-            ),
-          );
+          reject(this.formatError(CoreError.timeout({ action, timeoutMs })));
         }
       }, timeoutMs);
 
-      this.pendingRequests.set(id, { resolve, reject, timeout });
+      this.pendingRequests.set(id, { resolve, reject, timeout, action });
       this.postMessage(message);
     });
   }
@@ -355,7 +351,7 @@ export class PostMessageBridge {
     try {
       const isValidOrigin = this.isValidOrigin(event, message);
       if (!isValidOrigin) {
-        const error = this.formatError(CoreError.invalidOrigin(event.origin));
+        const error = this.formatError(CoreError.invalidOrigin(event.origin, this.config.targetOrigin));
         this.logger.warn(error);
         // If the message comes from an unexpected origin, simply ignore it.
         return;
@@ -493,7 +489,7 @@ export class PostMessageBridge {
     const pending = this.pendingRequests.get(message.id);
     if (!pending) return;
 
-    const { resolve, reject, timeout } = pending;
+    const { resolve, reject, timeout, action } = pending;
     clearTimeout(timeout);
     this.pendingRequests.delete(message.id);
     this.urlStateRequestIds.delete(message.id);
@@ -501,17 +497,19 @@ export class PostMessageBridge {
     if (message.success) {
       resolve(message.data);
     } else {
+      // An error from a side that sends no suggestion or action still gets both: the suggestion
+      // of its code, and the action of the request it answers.
       if (message.error) {
         reject(
           this.formatError(
             new CoreError(message.error.code, message.error.message, message.error.details, {
-            suggestion: this.stringOrUndefined(message.error.suggestion),
-            action: this.stringOrUndefined(message.error.action),
-          }),
+              suggestion: this.stringOrUndefined(message.error.suggestion),
+              action: this.stringOrUndefined(message.error.action) ?? action,
+            }),
           ),
         );
       } else {
-        reject(this.formatError(new CoreError(ErrorCode.UNKNOWN_ERROR, 'Unknown error')));
+        reject(this.formatError(new CoreError(ErrorCode.UNKNOWN_ERROR, undefined, undefined, { action })));
       }
     }
   }
@@ -550,15 +548,12 @@ export class PostMessageBridge {
     const catchAllHandler = this.requestHandlers.get('*');
     if (!handler && !catchAllHandler) {
       // No handler registered for this action, send an error response.
+      const notFound = CoreError.methodNotFound(message.action);
       const response: ResponseMessage = {
         id: message.id,
         type: 'response',
         success: false,
-        error: {
-          code: ErrorCode.METHOD_NOT_FOUND,
-          message: `No handler found for request action "${message.action}".`,
-          action: message.action,
-        },
+        error: { code: notFound.code, message: notFound.message, action: message.action },
         timestamp: Date.now(),
       };
       this.postMessage(response);
@@ -608,7 +603,8 @@ export class PostMessageBridge {
    * Matches CoreErrors from any bundled copy of core, not only this module's class.
    */
   private isCoreError(err: unknown): err is CoreError {
-    if (err instanceof CoreError) return true;
+    if (isCoreError(err)) return true;
+    // A copy of core from before 1.0 has no brand.
     const candidate = err as Partial<CoreError> | null;
     return (
       candidate?.name === 'CoreError' &&
@@ -625,9 +621,13 @@ export class PostMessageBridge {
     return typeof reason === 'string' ? { reason } : undefined;
   }
 
-  /** A CoreError's string `suggestion` and `action` cross to the other window. */
+  /**
+   * A CoreError's string `suggestion` and `action` cross to the other window. The suggestion every
+   * error of its code gets stays here: the other side adds its own.
+   */
   private publicContext(err: CoreError): { suggestion?: string; action?: string } {
-    const suggestion = this.stringOrUndefined(err.suggestion);
+    const own = this.stringOrUndefined(err.suggestion);
+    const suggestion = own === defaultSuggestion(err.code) ? undefined : own;
     const action = this.stringOrUndefined(err.action);
     return {
       ...(suggestion !== undefined ? { suggestion } : {}),

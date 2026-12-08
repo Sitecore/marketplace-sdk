@@ -154,6 +154,8 @@ describe('application.urlState', () => {
   it('exports the error and URL state helpers apps need', () => {
     expect(clientExports.CoreError).toBe(CoreError);
     expect(clientExports.ErrorCode).toBe(ErrorCode);
+    expect(clientExports.isCoreError(new CoreError(ErrorCode.TIMEOUT, 'late'))).toBe(true);
+    expect(clientExports.isCoreError(new Error('late'))).toBe(false);
     expect(clientExports.UrlStateErrorReason.STATE_TOO_LARGE).toBe('STATE_TOO_LARGE');
   });
 });

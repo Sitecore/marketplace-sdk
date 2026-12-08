@@ -22,3 +22,12 @@ Core 1.0: the deprecated types are gone, and the context types only accept the f
 - With an older host the client still asks, and reports "this host can't do that" as `NOT_SUPPORTED` too: when the host answers `METHOD_NOT_FOUND`, or `EXECUTION_ERROR` with "… method is not implemented".
 - **Changed:** URL state on a host without it now fails with `NOT_SUPPORTED`. It was `METHOD_NOT_FOUND`.
 - Core only completes a handshake on the answer to an init it sent, and fails with `HANDSHAKE_FAILED` when the host answers `success: false`.
+
+**Errors that say what failed and what to do**
+
+- Every `CoreError` of a known code has a `suggestion` and a `docsUrl`, and carries its `action` where one is known. An error from a host that sends neither gets the suggestion of its code and the action of the request.
+- **Changed messages:** a request that gets no answer fails with `Request "pages.context" timed out after 30000 ms` (it was `Request timed out`, with the text in `details`), and `details` is now `{ action, timeoutMs }`. Match errors on `code`, not on the message.
+- **Changed code:** a handshake nobody answers fails with `HANDSHAKE_FAILED`. It was `TIMEOUT`.
+- `CoreError.timeout()` takes `{ action, timeoutMs }`, `CoreError.handshakeFailed()` takes `{ timeoutMs, reason }`, `CoreError.methodNotFound()` takes the action, and `CoreError.tokenError()` is new. The message of a `CoreError` is optional: each code has one.
+- New `isCoreError(error)`, also exported by the client. It recognises an SDK error created by another bundled copy of core, where `instanceof CoreError` is `false`.
+- Removed the error codes nothing ever raised: `CONNECTION_ERROR`, `SUBSCRIPTION_ERROR`, `HOST_NOT_READY` and `CLIENT_NOT_READY`.

@@ -1,5 +1,5 @@
 import { EventEmitter } from './event-emitter';
-import { CoreError, ErrorCode } from './errors';
+import { CoreError } from './errors';
 import { HandshakeMessage, HandshakeResponseMessage, PeerInfo, SdkInfo } from './types';
 import { CoreLogger, createCoreLogger } from './logger';
 
@@ -9,6 +9,8 @@ const HANDSHAKE_RESPONSE_EVENT = 'handshake:response';
 const HANDSHAKE_REFUSED_EVENT = 'handshake:refused';
 const RETRY_DELAY = 2000; // 2 seconds between retries
 const MAX_RETRIES = 5;
+/** How long a client waits in all: the first wait, then a delay and a wait per retry. */
+const HANDSHAKE_TIME = RETRY_DELAY + MAX_RETRIES * 2 * RETRY_DELAY;
 
 export interface HandshakeManagerConfig {
   type: 'host' | 'client';
@@ -65,7 +67,7 @@ export class HandshakeManager {
             this.initializeClient(sendMessage).then(resolve).catch(reject);
           }, RETRY_DELAY);
         } else if (!this.handshakeComplete) {
-          reject(new CoreError(ErrorCode.TIMEOUT, '[client SDK] Handshake timed out after maximum retries'));
+          reject(CoreError.handshakeFailed({ timeoutMs: HANDSHAKE_TIME }));
         }
       }, RETRY_DELAY);
 
@@ -235,12 +237,8 @@ export class HandshakeManager {
 
   /** The error a client gets when the host answers its init with `success: false`. */
   private static refusal(response: HandshakeResponseMessage): CoreError {
-    const reason = typeof response.error?.message === 'string' ? response.error.message : undefined;
-    return new CoreError(
-      ErrorCode.HANDSHAKE_FAILED,
-      reason ? `The host refused the handshake: ${reason}` : 'The host refused the handshake.',
-      typeof response.error?.code === 'string' ? { reason: response.error.code } : undefined,
-    );
+    const reason = typeof response.error?.message === 'string' ? response.error.message : 'no reason given';
+    return CoreError.handshakeFailed({ reason });
   }
 
   /** What the other side sent. Malformed fields are ignored, and a missing protocol means 1. */
