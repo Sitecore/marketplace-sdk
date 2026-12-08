@@ -327,6 +327,9 @@ export class PostMessageBridge {
 
   private handshakeCompleted(peer: PeerInfo): void {
     this.peer = peer;
+    // A client's handshake is complete once the host answers, so its handlers can send requests.
+    // connect() sets this too, but only after they have run.
+    if (this.sdkType === 'client') this.connected = true;
     for (const handler of [...this.handshakeListeners]) {
       try {
         handler(peer);

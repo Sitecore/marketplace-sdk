@@ -103,6 +103,18 @@ describe('handshake v2 fields', () => {
       expect(onHandshake).toHaveBeenCalledTimes(1);
     });
 
+    test('counts the client as connected when its handshake handlers run', async () => {
+      bridge.initialize({ type: 'client', targetOrigin, selfOrigin, version: '1' });
+      let connectedInHandler: boolean | undefined;
+      bridge.onHandshake(() => {
+        connectedInHandler = bridge.isConnected();
+      });
+      const connected = bridge.connect();
+      dispatch(hostResponse(lastSent(target).id));
+      await connected;
+      expect(connectedInHandler).toBe(true);
+    });
+
     test('ignores malformed handshake fields', async () => {
       bridge.initialize({ type: 'client', targetOrigin, selfOrigin, version: '1' });
       const connected = bridge.connect();
