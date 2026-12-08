@@ -13,6 +13,12 @@ export default defineConfig({
       include: ['src/**/*.ts'],
     },
     setupFiles: ['src/__tests__/setup.ts'],
+    // Type-level tests (*.test-d.ts) run through tsc, so a broken public type fails CI.
+    typecheck: {
+      enabled: true,
+      include: ['src/__tests__/**/*.test-d.ts'],
+      tsconfig: './tsconfig.test.json',
+    },
     watch: false
   }
 });
