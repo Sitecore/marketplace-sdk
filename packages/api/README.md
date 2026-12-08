@@ -25,14 +25,15 @@ Each API has its own namespace. The table lists the namespaces and the schema ea
 
 ## Generating the code
 
-Never edit the generated folders (`src/client-*`, `src/experimental/client-*`) by hand. After changing a schema or a generator plugin, run the generators from the repository root and commit the result:
+Each schema is generated once, into its own folder under `src`: `src/sites`, `src/pages` and so on. The list of schemas, with the namespace and the path of each API behind the Edge Platform proxy, is in [`generate.ts`](generate.ts).
+
+Never edit the generated files (`*.gen.ts` and the `index.ts` next to them) by hand. After changing a schema or a generator plugin, run the generator from the repository root and commit the result:
 
 ```bash
-pnpm generate:module
-pnpm generate:module:experimental
+pnpm generate
 ```
 
-CI fails when the committed code differs from what the generators produce. How to leave an operation out or rename it is described in the [root README](../../README.md#controlling-client-generation-with-x-sc-sdk).
+CI fails when the committed code differs from what the generator produces. How to leave an operation out or rename it is described in the [root README](../../README.md#controlling-client-generation-with-x-sc-sdk).
 
 ## License
 

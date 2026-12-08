@@ -1,7 +1,6 @@
 import {
   clientDefaultConfig,
   clientDefaultMeta,
-  clientPluginHandler,
   definePluginConfig,
   type DefinePlugin,
 } from '@hey-api/openapi-ts';
@@ -28,10 +27,11 @@ export const defaultHttpClientConfig: DefinePlugin<Config>['Config'] = {
     // client into every generated module.
     bundle: false,
     throwOnError: false,
-    // Keep the generated client file named client.gen.ts.
-    $hooks: { symbols: { getFilePath: () => 'client' } },
   },
-  handler: clientPluginHandler as DefinePlugin<Config>['Handler'],
+  // No client.gen.ts: that file creates a client when the module loads. The
+  // generated functions take the client as an option instead, so use this
+  // plugin with `{ name: '@hey-api/sdk', client: false }`.
+  handler: () => {},
   name: httpClientPluginName,
   symbolMeta() {
     return { artifact: 'client' };

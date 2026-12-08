@@ -20,8 +20,7 @@
     "test": "vitest",
     "build": "pnpm run clean && rollup -c",
     "clean": "rimraf dist tsconfig.tsbuildinfo",
-    "generate:module": "tsx generate-xmc.ts && tsx generate-ai.ts",
-    "generate:module:experimental": "tsx generate-xmc-experimental.ts && tsx generate-ai-experimental.ts",
+    "generate": "tsx generate.ts",
     "coverage": "vitest --coverage",
     "generate:docs": "npx typedoc --options ../../typedoc.json --out ../../docs/api src/index.ts"
   },

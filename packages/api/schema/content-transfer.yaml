@@ -4,6 +4,14 @@ info:
   version: 1.0.0
 servers:
   - url: https://example.com/authoring/transfer
+security:
+  - Bearer: []
+components:
+  securitySchemes:
+    Bearer:
+      type: http
+      description: Enter your bearer token in the text input below.
+      scheme: Bearer
 paths:
   /content/v1/transfers:
     post:

@@ -106,17 +106,16 @@ Here are the main monorepo commands defined in the root `package.json`:
   pnpm generate:client
   ```
 
-- **Generate module clients from OpenAPI schemas**
-  Generate the stable and experimental API clients of the `api` package from the OpenAPI schemas in `packages/api/schema`:
+- **Generate the API code from OpenAPI schemas**
+  Generate the code of the `api` package from the OpenAPI schemas in `packages/api/schema`, one folder per schema:
 
   ```bash
-  pnpm generate:module
-  pnpm generate:module:experimental
+  pnpm generate
   ```
 
 #### Controlling client generation with `x-sc-sdk`
 
-Module clients are generated from OpenAPI schemas by the shared `schema-patcher` plugin (`packages/shared/plugins/schema-patcher`). Add the `x-sc-sdk` vendor extension to a path or an operation in the schema to control what gets generated. The same rules apply to both stable and experimental clients.
+The API code is generated from OpenAPI schemas with the shared `schema-patcher` plugin (`packages/shared/plugins/schema-patcher`). Add the `x-sc-sdk` vendor extension to a path or an operation in the schema to control what gets generated.
 
 | Property | Type | Description |
 | --- | --- | --- |

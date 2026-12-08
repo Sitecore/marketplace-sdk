@@ -46,10 +46,9 @@ jobs:
         run: pnpm coverage
       - name: Run generator plugin tests
         run: pnpm test:shared
-      - name: Check generated modules are up to date
+      - name: Check the generated API code is up to date
         run: |
-          pnpm generate:module
-          pnpm generate:module:experimental
+          pnpm generate
           git diff --exit-code -- packages/api/src
           untracked=$(git ls-files --others --exclude-standard -- packages/api/src)
           if [ -n "$untracked" ]; then
