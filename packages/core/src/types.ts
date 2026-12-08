@@ -11,7 +11,10 @@ export interface CoreSDKConfig {
   targetOrigin?: string;
   /** The origin of the current window (usually window.location.origin) */
   selfOrigin: string;
-  /** Optional timeout for requests in milliseconds (default: 30000) */
+  /**
+   * How long to wait for an answer, in milliseconds (default: 30000): for each request, and for
+   * a client's handshake with its host.
+   */
   timeout?: number;
   /**
    * `true` logs everything, including the payload of every message. `false`, the default, logs

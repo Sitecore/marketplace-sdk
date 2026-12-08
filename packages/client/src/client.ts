@@ -153,6 +153,8 @@ export class ClientSDK {
       this.logger.info('Client handshake successful.');
     } catch (error) {
       this.logger.error('Client handshake failed:', error);
+      // Nothing can use this instance: stop listening, so a late answer finds nobody.
+      this.coreSdk.destroy();
       throw error;
     }
   }

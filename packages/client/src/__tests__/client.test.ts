@@ -68,6 +68,8 @@ describe('ClientSDK', () => {
 
     await expect(ClientSDK.init(config)).rejects.toThrow('failed initialization');
     expect(logger.error).toHaveBeenCalledWith('Client handshake failed:', mockError);
+    // The client that failed to connect stops listening.
+    expect(CoreSDK.prototype.destroy).toHaveBeenCalledTimes(1);
   });
 
   it('should log info on successful initialization', async () => {

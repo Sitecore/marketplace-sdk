@@ -189,13 +189,13 @@ describe('handshake v2 fields', () => {
       try {
         bridge.initialize({ type: 'client', targetOrigin, selfOrigin, version: '1' });
         const connected = bridge.connect().catch((error) => error);
-        await vi.advanceTimersByTimeAsync(22000);
+        await vi.advanceTimersByTimeAsync(30000);
 
         const error = await connected;
         expect(error).toBeInstanceOf(CoreError);
         expect(error).toMatchObject({
           code: ErrorCode.HANDSHAKE_FAILED,
-          message: '[client SDK] No host answered the handshake within 22000 ms',
+          message: '[client SDK] No host answered the handshake within 30000 ms',
           suggestion: expect.stringContaining('`origin` in ClientSDK.init()'),
         });
         expect(bridge.isConnected()).toBe(false);

@@ -39,3 +39,12 @@ Core 1.0: the deprecated types are gone, and the context types only accept the f
 - New `logger` option: an object with `debug`, `info`, `warn` and `error` receives the lines instead of `console`. The `Logger` type is exported by core and by the client.
 - A message that reaches a client before its handshake is answered is logged without its payload: an event as a warning, a request at debug level only. A host that checks the connection with a request, or a second client on the same page, no longer puts a warning in the console.
 - Log lines of the client no longer start with `DEBUG:`, `INFO:`, `WARN:` or `ERROR:`.
+
+**Start-up, teardown and hardening**
+
+- **Timing:** the handshake waits for the configured `timeout` (30 seconds by default) and then fails with `HANDSHAKE_FAILED`. It gave up after a fixed 22 seconds, whatever the `timeout`. The init is still sent again every 4 seconds until a host answers. An app that sets a short `timeout` now also has a short handshake.
+- `CoreSDK.destroy()` rejects the requests that still wait for an answer, and a `connect()` that still waits for the host, with `NOT_CONNECTED` ("SDK destroyed"). Before, those promises never settled, and a handshake in progress kept sending inits. `ClientSDK.destroy()` does not call it yet.
+- A handshake that failed stays failed: a late answer from the host no longer connects a client whose `ClientSDK.init()` has already rejected, and that client stops listening.
+- Messages are accepted from `https:` origins only, plus `http:` for a page on the same machine (`localhost`, `*.localhost`, `127.0.0.1`, `[::1]`), which is how apps and hosts run during development. `http://x.sitecorecloud.io` used to pass the default allow-list. An `origin` that can never be accepted now fails at initialization with `INVALID_ORIGIN`.
+- A window message that is `null` or not an object is ignored. It used to throw inside the SDK's listener.
+- Core's bundles are minified.

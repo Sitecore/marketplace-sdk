@@ -13,7 +13,7 @@ import {
   PeerInfo,
 } from './types';
 import { createLogger, type Logger } from './logger';
-import { AllowedOrigins } from './allowed-origins';
+import { AllowedOrigins, isSecureOrigin } from './allowed-origins';
 import { URL_STATE_ACTION } from './url-state';
 import { createUuid } from './uuid';
 
@@ -128,7 +128,8 @@ export class PostMessageBridge {
    */
   private formatError(error: Error): Error {
     const sdkTypePrefix = this.sdkType ? `[${this.sdkType} SDK] ` : '[SDK] ';
-    error.message = sdkTypePrefix + error.message;
+    // Two callers can get the same error, for example two connect() calls that share a handshake.
+    if (!error.message.startsWith(sdkTypePrefix)) error.message = sdkTypePrefix + error.message;
     return error;
   }
 
@@ -144,6 +145,17 @@ export class PostMessageBridge {
     }
 
     this.sdkType = handshakeConfig.type;
+    // A message from this origin would never be accepted: say so now, not after a timeout.
+    const targetOrigin = this.config.targetOrigin;
+    if (!this.isNullOrEmpty(targetOrigin) && !isSecureOrigin(targetOrigin!)) {
+      throw this.formatError(
+        new CoreError(
+          ErrorCode.INVALID_ORIGIN,
+          `"${targetOrigin}" can't be the origin of the other side: it must use https:, or be http://localhost during development`,
+          { origin: targetOrigin },
+        ),
+      );
+    }
     this.initialized = true;
     
     // Create the handshake manager
@@ -288,12 +300,23 @@ export class PostMessageBridge {
   /**
    * Cleans up all resources used by the bridge.
    * Should be called when the bridge is no longer needed.
+   *
+   * Requests that still wait for an answer, and a `connect()` that still waits for the host,
+   * reject with `NOT_CONNECTED`: nothing can answer them any more.
    */
   destroy(): void {
     window.removeEventListener('message', this.handleMessage);
     this.eventEmitter.clear();
-    this.pendingRequests.forEach(({ timeout }) => clearTimeout(timeout));
+    const destroyed = (action?: string) =>
+      new CoreError(ErrorCode.NOT_CONNECTED, 'SDK destroyed', undefined, { action });
+    // connect() adds the SDK prefix to the error of a failed handshake itself.
+    this.handshakeManager?.cancel(destroyed());
+    const pending = [...this.pendingRequests.values()];
     this.pendingRequests.clear();
+    for (const { timeout, reject, action } of pending) {
+      clearTimeout(timeout);
+      reject(this.formatError(destroyed(action)));
+    }
     this.urlStateRequestIds.clear();
     this.bufferedMessages = [];
     this.handshakeManager = null;
@@ -342,6 +365,9 @@ export class PostMessageBridge {
    */
   private handleMessage = (event: MessageEvent): void => {
     const message = event.data as Message;
+
+    // Any window can post anything here, `null` and strings included.
+    if (typeof message !== 'object' || message === null) return;
 
     if (!message.source || message.source !== this.source) {
       // This ensures that the message is from the SDK and not from another source.
@@ -402,6 +428,10 @@ export class PostMessageBridge {
 
   private isValidOrigin(event: MessageEvent, message: Message): boolean {
     let isValidOrigin: boolean;
+
+    // https: only, also for the Sitecore domains trusted by default. http: passes for a page on
+    // this machine, when it is the expected origin.
+    if (!isSecureOrigin(event.origin)) return false;
 
     // For client SDK, we need to validate the origin during the handshake.
     if (this.sdkType === 'client' && message.type === 'handshake' && this.isNullOrEmpty(this.config.targetOrigin)) {

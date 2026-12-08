@@ -214,6 +214,16 @@ describe.each(RELEASED_HOST_CORES)('a core 1.0 client in a host on $label', (rel
     expect(answered).not.toHaveBeenCalled();
     expect(pair.toHost).toEqual([]);
   });
+
+  test('rejects the requests in flight when the app destroys its client', async () => {
+    const app = await connect();
+    pair.host.onRequest('host.state', () => new Promise(() => {}));
+    const pending = app.request('host.state:query');
+    await settle();
+    app.destroy();
+
+    await expect(pending).rejects.toMatchObject({ code: ErrorCode.NOT_CONNECTED });
+  });
 });
 
 describe.each(RELEASED_HOST_CORES.filter((released) => released.handshakeV2))(
