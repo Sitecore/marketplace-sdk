@@ -6,7 +6,6 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const external = ['@sitecore-marketplace-sdk/core', '@sitecore-marketplace-sdk/client'];
 
 export default [
   {
@@ -37,7 +36,6 @@ export default [
       }),
       terser(), // Minify the output
     ],
-    external,
   },
   {
     // One declaration file per module format: index.d.ts for `import`, index.d.cts for `require`.
@@ -45,6 +43,5 @@ export default [
     input: 'src/index.ts',
     output: [{ file: 'dist/index.d.ts' }, { file: 'dist/index.d.cts' }],
     plugins: [dts()],
-    external,
   },
 ];

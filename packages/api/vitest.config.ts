@@ -12,7 +12,7 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'lcov'],
       include: ['src/**/*.ts'],
-      exclude: ['src/client-*/*.ts', 'src/*/*.gen.ts'],
+      exclude: ['src/*/*.gen.ts'],
     },
     watch: false,
   },
