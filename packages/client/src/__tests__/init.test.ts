@@ -251,10 +251,9 @@ describe('a second ClientSDK.init()', () => {
   it('compares the options by what they ask for', () => {
     const target = hostWindow().target;
     const logger = { debug() {}, info() {}, warn() {}, error() {} };
-    const module = { namespace: 'm', invokeOperation: () => undefined };
-    const options = { target, origin: PAGES, timeout: 1000, logger, modules: [module], navbarItems: NAVBAR };
+    const options = { target, origin: PAGES, timeout: 1000, logger, navbarItems: NAVBAR };
 
-    expect(sameOptions(options, { ...options, modules: [module], navbarItems: { ...NAVBAR } })).toBe(true);
+    expect(sameOptions(options, { ...options, navbarItems: { ...NAVBAR } })).toBe(true);
     expect(sameOptions({}, { origin: 'sitecore', target: window.parent, debug: false })).toBe(true);
     expect(sameOptions({ origin: PAGES }, { origin: [PAGES] })).toBe(true);
 
@@ -263,7 +262,6 @@ describe('a second ClientSDK.init()', () => {
     expect(sameOptions(options, { ...options, timeout: 2000 })).toBe(false);
     expect(sameOptions(options, { ...options, debug: true })).toBe(false);
     expect(sameOptions(options, { ...options, logger: { ...logger } })).toBe(false);
-    expect(sameOptions(options, { ...options, modules: [] })).toBe(false);
     expect(sameOptions(options, { ...options, navbarItems: { ...NAVBAR, appName: 'Other' } })).toBe(false);
   });
 });

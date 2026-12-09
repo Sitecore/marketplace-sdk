@@ -29,8 +29,8 @@ function exportedNames(): string[] {
 }
 
 describe('package exports', () => {
-  it('exports one namespace per API and nothing else', () => {
-    expect(exportedNames()).toEqual([
+  it('exports the API client of an app, the host transport and one namespace of types per API', () => {
+    const namespaces = [
       'Agent',
       'Authoring',
       'Content',
@@ -39,12 +39,37 @@ describe('package exports', () => {
       'Search',
       'Sites',
       'Skills',
-    ]);
+    ];
+    expect(exportedNames()).toEqual(
+      [
+        'createAPIClient',
+        'hostTransport',
+        'APIError',
+        'isAPIError',
+        'isCoreError',
+        'APIClient',
+        'HostClient',
+        'RawResult',
+        'Transport',
+        'TransportCall',
+        ...namespaces,
+        ...namespaces.map((namespace) => `${namespace}Client`),
+      ].sort(),
+    );
   }, 30000);
 
   it('keeps the enum values of the namespaces at run time', () => {
     // Only namespaces with enums exist at run time; the others hold types only.
-    expect(Object.keys(api).sort()).toEqual(['Pages', 'Sites', 'Skills']);
+    expect(Object.keys(api).sort()).toEqual([
+      'APIError',
+      'Pages',
+      'Sites',
+      'Skills',
+      'createAPIClient',
+      'hostTransport',
+      'isAPIError',
+      'isCoreError',
+    ]);
     expect(api.Skills.ImageMimeType.IMAGE_PNG).toBe('image/png');
   });
 });

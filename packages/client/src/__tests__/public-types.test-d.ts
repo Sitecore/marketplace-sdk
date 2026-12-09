@@ -86,6 +86,12 @@ describe('names that 1.0 removes', () => {
     expectTypeOf<publicApi.ApplicationMetadata>();
     // @ts-expect-error removed in 1.0: nothing used it
     expectTypeOf<typeof publicApi.objectToJsonArrayBuffer>();
+    // @ts-expect-error removed in 1.0: the API package replaces the 0.x modules
+    expectTypeOf<publicApi.SDKModule>();
+  });
+
+  test('init() has no modules option', () => {
+    expectTypeOf<publicApi.ClientSDKInitConfig>().not.toHaveProperty('modules');
   });
 
   test('host.user is not a query', () => {

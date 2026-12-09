@@ -143,8 +143,10 @@ describe('CoreError', () => {
   });
 
   it('no longer has the codes nothing ever raised', () => {
+    // API_ERROR is raised by the API package, for a Sitecore API that answers with an error status.
     expect(Object.keys(ErrorCode).sort()).toEqual([
       'ALREADY_INITIALIZED',
+      'API_ERROR',
       'EXECUTION_ERROR',
       'HANDSHAKE_FAILED',
       'IFRAME_ERROR',

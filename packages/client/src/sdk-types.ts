@@ -212,10 +212,3 @@ export type MutationKey = keyof MutationMap;
  * it changes.
  */
 export type WatchKey = Extract<QueryKey, EventName>;
-
-export interface SDKModule {
-  namespace: string;
-  // A module types its own operations; the client only passes them through.
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  invokeOperation: (operationName: string, ...args: any[]) => any;
-}

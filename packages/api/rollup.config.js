@@ -7,18 +7,42 @@ import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+// One entry point per package export: the API client of every API (`.`), the server transport
+// (`./server`), and the client of each API on its own (`./sites`, ...). The exports of
+// package.json list the same names.
+export const entries = {
+  index: 'src/index.ts',
+  server: 'src/server.ts',
+  agent: 'src/clients/agent.ts',
+  authoring: 'src/clients/authoring.ts',
+  content: 'src/clients/content.ts',
+  'content-transfer': 'src/clients/content-transfer.ts',
+  pages: 'src/clients/pages.ts',
+  search: 'src/clients/search.ts',
+  sites: 'src/clients/sites.ts',
+  skills: 'src/clients/skills.ts',
+};
+
+const external = ['@sitecore-marketplace-sdk/core'];
+
 export default [
   {
-    input: 'src/index.ts',
+    input: entries,
+    // Code that several entries use goes in a chunk of its own, so an app that imports one API
+    // loads that API and the shared code, not the other APIs.
     output: [
       {
-        file: 'dist/index.cjs', // CommonJS output
+        dir: 'dist',
         format: 'cjs',
+        entryFileNames: '[name].cjs',
+        chunkFileNames: 'chunks/[name].cjs',
         sourcemap: true,
       },
       {
-        file: 'dist/index.esm.js', // ES module output
+        dir: 'dist',
         format: 'esm',
+        entryFileNames: '[name].esm.js',
+        chunkFileNames: 'chunks/[name].esm.js',
         sourcemap: true,
       },
     ],
@@ -27,7 +51,7 @@ export default [
       typescript({
         tsconfig: './tsconfig.json',
         module: 'ESNext',
-        // The second build below emits the declarations.
+        // The builds below emit the declarations.
         declaration: false,
         declarationMap: false,
         composite: false,
@@ -36,12 +60,15 @@ export default [
       }),
       terser(), // Minify the output
     ],
+    external,
   },
-  {
-    // One declaration file per module format: index.d.ts for `import`, index.d.cts for `require`.
-    // A single file has no relative imports, which Node16 resolution can't follow without extensions.
-    input: 'src/index.ts',
-    output: [{ file: 'dist/index.d.ts' }, { file: 'dist/index.d.cts' }],
+  // One declaration file per entry and module format: <name>.d.ts for `import`, <name>.d.cts for
+  // `require`. Each file stands alone: it has no relative imports, which Node16 resolution can't
+  // follow without extensions.
+  ...Object.entries(entries).map(([name, input]) => ({
+    input,
+    output: [{ file: `dist/${name}.d.ts` }, { file: `dist/${name}.d.cts` }],
     plugins: [dts()],
-  },
+    external,
+  })),
 ];
