@@ -3,7 +3,7 @@
 '@sitecore-marketplace-sdk/client': major
 ---
 
-Core 1.0: the deprecated types are gone, and the context types only accept the fields they declare.
+Core 1.0: the deprecated types are gone, and the context types only accept the fields they declare. The steps to move an app are in [Migrating to v1](https://github.com/Sitecore/marketplace-sdk/blob/main/docs/migrating-to-v1.md).
 
 **Types (breaking at compile time)**
 

@@ -3,7 +3,7 @@
 '@sitecore-marketplace-sdk/client': major
 ---
 
-Client 1.0: one way to hear from the host, requests that return data and throw, a safe default for `origin`, and types that match what hosts send. The steps to move an app are in [Migrating to v1](../docs/migrating-to-v1.md).
+Client 1.0: one way to hear from the host, requests that return data and throw, a safe default for `origin`, and types that match what hosts send. The steps to move an app are in [Migrating to v1](https://github.com/Sitecore/marketplace-sdk/blob/main/docs/migrating-to-v1.md), and `npx @sitecore-marketplace-sdk/codemod v1 ./src` makes most of the changes.
 
 **Hearing from the host: `on()` and `watch()`**
 

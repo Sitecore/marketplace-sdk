@@ -1,0 +1,228 @@
+# Migrating to Marketplace SDK v1
+
+v1 is the first stable major version of the Marketplace SDK. It changes how an app connects to its host, hears from it and handles errors, and it makes the types match what hosts send. Every breaking change of `@sitecore-marketplace-sdk/client` and `@sitecore-marketplace-sdk/core` is on this page.
+
+Your migrated app runs in every Sitecore host that is deployed today. Nothing on this page needs a newer host.
+
+> This page covers `client` and `core` 1.0. The steps for calling Sitecore APIs, which move from the `xmc` and `ai` packages to `@sitecore-marketplace-sdk/api`, are added when that package is released. `xmc` and `ai` 0.x can't be installed next to client 1.0.
+
+## How an app talks to its host in v1
+
+| You want to | Use | Example |
+| --- | --- | --- |
+| Read something the host knows | `client.query`, by key | `await client.query('application.context')` |
+| Follow a value the host updates | `client.watch`, by key | `client.watch('pages.context', render)` |
+| Hear a host event | `client.on`, by event name | `client.on('host.route', ({ route }) => navigate(route))` |
+| Change something in the host | `client.mutate`, by key | `await client.mutate('application.urlState', { params: { state } })` |
+| Tell the host to do something | A `client` method | `client.closeApp()`, `client.setRoute(path)` |
+
+The keys and the direct methods keep their 0.x names. What changes is how results, errors and events arrive.
+
+## Before you start
+
+- Node.js 22 or later for the build and for server code.
+- Commit your work, then run the codemod **before** you upgrade the packages. It reads the 0.x types that are still installed to find what to rename.
+
+  ```sh
+  npx @sitecore-marketplace-sdk/codemod v1 ./src
+  ```
+
+  It rewrites the common patterns and marks what it can't rewrite safely with a `// TODO(v1): …` comment that says what to do. `--dry` shows what would change without writing.
+- Then upgrade, and follow the steps below for what the codemod marked and for what the compiler reports.
+
+  ```sh
+  npm install @sitecore-marketplace-sdk/client@1
+  ```
+
+  `core` is installed as a dependency of `client`. An app imports it only for types `client` doesn't re-export.
+
+## Step 1: connect
+
+```ts
+// 0.x
+const client = await ClientSDK.init({ target: window.parent });
+
+// 1.0
+const client = await ClientSDK.init();
+```
+
+**`origin` is the host your app may talk to.** You can leave it out. What that means has changed:
+
+| `origin` | The app accepts as its host |
+| --- | --- |
+| Left out, or `'sitecore'` | A Sitecore host in production: a page on `sitecorecloud.io` or `sitecorecloud.app`. In 0.x this also included Sitecore's staging domain, `sitecore-staging.cloud`. In v1 staging is accepted only when `debug` is on or your app itself runs on `localhost`. |
+| A URL, such as `'https://pages.sitecorecloud.io'` | Only that host. Stricter than the default. |
+| An array of URLs | Any of those hosts. `'sitecore'` can be one of the entries. |
+| `'self'` | The app's own origin, for a host that runs in the same page during development. |
+
+**If your app is shown in a staging host from a deployed build, it no longer connects.** Pass that host's URL as `origin`, for example `origin: ['sitecore', 'https://pages-staging.sitecore-staging.cloud']`, or turn on `debug` in that build. An app in production hosts needs no change, and neither does an app you run on `localhost`.
+
+Other things to know:
+
+- `target` is optional and defaults to `window.parent`.
+- `debug: true` logs everything the SDK does. By default it logs warnings and errors only.
+- The app's page and its host must use `https:`. Plain `http:` works only on the developer's own machine: `localhost`, `*.localhost`, `127.0.0.1` and `[::1]`.
+- `timeout` (30 seconds by default) is how long each request waits, and now also how long `init` waits for a host. 0.x always waited about 22 seconds for the host. A host answers once your app's page has loaded, so don't set a `timeout` shorter than your page takes to load.
+- Outside a host, `init` rejects with `HANDSHAKE_FAILED`. It was `TIMEOUT`.
+
+**Calling `init` twice.** A second `ClientSDK.init()` with the same options resolves with the same client, also while the first call is still connecting. React StrictMode mounts every component twice in development; this makes that safe without extra code. A second call with other options rejects with `ALREADY_INITIALIZED`: call `destroy()` on the first client before, or create a second client with `ClientSDK.create()`.
+
+**Listening before the first event.** `init` connects first, so your listeners are added after the connection exists. To have them in place earlier, create the client, add them, then connect:
+
+```ts
+const client = ClientSDK.create();
+client.on('pages.content.fieldsUpdated', onFields);
+client.watch('pages.context', render);
+await client.connect();
+```
+
+## Step 2: hear from the host with `on()` and `watch()`
+
+The three 0.x ways to receive host updates are replaced by two methods.
+
+| 0.x | 1.0 |
+| --- | --- |
+| `ClientSDK.init({ events: { onPageContextUpdate: render } })` | `client.on('pages.context', render)` for the updates only, as before, or `client.watch('pages.context', render)` to also get the current value |
+| `ClientSDK.init({ events: { onRouteUpdate: (route) => navigate(route) } })` | `client.on('host.route', ({ route }) => navigate(route))` |
+| `client.subscribe('pages.content.fieldsUpdated', { onData: onFields })` | `client.on('pages.content.fieldsUpdated', onFields)` |
+| `client.query('pages.context', { subscribe: true, onSuccess: render, onError })` | `client.watch('pages.context', render, { onError })` |
+| `client.query('host.state', { subscribe: true })` | `client.query('host.state')`. No host sends updates for it. |
+| `result.unsubscribe()` | Call the function `on()` or `watch()` returned |
+
+- **`client.on(event, handler)`** listens for an event. The events are `pages.context`, `pages.content.fieldsUpdated`, `pages.content.layoutUpdated` and `host.route`; another name is a compile error, and each handler gets a typed payload.
+- **`client.watch(key, handler)`** follows a value the host both answers and updates. Today that is `pages.context`. The handler gets the current value, then every update, in order.
+
+Which one to use:
+
+- You render the value, such as the page that is open in the editor: `watch`.
+- You react to something that happened, such as fields being saved or a click in the top bar: `on`.
+- You need a value once: `query`.
+
+Why not `on` plus `query` yourself? An event never gives you the current value, and the answer to a query can arrive after a newer event and overwrite it. `watch` listens first, asks second, and drops an answer that arrives after an update.
+
+Both return a function that removes the listener. It can be called more than once, and both methods also take an `AbortSignal`:
+
+```ts
+const stop = client.watch('pages.context', render);
+const off = client.on('pages.content.fieldsUpdated', onFields);
+// later
+stop();
+off();
+
+// React: one effect per listener, cleaned up on unmount
+useEffect(() => client.watch('pages.context', setContext), [client]);
+```
+
+In a host that has no page context, such as the Cloud Portal, `watch('pages.context')` can't read a value. It tells `onError`, with a `NOT_SUPPORTED` error, and logs a warning when there is no `onError`:
+
+```ts
+client.watch('pages.context', render, {
+  onError: (error) => showMessage('This app shows the page that is open in Pages.'),
+});
+```
+
+## Step 3: results are the data; errors throw
+
+`query` and `mutate` resolve with the host's answer and reject when the request fails. The result wrapper of 0.x (`data`, `error`, `isError`, `isSuccess`, `isLoading`, `status`, `refetch`) is gone.
+
+```ts
+// 0.x
+const result = await client.query('application.context');
+if (result.isError) return showError(result.error);
+const app = result.data!;
+
+// 1.0
+try {
+  const app = await client.query('application.context'); // ApplicationContext
+} catch (error) {
+  if (isCoreError(error)) showError(error.message, error.suggestion);
+}
+```
+
+`mutate` no longer takes `onSuccess` and `onError`. It already threw in 0.x; await it:
+
+```ts
+// 0.x
+await client.mutate('pages.reloadCanvas', { onSuccess: done, onError: failed });
+
+// 1.0
+try {
+  await client.mutate('pages.reloadCanvas');
+  done();
+} catch (error) {
+  failed(error);
+}
+```
+
+Every error is a `CoreError` with a `code`, a message that names the action, a `suggestion` that says what to do, and a `docsUrl`. Three things changed for code that inspects errors:
+
+| 0.x | 1.0 |
+| --- | --- |
+| Comparing `error.message` with `'Request timed out'` | Compare `error.code` with `'TIMEOUT'`. The message now names the action and the time. |
+| `METHOD_NOT_FOUND`, or "… method is not implemented", for something the host can't do | `NOT_SUPPORTED`, in every host. This includes URL state in a host without it. |
+| `error instanceof CoreError` | Still works. `isCoreError(error)` also works when a page has two copies of the SDK. |
+
+To know up front whether a host can do something, ask `client.supports('application.urlState')`. It answers for hosts that list what they support; an older host lists nothing, so there it is `false` even for things that work. In code that must run in every host, call the action and handle `NOT_SUPPORTED`.
+
+A failed request is no longer logged as an error on the console, because your code gets the error. With `debug: true` it is logged at debug level.
+
+Loading state belongs to your app, or to a data library. `query` works with libraries that expect a promise that rejects, such as TanStack Query and SWR.
+
+## Step 4: the route APIs
+
+Three 0.x APIs have "route" in their name and do unrelated things.
+
+| 0.x | 1.0 |
+| --- | --- |
+| `events.onRouteUpdate(route)` | `client.on('host.route', ({ route }) => …)`. The Cloud Portal sends it when the user picks one of your app's top-bar items. |
+| `client.query('host.route')` | Removed. No host ever answered it. |
+| `await client.emitRouteEvent(path)` | `client.setRoute(path)`. It tells the host your app's current route, which the host keeps in its own URL so that a reload reopens your app there. It works at the `standalone` and `xmc:fullscreen` extension points. It returns nothing: remove the `await`. |
+
+```ts
+// React Router: keep the host URL in step with the app's route
+const location = useLocation();
+useEffect(() => client.setRoute(location.pathname + location.search + location.hash), [client, location]);
+```
+
+## Step 5: types
+
+Deprecated names are removed, and the context types accept only the fields they declare. A field that is not declared, a typo included, is a compile error. In 0.x it was `any`.
+
+| 0.x | 1.0 |
+| --- | --- |
+| `AllowedTouchpoints` | `AllowedExtensionPoints` |
+| `ApplicationTouchpointContext`, `ApplicationTouchpointMetaContext` | `ApplicationExtensionPointContext`, `ApplicationExtensionPointMetaContext` |
+| `context.resources`, `context.touchpoints` | `context.resourceAccess`, `context.extensionPoints` |
+| `touchpoint.touchpointId` | `extensionPoint.extensionPointId` |
+| `context.MarketplaceAppTenantId` | `context.marketplaceAppTenantId`. The old name was always `undefined`. |
+| `Permissions` | `AppPermissions` |
+| `HostState<'xmc:pages-contextview'>`, `XmcPagesContextViewHostState` | `PagesHostState`, or `HostState<'xmc:pages:contextpanel'>` |
+| `XmcPagesContextViewTenantInfo`, `XmcPagesContextViewUserInfo` | `HostTenantInfo`, `HostUserInfo` |
+| `AppType`, `XmcXmAppsHostState` | Removed. `HostState` is keyed by extension point, and no host sends `environment` and `language`. |
+| `client.query('host.user')` | `(await client.query('host.state')).userInfo`, or `application.context` |
+| `NavBarItem.icon: Element` | `icon: string`, the URL of the icon |
+| `QueryResult`, `QueryOptions['onSuccess']`, `SubscribeOptions`, `ClientSDKConfig` | Removed, see steps 1 to 3 |
+| `ErrorCode.CONNECTION_ERROR`, `SUBSCRIPTION_ERROR`, `HOST_NOT_READY`, `CLIENT_NOT_READY` | Removed. Nothing ever raised them. |
+
+Parts of the Pages context whose shape is not described, such as `pageInfo.fields` and `pageInfo.workflow`, are `unknown` instead of `any`: check the value before you use it.
+
+Fields that hosts send as `null` when they are empty are typed `| null`: `iconUrl`, `state`, `marketplaceAppTenantId` and `developer` of the application context, and `route` of an extension point. `ctx.developer?.name` works as before; a check such as `ctx.state !== undefined` must also check for `null`, and a value passed on as a `string` needs `?? undefined` or a check.
+
+The application context that hosts send also carries `deletion`, `credentials` and `csmEgressUrl`. 1.0 doesn't declare them, so reading one is a compile error. They are not part of the public context yet; if your app needs one, please open an issue.
+
+If your app reads a field that hosts send and the types don't declare, please open an issue: declaring a field is a small change.
+
+## Step 6: clean up
+
+- Remove every read of `window.sitecore_marketplace__clientSdk`. The SDK no longer writes it; keep the client `init` resolves with.
+- Call `client.destroy()` when your app is done with the client, for example when it unmounts. It removes every listener and rejects the requests that still wait for an answer. A destroyed client can't be used again; the next `ClientSDK.init()` creates a new one.
+- `client.initialize()` is `client.connect()`. Apps that call `ClientSDK.init()` never called it.
+- Code that called the private `client['_fetch']` calls `client.fetch(request)`. It takes a `Request` for a Sitecore API, sends it through the host, and resolves with the `Response` whatever its HTTP status.
+
+## After 1.0
+
+What later 1.x releases may change, and what waits for 2.0, is on [Versioning in 1.x](./versioning.md).
+
+## Getting help
+
+Every error has a `code`, a `suggestion` and a `docsUrl`. When you open an issue on the SDK repository, include the error's `code` and `action`, and `client.host`, which names the host's SDK version.
