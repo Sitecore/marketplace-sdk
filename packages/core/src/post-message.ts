@@ -13,7 +13,7 @@ import {
   PeerInfo,
 } from './types';
 import { createLogger, type Logger } from './logger';
-import { AllowedOrigins, isSecureOrigin } from './allowed-origins';
+import { SITECORE_ORIGINS, isAllowedOrigin, isSecureOrigin } from './allowed-origins';
 import { URL_STATE_ACTION } from './url-state';
 import { createUuid } from './uuid';
 
@@ -433,18 +433,13 @@ export class PostMessageBridge {
     // this machine, when it is the expected origin.
     if (!isSecureOrigin(event.origin)) return false;
 
-    // For client SDK, we need to validate the origin during the handshake.
+    // A client that was given no origin for its host accepts the handshake of a host on its list
+    // of allowed origins: the production Sitecore domains, unless it was given another list.
     if (this.sdkType === 'client' && message.type === 'handshake' && this.isNullOrEmpty(this.config.targetOrigin)) {
-      try {
-        const { hostname } = new URL(event.origin);
-        isValidOrigin = AllowedOrigins.some(
-          allowedOrigin => hostname === allowedOrigin || hostname.endsWith('.' + allowedOrigin)
-        );
-      } catch {
-        isValidOrigin = false;
-      }
-      //Once origin is confirmed, targetOrigin will not be null
-      if (isValidOrigin) {
+      isValidOrigin = isAllowedOrigin(event.origin, this.config.allowedOrigins ?? SITECORE_ORIGINS);
+      // Once origin is confirmed, targetOrigin will not be null. Only the target window's
+      // handshake sets it: another frame on an allowed domain must not pin its own origin.
+      if (isValidOrigin && !this.isFromOtherWindow(event.source)) {
         this.config.targetOrigin = event.origin;
       }
     } else {

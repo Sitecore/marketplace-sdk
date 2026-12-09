@@ -1,4 +1,4 @@
-import { CoreSDKConfig, Logger } from '@sitecore-marketplace-sdk/core';
+import { Logger } from '@sitecore-marketplace-sdk/core';
 import {
   MutationKey,
   MutationMap,
@@ -6,93 +6,46 @@ import {
   QueryKey,
   QueryMap,
   SDKModule,
-  SubscribeKey,
-  SubscribeMap,
 } from './sdk-types';
 
-export type QueryStatus = 'idle' | 'loading' | 'error' | 'success';
-
-export interface BaseQueryOptions<TData = unknown, TError extends Error = Error, TParams = {}> {
-  /** Whether to subscribe to updates for this query */
-  subscribe?: boolean;
-  /** Called when the query successfully completes */
-  onSuccess?: (data: TData) => void;
-  /** Called when the query encounters an error */
-  onError?: (error: TError) => void;
-  /** Additional parameters for the query; always includes headers, query and body */
-  params?: TParams;
-  /** Custom timeout in milliseconds */
+/**
+ * Options of `client.query()`.
+ */
+export interface QueryOptions<K extends QueryKey> {
+  /** The parameters of the query, when it takes any */
+  params?: QueryMap[K]['params'];
+  /** How long to wait for the host's answer, in milliseconds, instead of the client's `timeout` */
   timeoutMs?: number;
 }
-
-export interface QueryOptions<K extends QueryKey>
-  extends BaseQueryOptions<QueryMap[K]['response'], Error, QueryMap[K]['params']> {}
-
-export interface BaseQueryResult<TData = unknown, TError extends Error = Error> {
-  /** The current data value */
-  data: TData | undefined;
-  /** The current error if any */
-  error: TError | undefined;
-  /** The current status of the query */
-  status: QueryStatus;
-  /** Whether the query is currently loading */
-  isLoading: boolean;
-  /** Whether the query has errored */
-  isError: boolean;
-  /** Whether the query was successful */
-  isSuccess: boolean;
-  /** Function to manually trigger a refetch */
-  refetch: () => Promise<BaseQueryResult<TData, TError>>;
-  /** Function to unsubscribe if subscribed */
-  unsubscribe?: () => void;
-}
-
-export interface QueryResult<K extends QueryKey>
-  extends BaseQueryResult<QueryMap[K]['response'], Error> {}
-
-export interface StateQueryResult<TData = unknown, TError extends Error = Error>
-  extends BaseQueryResult<TData, TError> {}
-
-export interface BaseMutationOptions<TData = unknown, TError extends Error = Error, TParams = {}> {
-  /** Called when the mutation successfully completes */
-  onSuccess?: (data: TData) => void;
-  /** Called when the mutation encounters an error */
-  onError?: (error: TError) => void;
-  /** Additional parameters for the mutation */
-  params?: TParams;
-  /** Custom timeout in milliseconds */
-  timeoutMs?: number;
-}
-
-export interface MutationOptions<K extends MutationKey>
-  extends BaseMutationOptions<MutationMap[K]['response'], Error, MutationMap[K]['params']> {}
 
 /**
- * Options for subscribing to events
+ * Options of `client.mutate()`.
  */
-export interface SubscribeOptions<K extends SubscribeKey> {
-  /** Called when data is received for the subscription */
-  onData: (data: SubscribeMap[K]['data']) => void;
-  /** Called when the subscription encounters an error */
+export interface MutationOptions<K extends MutationKey> {
+  /** The parameters of the mutation, when it takes any */
+  params?: MutationMap[K]['params'];
+  /** How long to wait for the host's answer, in milliseconds, instead of the client's `timeout` */
+  timeoutMs?: number;
+}
+
+/**
+ * Options of `client.on()`.
+ */
+export interface ListenerOptions {
+  /** Removes the listener when the signal aborts, like the function `on()` returns */
+  signal?: AbortSignal;
+}
+
+/**
+ * Options of `client.watch()`.
+ */
+export interface WatchOptions extends ListenerOptions {
+  /**
+   * Called when the host could not be asked for the current value, for example with
+   * `NOT_SUPPORTED` in a host that doesn't have it. Updates the host sends are still delivered.
+   * Without it, the failure is logged as a warning.
+   */
   onError?: (error: Error) => void;
-}
-
-/**
- * ClientSDKConfig is the configuration used by the Client SDK.
- * Instead of exposing a CoreSDK instance, users should provide the
- * configuration needed to initialize CoreSDK internally.
- */
-export interface ClientSDKConfig extends CoreSDKConfig {
-  /** The origin of the remote endpoint (e.g. client for the host, or host for the client) */
-  targetOrigin?: string;
-  /** Our own origin – this defaults to the value of window.location.origin */
-  selfOrigin: string;
-  /** Events that the SDK can listen for */
-  events?: {
-    onRouteUpdate?: (route: string) => void;
-    onPageContextUpdate?: (data: any) => void;
-  };
-  navbarItems?: NavbarItemsProps;
 }
 
 /**
@@ -113,9 +66,26 @@ export interface HostInfo {
   capabilities: string[];
 }
 
+/**
+ * The options of `ClientSDK.init()` and `ClientSDK.create()`. All are optional.
+ */
 export type ClientSDKInitConfig = {
-  origin?: string;
-  target: Window;
+  /**
+   * The host this app may talk to:
+   * - `'sitecore'`, the default: a Sitecore host in production, on `sitecorecloud.io` or
+   *   `sitecorecloud.app`. Sitecore's staging domain, `sitecore-staging.cloud`, is accepted too
+   *   when `debug` is on or the app itself runs on `localhost`.
+   * - A URL, such as `'https://pages.sitecorecloud.io'`: only that host.
+   * - An array of URLs: any of those hosts. `'sitecore'` can be one of the entries.
+   * - `'self'`: the app's own origin, for a host that runs in the same page during development.
+   */
+  origin?: 'sitecore' | 'self' | (string & {}) | readonly string[];
+  /** The window of the host. Default: `window.parent`. */
+  target?: Window;
+  /**
+   * How long to wait for the host, in milliseconds: for each request, and for the handshake.
+   * Default: 30000.
+   */
   timeout?: number;
   /**
    * `true` logs everything the SDK does, including requests and their answers. `false`, the
@@ -125,11 +95,11 @@ export type ClientSDKInitConfig = {
   /** Receives the SDK's log lines instead of `console`. The `debug` switch still applies. */
   logger?: Logger;
   modules?: SDKModule[];
-  events?: ClientSDKConfig['events'];
+  /** The app's items for the top bar of a host that has one. Sent once the client is connected. */
   navbarItems?: NavbarItemsProps;
 };
 
-export { UserInfo, ApplicationContext } from '@sitecore-marketplace-sdk/core';
+export type { UserInfo, ApplicationContext } from '@sitecore-marketplace-sdk/core';
 
 // Errors and URL state types, so apps can type their state and check `details.reason` without a
 // direct dependency on core.

@@ -1,5 +1,6 @@
 import { PostMessageBridge } from '../post-message';
 import { CoreError, ErrorCode } from '../errors';
+import { SITECORE_ORIGINS, SITECORE_STAGING_ORIGINS } from '../allowed-origins';
 import type { HandshakeMessage } from '../types';
 import { afterEach, beforeEach, describe, expect, test, vi, Mock } from 'vitest';
 import { source } from './shared';
@@ -208,10 +209,12 @@ describe('PostMessageBridge', () => {
     });
 
     describe('isValidOrigin - handshake hostname validation', () => {
+      // The production domains and the staging domain, as a client allows them during development.
       const makeClientBridge = () => {
         const b = new PostMessageBridge({
           target: mockTarget,
           targetOrigin: undefined,
+          allowedOrigins: [...SITECORE_ORIGINS, ...SITECORE_STAGING_ORIGINS],
           selfOrigin: testSelfOrigin,
           timeout: 5000,
         });
@@ -262,6 +265,18 @@ describe('PostMessageBridge', () => {
         const b = makeClientBridge();
         expect((b as any).isValidOrigin(handshakeEvent(origin), handshakeMessage)).toBe(false);
         expect(b['config'].targetOrigin).toBeUndefined();
+      });
+
+      test('takes the origin only from the handshake of its target window, not of another frame on an allowed domain', () => {
+        const b = makeClientBridge();
+        const sibling = {} as Window;
+        const fromSibling = { origin: 'https://editor.sitecorecloud.io', source: sibling, data: handshakeMessage };
+        (b as any).isValidOrigin(fromSibling as unknown as MessageEvent, handshakeMessage);
+        expect(b['config'].targetOrigin).toBeUndefined();
+
+        const fromHost = { origin: 'https://pages.sitecorecloud.io', source: mockTarget, data: handshakeMessage };
+        expect((b as any).isValidOrigin(fromHost as unknown as MessageEvent, handshakeMessage)).toBe(true);
+        expect(b['config'].targetOrigin).toBe('https://pages.sitecorecloud.io');
       });
 
       test('rejects opaque origin ("null" string)', () => {

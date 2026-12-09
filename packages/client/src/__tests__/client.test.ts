@@ -1,870 +1,254 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { CoreError, CoreSDK, ErrorCode } from '@sitecore-marketplace-sdk/core';
 import { ClientSDK } from '../client';
-import { CoreSDK, createLogger } from '@sitecore-marketplace-sdk/core';
-import { StateManager } from '../state';
+import { resetInit, testClient } from './test-client';
 
-vi.mock('@sitecore-marketplace-sdk/core');
-vi.mock('../state');
+const config = { origin: 'https://host.app', target: window.parent };
 
-/** What the client logs through: core's logger, which is mocked with the rest of core. */
-const logger = { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() };
+function quietConsole() {
+  for (const level of ['debug', 'info', 'warn', 'error'] as const) {
+    vi.spyOn(console, level).mockImplementation(() => {});
+  }
+}
 
-describe('ClientSDK', () => {
-  let client: ClientSDK;
-  const key = 'host.state';
-  const config = {
-    origin: 'https://host.app',
-    target: window.parent,
-    targetOrigin: 'https://target.app',
-    selfOrigin: 'https://self.app',
-  };
+beforeEach(quietConsole);
+afterEach(() => {
+  resetInit();
+  vi.restoreAllMocks();
+});
 
-  const mockData = {
-    userId: 'user1',
-    userName: 'User One',
-  };
+describe('ClientSDK.init()', () => {
+  /** A host that answers the handshake, and every request with nothing. */
+  function host() {
+    return {
+      initialize: vi.spyOn(CoreSDK.prototype, 'initialize').mockImplementation(() => {}),
+      connect: vi.spyOn(CoreSDK.prototype, 'connect').mockResolvedValue(),
+      request: vi.spyOn(CoreSDK.prototype, 'request').mockResolvedValue(undefined),
+      destroy: vi.spyOn(CoreSDK.prototype, 'destroy'),
+    };
+  }
 
-  beforeEach(async () => {
-    vi.resetAllMocks();
-    vi.mocked(createLogger).mockReturnValue(logger);
+  it('connects and resolves with the client', async () => {
+    const { initialize, connect } = host();
+    const client = await ClientSDK.init(config);
+
+    expect(client).toBeInstanceOf(ClientSDK);
+    expect(initialize).toHaveBeenCalledWith(
+      expect.objectContaining({ type: 'client', targetOrigin: 'https://host.app' }),
+    );
+    expect(connect).toHaveBeenCalledTimes(1);
   });
 
-  afterEach(() => {
-    vi.restoreAllMocks();
+  it('rejects when the handshake fails, and stops listening', async () => {
+    const { connect, destroy } = host();
+    const failure = new Error('failed initialization');
+    connect.mockRejectedValue(failure);
+
+    await expect(ClientSDK.init(config)).rejects.toThrow('failed initialization');
+    expect(console.error).toHaveBeenCalledWith('Client handshake failed:', failure);
+    expect(destroy).toHaveBeenCalledTimes(1);
   });
 
-  it('forwards module timeouts to the bridge without adding them to the HTTP payload', async () => {
-    client = await ClientSDK.init(config);
-    const bridgeRequest = vi.mocked(CoreSDK.prototype.request).mockResolvedValue({ status: 200 });
+  it('sends the top-bar items after the handshake', async () => {
+    const { request } = host();
+    const navbarItems = { appLogo: 'logo.svg', appName: 'App', menu: [], helpLinks: [] };
+    await ClientSDK.init({ ...config, navbarItems });
+
+    expect(request).toHaveBeenCalledExactlyOnceWith('host.setNavbarItems', navbarItems);
+  });
+
+  it('registers the modules it is given', async () => {
+    host();
+    const module = { namespace: 'testModule', invokeOperation: vi.fn().mockResolvedValue('answer') };
+    const client = await ClientSDK.init({ ...config, modules: [module] });
+
+    await client.query('testModule.operation' as never, { params: { query: { id: '1' } } } as never);
+    expect(module.invokeOperation).toHaveBeenCalledWith(
+      'operation',
+      expect.objectContaining({ query: { id: '1' }, fetch: expect.any(Function) }),
+    );
+  });
+});
+
+describe('modules', () => {
+  it('send their HTTP requests through the host, with the timeout of the call', async () => {
+    const { client, request } = testClient();
+    request.mockResolvedValue({ status: 200 });
     client['registerModule']({
       namespace: 'timeoutTest',
       invokeOperation: async (_operation, options) =>
-        options.fetch(new Request('https://example.com/test')),
+        options.fetch(new Request('https://example.com/test?x=1', { headers: { 'x-app': 'yes' } })),
     });
-    const operation = client['resolveOperation']('timeoutTest.get', 'query');
-    await operation.request(operation.operation, { query: {} }, { timeoutMs: 100 });
-    expect(bridgeRequest).toHaveBeenLastCalledWith(
+
+    await client.query('timeoutTest.get' as never, { params: { query: {} }, timeoutMs: 100 } as never);
+
+    // The timeout goes to the bridge, not into the HTTP request.
+    expect(request).toHaveBeenLastCalledWith(
       'host.request',
-      expect.not.objectContaining({ timeoutMs: expect.anything() }),
+      expect.objectContaining({ path: '/test?x=1', method: 'GET', requiresAuth: true }),
       { timeoutMs: 100 },
     );
-    await operation.request(operation.operation, {}, { timeoutMs: undefined });
-    expect(bridgeRequest).toHaveBeenLastCalledWith(
-      'host.request', expect.any(Object), { timeoutMs: undefined },
-    );
-  });
-
-  it('should initialize ClientSDK instance', async () => {
-    const consoleSpyInit = vi.spyOn(ClientSDK.prototype, 'initialize').mockImplementation(async () => {});
-
-    client = await ClientSDK.init(config);
-    expect(client).toBeInstanceOf(ClientSDK);
-    expect(consoleSpyInit).toHaveBeenCalled();
-  });
-
-  it('should log error on fail initialization', async () => {
-    const mockError = new Error('failed initialization');
-    CoreSDK.prototype.connect = vi.fn().mockRejectedValue(mockError);
-
-    await expect(ClientSDK.init(config)).rejects.toThrow('failed initialization');
-    expect(logger.error).toHaveBeenCalledWith('Client handshake failed:', mockError);
-    // The client that failed to connect stops listening.
-    expect(CoreSDK.prototype.destroy).toHaveBeenCalledTimes(1);
-  });
-
-  it('should log info on successful initialization', async () => {
-    client = await ClientSDK.init(config);
-    expect(logger.info).toHaveBeenCalledWith('Client handshake successful.');
-  });
-
-  it('should register module when have module in config on initialization', async () => {
-    const clientConfig = {
-      origin: 'https://host.app',
-      target: window.parent,
-      targetOrigin: 'https://target.app',
-      selfOrigin: 'https://self.app',
-      modules: [{ namespace: 'testModule', invokeOperation: vi.fn() }],
-    };
-
-    client = await ClientSDK.init(clientConfig);
-    expect(client['modules'].has('testModule')).toBe(true);
-  });
-
-  it('should register a module correctly', () => {
-    const mockModule = { namespace: 'testModule', invokeOperation: vi.fn() };
-    client['registerModule'](mockModule);
-
-    expect(client['modules'].has('testModule')).toBe(true);
-    expect(client['modules'].get('testModule')).toBe(mockModule);
-  });
-
-  it('should check if a module is registered', () => {
-    const mockModule = { namespace: 'testModule', invokeOperation: vi.fn() };
-    client['registerModule'](mockModule);
-
-    expect(client['hasModule']('testModule')).toBe(true);
-    expect(client['hasModule']('nonExistentModule')).toBe(false);
-  });
-
-  it('should return available modules', async () => {
-    client = await ClientSDK.init(config);
-    const mockModule1 = { namespace: 'module1', invokeOperation: vi.fn() };
-    const mockModule2 = { namespace: 'module2', invokeOperation: vi.fn() };
-    client['registerModule'](mockModule1);
-    client['registerModule'](mockModule2);
-
-    expect(client['availableModules']()).toEqual(['module1', 'module2']);
-  });
-
-  it('should resolve core operation', () => {
-    const mockModule = { namespace: 'host', invokeOperation: vi.fn() };
-    client['registerModule'](mockModule);
-    const result = client['resolveOperation']('host.operation');
-    expect(result.operation).toBe('operation');
-    expect(result.request).toBeInstanceOf(Function);
-  });
-
-  it('should resolve module operation', () => {
-    const mockModule = { namespace: 'testModule', invokeOperation: vi.fn() };
-    client['registerModule'](mockModule);
-
-    const result = client['resolveOperation']('testModule.operation');
-    expect(result.operation).toBe('operation');
-  });
-
-  it('should call registerHandlers if config.events is defined', async () => {
-    const clientConfig = {
-      ...config,
-      events: { onPageContextUpdate: vi.fn() },
-    };
-    const registerHandlersSpy = vi.spyOn(ClientSDK.prototype as any, 'registerHandlers');
-    client = await ClientSDK.init(clientConfig);
-
-    expect(registerHandlersSpy).toHaveBeenCalled();
-  });
-
-  it('should not call registerHandlers if config.events is not defined', async () => {
-    const registerHandlersSpy = vi.spyOn(ClientSDK.prototype as any, 'registerHandlers');
-    client = await ClientSDK.init(config);
-
-    expect(registerHandlersSpy).not.toHaveBeenCalled();
-  });
-
-  it('should register pages.context event correctly', async () => {
-    const payload = { some: 'data' };
-    const clientConfig = {
-      ...config,
-      events: { onPageContextUpdate: vi.fn() },
-    };
-    CoreSDK.prototype.on = vi.fn().mockImplementation((event: string, handler: any) => {
-      if (event === 'pages.context') {
-        handler(payload);
-      }
-    });
-
-    await ClientSDK.init(clientConfig);
-
-    expect(logger.debug).toHaveBeenCalledWith('Received pages.context request:', payload);
-    expect(clientConfig.events.onPageContextUpdate).toHaveBeenCalled();
-    expect(logger.debug).toHaveBeenCalledWith('Processed pages.context request.');
-  });
-
-  it('should throw an error if onPageContextUpdate event listener is not set', async () => {
-    const payload = { some: 'data' };
-    const clientConfig = {
-      ...config,
-      events: { onPageContextUpdate: undefined },
-    };
-    CoreSDK.prototype.on = vi.fn().mockImplementation((event: string, handler: any) => {
-      if (event === 'pages.context') {
-        handler(payload);
-      }
-    });
-
-    await ClientSDK.init(clientConfig);
-
-    expect(logger.debug).toHaveBeenCalledWith('Received pages.context request:', payload);
-    expect(logger.debug).toHaveBeenCalledWith('onPageContextUpdate event listener is not set.');
-  });
-
-  it('should use key as hashedKey and call handleSubscription when subscribe is true', async () => {
-    client = await ClientSDK.init(config);
-    const key = 'host.state';
-    const options = { subscribe: true };
-    const handleSubscriptionSpy = vi
-      .spyOn(client as any, 'handleSubscription')
-      .mockReturnValue(() => {});
-    const generateKeyWithHashSpy = vi.spyOn(client as any, 'generateKeyWithHash');
-
-    await client.query(key, options);
-
-    expect(handleSubscriptionSpy).toHaveBeenCalledWith(key, undefined, undefined);
-    expect(generateKeyWithHashSpy).not.toHaveBeenCalled();
-  });
-
-  it('should generate hashedKey and NOT call handleSubscription when subscribe is false', async () => {
-    client = await ClientSDK.init(config);
-    const key = 'host.state';
-    const options = { subscribe: false };
-    const handleSubscriptionSpy = vi.spyOn(client as any, 'handleSubscription');
-    const generateKeyWithHashSpy = vi
-      .spyOn(client as any, 'generateKeyWithHash')
-      .mockResolvedValue('hashed-key');
-
-    await client.query(key, options);
-
-    expect(generateKeyWithHashSpy).toHaveBeenCalledWith(key, options);
-    expect(handleSubscriptionSpy).not.toHaveBeenCalled();
-  });
-
-  it('should generate unique keys for different query options', async () => {
-    const key = 'host.user';
-    const options1 = { subscribe: true };
-    const options2 = { subscribe: false };
-
-    const hashedKey1 = await client['generateKeyWithHash'](key, options1);
-    const hashedKey2 = await client['generateKeyWithHash'](key, options2);
-
-    expect(hashedKey1).not.toEqual(hashedKey2);
-  });
-
-  it('should update query state with unique keys', async () => {
-    const key = 'xmc.request';
-    const options = { subscribe: false };
-    const hashedKey = await client['generateKeyWithHash'](key, options);
-
-    await client.query(key, options);
-
-    expect(StateManager.prototype.updateQueryState).toHaveBeenCalledWith(hashedKey, {
-      status: 'loading',
+    expect(request.mock.lastCall![1]).not.toHaveProperty('timeoutMs');
+    expect((request.mock.lastCall![1] as { headers: Record<string, string> }).headers).toMatchObject({
+      'x-app': 'yes',
     });
   });
 
-  it('should handle query success with unique keys when subscribe is false', async () => {
-    client = await ClientSDK.init(config);
-    const key = 'xmc.request';
-    const options = {
-      subscribe: false,
-      params: {
-        path: '/api/resource',
-        method: 'GET',
-        headers: { 'Content-Type': 'application/json' },
-        query: { id: '123' },
-        requiresAuth: true,
-      },
-    };
-    const hashedKey = await client['generateKeyWithHash'](key, options);
-    const responseData = { id: 1, name: 'User' };
+  it('are found by the part of the key before the first dot', async () => {
+    const { client, request } = testClient();
+    const invokeOperation = vi.fn().mockResolvedValue('from the module');
+    client['registerModule']({ namespace: 'testModule', invokeOperation });
 
-    (CoreSDK.prototype.request as vi.Mock).mockResolvedValue(responseData);
-    (StateManager.prototype.getQueryState as vi.Mock).mockReturnValue({
-      status: 'success',
-      data: responseData,
-    });
+    await client.mutate('testModule.sites.create' as never);
+    await client.query('host.state');
 
-    const result = await client.query(key, options);
+    expect(invokeOperation).toHaveBeenCalledExactlyOnceWith('sites.create', expect.any(Object));
+    // A key without a module goes to the host.
+    expect(request).toHaveBeenCalledExactlyOnceWith('host.state:query', undefined);
+  });
+});
 
-    expect(StateManager.prototype.updateQueryState).toHaveBeenCalledWith(hashedKey, {
-      status: 'success',
-      data: responseData,
-    });
-    expect(StateManager.prototype.getQueryState).toHaveBeenCalledWith(hashedKey);
-    expect(result.data).toEqual(responseData);
+describe('client.query()', () => {
+  it('asks the host and resolves with its answer', async () => {
+    const { client, request } = testClient();
+    const state = { organizationId: 'org-1' };
+    request.mockResolvedValue(state);
+
+    await expect(client.query('host.state')).resolves.toBe(state);
+    expect(request).toHaveBeenCalledExactlyOnceWith('host.state:query', undefined);
   });
 
-  it('should handle query success with event key when subscribe is true', async () => {
-    client = await ClientSDK.init(config);
-    const key = 'host.request';
-    const options = {
-      subscribe: true,
-      params: {
-        path: '/api/resource',
-        method: 'GET',
-        headers: { 'Content-Type': 'application/json' },
-        query: { id: '123' },
-        requiresAuth: true,
-      },
-    };
-    const hashedKey = key;
-    const responseData = { id: 1, name: 'User' };
+  it('passes the timeout of the call to the bridge', async () => {
+    const { client, request } = testClient();
+    await client.query('application.context', { timeoutMs: 250 });
 
-    (CoreSDK.prototype.request as vi.Mock).mockResolvedValue(responseData);
-    (StateManager.prototype.getQueryState as vi.Mock).mockReturnValue({
-      status: 'success',
-      data: responseData,
-    });
-
-    const result = await client.query(key, options);
-
-    expect(StateManager.prototype.updateQueryState).toHaveBeenCalledWith(hashedKey, {
-      status: 'success',
-      data: responseData,
-    });
-    expect(StateManager.prototype.getQueryState).toHaveBeenCalledWith(hashedKey);
-    expect(result.data).toEqual(responseData);
-  });
-
-  it('should handle query error with correct state update and logging', async () => {
-    const key = 'host.request';
-    const options = { subscribe: true };
-    const mockError = new Error('Query failed');
-    CoreSDK.prototype.request = vi.fn().mockRejectedValue(mockError);
-    client = await ClientSDK.init(config);
-
-    const result = await client.query(key, options);
-
-    expect(logger.error).toHaveBeenCalledWith(`Query (${key}) error:`, mockError);
-    expect(StateManager.prototype.updateQueryState).toHaveBeenCalledWith(expect.any(String), {
-      status: 'error',
-      error: mockError,
-    });
-    expect(result).toMatchObject({
-      data: undefined,
-      error: mockError,
-      status: 'error',
-      isLoading: false,
-      isError: true,
-      isSuccess: false,
-      refetch: expect.any(Function),
-      unsubscribe: expect.any(Function),
+    expect(request).toHaveBeenCalledExactlyOnceWith('application.context:query', undefined, {
+      timeoutMs: 250,
     });
   });
 
-  it('should handle query success', async () => {
-    StateManager.prototype.getQueryState = vi
-      .fn()
-      .mockReturnValue({ status: 'idle', subscriptionCount: 0, data: mockData });
-    CoreSDK.prototype.request = vi.fn().mockReturnValue(mockData);
-    client = await ClientSDK.init(config);
+  it('rejects with the error of a failed request, and never resolves with it', async () => {
+    const { client, request } = testClient();
+    const failure = new CoreError(ErrorCode.EXECUTION_ERROR, 'The page could not be loaded');
+    request.mockRejectedValue(failure);
+    const resolved = vi.fn();
 
-    const result = await client.query(key);
+    await expect(client.query('pages.context').then(resolved)).rejects.toBe(failure);
+    expect(resolved).not.toHaveBeenCalled();
+  });
+});
 
-    expect(result.data).toEqual(mockData);
-    expect(result.isSuccess).toBe(true);
-    // The answer is logged at debug level only.
-    expect(logger.debug).toHaveBeenCalledWith(`Query (${key}) success:`, mockData);
-    expect(logger.info).not.toHaveBeenCalledWith(expect.anything(), mockData);
+describe('client.mutate()', () => {
+  it('sends the mutation and resolves with the answer', async () => {
+    const { client, request } = testClient();
+    request.mockResolvedValueOnce(undefined).mockResolvedValueOnce({ ok: true });
+
+    await expect(client.mutate('pages.reloadCanvas')).resolves.toBeUndefined();
+    await expect(
+      client.mutate('pages.context', { params: { itemId: 'page-2', language: 'en' } }),
+    ).resolves.toEqual({ ok: true });
+
+    expect(request.mock.calls).toEqual([
+      ['pages.reloadCanvas:mutation', undefined],
+      ['pages.context:mutation', { itemId: 'page-2', language: 'en' }],
+    ]);
   });
 
-  it('should handle query error', async () => {
-    CoreSDK.prototype.request = vi.fn().mockRejectedValue(new Error('Query failed'));
-    client = await ClientSDK.init(config);
-    const result = await client.query(key);
+  it('rejects with the error of a failed request', async () => {
+    const { client, request } = testClient();
+    const failure = new CoreError(ErrorCode.NOT_SUPPORTED);
+    request.mockRejectedValue(failure);
 
-    expect(result.data).toEqual(undefined);
-    expect(result.isError).toBe(true);
-    expect(logger.error).toHaveBeenCalled();
+    await expect(client.mutate('pages.reloadCanvas')).rejects.toBe(failure);
   });
 
-  it('should handle pages.reloadCanvas mutation successfully', async () => {
-    // Mock the CoreSDK request method
-    CoreSDK.prototype.request = vi.fn().mockResolvedValue(undefined);
-    client = await ClientSDK.init(config);
+  it('does not take the 0.x callbacks: they are never called', async () => {
+    const { client, request } = testClient();
+    const onSuccess = vi.fn();
+    const onError = vi.fn();
+    const options = { onSuccess, onError } as object;
 
-    // Test mutation of pages.reloadCanvas
-    const mutationKey = 'pages.reloadCanvas';
-    const onSuccessMock = vi.fn();
-    const onErrorMock = vi.fn();
+    await client.mutate('pages.reloadCanvas', options);
+    request.mockRejectedValue(new CoreError(ErrorCode.TIMEOUT));
+    await expect(client.mutate('pages.reloadCanvas', options)).rejects.toThrow();
 
-    await client.mutate(mutationKey, {
-      onSuccess: onSuccessMock,
-      onError: onErrorMock
-    });
-
-    // Verify the request was made with correct endpoint and parameters
-    expect(CoreSDK.prototype.request).toHaveBeenCalledWith('pages.reloadCanvas:mutation', undefined);
-    expect(logger.debug).toHaveBeenCalledWith(`Mutation (${mutationKey}) success:`, undefined);
-    expect(onSuccessMock).toHaveBeenCalledWith(undefined);
-    expect(onErrorMock).not.toHaveBeenCalled();
+    expect(onSuccess).not.toHaveBeenCalled();
+    expect(onError).not.toHaveBeenCalled();
   });
+});
 
-  it('should handle pages.reloadCanvas mutation error', async () => {
-    // Mock the CoreSDK request method to throw an error
-    const mockError = new Error('Mutation failed');
-    CoreSDK.prototype.request = vi.fn().mockRejectedValue(mockError);
-    client = await ClientSDK.init(config);
-
-    // Test mutation of pages.reloadCanvas with error
-    const mutationKey = 'pages.reloadCanvas';
-    const onSuccessMock = vi.fn();
-    const onErrorMock = vi.fn();
-
-    await expect(client.mutate(mutationKey, {
-      onSuccess: onSuccessMock,
-      onError: onErrorMock
-    })).rejects.toThrow(mockError);
-
-    // Verify error handling
-    expect(logger.error).toHaveBeenCalledWith(`Mutation (${mutationKey}) error:`, mockError);
-    expect(onSuccessMock).not.toHaveBeenCalled();
-    expect(onErrorMock).toHaveBeenCalledWith(mockError);
-  });
-
-  it('should clean up all queries on destroy', () => {
-    StateManager.prototype.getQueryKeys = vi.fn().mockReturnValue(['query1', 'query2']);
-    const clientSDK = new ClientSDK(config);
-    const unsubscribeSpy = vi.spyOn(clientSDK as any, '_unsubscribe');
-
-    clientSDK.destroy();
-
-    expect(unsubscribeSpy).toHaveBeenCalled();
-    expect(unsubscribeSpy).toHaveBeenCalledWith('query1');
-    expect(unsubscribeSpy).toHaveBeenCalledWith('query2');
-  });
-
-  it('should call host.navigateTo.externalUrl with correct parameters', async () => {
-    // Mock the CoreSDK request method
-    CoreSDK.prototype.request = vi.fn().mockResolvedValue(undefined);
-    client = await ClientSDK.init(config);
-
-    // Test with provided URL and default newTab value
-    const url = 'https://example.com';
-    await client.navigateToExternalUrl(url);
-
-    // Verify the request was made with correct endpoint and parameters
-    expect(CoreSDK.prototype.request).toHaveBeenCalledWith('host.navigateTo.externalUrl', {
-      url,
-      newTab: true,
-    });
-  });
-
-  it('should call host.navigateTo.externalUrl with correct parameters', async () => {
-    // Mock the CoreSDK request method
-    CoreSDK.prototype.request = vi.fn().mockResolvedValue(undefined);
-    client = await ClientSDK.init(config);
-
-    // Test with provided URL and default newTab value
-    const url = 'https://example.com';
-    await client.navigateToExternalUrl(url);
-
-    // Verify the request was made with correct endpoint and parameters
-    expect(CoreSDK.prototype.request).toHaveBeenCalledWith('host.navigateTo.externalUrl', {
-      url,
-      newTab: true,
-    });
-
-    // Test with provided URL and newTab set to false
-    await client.navigateToExternalUrl(url, false);
-
-    // Verify the request was made with correct endpoint and parameters
-    expect(CoreSDK.prototype.request).toHaveBeenCalledWith('host.navigateTo.externalUrl', {
-      url,
-      newTab: false,
-    });
-
-    // Test with missing URL
-    await expect(client.navigateToExternalUrl('')).rejects.toThrow(
-      'URL is required for navigateToExternalUrl',
-    );
-  });
-
-  it('should unsubscribe correctly', async () => {
-    const hashedKey = 'host.user_12345';
-    StateManager.prototype.getQueryState = vi.fn().mockReturnValue({
-      unsubscribe: vi.fn(),
-      subscriptionCount: 1,
-    });
-    StateManager.prototype.getSubscriptionCount = vi.fn().mockReturnValue(0);
-    StateManager.prototype.decrementSubscriptionCount = vi.fn();
-    StateManager.prototype.removeQuery = vi.fn();
-
-    client = await ClientSDK.init(config);
-    client['_unsubscribe'](hashedKey);
-
-    expect(StateManager.prototype.decrementSubscriptionCount).toHaveBeenCalledWith(hashedKey);
-    expect(StateManager.prototype.removeQuery).toHaveBeenCalledWith(hashedKey);
-  });
-
-  it('should handle subscription: call onSuccess and onError, manage subscription count', () => {
-    const clientSDK = new ClientSDK(config);
-    const hashedKey = 'test.key';
-    const mockOnSuccess = vi.fn();
-    const mockOnError = vi.fn();
-    // Mock stateManager methods
-    const subscribeMock = vi.fn((_, cb) => {
-      // Simulate state change with data
-      cb({ data: 'test-data', error: undefined });
-      // Simulate state change with error
-      cb({ data: undefined, error: new Error('test-error') });
-      return vi.fn(); // unsubscribe function
-    });
-    const incrementMock = vi.fn();
-    const getCountMock = vi.fn().mockReturnValue(1);
-    const updateQueryStateMock = vi.fn();
-    // Mock coreSdk.on to return an unsubscribe function
-    clientSDK['coreSdk'] = {
-      on: vi.fn().mockReturnValue(vi.fn()),
-    } as any;
-    clientSDK['stateManager'] = {
-      subscribe: subscribeMock,
-      incrementSubscriptionCount: incrementMock,
-      getSubscriptionCount: getCountMock,
-      updateQueryState: updateQueryStateMock,
-    } as any;
-    // Call handleSubscription
-    const unsubscribe = (clientSDK as any).handleSubscription(
-      hashedKey,
-      mockOnSuccess,
-      mockOnError,
-    );
-    // Should call subscribe and increment
-    expect(subscribeMock).toHaveBeenCalledWith(hashedKey, expect.any(Function));
-    expect(incrementMock).toHaveBeenCalledWith(hashedKey);
-    expect(getCountMock).toHaveBeenCalledWith(hashedKey);
-    // Should call onSuccess and onError
-    expect(mockOnSuccess).toHaveBeenCalledWith('test-data');
-    expect(mockOnError).toHaveBeenCalledWith(new Error('test-error'));
-    // Should return an unsubscribe function
-    expect(typeof unsubscribe).toBe('function');
-  });
-
-  it('should not call coreSdk.on if subscription count > 1', () => {
-    const clientSDK = new ClientSDK(config);
-    const hashedKey = 'test.key';
-    const mockOnSuccess = vi.fn();
-    const mockOnError = vi.fn();
-    // Mock stateManager methods
-    const subscribeMock = vi.fn();
-    const incrementMock = vi.fn();
-    const getCountMock = vi.fn().mockReturnValue(2); // > 1
-    const updateQueryStateMock = vi.fn();
-    clientSDK['coreSdk'] = {
-      on: vi.fn(),
-    } as any;
-    clientSDK['stateManager'] = {
-      subscribe: subscribeMock,
-      incrementSubscriptionCount: incrementMock,
-      getSubscriptionCount: getCountMock,
-      updateQueryState: updateQueryStateMock,
-    } as any;
-    (clientSDK as any).handleSubscription(hashedKey, mockOnSuccess, mockOnError);
-    expect(clientSDK['coreSdk'].on).not.toHaveBeenCalled();
-  });
-
-  it('should call only onSuccess if state has data, only onError if state has error, and neither if state is empty', () => {
-    const clientSDK = new ClientSDK(config);
-    const hashedKey = 'test.key';
-    const mockOnSuccess = vi.fn();
-    const mockOnError = vi.fn();
-    let stateCallback: any;
-    const subscribeMock = vi.fn((_, cb) => {
-      stateCallback = cb;
-      return vi.fn();
-    });
-    const incrementMock = vi.fn();
-    const getCountMock = vi.fn().mockReturnValue(2);
-    const updateQueryStateMock = vi.fn();
-    clientSDK['coreSdk'] = { on: vi.fn() } as any;
-    clientSDK['stateManager'] = {
-      subscribe: subscribeMock,
-      incrementSubscriptionCount: incrementMock,
-      getSubscriptionCount: getCountMock,
-      updateQueryState: updateQueryStateMock,
-    } as any;
-    (clientSDK as any).handleSubscription(hashedKey, mockOnSuccess, mockOnError);
-    // Only data
-    stateCallback({ data: 'data', error: undefined });
-    expect(mockOnSuccess).toHaveBeenCalledWith('data');
-    // Only error
-    stateCallback({ data: undefined, error: new Error('err') });
-    expect(mockOnError).toHaveBeenCalledWith(new Error('err'));
-    // Neither
-    stateCallback({ data: undefined, error: undefined });
-    // Should not throw
-  });
-
-  it('should not throw if onSuccess/onError are not provided', () => {
-    const clientSDK = new ClientSDK(config);
-    const hashedKey = 'test.key';
-    let stateCallback: any;
-    const subscribeMock = vi.fn((_, cb) => {
-      stateCallback = cb;
-      return vi.fn();
-    });
-    const incrementMock = vi.fn();
-    const getCountMock = vi.fn().mockReturnValue(2);
-    const updateQueryStateMock = vi.fn();
-    clientSDK['coreSdk'] = { on: vi.fn() } as any;
-    clientSDK['stateManager'] = {
-      subscribe: subscribeMock,
-      incrementSubscriptionCount: incrementMock,
-      getSubscriptionCount: getCountMock,
-      updateQueryState: updateQueryStateMock,
-    } as any;
-    (clientSDK as any).handleSubscription(hashedKey);
-    expect(() => stateCallback({ data: 'data', error: undefined })).not.toThrow();
-    expect(() => stateCallback({ data: undefined, error: new Error('err') })).not.toThrow();
-  });
-
-  it('should call both stateChangeUnsubscribe and _unsubscribe on returned unsubscribe', () => {
-    const clientSDK = new ClientSDK(config);
-    const hashedKey = 'test.key';
-    const stateChangeUnsubscribe = vi.fn();
-    const subscribeMock = vi.fn(() => stateChangeUnsubscribe);
-    const incrementMock = vi.fn();
-    const getCountMock = vi.fn().mockReturnValue(2);
-    const updateQueryStateMock = vi.fn();
-    const _unsubscribeMock = vi.spyOn(clientSDK as any, '_unsubscribe');
-    clientSDK['coreSdk'] = { on: vi.fn() } as any;
-    clientSDK['stateManager'] = {
-      subscribe: subscribeMock,
-      incrementSubscriptionCount: incrementMock,
-      getSubscriptionCount: getCountMock,
-      updateQueryState: updateQueryStateMock,
-      getQueryState: vi.fn().mockReturnValue({}),
-      decrementSubscriptionCount: vi.fn(),
-    } as any;
-    const unsub = (clientSDK as any).handleSubscription(hashedKey);
-    unsub();
-    expect(stateChangeUnsubscribe).toHaveBeenCalled();
-    expect(_unsubscribeMock).toHaveBeenCalledWith(hashedKey);
-  });
-
-  it('should store and call coreSdk.on unsubscribe when subscription count is 1', () => {
-    const clientSDK = new ClientSDK(config);
-    const hashedKey = 'test.key';
-    const subscribeMock = vi.fn(() => vi.fn());
-    const incrementMock = vi.fn();
-    const getCountMock = vi.fn().mockReturnValue(1);
-    const updateQueryStateMock = vi.fn();
-    const coreUnsubscribe = vi.fn();
-    clientSDK['coreSdk'] = {
-      on: vi.fn().mockReturnValue(coreUnsubscribe),
-    } as any;
-    clientSDK['stateManager'] = {
-      subscribe: subscribeMock,
-      incrementSubscriptionCount: incrementMock,
-      getSubscriptionCount: getCountMock,
-      updateQueryState: updateQueryStateMock,
-    } as any;
-    (clientSDK as any).handleSubscription(hashedKey);
-    expect(clientSDK['coreSdk'].on).toHaveBeenCalledWith(hashedKey, expect.any(Function));
-    expect(updateQueryStateMock).toHaveBeenCalledWith(hashedKey, { unsubscribe: coreUnsubscribe });
-  });
-
-  it('should emit route event with correct payload', async () => {
-    // Setup
-    CoreSDK.prototype.emit = vi.fn();
-    client = await ClientSDK.init(config);
-
-    // Test with route only
-    const route = '/products/123';
-    await client.emitRouteEvent(route);
-
-    // Verify
-    expect(CoreSDK.prototype.emit).toHaveBeenCalledWith('client.route', {
-      route,
-      data: undefined
-    });
-    expect(logger.debug).toHaveBeenCalledWith(`Sending route event: ${route}`);
-  });
-
-  it('should throw error when route is empty', async () => {
-    // Setup
-    client = await ClientSDK.init(config);
-
-    // Test with empty route
-    await expect(client.emitRouteEvent('')).rejects
-      .toThrow('Route is required for sendRouteEvent');
-
-    // Test with undefined route
-    await expect(client.emitRouteEvent(undefined as unknown as string)).rejects
-      .toThrow('Route is required for sendRouteEvent');
-  });
-
-  it('should call coreSdk.request with pages.getValue in getValue()', async () => {
-    client = await ClientSDK.init(config);
-    const mockRequest = vi.spyOn(client['coreSdk'], 'request').mockResolvedValue('mockedValue');
-    const result = await client.getValue();
-    expect(mockRequest).toHaveBeenCalledWith('pages.getValue', {});
-    expect(result).toBe('mockedValue');
-  });
-
-  it('should call coreSdk.request with pages.getPageHTML in getPageHTML()', async () => {
-    client = await ClientSDK.init(config);
-    const mockRequest = vi.spyOn(client['coreSdk'], 'request').mockResolvedValue('<html>mocked</html>');
-    const result = await client.getPageHTML();
-    expect(mockRequest).toHaveBeenCalledWith('pages.getPageHTML', {});
-    expect(result).toBe('<html>mocked</html>');
-  });
-
+describe('the direct methods', () => {
   it.each([
-    [true, { value: 'testValue', canvasReload: true }],
-    [false, { value: 'testValue', canvasReload: false }],
-  ])('should call coreSdk.request with pages.setValue in setValue() when canvasReload is %s', async (canvasReload, expectedParams) => {
-    client = await ClientSDK.init(config);
-    const mockRequest = vi.spyOn(client['coreSdk'], 'request').mockResolvedValue(undefined);
-    await client.setValue('testValue', canvasReload);
-    expect(mockRequest).toHaveBeenCalledWith('pages.setValue', expectedParams);
+    ['logout', [], 'host.logout', undefined],
+    ['openProfile', [], 'host.openProfile', undefined],
+    ['getValue', [], 'pages.getValue', {}],
+    ['getPageHTML', [], 'pages.getPageHTML', {}],
+    ['closeApp', [], 'pages.closeApp', {}],
+    ['setValue', ['new value'], 'pages.setValue', { value: 'new value', canvasReload: undefined }],
+    ['setValue', ['new value', true], 'pages.setValue', { value: 'new value', canvasReload: true }],
+    ['navigateToExternalUrl', ['https://example.com'], 'host.navigateTo.externalUrl', { url: 'https://example.com', newTab: true }],
+    ['navigateToExternalUrl', ['https://example.com', false], 'host.navigateTo.externalUrl', { url: 'https://example.com', newTab: false }],
+  ] as const)('%s(%j) sends %s', async (method, args, action, payload) => {
+    const { client, request } = testClient();
+    await (client[method] as (...values: unknown[]) => Promise<unknown>)(...args);
+
+    expect(request).toHaveBeenCalledTimes(1);
+    expect(request.mock.calls[0].slice(0, 2)).toEqual([action, payload]);
   });
 
-  it('should call coreSdk.request with pages.closeApp in closeApp()', async () => {
-    client = await ClientSDK.init(config);
-    const mockRequest = vi.spyOn(client['coreSdk'], 'request').mockResolvedValue(undefined);
-    await client.closeApp();
-    expect(mockRequest).toHaveBeenCalledWith('pages.closeApp', {});
+  it('getValue() and getPageHTML() resolve with what the host answers', async () => {
+    const { client, request } = testClient();
+    request.mockResolvedValueOnce('the value').mockResolvedValueOnce('<html></html>');
+
+    await expect(client.getValue()).resolves.toBe('the value');
+    await expect(client.getPageHTML()).resolves.toBe('<html></html>');
   });
 
-  it('should call coreSdk.request with pages.context in mutate()', async () => {
-    client = await ClientSDK.init(config);
-    const mockRequest = vi.spyOn(client['coreSdk'], 'request').mockResolvedValue(undefined);
-    const params = { itemId: '123', language: 'en', itemVersion: '1' };
-    await client.mutate('pages.context', { params });
-    expect(mockRequest).toHaveBeenCalledWith('pages.context:mutation', params);
+  it('navigateToExternalUrl() needs a URL', async () => {
+    const { client, request } = testClient();
+
+    const failure = await client.navigateToExternalUrl('').catch((error) => error);
+    expect(failure).toBeInstanceOf(CoreError);
+    expect(failure).toMatchObject({
+      code: ErrorCode.INVALID_REQUEST,
+      message: 'URL is required for navigateToExternalUrl',
+    });
+    expect(request).not.toHaveBeenCalled();
   });
 
-  it('should call coreSdk.request with pages.setValue in mutate()', async () => {
-    client = await ClientSDK.init(config);
-    const mockRequest = vi.spyOn(client['coreSdk'], 'request').mockResolvedValue(undefined);
-    const params = { value: 'test', canvasReload: false };
-    await client.mutate('pages.setValue', { params });
-    expect(mockRequest).toHaveBeenCalledWith('pages.setValue:mutation', params);
+  it('setRoute() tells the host the route of the app, and returns at once', () => {
+    const { client, send } = testClient();
+
+    expect(client.setRoute('/products/123?tab=seo#top')).toBeUndefined();
+
+    expect(send).toHaveBeenCalledExactlyOnceWith('client.route', { route: '/products/123?tab=seo#top' });
   });
 
-  describe('subscribe', () => {
-    it('should subscribe to an event and return unsubscribe function', () => {
-      client = new ClientSDK(config);
-      const eventKey = 'pages.content.layoutUpdated';
-      const mockUnsubscribe = vi.fn();
-      const mockOn = vi.fn().mockReturnValue(mockUnsubscribe);
-      client['coreSdk'] = { on: mockOn } as any;
+  it('setRoute() needs a path', () => {
+    const { client, send } = testClient();
+    let failure: unknown;
+    try {
+      client.setRoute('');
+    } catch (error) {
+      failure = error;
+    }
 
-      const onData = vi.fn();
-      const unsubscribe = client.subscribe(eventKey, { onData });
+    expect(failure).toBeInstanceOf(CoreError);
+    expect(failure).toMatchObject({ code: ErrorCode.INVALID_REQUEST, message: 'A path is required for setRoute' });
+    expect(send).not.toHaveBeenCalled();
+  });
 
-      expect(mockOn).toHaveBeenCalledWith(eventKey, expect.any(Function));
-      expect(unsubscribe).toBeInstanceOf(Function);
-      expect(logger.debug).toHaveBeenCalledWith(`Subscribing to event: ${eventKey}`);
-      expect(logger.info).toHaveBeenCalledWith(`Successfully subscribed to event: ${eventKey}`);
-    });
+  it('setRoute() fails with NOT_CONNECTED before the client is connected, and after destroy()', () => {
+    const notConnected = ClientSDK.create({ target: window.parent, origin: 'https://host.app' });
+    expect(() => notConnected.setRoute('/a')).toThrow(expect.objectContaining({ code: ErrorCode.NOT_CONNECTED }));
+    notConnected.destroy();
+    expect(() => notConnected.setRoute('/a')).toThrow(
+      expect.objectContaining({ code: ErrorCode.NOT_CONNECTED, message: expect.stringContaining('destroyed') }),
+    );
+  });
 
-    it('should call onData callback when event is received', () => {
-      client = new ClientSDK(config);
-      const eventKey = 'pages.content.layoutUpdated';
-      const eventData = { ItemId: '123', Language: 'en', layout: { type: 'FINAL' } };
-      let eventHandler: (data: any) => void;
-
-      const mockOn = vi.fn().mockImplementation((key, handler) => {
-        eventHandler = handler;
-        return vi.fn();
-      });
-      client['coreSdk'] = { on: mockOn } as any;
-
-      const onData = vi.fn();
-      client.subscribe(eventKey, { onData });
-
-      // Simulate event being received
-      eventHandler!(eventData);
-
-      expect(onData).toHaveBeenCalledWith(eventData);
-      expect(logger.debug).toHaveBeenCalledWith(`Received event data for ${eventKey}:`, eventData);
-    });
-
-    it('should call onError callback when error occurs in handler', () => {
-      client = new ClientSDK(config);
-      const eventKey = 'pages.content.layoutUpdated';
-      const eventData = { ItemId: '123' };
-      let eventHandler: (data: any) => void;
-
-      const mockOn = vi.fn().mockImplementation((key, handler) => {
-        eventHandler = handler;
-        return vi.fn();
-      });
-      client['coreSdk'] = { on: mockOn } as any;
-
-      const onData = vi.fn().mockImplementation(() => {
-        throw new Error('Handler error');
-      });
-      const onError = vi.fn();
-      client.subscribe(eventKey, { onData, onError });
-
-      // Simulate event being received
-      eventHandler!(eventData);
-
-      expect(onError).toHaveBeenCalledWith(expect.any(Error));
-      expect(logger.error).toHaveBeenCalledWith(
-        `Error in onData callback for ${eventKey}:`,
-        expect.any(Error),
-      );
-    });
-
-    it('should call onError callback when subscription fails', () => {
-      client = new ClientSDK(config);
-      const eventKey = 'pages.content.layoutUpdated';
-      const subscriptionError = new Error('Subscription failed');
-
-      const mockOn = vi.fn().mockImplementation(() => {
-        throw subscriptionError;
-      });
-      client['coreSdk'] = { on: mockOn } as any;
-
-      const onData = vi.fn();
-      const onError = vi.fn();
-      const unsubscribe = client.subscribe(eventKey, { onData, onError });
-
-      expect(onError).toHaveBeenCalledWith(subscriptionError);
-      expect(logger.error).toHaveBeenCalledWith(`Failed to subscribe to event ${eventKey}:`, subscriptionError);
-      expect(unsubscribe).toBeInstanceOf(Function);
-    });
-
-    it('should call unsubscribe function when unsubscribe is called', () => {
-      client = new ClientSDK(config);
-      const eventKey = 'pages.content.layoutUpdated';
-      const mockUnsubscribe = vi.fn();
-      const mockOn = vi.fn().mockReturnValue(mockUnsubscribe);
-      client['coreSdk'] = { on: mockOn } as any;
-
-      const onData = vi.fn();
-      const unsubscribe = client.subscribe(eventKey, { onData });
-
-      unsubscribe();
-
-      expect(mockUnsubscribe).toHaveBeenCalled();
-      expect(logger.debug).toHaveBeenCalledWith(`Unsubscribing from event: ${eventKey}`);
-    });
-
-    it('should return no-op unsubscribe function when subscription fails', () => {
-      client = new ClientSDK(config);
-      const eventKey = 'pages.content.layoutUpdated';
-      const subscriptionError = new Error('Subscription failed');
-
-      const mockOn = vi.fn().mockImplementation(() => {
-        throw subscriptionError;
-      });
-      client['coreSdk'] = { on: mockOn } as any;
-
-      const onData = vi.fn();
-      const unsubscribe = client.subscribe(eventKey, { onData });
-
-      // Should not throw when calling unsubscribe even if subscription failed
-      expect(() => unsubscribe()).not.toThrow();
-    });
-
-    it('should subscribe to fieldsUpdated event', () => {
-      client = new ClientSDK(config);
-      const eventKey = 'pages.content.fieldsUpdated';
-      const eventData = {
-        ItemId: '123',
-        Language: 'en',
-        ItemVersion: 1,
-        fields: [{ fieldId: 'field1', value: 'value1' }],
-      };
-      let eventHandler: (data: any) => void;
-
-      const mockOn = vi.fn().mockImplementation((key, handler) => {
-        eventHandler = handler;
-        return vi.fn();
-      });
-      client['coreSdk'] = { on: mockOn } as any;
-
-      const onData = vi.fn();
-      client.subscribe(eventKey, { onData });
-
-      // Simulate event being received
-      eventHandler!(eventData);
-
-      expect(onData).toHaveBeenCalledWith(eventData);
-      expect(mockOn).toHaveBeenCalledWith(eventKey, expect.any(Function));
-    });
+  it('has no emitRouteEvent(): it is setRoute() now', () => {
+    const { client } = testClient();
+    expect('emitRouteEvent' in client).toBe(false);
   });
 });

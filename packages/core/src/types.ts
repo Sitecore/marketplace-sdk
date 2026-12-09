@@ -9,6 +9,14 @@ export interface CoreSDKConfig {
   target?: Window;
   /** The origin of the target (e.g., "https://example.com") */
   targetOrigin?: string;
+  /**
+   * Client only, used when `targetOrigin` is not set: the origins the host may have. An entry
+   * with a scheme is one exact origin (`https://pages.sitecorecloud.io`); an entry without one is
+   * a domain with all its subdomains (`sitecorecloud.io`). The origin of the host that answers
+   * the handshake becomes the target origin. Default: `SITECORE_ORIGINS`, the production Sitecore
+   * domains.
+   */
+  allowedOrigins?: readonly string[];
   /** The origin of the current window (usually window.location.origin) */
   selfOrigin: string;
   /**

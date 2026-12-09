@@ -1,22 +1,21 @@
 /**
  * Client SDK provides high-level abstractions for interacting with the host application
- * via the Core SDK. It exposes a query/mutation API similar to React Query.
+ * via the Core SDK.
  *
- * - Queries support one-off data requests and (optionally) subscriptions for live updates.
+ * - Queries ask the host for a value once.
  * - Mutations trigger host-side state changes or HTTP requests.
+ * - `on()` listens for an event the host sends, and `watch()` follows a value the host both
+ *   answers and updates.
  *
  * Usage example:
- *   const client = await ClientSDK.init({
- *     origin: 'https://host.app',
- *     target: window.parent,
- *     timeout: 5000
- *   });
- * const { data } = await client.query('host.user');
+ *   const client = await ClientSDK.init();
+ *   const stop = client.watch('pages.context', render);
  */
 
 import {
   CoreError,
   CoreSDK,
+  ErrorCode,
   ExternalUrlPayload,
   GenericRequestData,
   GenericResponseData,
@@ -29,26 +28,26 @@ import {
   encodeUrlState,
 } from '@sitecore-marketplace-sdk/core';
 import {
-  ClientSDKConfig,
   ClientSDKInitConfig,
   HostInfo,
+  ListenerOptions,
   MutationOptions,
   QueryOptions,
-  QueryResult,
-  SubscribeOptions,
+  WatchOptions,
 } from './types'; // This might be adjusted if you merge config changes
-import { StateManager } from './state';
 import { CLIENT_SDK } from './version';
 import { fromProtocol1Host, isUrlStateAnswer, notSupportedByHost } from './compat/protocol-1';
+import { resolveOrigin, sameOptions } from './options';
 import type {
+  EventMap,
+  EventName,
   QueryKey,
   QueryMap,
   MutationKey,
   MutationMap,
   NavbarItemsProps,
   SDKModule,
-  SubscribeKey,
-  SubscribeMap,
+  WatchKey,
 } from './sdk-types';
 
 /** A value as logged: URL state is never logged. */
@@ -56,107 +55,172 @@ const loggable = (key: string, value: unknown) =>
   key === URL_STATE_ACTION && value !== undefined ? '[redacted]' : value;
 
 export class ClientSDK {
-  private stateManager: StateManager;
+  /** The client `init()` created, kept so that a second `init()` gets the same one. */
+  private static initialized?: {
+    options: ClientSDKInitConfig;
+    client: ClientSDK;
+    promise: Promise<ClientSDK>;
+  };
+
   private coreSdk: CoreSDK;
   private modules: Map<string, SDKModule> = new Map();
   /** Core's logger with this instance's `debug` and `logger` options. Core logs through the same options. */
   private logger: Logger;
+  /** One entry per listener that `on()` or `watch()` added: the function that removes it. */
+  private listeners = new Set<() => void>();
+  /** What watches that started before the handshake do once it completes: ask for their value. */
+  private afterConnect: Array<() => void> = [];
+  /** The handshake, once `connect()` has started it. */
+  private connecting?: Promise<void>;
+  private destroyed = false;
 
-  constructor(private config: ClientSDKConfig) {
-    this.logger = createLogger(config);
-    this.stateManager = new StateManager();
-    // Instantiate CoreSDK internally with the provided configuration.
-    this.coreSdk = new CoreSDK(this.config);
+  /**
+   * Creates a client that is not connected yet. `ClientSDK.create()` does the same; most apps
+   * call `ClientSDK.init()`, which also connects.
+   *
+   * @throws {CoreError} `INVALID_ORIGIN` when `origin` is not a URL, or can never be accepted
+   */
+  constructor(private options: ClientSDKInitConfig = {}) {
+    this.logger = createLogger(options);
+    const { targetOrigin, allowedOrigins } = resolveOrigin(options.origin, options.debug);
+    const selfOrigin = window.location.origin;
+    this.coreSdk = new CoreSDK({
+      target: options.target ?? window.parent,
+      targetOrigin,
+      allowedOrigins,
+      selfOrigin,
+      timeout: options.timeout,
+      debug: options.debug,
+      logger: options.logger,
+    });
+    for (const module of options.modules ?? []) this.registerModule(module);
+
+    // From here on the client takes nothing from the host until its handshake is answered.
+    this.coreSdk.initialize({
+      type: 'client',
+      targetOrigin,
+      selfOrigin,
+      version: '1',
+      protocol: PROTOCOL_VERSION,
+      sdk: CLIENT_SDK,
+    });
   }
 
   /**
-   * Creates and initializes a ClientSDK instance.
-   *
-   * This static method encapsulates the logic that was formerly in create-client.ts.
-   * It builds the necessary configuration, instantiates the ClientSDK, performs the handshake,
-   * and returns an instance that is ready to execute requests.
-   *
-   * @param config - The configuration for the client SDK.
-   *                 Includes the host origin, the target window (typically window.parent),
-   *                 and an optional timeout.
-   * @returns A Promise that resolves with an initialized and ready-to-use ClientSDK instance.
+   * Creates a client without connecting it, for an app that wants its listeners in place before
+   * the first event can arrive. Call `connect()` afterwards.
    *
    * @example
    * ```typescript
-   * const client = await ClientSDK.init({
-   *   origin: 'https://host.app',
-   *   target: window.parent,
-   *   timeout: 5000
-   * });
+   * const client = ClientSDK.create();
+   * client.on('pages.content.fieldsUpdated', onFields);
+   * client.watch('pages.context', render);
+   * await client.connect();
    * ```
    */
-  static async init(config: ClientSDKInitConfig): Promise<ClientSDK> {
-    // Build core configuration based on the provided parameters.
-    const coreConfig: ClientSDKConfig = {
-      target: config.target || window.parent, // Default to window.parent if not provided
-      targetOrigin: config.origin, // Host's origin
-      selfOrigin: window.location.origin, // Automatically derived client SDK origin
-      timeout: config.timeout,
-      debug: config.debug,
-      logger: config.logger,
-      events: config.events,
-      navbarItems: config.navbarItems,
-    };
-    const client = new ClientSDK(coreConfig);
-    // Run the handshake. If this throws, the promise is rejected.
-    await client.initialize();
-
-    await client.setNavbarItems(config.navbarItems);
-
-    // Register modules if provided
-    if (config.modules) {
-      for (const module of config.modules) {
-        client.registerModule(module);
-      }
-    }
-
-    if (window) {
-      client.logger.debug('window is available. Assigning client to window');
-      (window as any).sitecore_marketplace__clientSdk = client;
-    } else {
-      client.logger.debug('window is not available. Not assigning client to window');
-    }
-    // Register handlers using the provided client events.
-    if (config.events) {
-      client.registerHandlers();
-    }
-    return client;
+  static create(options: ClientSDKInitConfig = {}): ClientSDK {
+    return new ClientSDK(options);
   }
 
   /**
-   * Initializes the client SDK by performing a handshake with the host application.
-   * Must be called after the client script loads (when running inside an iframe).
-   * @returns A Promise that resolves once the handshake is successfully completed.
+   * Creates a client, connects it to the host and resolves with it.
+   *
+   * Without `origin` the client accepts a production Sitecore host. See `ClientSDKInitConfig` for
+   * the other options.
+   *
+   * A second call with the same options resolves with the same client, also while the first call
+   * is still connecting, so an app that initializes twice (React StrictMode mounts twice in
+   * development) gets one connection. A call with other options rejects with
+   * `ALREADY_INITIALIZED`: call `destroy()` on the first client before that, or use
+   * `ClientSDK.create()` for a second client.
+   *
+   * @returns A Promise that resolves with the connected client
+   * @throws {CoreError} `HANDSHAKE_FAILED` when no host answers within `timeout`
+   *
+   * @example
+   * ```typescript
+   * const client = await ClientSDK.init();
+   * // Stricter: only this host
+   * const client = await ClientSDK.init({ origin: 'https://pages.sitecorecloud.io' });
+   * ```
    */
-  async initialize(): Promise<void> {
+  static init(options: ClientSDKInitConfig = {}): Promise<ClientSDK> {
+    const current = ClientSDK.initialized;
+    if (current) {
+      if (sameOptions(current.options, options)) return current.promise;
+      return Promise.reject(
+        new CoreError(
+          ErrorCode.ALREADY_INITIALIZED,
+          'ClientSDK.init() was already called with other options',
+          undefined,
+          {
+            suggestion:
+              'Call ClientSDK.init() once and share the client. To change the options, call destroy() on the first client before; for a second client next to it, use ClientSDK.create().',
+          },
+        ),
+      );
+    }
+
+    let client: ClientSDK;
     try {
-      // Step 1: Initialize the core SDK with basic configuration
-      this.coreSdk.initialize({
-        type: 'client',
-        targetOrigin: this.config.targetOrigin,
-        selfOrigin: this.config.selfOrigin || window.location.origin,
-        version: '1',
-        protocol: PROTOCOL_VERSION,
-        sdk: CLIENT_SDK,
-      });
-
-      this.logger.info('Client SDK initialized, performing handshake...');
-
-      // Step 2: Connect by performing the handshake
-      await this.coreSdk.connect();
-
-      this.logger.info('Client handshake successful.');
+      client = new ClientSDK(options);
     } catch (error) {
-      this.logger.error('Client handshake failed:', error);
+      return Promise.reject(error);
+    }
+    const entry = { options, client, promise: client.connect().then(() => client) };
+    ClientSDK.initialized = entry;
+    // A client that could not connect is gone: the next init() starts again.
+    entry.promise.catch(() => {
+      if (ClientSDK.initialized === entry) ClientSDK.initialized = undefined;
+    });
+    return entry.promise;
+  }
+
+  /**
+   * Connects the client to the host: the handshake, then the top-bar items if there are any.
+   * `ClientSDK.init()` calls it. Calling it again returns the same promise.
+   *
+   * A client that could not connect stops listening and can't be used; create a new one.
+   *
+   * @returns A Promise that resolves once the client is connected
+   * @throws {CoreError} `HANDSHAKE_FAILED` when no host answers within `timeout`
+   */
+  connect(): Promise<void> {
+    if (this.destroyed) return Promise.reject(this.destroyedError());
+    this.connecting ??= this.handshake();
+    return this.connecting;
+  }
+
+  private async handshake(): Promise<void> {
+    try {
+      this.logger.info('Client SDK initialized, performing handshake...');
+      await this.coreSdk.connect();
+      this.logger.info('Client handshake successful.');
+
+      // The watches that were waiting for the connection ask for their value now.
+      for (const ask of this.afterConnect.splice(0)) ask();
+      await this.setNavbarItems(this.options.navbarItems);
+    } catch (error) {
+      // An app that destroys a client while it connects knows why the handshake ended.
+      if (!this.destroyed) this.logger.error('Client handshake failed:', error);
       // Nothing can use this instance: stop listening, so a late answer finds nobody.
       this.coreSdk.destroy();
       throw error;
     }
+  }
+
+  /** The error of every call on a client after `destroy()`. */
+  private destroyedError(action?: string): CoreError {
+    return new CoreError(
+      ErrorCode.NOT_CONNECTED,
+      'This client was destroyed',
+      undefined,
+      {
+        action,
+        suggestion:
+          'A client can not be used after destroy(). Create a new one with ClientSDK.init(), and call destroy() only when the app is done with the client.',
+      },
+    );
   }
 
   /**
@@ -210,6 +274,7 @@ export class ClientSDK {
    * `compat/protocol-1.ts`.
    */
   private async request<T, R>(action: string, payload?: T, options?: { timeoutMs?: number }): Promise<R> {
+    if (this.destroyed) throw this.destroyedError(action.split(':')[0]);
     const { protocol, capabilities } = this.host;
     const key = action.split(':')[0];
     if (this.hostListsCapabilities && !capabilities.includes(action) && !capabilities.includes(key)) {
@@ -252,7 +317,7 @@ export class ClientSDK {
         request = (operation: string, params: any, options?: { timeoutMs?: number }) =>
           module.invokeOperation(operation, {
             ...params,
-            fetch: params?.fetch ?? ((input: globalThis.Request) => this._fetch(input, options)),
+            fetch: params?.fetch ?? ((input: globalThis.Request) => this.fetch(input, options)),
           });
         operation = operationName;
       }
@@ -285,180 +350,65 @@ export class ClientSDK {
     }) as F;
   }
 
-  private registerHandlers(): void {
-    if (!this.coreSdk) return;
-    const events = this.config.events || {};
-
-    // Handle "pages.context" requests using the new on subscription.
-    this.coreSdk.on('pages.context', async (payload: any) => {
-      this.logger.debug('Received pages.context request:', payload);
-      if (!events.onPageContextUpdate) {
-        this.logger.debug('onPageContextUpdate event listener is not set.');
-        return;
-      }
-      events.onPageContextUpdate(payload);
-      this.logger.debug('Processed pages.context request.');
-    });
-
-    this.coreSdk.on('host.route', (payload: any) => {
-      if (this.config.events?.onRouteUpdate) {
-        this.config.events.onRouteUpdate(payload.route);
-      }
-    });
-  }
-
   /**
-   * Executes a query against the host application. Queries can be one-off requests
-   * or subscriptions that receive live updates.
+   * Asks the host for a value, once, and resolves with it. To follow a value the host updates,
+   * use `watch()`.
    *
-   * @param key - The query key identifying the resource (e.g. 'host.state', 'host.user')
+   * @param key - The query key identifying the resource (e.g. 'host.state', 'application.context')
    * @param options - Configuration for the query
    * @param options.params - Request parameters (headers, query, body)
-   * @param options.subscribe - Whether to subscribe to live updates
    * @param options.timeoutMs - Custom timeout in milliseconds
-   * @param options.onSuccess - Callback when query succeeds
-   * @param options.onError - Callback when query fails
+   * @returns The host's answer
+   * @throws {CoreError} When the host can't answer or fails. `code` says which; an action the
+   * host does not have is `NOT_SUPPORTED`.
    *
    * @example
    * ```typescript
-   * // One-off query
-   * const { data } = await client.query('host.user');
-   *
-   * // Query with subscription
-   * const { data, unsubscribe } = await client.query('host.state', {
-   *   subscribe: true,
-   *   onSuccess: (newState) => console.log('State updated:', newState)
-   * });
-   *
-   * // Later: cleanup subscription
-   * unsubscribe?.();
+   * try {
+   *   const app = await client.query('application.context');
+   * } catch (error) {
+   *   if (isCoreError(error)) showError(error.message, error.suggestion);
+   * }
    * ```
    */
-
-  async query<K extends QueryKey>(key: K, queryOptions?: QueryOptions<K>): Promise<QueryResult<K>> {
+  async query<K extends QueryKey>(
+    key: K,
+    queryOptions?: QueryOptions<K>,
+  ): Promise<QueryMap[K]['response']> {
     const { request, operation } = this.resolveOperation(key as string, 'query');
-
-    const { subscribe, onSuccess, onError, params, timeoutMs } = queryOptions || {};
-    const hashedKey = subscribe ? key : await this.generateKeyWithHash(key, queryOptions);
+    const { params, timeoutMs } = queryOptions || {};
     this.logger.debug(
       `Query (${key}) initiated with params:`,
       loggable(key, params),
       `timeoutMs: ${timeoutMs}`,
     );
 
-    let unsubscribe: (() => void) | undefined;
     try {
-      if (subscribe) {
-        unsubscribe = this.handleSubscription(hashedKey, onSuccess, onError);
-      }
-
-      this.stateManager.updateQueryState(hashedKey, { status: 'loading' });
-
       const data = (await request(
         operation, params, ...(timeoutMs === undefined ? [] : [{ timeoutMs }]),
       )) as QueryMap[K]['response'];
       this.logger.debug(`Query (${key}) success:`, loggable(key, data));
-
-      this.stateManager.updateQueryState(hashedKey, {
-        status: 'success',
-        data,
-      });
-
-      const state = this.stateManager.getQueryState(hashedKey);
-
-      return {
-        data: state.data as QueryMap[K]['response'] | undefined,
-        error: undefined,
-        status: state.status,
-        isLoading: state.status === 'loading',
-        isError: false,
-        isSuccess: true,
-        refetch: () => this.query(key, queryOptions),
-        unsubscribe: subscribe ? unsubscribe : undefined,
-      };
+      return data;
     } catch (error) {
-      this.logger.error(`Query (${key}) error:`, error);
-      this.stateManager.updateQueryState(hashedKey, {
-        status: 'error',
-        error: error as Error,
-      });
-
-      onError?.(error as Error);
-
-      return {
-        data: undefined,
-        error: error as Error,
-        status: 'error',
-        isLoading: false,
-        isError: true,
-        isSuccess: false,
-        refetch: () => this.query(key, queryOptions),
-        unsubscribe: subscribe ? unsubscribe : undefined,
-      };
+      // The caller gets the error, so it is not also reported as one on the console.
+      this.logger.debug(`Query (${key}) error:`, error);
+      throw error;
     }
-  }
-
-  private handleSubscription<K extends QueryKey>(
-    hashedKey: string,
-    onSuccess?: (data: QueryMap[K]['response']) => void,
-    onError?: (error: Error) => void,
-  ): () => void {
-    const stateChangeUnsubscribe = this.stateManager.subscribe(hashedKey, (state) => {
-      if (state.data) {
-        onSuccess?.(state.data as QueryMap[K]['response']);
-      }
-      if (state.error) {
-        onError?.(state.error);
-      }
-    });
-
-    this.stateManager.incrementSubscriptionCount(hashedKey);
-    if (this.stateManager.getSubscriptionCount(hashedKey) === 1) {
-      const coreUnsubscribe = this.coreSdk.on(hashedKey, (updatedData) => {
-        this.stateManager.updateQueryState(hashedKey, {
-          status: 'success',
-          data: updatedData,
-        });
-      });
-      this.stateManager.updateQueryState(hashedKey, { unsubscribe: coreUnsubscribe });
-    }
-
-    return () => {
-      stateChangeUnsubscribe?.();
-      this._unsubscribe(hashedKey);
-    };
-  }
-
-  private async generateKeyWithHash<K extends QueryKey>(
-    key: K,
-    options?: QueryOptions<K>,
-  ): Promise<string> {
-    const encoder = new TextEncoder();
-    const data = encoder.encode(JSON.stringify(options || {}));
-    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-    const hashArray = Array.from(new Uint8Array(hashBuffer));
-    const hashHex = hashArray.map((byte) => byte.toString(16).padStart(2, '0')).join('');
-    return `${key}_${hashHex}`;
   }
 
   /**
-   * Executes a mutation against the host application. Mutations trigger host-side state changes or HTTP requests.
+   * Asks the host to change something, and resolves with its answer.
    *
-   * @param key - The mutation key identifying the resource (e.g. 'host.update', 'host.delete')
+   * @param key - The mutation key identifying the resource (e.g. 'pages.context', 'application.urlState')
    * @param options - Configuration for the mutation
    * @param options.params - Request parameters (headers, query, body)
    * @param options.timeoutMs - Custom timeout in milliseconds
-   * @param options.onSuccess - Callback when mutation succeeds
-   * @param options.onError - Callback when mutation fails
+   * @returns The host's answer
+   * @throws {CoreError} When the host can't perform the change or fails
    *
    * @example
    * ```typescript
-   * // Mutation with key
-   * const response = await client.mutate('host.update', {
-   *   params: { id: 1, name: 'New Name' },
-   *   onSuccess: (data) => console.log('Update successful:', data),
-   *   onError: (error) => console.error('Update failed:', error),
-   * });
+   * await client.mutate('application.urlState', { params: { state: { tab: 'seo' } } });
    * ```
    */
   async mutate<K extends MutationKey>(
@@ -466,7 +416,7 @@ export class ClientSDK {
     mutationOptions?: MutationOptions<K>,
   ): Promise<MutationMap[K]['response']> {
     const { request, operation } = this.resolveOperation(key as string, 'mutation');
-    const { onSuccess, onError, params, timeoutMs } = mutationOptions || {};
+    const { params, timeoutMs } = mutationOptions || {};
     this.logger.debug(
       `Mutation (${key}) initiated with params:`,
       loggable(key, params),
@@ -478,81 +428,178 @@ export class ClientSDK {
         operation, params, ...(timeoutMs === undefined ? [] : [{ timeoutMs }]),
       )) as MutationMap[K]['response'];
       this.logger.debug(`Mutation (${key}) success:`, loggable(key, data));
-      onSuccess?.(data);
       return data;
     } catch (error) {
-      this.logger.error(`Mutation (${key}) error:`, error);
-      onError?.(error as Error);
+      // The caller gets the error, so it is not also reported as one on the console.
+      this.logger.debug(`Mutation (${key}) error:`, error);
       throw error;
     }
   }
 
   /**
-   * Subscribes to events from the host application. This is a dedicated API for event-based subscriptions,
-   * separate from the query API. Use this when you want to listen to specific events like content updates.
+   * Listens for an event the host sends. The events and their payloads are in `EventMap`.
    *
-   * @param eventKey - The event key identifying the event to subscribe to, using format '<resource>.<eventAction>'
-   * @param options - Configuration for the subscription
-   * @param options.onData - Callback when event data is received
-   * @param options.onError - Optional callback when subscription encounters an error
+   * A listener can be added before the client is connected. Each call adds a listener of its
+   * own, also for a handler that is already listening.
    *
-   * @returns A function to unsubscribe from the event
+   * @param event - The event's name, such as `'pages.content.fieldsUpdated'` or `'host.route'`
+   * @param handler - Called with the payload each time the host sends the event
+   * @param options.signal - Removes the listener when it aborts
+   * @returns A function that removes the listener. Calling it again does nothing.
    *
    * @example
    * ```typescript
-   * // Subscribe to specific event using format <resource>.<eventAction>
-   * const unsubscribe = client.subscribe('pages.content.layoutUpdated', {
-   *   onData: (data) => {
-   *     console.log('Layout updated:', data);
-   *   },
-   *   onError: (error) => {
-   *     console.error('Subscription error:', error);
-   *   }
-   * });
-   *
-   * // Later: cleanup subscription
-   * unsubscribe();
+   * const off = client.on('pages.content.fieldsUpdated', ({ itemId, fields }) => refresh(itemId, fields));
+   * // Later:
+   * off();
    * ```
    */
-  subscribe<K extends SubscribeKey>(eventKey: K, options: SubscribeOptions<K>): () => void {
-    const { onData, onError } = options;
-    this.logger.debug(`Subscribing to event: ${eventKey}`);
-
-    try {
-      // Subscribe to the event using core SDK
-      const unsubscribe = this.coreSdk.on<SubscribeMap[K]['data']>(
-          eventKey, (data: SubscribeMap[K]['data']) => {
-            try {
-              this.logger.debug(`Received event data for ${eventKey}:`, data);
-              onData(data);
-            } catch (error) {
-              this.logger.error(`Error in onData callback for ${eventKey}:`, error);
-              onError?.(error as Error);
-            }
-          });
-
-      this.logger.info(`Successfully subscribed to event: ${eventKey}`);
-
-      // Return unsubscribe function
-      return () => {
-        this.logger.debug(`Unsubscribing from event: ${eventKey}`);
-        unsubscribe();
-      };
-    } catch (error) {
-      this.logger.error(`Failed to subscribe to event ${eventKey}:`, error);
-      onError?.(error as Error);
-      // Return a no-op unsubscribe function if subscription fails
-      return () => {};
-    }
+  on<E extends EventName>(
+    event: E,
+    handler: (data: EventMap[E]) => void,
+    options?: ListenerOptions,
+  ): () => void {
+    return this.listen<EventMap[E]>(event, handler, options?.signal);
   }
 
-  private async _fetch(input: globalThis.Request, options?: { timeoutMs?: number }): Promise<Response> {
-    const url = new URL(input.url);
+  /**
+   * Follows a value the host both answers and updates: `handler` gets the current value, then
+   * each update, in order.
+   *
+   * It listens first and asks second, so no update is missed in between. An answer that arrives
+   * after an update is dropped: the update is the newer value. Asking is also what gives the app
+   * the current value in a host that sent an update before the app was connected and does not
+   * send it again (host-sdk 2.7 and earlier).
+   *
+   * A watch can start before the client is connected; it asks once the handshake completes.
+   *
+   * @param key - What to follow. Only `'pages.context'` is both a query and an event today.
+   * @param handler - Called with the current value, then with each update
+   * @param options.signal - Stops the watch when it aborts
+   * @param options.onError - Called when the host could not be asked for the current value
+   * @returns A function that stops the watch. Calling it again does nothing.
+   *
+   * @example
+   * ```typescript
+   * const stop = client.watch('pages.context', (context) => render(context.pageInfo));
+   * // React: useEffect(() => client.watch('pages.context', setContext), [client]);
+   * ```
+   */
+  watch<K extends WatchKey>(
+    key: K,
+    handler: (value: QueryMap[K]['response']) => void,
+    options: WatchOptions = {},
+  ): () => void {
+    const { signal, onError } = options;
+    if (this.destroyed) throw this.destroyedError();
+    if (signal?.aborted) return () => {};
+
+    let stopped = false;
+    /** An update has arrived: it is newer than an answer that is still on its way. */
+    let updated = false;
+
+    const stop = this.listen<QueryMap[K]['response']>(
+      key,
+      (value) => {
+        updated = true;
+        handler(value);
+      },
+      signal,
+      () => {
+        stopped = true;
+      },
+    );
+
+    const ask = () => {
+      if (stopped) return;
+      this.query(key).then(
+        (value) => {
+          if (stopped || updated) return;
+          try {
+            handler(value);
+          } catch (error) {
+            this.logger.error(`Error in the watch handler for ${key}:`, error);
+          }
+        },
+        (error) => {
+          if (stopped) return;
+          if (onError) onError(error as Error);
+          else this.logger.warn(`watch('${key}') could not read the current value:`, error);
+        },
+      );
+    };
+    if (this.coreSdk.isConnected()) ask();
+    else this.afterConnect.push(ask);
+
+    return stop;
+  }
+
+  /**
+   * Adds one listener for an event and returns the function that removes it. `onRemove` runs when
+   * the listener is removed, whoever removes it: the caller, the signal or `destroy()`.
+   */
+  private listen<T>(
+    event: string,
+    handler: (data: T) => void,
+    signal?: AbortSignal,
+    onRemove?: () => void,
+  ): () => void {
+    if (this.destroyed) throw this.destroyedError();
+    if (signal?.aborted) return () => {};
+
+    // A function of its own per call: core keeps one entry per function, so two listeners with
+    // the same handler would otherwise be one, and removing either would remove both.
+    const removeFromCore = this.coreSdk.on<T>(event, (data) => handler(data));
+    let listening = true;
+    const off = () => {
+      if (!listening) return;
+      listening = false;
+      removeFromCore();
+      this.listeners.delete(off);
+      signal?.removeEventListener('abort', off);
+      onRemove?.();
+    };
+    this.listeners.add(off);
+    signal?.addEventListener('abort', off, { once: true });
+    return off;
+  }
+
+  /**
+   * Sends an HTTP request to a Sitecore API through the host, and resolves with the response.
+   *
+   * This is the transport of the API package (`@sitecore-marketplace-sdk/api`); apps normally call
+   * its typed methods instead. The host adds the user's access token and forwards the request
+   * through the Sitecore edge proxy. It forwards to Sitecore APIs only: the path, query and hash of
+   * the request's URL are sent, and its origin is not, so the request can't reach another server.
+   *
+   * Like the browser's `fetch`, it resolves with the response for every HTTP status, 4xx and 5xx
+   * included: check `response.ok`. The host reads the whole body before it answers, so a
+   * streamed response arrives complete.
+   *
+   * On the wire this is the `host.request` action, which is also its capability name:
+   * `client.supports('host.request')`.
+   *
+   * @param request - The request. Its method, headers and body are sent with the path of its URL.
+   * @param options.timeoutMs - How long to wait for the host's answer, instead of the client's `timeout`
+   * @returns The response of the API
+   * @throws {CoreError} When the host can't send the request or does not answer: `NOT_SUPPORTED`
+   * in a host that can't call APIs for apps, `TIMEOUT`, or the host's own error
+   *
+   * @example
+   * ```typescript
+   * const response = await client.fetch(
+   *   new Request('https://edge-platform.sitecorecloud.io/v1/sites?sitecoreContextId=' + contextId),
+   * );
+   * if (response.ok) render(await response.json());
+   * ```
+   */
+  async fetch(request: globalThis.Request, options?: { timeoutMs?: number }): Promise<Response> {
+    const url = new URL(request.url);
     const path = url.pathname + url.search + url.hash;
 
-    const method = input.method || 'GET';
-    const headers = input?.headers ? Object.fromEntries(new Headers(input.headers)) : undefined;
-    const body = await input.arrayBuffer();
+    const method = request.method || 'GET';
+    const headers = request?.headers ? Object.fromEntries(new Headers(request.headers)) : undefined;
+    const body = await request.arrayBuffer();
 
     const genericRequest: GenericRequestData = {
       body: body.byteLength > 0 ? body : undefined,
@@ -562,15 +609,19 @@ export class ClientSDK {
       requiresAuth: true,
     };
 
-    return this.request<GenericRequestData, GenericResponseData>('host.request', genericRequest, options)
-      .then((response) => {
-        const init: ResponseInit = {
-          headers: response.headers || {},
-          status: response.status || 200,
-          statusText: response.statusText || '',
-        };
-        return new Response(response.body, init);
-      });
+    const response = await this.request<GenericRequestData, GenericResponseData>(
+      'host.request',
+      genericRequest,
+      options,
+    );
+    const status = response.status || 200;
+    // A response with one of these statuses has no body, and `Response` refuses to take one.
+    const withoutBody = status === 204 || status === 205 || status === 304;
+    return new Response(withoutBody ? null : response.body, {
+      headers: response.headers || {},
+      status,
+      statusText: response.statusText || '',
+    });
   }
 
   async logout(): Promise<void> {
@@ -583,7 +634,9 @@ export class ClientSDK {
 
   async navigateToExternalUrl(url: string, newTab: boolean = true): Promise<void> {
     if (!url) {
-      throw new Error('URL is required for navigateToExternalUrl');
+      throw new CoreError(ErrorCode.INVALID_REQUEST, 'URL is required for navigateToExternalUrl', undefined, {
+        action: 'host.navigateTo.externalUrl',
+      });
     }
 
     const payload: ExternalUrlPayload = { url, newTab };
@@ -591,33 +644,38 @@ export class ClientSDK {
   }
 
   /**
-   * Sends a route event to consumers without triggering navigation.
-   * This method broadcasts route information that can be received by listeners
-   * registered to the 'host.route' event.
+   * Tells the host the app's current route, so the host can keep it in its own URL: a reload of
+   * the host page, or a link someone shares, then opens the app on the same screen.
    *
-   * @param route - The route path or identifier to broadcast
-   * @returns A Promise that resolves when the event has been sent
+   * Call it whenever the app's route changes. The host saves the route at the `standalone` and
+   * `xmc:fullscreen` extension points and ignores it at the others. Nothing is answered, so the
+   * call returns at once. It does not navigate, and it is not what `on('host.route')` listens for:
+   * that event is the host asking the app to show a route.
+   *
+   * @param path - The app's route, such as `'/reports/42?tab=seo'`: path, query and hash
+   * @throws {CoreError} `INVALID_REQUEST` for an empty path, `NOT_CONNECTED` before the client
+   * is connected
    *
    * @example
    * ```typescript
-   * // Send a route event with additional context data
-   * await client.emitRouteEvent('/products/123');
+   * // React Router: keep the host URL in step with the app's route
+   * useEffect(() => client.setRoute(location.pathname + location.search + location.hash), [location]);
+   * ```
    */
-  async emitRouteEvent(route: string): Promise<void> {
-    if (!route) {
-      throw new Error('Route is required for sendRouteEvent');
+  setRoute(path: string): void {
+    if (this.destroyed) throw this.destroyedError();
+    if (!path) {
+      throw new CoreError(ErrorCode.INVALID_REQUEST, 'A path is required for setRoute');
     }
-    this.logger.debug(`Sending route event: ${route}`);
-
-    const payload = { route };
-    this.coreSdk.emit('client.route', payload);
+    this.logger.debug(`Sending the app's route to the host: ${path}`);
+    this.coreSdk.emit('client.route', { route: path });
   }
 
   /**
-   * Requests the current value from the host application.
+   * Requests the current value of the custom field from the host application.
    * @returns A Promise resolving to the value returned by the host.
    */
-  async getValue(): Promise<any> {
+  async getValue(): Promise<string> {
     return this.request('pages.getValue', {});
   }
 
@@ -658,24 +716,23 @@ export class ClientSDK {
     await this.request('host.setNavbarItems', navbarItems);
   }
 
-  private _unsubscribe(key: string): void {
-    const state = this.stateManager.getQueryState(key);
-    this.stateManager.decrementSubscriptionCount(key);
-    if (this.stateManager.getSubscriptionCount(key) === 0) {
-      state.unsubscribe?.();
-      this.stateManager.removeQuery(key);
-    }
-  }
-
   /**
-   * Cleans up all active subscriptions and resources.
-   * Call this when the SDK instance is no longer needed.
+   * Ends this client. Call it when the app is done with the client, for example when it unmounts.
+   *
+   * It removes every listener that `on()` and `watch()` added and stops listening to the host. A
+   * request that still waits for its answer, and a `connect()` that still waits for the host,
+   * reject with `NOT_CONNECTED`.
+   *
+   * The client can't be used afterwards: its methods fail with `NOT_CONNECTED`. The next
+   * `ClientSDK.init()` creates a new client. Calling `destroy()` again does nothing.
    */
   destroy(): void {
-    // Clean up all queries
-    const keys = this.stateManager.getQueryKeys();
-    for (const key of keys) {
-      this._unsubscribe(key);
-    }
+    if (this.destroyed) return;
+    this.destroyed = true;
+    for (const off of [...this.listeners]) off();
+    this.afterConnect = [];
+    this.coreSdk.destroy();
+    // The next ClientSDK.init() creates a new client.
+    if (ClientSDK.initialized?.client === this) ClientSDK.initialized = undefined;
   }
 }

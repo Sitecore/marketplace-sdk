@@ -5,6 +5,7 @@ export type { CoreErrorOptions, HandshakeFailureContext, SDKError, TimeoutContex
 export * from './shared-types';
 export * from './constants';
 export * from './url-state';
+export { SITECORE_ORIGINS, SITECORE_STAGING_ORIGINS } from './allowed-origins';
 export { createLogger } from './logger';
 export type { Logger, LoggerOptions } from './logger';
 

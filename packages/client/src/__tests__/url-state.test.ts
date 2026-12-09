@@ -45,8 +45,8 @@ describe('application.urlState', () => {
 
     expect(request).toHaveBeenCalledTimes(2);
     expect(request).toHaveBeenCalledWith('application.urlState:query', undefined);
-    expect(first.data).toEqual({ state: { tab: 'a' } });
-    expect(second.data).toEqual({ state: { tab: 'b' } });
+    expect(first).toEqual({ state: { tab: 'a' } });
+    expect(second).toEqual({ state: { tab: 'b' } });
   });
 
   it.each([
@@ -96,9 +96,9 @@ describe('application.urlState', () => {
       message: expect.stringContaining('is not supported'),
     });
 
-    const result = await client.query('application.urlState');
-    expect(result.isError).toBe(true);
-    expect(result.error).toMatchObject({ code: ErrorCode.NOT_SUPPORTED });
+    await expect(client.query('application.urlState')).rejects.toMatchObject({
+      code: ErrorCode.NOT_SUPPORTED,
+    });
   });
 
   it('keeps empty responses a success for other keys', async () => {

@@ -2,8 +2,9 @@ import { webcrypto } from 'node:crypto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // The core that host-sdk 2.6.0 and 2.7.0 bundle, as deployed hosts run it.
 import * as core050 from 'core-0.5.0';
-import { ErrorCode } from '@sitecore-marketplace-sdk/core';
+import { CoreError, ErrorCode } from '@sitecore-marketplace-sdk/core';
 import { ClientSDK } from '../client';
+import { resetInit } from './test-client';
 import {
   HOST_ORIGIN,
   releasedHost,
@@ -44,6 +45,22 @@ const BRIDGE_HANDSHAKE: HostHandshake = {
   capabilities: ['application.context', 'pages.context', 'pages.getValue', 'host.request'],
 };
 
+/**
+ * The Host SDK's answer to `host.request`: it calls the API and posts the response back with the
+ * body as bytes. `seen` gets what the app's request looked like on the host's side.
+ */
+function apiThroughHost(host: ReleasedHost['host'], seen: Array<Record<string, unknown>>, status = 200) {
+  host.onRequest('host.request', (payload) => {
+    seen.push({ ...payload, body: payload.body ? new TextDecoder().decode(payload.body) : undefined });
+    return {
+      status,
+      statusText: status === 200 ? 'OK' : 'Not Found',
+      headers: { 'content-type': 'application/json' },
+      body: new TextEncoder().encode(JSON.stringify(status === 200 ? [{ id: 'site-1' }] : { title: 'Not found' })).buffer,
+    };
+  });
+}
+
 function quietConsole() {
   for (const level of ['debug', 'info', 'warn', 'error'] as const) {
     vi.spyOn(console, level).mockImplementation(() => {});
@@ -67,6 +84,7 @@ describe.each(RELEASED_HOST_CORES)('client 1.0 in a protocol-1 host on $label', 
   });
 
   afterEach(() => {
+    resetInit();
     pair.close();
     vi.restoreAllMocks();
   });
@@ -89,9 +107,9 @@ describe.each(RELEASED_HOST_CORES)('client 1.0 in a protocol-1 host on $label', 
 
   it('still asks the host, although it lists no capabilities', async () => {
     const client = await init();
-    const result = await client.query('application.context');
 
-    expect(result.data).toEqual(APP_CONTEXT);
+    // The answer is the data itself.
+    await expect(client.query('application.context')).resolves.toEqual(APP_CONTEXT);
   });
 
   it('turns "method is not implemented" into NOT_SUPPORTED', async () => {
@@ -103,8 +121,10 @@ describe.each(RELEASED_HOST_CORES)('client 1.0 in a protocol-1 host on $label', 
     });
     const client = await init();
 
-    const result = await client.query('pages.context');
-    expect(result.error).toMatchObject({ code: ErrorCode.NOT_SUPPORTED, action: 'pages.context' });
+    await expect(client.query('pages.context')).rejects.toMatchObject({
+      code: ErrorCode.NOT_SUPPORTED,
+      action: 'pages.context',
+    });
     await expect(client.getValue()).rejects.toMatchObject({
       code: ErrorCode.NOT_SUPPORTED,
       action: 'pages.getValue',
@@ -117,10 +137,12 @@ describe.each(RELEASED_HOST_CORES)('client 1.0 in a protocol-1 host on $label', 
     });
     const client = await init();
 
-    const result = await client.query('pages.context');
-    expect(result.error).toMatchObject({
+    const failure = await client.query('pages.context').catch((error) => error);
+    expect(failure).toBeInstanceOf(CoreError);
+    expect(failure).toMatchObject({
       code: ErrorCode.EXECUTION_ERROR,
       message: expect.stringContaining('The page could not be loaded'),
+      action: 'pages.context:query',
     });
   });
 
@@ -145,8 +167,9 @@ describe.each(RELEASED_HOST_CORES)('client 1.0 in a protocol-1 host on $label', 
     await expect(
       client.mutate('application.urlState', { params: { state: { tab: 'seo' } } }),
     ).rejects.toMatchObject({ code: ErrorCode.NOT_SUPPORTED, action: 'application.urlState' });
-    const result = await client.query('application.urlState');
-    expect(result.error).toMatchObject({ code: ErrorCode.NOT_SUPPORTED });
+    await expect(client.query('application.urlState')).rejects.toMatchObject({
+      code: ErrorCode.NOT_SUPPORTED,
+    });
   });
 
   it('reads and saves URL state in a host that has it', async () => {
@@ -161,7 +184,71 @@ describe.each(RELEASED_HOST_CORES)('client 1.0 in a protocol-1 host on $label', 
     await expect(
       client.mutate('application.urlState', { params: { state: { tab: 'seo' } } }),
     ).resolves.toEqual({ ok: true });
-    expect((await client.query('application.urlState')).data).toEqual({ state: { tab: 'seo' } });
+    await expect(client.query('application.urlState')).resolves.toEqual({ state: { tab: 'seo' } });
+  });
+
+  it('fetch() sends an API request through the host and gets the response back, bytes included', async () => {
+    const seen: Array<Record<string, unknown>> = [];
+    apiThroughHost(pair.host, seen);
+    const client = await init();
+
+    const response = await client.fetch(
+      new Request('https://example.com/api/v1/sites?sitecoreContextId=ctx-1', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'sc-resource': 'app-value' },
+        body: JSON.stringify({ name: 'Site' }),
+      }),
+    );
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get('content-type')).toBe('application/json');
+    await expect(response.json()).resolves.toEqual([{ id: 'site-1' }]);
+    // What reached the host: the 0.x shape of host.request, unchanged.
+    expect(seen).toEqual([
+      {
+        path: '/api/v1/sites?sitecoreContextId=ctx-1',
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'sc-resource': 'app-value' },
+        body: '{"name":"Site"}',
+        requiresAuth: true,
+      },
+    ]);
+    expect(pair.toHost.at(-1)).toMatchObject({ type: 'request', action: 'host.request' });
+  });
+
+  it('fetch() resolves with an HTTP error of the API, and rejects when the host can’t call APIs', async () => {
+    apiThroughHost(pair.host, [], 404);
+    const client = await init();
+
+    const response = await client.fetch(new Request('https://example.com/api/v1/sites/none'));
+    expect(response.ok).toBe(false);
+    expect(response.status).toBe(404);
+    await expect(response.json()).resolves.toEqual({ title: 'Not found' });
+
+    // A host that was given no getAccessToken: the text host-sdk 2.6 and 2.7 throw.
+    pair.host.onRequest('host.request', () => {
+      throw new Error('Authentication required but getAccessToken method not provided.');
+    });
+    await expect(client.fetch(new Request('https://example.com/api/v1/sites'))).rejects.toMatchObject({
+      code: ErrorCode.NOT_SUPPORTED,
+      action: 'host.request',
+    });
+  });
+
+  it('setRoute() reaches the host as the client.route event it has always listened for', async () => {
+    const routes: unknown[] = [];
+    pair.host.on('client.route', (payload) => routes.push(payload));
+    const client = await init();
+
+    client.setRoute('/reports/42?tab=seo#summary');
+    client.setRoute('/settings');
+    await settle();
+
+    expect(routes).toEqual([{ route: '/reports/42?tab=seo#summary' }, { route: '/settings' }]);
+    expect(pair.toHost.filter((message) => message.type === 'event').map((message) => message.event)).toEqual([
+      'client.route',
+      'client.route',
+    ]);
   });
 
   it('sends the top-bar items, as the host has no way to say it has no top bar', async () => {
@@ -173,13 +260,130 @@ describe.each(RELEASED_HOST_CORES)('client 1.0 in a protocol-1 host on $label', 
     expect(received).toHaveBeenCalledExactlyOnceWith(NAVBAR);
   });
 
-  it('receives the events the host emits', async () => {
-    const onPageContextUpdate = vi.fn();
-    await init({ events: { onPageContextUpdate } });
+  it('receives each event the host emits through on(), under its wire name', async () => {
+    const client = await init();
+    const onContext = vi.fn();
+    const onFields = vi.fn();
+    const onLayout = vi.fn();
+    const onRoute = vi.fn();
+    client.on('pages.context', onContext);
+    client.on('pages.content.fieldsUpdated', onFields);
+    client.on('pages.content.layoutUpdated', onLayout);
+    const offRoute = client.on('host.route', onRoute);
 
+    const item = { itemId: 'item-1', language: 'en', itemVersion: 1 };
+    pair.host.emit('pages.context', { pageInfo: { id: 'page-1' } });
+    pair.host.emit('pages.content.fieldsUpdated', { ...item, fields: [{ fieldId: 'f1', value: 'v' }] });
+    pair.host.emit('pages.content.layoutUpdated', { ...item, layout: { type: 'FINAL' } });
+    pair.host.emit('host.route', { route: '/settings' });
+    await settle();
+
+    expect(onContext).toHaveBeenCalledExactlyOnceWith({ pageInfo: { id: 'page-1' } });
+    expect(onFields).toHaveBeenCalledExactlyOnceWith({ ...item, fields: [{ fieldId: 'f1', value: 'v' }] });
+    expect(onLayout).toHaveBeenCalledExactlyOnceWith({ ...item, layout: { type: 'FINAL' } });
+    expect(onRoute).toHaveBeenCalledExactlyOnceWith({ route: '/settings' });
+
+    // A removed listener gets nothing more.
+    offRoute();
+    pair.host.emit('host.route', { route: '/reports' });
+    await settle();
+    expect(onRoute).toHaveBeenCalledTimes(1);
+  });
+
+  it('watch() gets the current value, then each update, in order', async () => {
+    let page = { pageInfo: { id: 'page-1' } };
+    pair.host.onRequest('pages.context', () => page);
+    const client = await init();
+    const pages: unknown[] = [];
+    client.watch('pages.context', (context) => pages.push(context.pageInfo?.id));
+    await settle();
+
+    for (const id of ['page-2', 'page-3']) {
+      page = { pageInfo: { id } };
+      pair.host.emit('pages.context', page);
+    }
+    await settle();
+
+    expect(pages).toEqual(['page-1', 'page-2', 'page-3']);
+    // One query, sent with the suffix every released host accepts.
+    expect(pair.toHost.filter((message) => message.type === 'request').map((m) => m.action)).toEqual([
+      'pages.context:query',
+    ]);
+  });
+
+  it('watch() drops the answer when the host sent an update while it was working on it', async () => {
+    // The host reads the page, the user moves on, and the answer still names the old page.
+    pair.host.onRequest('pages.context', async () => {
+      const answer = { pageInfo: { id: 'page-1' } };
+      pair.host.emit('pages.context', { pageInfo: { id: 'page-2' } });
+      return answer;
+    });
+    const client = await init();
+    const pages: unknown[] = [];
+    client.watch('pages.context', (context) => pages.push(context.pageInfo?.id));
+    await settle();
+
+    expect(pages).toEqual(['page-2']);
+  });
+
+  it('watch() gives the app the page of an update the host sent before the app was connected', async () => {
+    // A host on protocol 1 does not keep such an update for later: the client drops it, with a
+    // warning. Asking after the handshake is what gets the app the value.
+    pair.host.onRequest('pages.context', () => ({ pageInfo: { id: 'page-1' } }));
+    const client = ClientSDK.create({ target: pair.target, origin: HOST_ORIGIN });
+    const pages: unknown[] = [];
+    client.watch('pages.context', (context) => pages.push(context.pageInfo?.id));
     pair.host.emit('pages.context', { pageInfo: { id: 'page-1' } });
     await settle();
-    expect(onPageContextUpdate).toHaveBeenCalledExactlyOnceWith({ pageInfo: { id: 'page-1' } });
+    expect(pages).toEqual([]);
+    expect(console.warn).toHaveBeenCalledWith(expect.stringContaining('Ignoring event "pages.context"'));
+
+    await client.connect();
+    await settle();
+    expect(pages).toEqual(['page-1']);
+    client['coreSdk'].destroy();
+  });
+
+  it('keeps a listener that was added before connect(), and delivers what the host sends afterwards', async () => {
+    const client = ClientSDK.create({ target: pair.target, origin: HOST_ORIGIN });
+    const onLayout = vi.fn();
+    client.on('pages.content.layoutUpdated', onLayout);
+    await client.connect();
+
+    const layout = { itemId: 'item-1', language: 'en', itemVersion: 1, layout: { type: 'SHARED' } };
+    pair.host.emit('pages.content.layoutUpdated', layout);
+    await settle();
+
+    expect(onLayout).toHaveBeenCalledExactlyOnceWith(layout);
+    client['coreSdk'].destroy();
+  });
+
+  it('connects without an origin: the host is on a production Sitecore domain', async () => {
+    const client = await ClientSDK.init({ target: pair.target });
+
+    await expect(client.query('application.context')).resolves.toEqual(APP_CONTEXT);
+    // The init went out before the host was known; everything after it goes to the host's origin.
+    expect(pair.toHost[0]).toMatchObject({ type: 'handshake' });
+  });
+
+  it('does not connect to that host when the app names another one', async () => {
+    await expect(
+      ClientSDK.init({ target: pair.target, origin: 'https://portal.sitecorecloud.io', timeout: 100 }),
+    ).rejects.toMatchObject({ code: ErrorCode.HANDSHAKE_FAILED });
+  });
+
+  it('watch() reports a host without the value through onError, as NOT_SUPPORTED', async () => {
+    pair.host.onRequest('pages.context', () => {
+      throw new Error('getPagesContext method is not implemented.');
+    });
+    const client = await init();
+    const onError = vi.fn();
+    client.watch('pages.context', vi.fn(), { onError });
+    await settle();
+
+    expect(onError).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ code: ErrorCode.NOT_SUPPORTED, action: 'pages.context' }),
+    );
   });
 });
 
@@ -200,6 +404,7 @@ describe.each(RELEASED_HOST_CORES.filter((released) => released.handshakeV2))(
     beforeEach(quietConsole);
 
     afterEach(() => {
+      resetInit();
       pair.close();
       vi.restoreAllMocks();
     });
@@ -229,8 +434,9 @@ describe.each(RELEASED_HOST_CORES.filter((released) => released.handshakeV2))(
       await expect(
         client.mutate('application.urlState', { params: { state: { tab: 'seo' } } }),
       ).rejects.toMatchObject({ code: ErrorCode.NOT_SUPPORTED, action: 'application.urlState' });
-      const result = await client.query('application.urlState');
-      expect(result.error).toMatchObject({ code: ErrorCode.NOT_SUPPORTED });
+      await expect(client.query('application.urlState')).rejects.toMatchObject({
+        code: ErrorCode.NOT_SUPPORTED,
+      });
 
       await settle();
       expect(pair.toHost.length).toBe(sent);
@@ -242,8 +448,37 @@ describe.each(RELEASED_HOST_CORES.filter((released) => released.handshakeV2))(
       pair.host.onRequest('pages.getValue', () => 'value');
       const client = await init();
 
-      expect((await client.query('pages.context')).data).toEqual({ pageInfo: { id: 'page-1' } });
+      await expect(client.query('pages.context')).resolves.toEqual({ pageInfo: { id: 'page-1' } });
       await expect(client.getValue()).resolves.toBe('value');
+    });
+
+    it('fetch() sends an API request through a host that lists host.request', async () => {
+      const init = start();
+      const seen: Array<Record<string, unknown>> = [];
+      apiThroughHost(pair.host, seen);
+      const client = await init();
+
+      expect(client.supports('host.request')).toBe(true);
+      const response = await client.fetch(new Request('https://example.com/api/v1/sites?sitecoreContextId=ctx-1'));
+
+      expect(response.status).toBe(200);
+      await expect(response.json()).resolves.toEqual([{ id: 'site-1' }]);
+      expect(seen).toEqual([
+        { path: '/api/v1/sites?sitecoreContextId=ctx-1', method: 'GET', headers: {}, body: undefined, requiresAuth: true },
+      ]);
+    });
+
+    it('fetch() fails with NOT_SUPPORTED, without asking, in a host that lists no host.request', async () => {
+      const init = start({ ...BRIDGE_HANDSHAKE, capabilities: ['application.context'] });
+      const client = await init();
+      const sent = pair.toHost.length;
+
+      await expect(client.fetch(new Request('https://example.com/api/v1/sites'))).rejects.toMatchObject({
+        code: ErrorCode.NOT_SUPPORTED,
+        action: 'host.request',
+      });
+      await settle();
+      expect(pair.toHost.length).toBe(sent);
     });
 
     it('passes the host’s own NOT_SUPPORTED on, with its suggestion', async () => {

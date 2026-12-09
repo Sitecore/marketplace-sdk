@@ -4,12 +4,20 @@
  * Such a host doesn't say what it supports and has no `NOT_SUPPORTED` error, so the client reads
  * "this host can't do that" from the host's answers. Nothing here runs for a host that reports
  * protocol 2 or later. Delete this file when no deployed host is on protocol 1.
+ *
+ * One thing such a host can't do is not handled here, because nothing differs by host: it does
+ * not keep an event it sent before the app was connected, so the app never gets it. `watch()`
+ * asks for the current value after it starts listening, in every host, and that answer is what
+ * makes up for the lost event.
  */
 
 import { CoreError, ErrorCode, URL_STATE_ACTION } from '@sitecore-marketplace-sdk/core';
 
 /** `<method> method is not implemented.`: a host method the host app did not supply. */
 const METHOD_NOT_IMPLEMENTED = /\bmethod is not implemented\.?$/;
+
+/** What host-sdk 2.7 and earlier throw for `host.request` when the host app supplied no `getAccessToken`. */
+const NO_ACCESS_TOKEN = 'Authentication required but getAccessToken method not provided.';
 
 /** The key of an action: `pages.context` for `pages.context:query`. */
 const keyOf = (action: string) => action.split(':')[0];
@@ -28,6 +36,8 @@ export function notSupportedByHost(action: string): CoreError {
  *   URL state is off.
  * - `EXECUTION_ERROR` with "<method> method is not implemented.": the host app did not supply
  *   the method behind the action.
+ * - For `host.request`, `EXECUTION_ERROR` with "Authentication required but getAccessToken
+ *   method not provided.": the host app can't get a token, so the host can't call APIs for apps.
  * - For URL state only, `EXECUTION_ERROR` with "No schema available for key": a host from
  *   before URL state passed the action to a route that doesn't know it.
  */
@@ -36,6 +46,7 @@ function isNotSupported(action: string, error: unknown): boolean {
   if (code === ErrorCode.METHOD_NOT_FOUND) return true;
   if (code !== ErrorCode.EXECUTION_ERROR || typeof message !== 'string') return false;
   if (METHOD_NOT_IMPLEMENTED.test(message)) return true;
+  if (keyOf(action) === 'host.request' && message.endsWith(NO_ACCESS_TOKEN)) return true;
   return (
     keyOf(action) === URL_STATE_ACTION &&
     message.includes(`No schema available for key: ${URL_STATE_ACTION}`)
