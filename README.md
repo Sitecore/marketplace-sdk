@@ -1,126 +1,136 @@
 # Sitecore Marketplace SDK
 
-The open-source Sitecore Marketplace SDK lets JavaScript/TypeScript developers build apps that extend and customize Sitecore products. 
-
-This mono-repository manages the following Marketplace SDK packages:
-- `core` – an internal package that sets up secure communication between a Marketplace application (the client) and Sitecore (the host), using the web browser's [PostMessage API](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage). For more information, refer to the package [README](packages/core/README.md).
-- `client` – required for all Marketplace applications. This package provides secure, bidirectional communication between the Marketplace app and Sitecore. It lets you make queries and mutations. Queries support one-off data requests and subscriptions for live updates. Mutations trigger state changes or HTTP requests in Sitecore. For more information, refer to the package [README](packages/client/README.md).
-- `api` – type-safe interfaces for the Sitecore APIs a Marketplace app can call: Sites, Pages, the Agent API, AI skills and others. It replaces the 0.x packages `xmc` and `ai`, which are maintained on [`release/0.x`](https://github.com/Sitecore/marketplace-sdk/tree/release/0.x). For more information, refer to the package [README](packages/api/README.md).
-
-The packages expose uniform, type-safe, and developer-friendly APIs to speed up your Marketplace app development work.
+The Sitecore Marketplace SDK is for JavaScript and TypeScript developers who build Marketplace apps: web apps that Sitecore products, the hosts, show in an iframe. The SDK connects an app to its host and calls Sitecore APIs for it, in the browser and on a server. This repository holds its packages.
 
 > **`main` is work in progress on v1.** Previews are published to npm under the `next` tag. The 0.x packages, which `npm install` gives you, are maintained on [`release/0.x`](https://github.com/Sitecore/marketplace-sdk/tree/release/0.x). See [Release lines](CONTRIBUTING.md#release-lines).
 
+## Packages
+
+The table lists the packages this repository publishes to npm.
+
+| Package                                                           | What it is for                                                                                                                                                                           |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`@sitecore-marketplace-sdk/client`](packages/client/README.md)   | Required in every app. Connects to the host, reads and changes what the host knows, and listens for its events.                                                                          |
+| [`@sitecore-marketplace-sdk/api`](packages/api/README.md)         | Typed clients for the Sitecore APIs an app can call, such as Sites, Pages and the Agent API. The same calls in the browser and on a server. It replaces the 0.x packages `xmc` and `ai`. |
+| [`@sitecore-marketplace-sdk/core`](packages/core/README.md)       | Internal. The messaging that the client and the host share. The client installs it.                                                                                                      |
+| [`@sitecore-marketplace-sdk/codemod`](packages/codemod/README.md) | Rewrites the code of an app from SDK 0.x to 1.0.                                                                                                                                         |
+
 ## Getting started
 
-### Use the SDK in your app
-To use the Marketplace SDK in your app, start by installing the `client` package, which is required for all Marketplace apps:
+You need Node.js 22 or later to build an app and to run server code. Install the client, and the API package if the app calls Sitecore APIs:
+
 ```bash
-npm install @sitecore-marketplace-sdk/client
-```
-If your app needs to call Sitecore APIs, also install the 0.x packages `xmc` (XM Cloud APIs) or `ai` (AI skills APIs):
-```bash
-npm install @sitecore-marketplace-sdk/xmc
-npm install @sitecore-marketplace-sdk/ai
+npm install @sitecore-marketplace-sdk/client @sitecore-marketplace-sdk/api
 ```
 
-In v1, the `api` package replaces both.
+Until 1.0 is released, `npm install` gives you 0.x. For the v1 previews, add `@next` to each package name.
 
-  > [!NOTE]
-  > For Intellisense to work correctly with the SDK packages, make sure all peer dependencies are installed and their versions are compatible. Issues with peer dependencies are logged in your terminal.
+In the app, connect to the host, then ask it for what you need:
 
-Then, refer to the READMEs of the installed packages, the reference documentation in the `/docs` folder, and the official [Marketplace developer documentation](https://doc.sitecore.com/mp/en/developers/marketplace/introduction-to-sitecore-marketplace.html) and [Marketplace SDK documentation](https://doc.sitecore.com/mp/en/developers/sdk/latest/sitecore-marketplace-sdk/sitecore-marketplace-sdk-for-javascript.html).
+```ts
+import { ClientSDK } from '@sitecore-marketplace-sdk/client';
+import { createAPIClient } from '@sitecore-marketplace-sdk/api';
 
-### Contribute to the SDK 
-This section describes how to work with the monorepo so you can contribute to the SDK development.
+const client = await ClientSDK.init();
+const app = await client.query('application.context');
 
-Which branch to target is in [CONTRIBUTING.md](CONTRIBUTING.md#release-lines), and how releases are published in [RELEASING.md](RELEASING.md).
+// Sitecore API calls go through the host, which adds the signed-in user's token.
+const api = createAPIClient(client);
+const sitecoreContextId = app.resourceAccess?.[0]?.context.preview;
+const sites = await api.sites.listSites({ query: { sitecoreContextId } });
 
-#### Monorepo structure
+// In Pages: the current page, then every change
+const stop = client.watch('pages.context', (context) => render(context.pageInfo));
+```
 
-The repository is structured as follows:
+On a server, the same API calls go straight to Sitecore with your app's own token:
+
+```ts
+import { createAPIServerClient } from '@sitecore-marketplace-sdk/api/server';
+
+const api = createAPIServerClient({ getAccessToken });
+const sites = await api.sites.listSites({ query: { sitecoreContextId } });
+```
+
+### How an app calls the SDK
+
+What you talk to decides how you call it. Features of the host have string keys, because the host answers requests by name. Commands to the host are methods of the client. Sitecore REST APIs are typed methods of the API client. The table shows each case.
+
+| You want to                     | Use                                              | Example                                                              |
+| ------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------- |
+| Read something the host knows   | `client.query`, by key                           | `await client.query('application.context')`                          |
+| Follow a value the host updates | `client.watch`, by key                           | `client.watch('pages.context', render)`                              |
+| Change something in the host    | `client.mutate`, by key                          | `await client.mutate('application.urlState', { params: { state } })` |
+| Hear an event from the host     | `client.on`, by event name                       | `client.on('pages.content.fieldsUpdated', refresh)`                  |
+| Tell the host to do something   | A method of the client                           | `client.closeApp()`, `client.setRoute(path)`                         |
+| Call a Sitecore REST API        | A method of the API client, the same on a server | `api.sites.listSites({ query })`                                     |
+
+- The `pages.*` keys of the client talk to the Pages editor in the host. `api.pages` is the Pages REST API.
+- A direct method of the client has a capability name: the host action it sends, such as `pages.getValue` for `getValue()`. The [client README](packages/client/README.md#direct-methods) lists each method with its capability name.
+
+## Documentation
+
+- [Migrating to v1](docs/migrating-to-v1.md): the breaking changes of 1.0, and the codemod that rewrites most of them.
+- [Versioning in 1.x](docs/versioning.md): what a 1.x release may change.
+- [Error reference](docs/errors.md): what each error code means and how to fix it.
+- The README of each package, linked in the table above, and the [documentation index](docs/README.md).
+- The official [Marketplace developer documentation](https://doc.sitecore.com/mp/en/developers/marketplace/introduction-to-sitecore-marketplace.html) and [Marketplace SDK documentation](https://doc.sitecore.com/mp/en/developers/sdk/latest/sitecore-marketplace-sdk/sitecore-marketplace-sdk-for-javascript.html).
+
+## Contribute to the SDK
+
+This section is for contributors: how the repository is laid out and how to build and test it. Which branch to target is in [CONTRIBUTING.md](CONTRIBUTING.md#release-lines), and how releases are published in [RELEASING.md](RELEASING.md).
+
+### Repository structure
 
 ```
 /root
-├── package.json  // Root configuration, workspaces, and monorepo scripts
-├── lerna.json    // Lerna configuration for multi-package management
+├── package.json   // Root configuration, workspaces and scripts
 ├── packages
-│     ├── core    // Core SDK (communication layer)
-│     ├── client  // Client SDK (client application integration)
-│     ├── api     // API package (type-safe interfaces for Sitecore APIs)
-│     └── shared  // Private: the HTTP client and the code generator plugins used by api
-└── docs          // Reference documentation and project guides
+│     ├── core     // Messaging between app and host
+│     ├── client   // The client SDK for apps
+│     ├── api      // Typed clients for the Sitecore APIs
+│     ├── codemod  // Rewrites app code from 0.x to 1.0
+│     └── shared   // Private: the HTTP client and the code generator plugins that api uses
+└── docs           // Guides and generated reference
 ```
 
-#### Prerequisites
+### Prerequisites
 
 - Node.js 24.15 or later, the major CI runs. On Node.js 22, use 22.22.2 or later. Check your installed version by using the `node --version` command.
 - pnpm 11. The version is pinned in the root `package.json` (`packageManager`), so Corepack and pnpm itself switch to it. Check your installed version by using the `pnpm --version` command.
 
-#### Installation
+### Installation
 
-Install dependencies from the root:
+Install the dependencies from the root. This also builds every package.
 
 ```bash
 pnpm install
 ```
 
-This installs all dependencies across the packages and sets up the workspaces.
+### Commands
 
-#### Monorepo commands
+The table lists the main commands of the root `package.json`.
 
-Here are the main monorepo commands defined in the root `package.json`:
+| Command            | What it does                                                                                                      |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| `pnpm build`       | Builds every package.                                                                                             |
+| `pnpm clean`       | Removes the build output, such as the `dist` folders.                                                             |
+| `pnpm lint`        | Runs ESLint on every package.                                                                                     |
+| `pnpm test:all`    | Runs the tests of every package.                                                                                  |
+| `pnpm check:types` | Checks the types each published package exposes, with arethetypeswrong.                                           |
+| `pnpm size`        | Checks the bundle size of each entry point of the API package.                                                    |
+| `pnpm generate`    | Generates the code of the `api` package from the OpenAPI schemas in `packages/api/schema`, one folder per schema. |
 
-- **Build all packages**  
-  Build every package (for example, transpiling TypeScript):
+To work on one package, run its own scripts (`build`, `test`) from its folder, such as `packages/core`.
 
-  ```bash
-  pnpm build
-  ```
-
-- **Clean all packages**  
-  Remove build artifacts (such as the `dist` directories):
-
-  ```bash
-  pnpm clean
-  ```
-
-- **Lint all packages**  
-  Run ESLint checks across all packages:
-
-  ```bash
-  pnpm lint
-  ```
-
-- **Run all tests**  
-  Execute test suites for each package:
-
-  ```bash
-  pnpm test:all
-  ```
-
-- **Generate Client SDK types**  
-  Automatically generate static TypeScript types for the Client SDK based on the defined schema:
-
-  ```bash
-  pnpm generate:client
-  ```
-
-- **Generate the API code from OpenAPI schemas**
-  Generate the code of the `api` package from the OpenAPI schemas in `packages/api/schema`, one folder per schema:
-
-  ```bash
-  pnpm generate
-  ```
-
-#### Controlling client generation with `x-sc-sdk`
+### Controlling client generation with `x-sc-sdk`
 
 The API code is generated from OpenAPI schemas with the shared `schema-patcher` plugin (`packages/shared/plugins/schema-patcher`). Add the `x-sc-sdk` vendor extension to a path or an operation in the schema to control what gets generated.
 
-| Property | Type | Description |
-| --- | --- | --- |
-| `generate` | `boolean` | Set to `false` to exclude the operation from the generated client. Defaults to `true`. |
-| `operationName` | `string` | Overrides the operation ID, which determines the generated function name. Operation level only. |
+| Property        | Type      | Description                                                                                     |
+| --------------- | --------- | ----------------------------------------------------------------------------------------------- |
+| `generate`      | `boolean` | Set to `false` to exclude the operation from the generated client. Defaults to `true`.          |
+| `operationName` | `string`  | Overrides the operation ID, which determines the generated function name. Operation level only. |
 
 Rules:
 
@@ -146,18 +156,6 @@ Rules:
 }
 ```
 
-#### Working with individual packages
+## License
 
-Each package is inside the `packages/` directory. For example, to work with the Core SDK:
-
-1. Navigate into the package folder:
-   ```bash
-   cd packages/core
-   ```
-2. Use package-specific scripts (e.g., `build`, `lint`, `test`) as defined in its own `package.json`.
-  
-## License 
-The Sitecore Marketplace SDK is licensed under the Apache 2.0 License. Refer to the [LICENSE](./LICENSE.md) file in the repository root.
-
-## Status
-The Sitecore Marketplace SDK is actively maintained.
+The Sitecore Marketplace SDK is licensed under the Apache 2.0 License. Refer to the [LICENSE](LICENSE.MD) file in the repository root.
