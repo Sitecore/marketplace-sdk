@@ -28,7 +28,9 @@ describe('application context types', () => {
     void runtime.touchpoints;
 
     expectTypeOf(ctx.resourceAccess).toEqualTypeOf<ApplicationResourceContext[] | undefined>();
-    expectTypeOf(ctx.extensionPoints).toEqualTypeOf<ApplicationExtensionPointContext[] | undefined>();
+    expectTypeOf(ctx.extensionPoints).toEqualTypeOf<
+      ApplicationExtensionPointContext[] | undefined
+    >();
     expectTypeOf(ctx.resourceAccess![0].context.preview).toBeString();
   });
 
@@ -42,7 +44,9 @@ describe('application context types', () => {
 
     expectTypeOf<HasIndexSignature<ApplicationContext>>().toEqualTypeOf<false>();
     expectTypeOf<HasIndexSignature<ApplicationRuntimeContext>>().toEqualTypeOf<false>();
-    expectTypeOf<HasIndexSignature<ApplicationRuntimeContext['application']>>().toEqualTypeOf<false>();
+    expectTypeOf<
+      HasIndexSignature<ApplicationRuntimeContext['application']>
+    >().toEqualTypeOf<false>();
     expectTypeOf<HasIndexSignature<ApplicationExtensionPointContext>>().toEqualTypeOf<false>();
     expectTypeOf<HasIndexSignature<ApplicationExtensionPointMetaContext>>().toEqualTypeOf<false>();
     expectTypeOf<HasIndexSignature<ApplicationResourceContext>>().toEqualTypeOf<false>();
@@ -51,8 +55,8 @@ describe('application context types', () => {
   });
 
   test('the tenant ID is named as the host sends it', () => {
-    expectTypeOf(ctx.marketplaceAppTenantId).toEqualTypeOf<string | undefined>();
-    expectTypeOf(runtime.marketplaceAppTenantId).toEqualTypeOf<string | undefined>();
+    expectTypeOf(ctx.marketplaceAppTenantId).toEqualTypeOf<string | null | undefined>();
+    expectTypeOf(runtime.marketplaceAppTenantId).toEqualTypeOf<string | null | undefined>();
     // @ts-expect-error renamed to marketplaceAppTenantId
     void ctx.MarketplaceAppTenantId;
     // @ts-expect-error renamed to marketplaceAppTenantId
@@ -62,7 +66,33 @@ describe('application context types', () => {
   test('permissions use AppPermissions, and the context carries the developer', () => {
     expectTypeOf(ctx.permissions).toEqualTypeOf<AppPermissions | undefined>();
     expectTypeOf(runtime.permissions).toEqualTypeOf<AppPermissions | undefined>();
-    expectTypeOf(ctx.developer).toEqualTypeOf<DeveloperInfo | undefined>();
+    expectTypeOf(ctx.developer).toEqualTypeOf<DeveloperInfo | null | undefined>();
+  });
+
+  test('fields the registry sends as null when empty say so', () => {
+    expectTypeOf(ctx.iconUrl).toEqualTypeOf<string | null | undefined>();
+    expectTypeOf(ctx.state).toEqualTypeOf<string | null | undefined>();
+    expectTypeOf(ctx.extensionPoints![0].route).toEqualTypeOf<string | null | undefined>();
+    expectTypeOf(runtime.application.iconUrl).toEqualTypeOf<string | null | undefined>();
+    expectTypeOf(runtime.application.state).toEqualTypeOf<string | null>();
+    expectTypeOf(runtime.developer).toEqualTypeOf<DeveloperInfo | null | undefined>();
+
+    // A host never starts an app without its URL, and lists the host leaves out are missing,
+    // not null.
+    expectTypeOf(ctx.url).toEqualTypeOf<string>();
+    expectTypeOf(ctx.resourceAccess).toEqualTypeOf<ApplicationResourceContext[] | undefined>();
+
+    // What the registry sends for an app with no icon, state, tenant, route or developer.
+    const empty: ApplicationContext = {
+      id: 'app',
+      url: 'https://app.example.com',
+      iconUrl: null,
+      state: null,
+      marketplaceAppTenantId: null,
+      developer: null,
+      extensionPoints: [{ extensionPointId: 'xmc:dashboardblocks', route: null }],
+    };
+    void empty;
   });
 
   test('the deprecated and dead names are no longer exported', () => {

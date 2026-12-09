@@ -138,7 +138,8 @@ export interface ApplicationExtensionPointMetaContext {
  */
 export interface ApplicationExtensionPointContext {
   extensionPointId: string;
-  route?: string;
+  /** `null` when the extension point has no route of its own */
+  route?: string | null;
   meta?: ApplicationExtensionPointMetaContext[];
 }
 
@@ -146,21 +147,24 @@ export interface ApplicationExtensionPointContext {
  * What an app gets from `client.query('application.context')`: the host sends the
  * {@link ApplicationRuntimeContext} it was given, with the fields of `application` at the top
  * level.
+ *
+ * A field typed `| null` is sent as `null` when it is empty, so check it with `!= null` or `?.`,
+ * not `!== undefined`. `url` is never empty: a host doesn't start an app without it.
  */
 export interface ApplicationContext {
   id: string;
   url: string;
   name?: string;
   type?: string;
-  iconUrl?: string;
-  state?: string;
+  iconUrl?: string | null;
+  state?: string | null;
   installationId?: string;
-  marketplaceAppTenantId?: string;
+  marketplaceAppTenantId?: string | null;
   organizationId?: string;
   permissions?: AppPermissions;
   resourceAccess?: ApplicationResourceContext[];
   extensionPoints?: ApplicationExtensionPointContext[];
-  developer?: DeveloperInfo;
+  developer?: DeveloperInfo | null;
 }
 
 /**
@@ -181,24 +185,25 @@ export interface IFramePermission {
 }
 
 /**
- * Represents the runtime context of an application.
+ * Represents the runtime context of an application. A field typed `| null` is sent as `null`
+ * when it is empty.
  */
 export interface ApplicationRuntimeContext {
   installationId: string;
-  marketplaceAppTenantId?: string;
+  marketplaceAppTenantId?: string | null;
   organizationId?: string;
   application: {
     id: string;
     name: string;
     type: string;
     url: string;
-    iconUrl?: string;
-    state: string;
+    iconUrl?: string | null;
+    state: string | null;
   };
   permissions?: AppPermissions;
   resourceAccess?: ApplicationResourceContext[];
   extensionPoints?: ApplicationExtensionPointContext[];
-  developer?: DeveloperInfo;
+  developer?: DeveloperInfo | null;
 }
 
 /**

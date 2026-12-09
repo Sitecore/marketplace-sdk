@@ -12,6 +12,7 @@ Core 1.0: the deprecated types are gone, and the context types only accept the f
 - `MarketplaceAppTenantId` is now `marketplaceAppTenantId`, which is the name hosts send. The old name was always `undefined` at run time.
 - `Permissions` is now `AppPermissions`; the old name hid the DOM `Permissions` type.
 - `ApplicationContext` declares `developer`, which hosts already send.
+- Fields that hosts send as `null` when they are empty are typed `| null`: `iconUrl`, `state`, `marketplaceAppTenantId` and `developer` of the application context, and `route` of an extension point. A check such as `ctx.state !== undefined` is true for `null`, so use `ctx.state != null` or `?.`. Nothing changes at run time.
 - Removed exports nothing used: `MessageHandler`, `HandshakeResponse`, `IframeMetadata`, `BaseHostSchema`, `SecurityConfig`, `PortalSchema`, `AdditionalData`.
 
 **Handshake: the app learns what the host can do**
