@@ -1,7 +1,6 @@
 import { CoreError, ErrorCode } from './errors';
 import { EventEmitter } from './event-emitter';
 import { HandshakeManager } from './handshake-manager';
-import { v4 as uuidV4 } from 'uuid';
 import {
   Message,
   RequestMessage,
@@ -16,6 +15,7 @@ import {
 import { CoreLogger, createCoreLogger } from './logger';
 import { AllowedOrigins } from './allowed-origins';
 import { URL_STATE_ACTION } from './url-state';
+import { createUuid } from './uuid';
 
 const DEFAULT_TIMEOUT = 30000; // 30 seconds
 const REDACTED = '[redacted]';
@@ -678,7 +678,7 @@ export class PostMessageBridge {
    * Generates a unique message ID.
    */
   private generateId(): string {
-    return uuidV4();
+    return createUuid();
   }
 
   /**
