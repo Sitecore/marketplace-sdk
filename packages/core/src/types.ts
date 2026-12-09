@@ -1,5 +1,5 @@
 import { ErrorCode } from './errors';
-import { UserInfo } from './shared-types';
+import type { Logger } from './logger';
 
 /**
  * Configuration for the Core SDK.
@@ -11,13 +11,18 @@ export interface CoreSDKConfig {
   targetOrigin?: string;
   /** The origin of the current window (usually window.location.origin) */
   selfOrigin: string;
-  /** Optional timeout for requests in milliseconds (default: 30000) */
+  /**
+   * How long to wait for an answer, in milliseconds (default: 30000): for each request, and for
+   * a client's handshake with its host.
+   */
   timeout?: number;
   /**
-   * Core's own console output. `true` logs everything, `false` logs warnings and errors only.
-   * Left unset, core logs as before. Debug lines include message payloads.
+   * `true` logs everything, including the payload of every message. `false`, the default, logs
+   * warnings and errors only.
    */
   debug?: boolean;
+  /** Receives core's log lines instead of `console`. The `debug` switch still applies. */
+  logger?: Logger;
 }
 
 /**
@@ -39,8 +44,10 @@ export interface PeerInfo {
   /** The other side's SDK, when it sent it */
   sdk?: SdkInfo;
   /**
-   * Sent by hosts only: the wire actions whose answer depends on a host method the integrator
-   * supplied. Empty for clients and for hosts that sent none.
+   * Sent by hosts only: the wire actions this host supports, named without `:query` or
+   * `:mutation`. A key with both a query and a mutation lists the mutation as `<key>:mutation`
+   * (`pages.context` and `pages.context:mutation`). Empty for clients and for hosts that sent
+   * none, which is every host on protocol 1.
    */
   capabilities: string[];
 }
@@ -64,7 +71,7 @@ export interface HandshakeConfig {
   protocol?: number;
   /** This side's SDK name and version, sent in the handshake when set */
   sdk?: SdkInfo;
-  /** Host only: the wire actions it can answer, sent in the handshake response when set */
+  /** Host only: the wire actions it supports (see {@link PeerInfo.capabilities}), sent in the handshake response when set */
   capabilities?: string[];
 }
 
@@ -110,7 +117,7 @@ export interface HandshakeResponseMessage extends HandshakeMessage {
   handshakeType: 'response';
   /** Indicates whether the handshake was successful */
   success: boolean;
-  /** The wire actions the host can answer (see {@link PeerInfo.capabilities}) */
+  /** The wire actions the host supports (see {@link PeerInfo.capabilities}) */
   capabilities?: string[];
   /** Error information if the handshake failed */
   error?: {
@@ -174,48 +181,3 @@ export interface EventMessage<T = unknown> extends BaseMessage {
  * Union type of all possible message types.
  */
 export type Message = RequestMessage | ResponseMessage | EventMessage | HandshakeMessage;
-
-export interface MessageHandler {
-  onRequest: (message: RequestMessage) => Promise<unknown>;
-  onEvent: (message: EventMessage) => void;
-}
-
-export interface HandshakeResponse {
-  success: boolean;
-  error?: Error;
-  sessionId?: string;
-}
-
-// Base interfaces for Host Schema
-export interface IframeMetadata {
-  width: string;
-  height: string;
-  sandbox: string;
-}
-
-export interface BaseHostSchema {
-  version: string;
-  iframeMetadata: IframeMetadata;
-  methods: {
-    getUserInfo: () => Promise<UserInfo>;
-  };
-}
-
-// Security Types
-export interface SecurityConfig {
-  trustedOrigins: string[];
-  encryptionKey?: string;
-}
-
-// Extended Schema Types (for specific implementations)
-export interface PortalSchema extends BaseHostSchema {
-  methods: BaseHostSchema['methods'] & {
-    getAdditionalData: () => Promise<AdditionalData>;
-  };
-}
-
-export interface AdditionalData {
-  featureFlag: boolean;
-
-  [key: string]: unknown;
-}

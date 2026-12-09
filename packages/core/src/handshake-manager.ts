@@ -1,18 +1,23 @@
-import { EventEmitter } from './event-emitter';
 import { CoreError, ErrorCode } from './errors';
 import { HandshakeMessage, HandshakeResponseMessage, PeerInfo, SdkInfo } from './types';
-import { CoreLogger, createCoreLogger } from './logger';
+import { createLogger, type Logger } from './logger';
 
 const HANDSHAKE_INIT_EVENT = 'handshake:init';
 const HANDSHAKE_RESPONSE_EVENT = 'handshake:response';
-const RETRY_DELAY = 2000; // 2 seconds between retries
-const MAX_RETRIES = 5;
+/**
+ * How often a client sends its init again while no host has answered: a host that mounts after
+ * the app has started misses the first one. Clients have always used this interval.
+ */
+const RETRY_INTERVAL = 4000;
+/** How long a client waits for an answer when no `timeout` is configured. */
+const DEFAULT_HANDSHAKE_TIMEOUT = 30000;
 
 export interface HandshakeManagerConfig {
   type: 'host' | 'client';
   targetOrigin?: string;
   selfOrigin: string;
   version: string;
+  /** Client only: how long to wait for the host's answer, in milliseconds (default: 30000) */
   timeout?: number;
   /** Sent in the handshake only when set */
   protocol?: number;
@@ -20,7 +25,7 @@ export interface HandshakeManagerConfig {
   sdk?: SdkInfo;
   /** Host only: sent in the handshake response only when set */
   capabilities?: string[];
-  logger?: CoreLogger;
+  logger?: Logger;
   /** Called with what the other side sent, each time a handshake completes */
   onComplete?: (peer: PeerInfo) => void;
 }
@@ -30,54 +35,45 @@ export interface HandshakeManagerConfig {
  * It abstracts the complexity of establishing a secure connection between the two sides.
  */
 export class HandshakeManager {
-  private eventEmitter = new EventEmitter();
   private handshakeComplete = false;
-  private retryCount = 0;
-  private retryTimeout: NodeJS.Timeout | null = null;
+  /** The client's handshake in progress: one promise, however many inits it takes. */
+  private pending: {
+    promise: Promise<void>;
+    resolve: () => void;
+    reject: (error: Error) => void;
+    stop: () => void;
+  } | null = null;
   private pendingInitMessage: HandshakeMessage | null = null;
-  private logger: CoreLogger;
+  /** IDs of the inits this client has sent. A host echoes the ID of the init it answers. */
+  private sentInitIds = new Set<string>();
+  private logger: Logger;
 
   constructor(private config: HandshakeManagerConfig) {
-    this.logger = config.logger ?? createCoreLogger();
+    this.logger = config.logger ?? createLogger();
   }
 
   /**
-   * Initializes the handshake process for the client side.
-   * This method sends a handshake initialization message and waits for a response.
-   * 
-   * @returns A promise that resolves when the handshake is complete.
+   * Starts the handshake of the client side: sends an init, sends it again every few seconds
+   * while no host has answered, and gives up when the configured `timeout` has passed.
+   *
+   * @returns A promise that resolves when the host has answered. It rejects with
+   * `HANDSHAKE_FAILED` when no host answers in time or the host refuses, and with the error
+   * passed to {@link cancel}.
    */
-  public async initializeClient(sendMessage: (message: HandshakeMessage) => void): Promise<void> {
-    if (this.handshakeComplete) {
-      return;
-    }
+  public initializeClient(sendMessage: (message: HandshakeMessage) => void): Promise<void> {
+    if (this.handshakeComplete) return Promise.resolve();
+    // A second call joins the handshake in progress.
+    if (this.pending) return this.pending.promise;
 
-    return new Promise<void>((resolve, reject) => {
-      const initTimeout = setTimeout(() => {
-        if (!this.handshakeComplete && this.retryCount < MAX_RETRIES) {
-          this.retryCount++;
-          this.logger.debug(`[client SDK] Handshake timeout, retrying (${this.retryCount}/${MAX_RETRIES})...`);
-          this.retryTimeout = setTimeout(() => {
-            this.initializeClient(sendMessage).then(resolve).catch(reject);
-          }, RETRY_DELAY);
-        } else if (!this.handshakeComplete) {
-          reject(new CoreError(ErrorCode.TIMEOUT, '[client SDK] Handshake timed out after maximum retries'));
-        }
-      }, RETRY_DELAY);
+    const timeoutMs = this.config.timeout ?? DEFAULT_HANDSHAKE_TIMEOUT;
+    let resolve!: () => void;
+    let reject!: (error: Error) => void;
+    const promise = new Promise<void>((res, rej) => {
+      resolve = res;
+      reject = rej;
+    });
 
-      // Listen for handshake response
-      const unsubscribe = this.eventEmitter.on(HANDSHAKE_RESPONSE_EVENT, () => {
-        clearTimeout(initTimeout);
-        if (this.retryTimeout) {
-          clearTimeout(this.retryTimeout);
-          this.retryTimeout = null;
-        }
-        this.handshakeComplete = true;
-        unsubscribe();
-        resolve();
-      });
-
-      // Send handshake init message
+    const send = () => {
       const handshakeMessage: HandshakeMessage = {
         id: this.generateId(),
         type: 'handshake',
@@ -88,9 +84,56 @@ export class HandshakeManager {
         ...this.ownFields(),
         timestamp: Date.now(),
       };
-      
-      sendMessage(handshakeMessage);
-    });
+      this.sentInitIds.add(handshakeMessage.id);
+      try {
+        sendMessage(handshakeMessage);
+      } catch (error) {
+        this.fail(error as Error);
+      }
+    };
+
+    const retry = setInterval(() => {
+      this.logger.debug('[client SDK] No answer to the handshake yet, sending it again...');
+      send();
+    }, RETRY_INTERVAL);
+    const deadline = setTimeout(() => this.fail(CoreError.handshakeFailed({ timeoutMs })), timeoutMs);
+    this.pending = {
+      promise,
+      resolve,
+      reject,
+      stop: () => {
+        clearInterval(retry);
+        clearTimeout(deadline);
+      },
+    };
+
+    send();
+    return promise;
+  }
+
+  /**
+   * Stops a client handshake in progress: no more inits are sent, and the promise of
+   * {@link initializeClient} rejects with `error`. Does nothing when no handshake is in progress.
+   */
+  public cancel(error: Error): void {
+    this.fail(error);
+  }
+
+  private succeed(): void {
+    const pending = this.pending;
+    this.pending = null;
+    pending?.stop();
+    pending?.resolve();
+  }
+
+  private fail(error: Error): void {
+    const pending = this.pending;
+    this.pending = null;
+    // A failed handshake stays failed: an answer that arrives later, to an init of this attempt,
+    // must not connect a client whose connect() has already rejected.
+    this.sentInitIds.clear();
+    pending?.stop();
+    pending?.reject(error);
   }
 
   /**
@@ -122,9 +165,22 @@ export class HandshakeManager {
     // Client received a handshake response from host
     if (this.config.type === 'client' && message.handshakeType === 'response') {
       this.logger.debug('[client SDK] Received handshake response:', message);
+      // Every host echoes the ID of the init it answers. A response with another ID answers
+      // someone else's init: a second client in this window, or the page that was here before a
+      // reload.
+      if (!this.sentInitIds.has(message.id)) {
+        this.logger.debug('[client SDK] Ignoring a handshake response to an init this client did not send');
+        return;
+      }
+      const response = message as HandshakeResponseMessage;
+      if (response.success === false) {
+        // A host that refuses won't change its answer: stop asking.
+        this.fail(HandshakeManager.refusal(response));
+        return;
+      }
       const first = !this.handshakeComplete;
-      this.eventEmitter.emit(HANDSHAKE_RESPONSE_EVENT, message);
       this.handshakeComplete = true;
+      this.succeed();
       if (first) this.config.onComplete?.(HandshakeManager.peerFrom(message));
       return;
     }
@@ -203,6 +259,12 @@ export class HandshakeManager {
     };
   }
 
+  /** The error a client gets when the host answers its init with `success: false`. */
+  private static refusal(response: HandshakeResponseMessage): CoreError {
+    const reason = typeof response.error?.message === 'string' ? response.error.message : 'no reason given';
+    return CoreError.handshakeFailed({ reason });
+  }
+
   /** What the other side sent. Malformed fields are ignored, and a missing protocol means 1. */
   private static peerFrom(message: HandshakeMessage | HandshakeResponseMessage): PeerInfo {
     const protocol = typeof message.protocol === 'number' ? message.protocol : 1;
@@ -226,13 +288,10 @@ export class HandshakeManager {
    * Resets the handshake state, allowing for a new handshake.
    */
   public reset(): void {
+    this.fail(new CoreError(ErrorCode.NOT_CONNECTED, 'The handshake was reset'));
     this.handshakeComplete = false;
-    this.retryCount = 0;
     this.pendingInitMessage = null;
-    if (this.retryTimeout) {
-      clearTimeout(this.retryTimeout);
-      this.retryTimeout = null;
-    }
+    this.sentInitIds.clear();
   }
 
   /**

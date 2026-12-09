@@ -1,17 +1,22 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CoreError, ErrorCode } from '@sitecore-marketplace-sdk/core';
 import { ClientSDK } from '../client';
-import { logger } from '../logger';
 import * as clientExports from '../index';
 
-vi.mock('../logger');
+/** Receives everything the client logs, with `debug` on. */
+const logger = { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() };
 
 describe('application.urlState', () => {
   let client: ClientSDK;
   let request: ReturnType<typeof vi.spyOn>;
 
   beforeEach(() => {
-    client = new ClientSDK({ target: window.parent, targetOrigin: 'https://host.app' });
+    client = new ClientSDK({
+      target: window.parent,
+      targetOrigin: 'https://host.app',
+      debug: true,
+      logger,
+    });
     request = vi.spyOn(client['coreSdk'], 'request');
   });
 
@@ -65,8 +70,8 @@ describe('application.urlState', () => {
     ).rejects.toBe(hostError);
   });
 
-  // Hosts without URL state support answer application.* with an empty success, a "No schema"
-  // execution error, or METHOD_NOT_FOUND.
+  // Hosts on protocol 1 without URL state support answer application.* with an empty success, a
+  // "No schema" execution error, or METHOD_NOT_FOUND.
   it.each([
     ['an empty response', () => Promise.resolve(undefined)],
     [
@@ -86,13 +91,14 @@ describe('application.urlState', () => {
     await expect(
       client.mutate('application.urlState', { params: { state: null } }),
     ).rejects.toMatchObject({
-      code: ErrorCode.METHOD_NOT_FOUND,
-      message: expect.stringContaining('not supported by this host'),
+      code: ErrorCode.NOT_SUPPORTED,
+      action: 'application.urlState',
+      message: expect.stringContaining('is not supported'),
     });
 
     const result = await client.query('application.urlState');
     expect(result.isError).toBe(true);
-    expect(result.error?.message).toContain('not supported by this host');
+    expect(result.error).toMatchObject({ code: ErrorCode.NOT_SUPPORTED });
   });
 
   it('keeps empty responses a success for other keys', async () => {
@@ -142,10 +148,7 @@ describe('application.urlState', () => {
     await client.mutate('application.urlState', { params: { state: { secret: 'saved' } } });
     await client.query('application.urlState');
 
-    const logged = JSON.stringify([
-      vi.mocked(logger.debug).mock.calls,
-      vi.mocked(logger.info).mock.calls,
-    ]);
+    const logged = JSON.stringify([logger.debug.mock.calls, logger.info.mock.calls]);
     expect(logged).not.toContain('secret');
     expect(logged).toContain('[redacted]');
   });
@@ -153,6 +156,8 @@ describe('application.urlState', () => {
   it('exports the error and URL state helpers apps need', () => {
     expect(clientExports.CoreError).toBe(CoreError);
     expect(clientExports.ErrorCode).toBe(ErrorCode);
+    expect(clientExports.isCoreError(new CoreError(ErrorCode.TIMEOUT, 'late'))).toBe(true);
+    expect(clientExports.isCoreError(new Error('late'))).toBe(false);
     expect(clientExports.UrlStateErrorReason.STATE_TOO_LARGE).toBe('STATE_TOO_LARGE');
   });
 });

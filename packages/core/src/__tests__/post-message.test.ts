@@ -20,7 +20,9 @@ describe('PostMessageBridge', () => {
       target: mockTarget,
       targetOrigin: mockTargetOrigin,
       selfOrigin: testSelfOrigin,
-      timeout: 5000
+      timeout: 5000,
+      // Several tests below read the debug lines.
+      debug: true,
     });
   });
 
@@ -277,6 +279,7 @@ describe('PostMessageBridge', () => {
         targetOrigin: 'https://trusted-origin.com',
         selfOrigin: 'https://self-origin.com',
         timeout: 5000,
+        debug: true,
       });
 
       bridge['connected'] = true;
@@ -310,6 +313,7 @@ describe('PostMessageBridge', () => {
         targetOrigin: 'https://trusted-origin.com',
         selfOrigin: 'https://self-origin.com',
         timeout: 5000,
+        debug: true,
       });
 
       bridge['connected'] = true;
@@ -399,39 +403,6 @@ describe('PostMessageBridge', () => {
     //         type: 'response',
     //         success: true,
     //         data: 'response data'
-    //       }),
-    //       mockTargetOrigin
-    //     );
-    //   });
-    //
-    //   test('handles request and sends error response when no handler is found', async () => {
-    //     const requestMessage = {
-    //       id: 'test-id',
-    //       type: 'request',
-    //       action: 'unknownAction',
-    //       payload: { key: 'value' },
-    //       timestamp: Date.now(),
-    //       source: source,
-    //     };
-    //
-    //     const event = new MessageEvent('message', {
-    //       data: requestMessage,
-    //       origin: mockTargetOrigin
-    //     });
-    //
-    //     window.dispatchEvent(event);
-    //
-    //     await new Promise((resolve) => setTimeout(resolve, 0));
-    //
-    //     expect(mockTarget.postMessage).toHaveBeenCalledWith(
-    //       expect.objectContaining({
-    //         id: 'test-id',
-    //         type: 'response',
-    //         success: false,
-    //         error: expect.objectContaining({
-    //           code: 'METHOD_NOT_FOUND',
-    //           message: 'No handler found for request action "unknownAction".'
-    //         })
     //       }),
     //       mockTargetOrigin
     //     );
@@ -530,6 +501,39 @@ describe('PostMessageBridge', () => {
     //     );
     //   });
     // });
+  });
+
+  test('handles request and sends error response when no handler is found', async () => {
+    bridge.initialize({
+      type: 'host',
+      targetOrigin: mockTargetOrigin,
+      selfOrigin: testSelfOrigin,
+      version: '1.0.0',
+    });
+    const requestMessage = {
+      id: 'test-id',
+      type: 'request',
+      action: 'unknownAction',
+      payload: { key: 'value' },
+      timestamp: Date.now(),
+      source: source,
+    };
+
+    window.dispatchEvent(new MessageEvent('message', { data: requestMessage, origin: mockTargetOrigin }));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(mockTarget.postMessage).toHaveBeenCalledWith(
+      expect.objectContaining({
+        id: 'test-id',
+        type: 'response',
+        success: false,
+        error: expect.objectContaining({
+          code: 'METHOD_NOT_FOUND',
+          message: 'No handler found for request action "unknownAction".',
+        }),
+      }),
+      mockTargetOrigin,
+    );
   });
 
   describe('request handler errors', () => {

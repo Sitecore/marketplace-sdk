@@ -4,11 +4,6 @@ import {
   EventMessage,
   HandshakeMessage,
   CoreSDKConfig,
-  IframeMetadata,
-  BaseHostSchema,
-  SecurityConfig,
-  PortalSchema,
-  AdditionalData,
 } from '../types';
 import { ErrorCode } from '../errors';
 import { describe, test, expect } from 'vitest';
@@ -90,35 +85,6 @@ describe('Types', () => {
     expect(coreSDKConfig.timeout).toBe(5000);
   });
 
-  test('IframeMetadata should have correct properties', () => {
-    const iframeMetadata: IframeMetadata = {
-      width: '100%',
-      height: '600px',
-      sandbox: 'allow-scripts',
-    };
-    expect(iframeMetadata.width).toBe('100%');
-    expect(iframeMetadata.height).toBe('600px');
-    expect(iframeMetadata.sandbox).toBe('allow-scripts');
-  });
-
-  test('BaseHostSchema should have correct properties and methods', async () => {
-    const baseHostSchema: BaseHostSchema = {
-      version: '1.0',
-      iframeMetadata: {
-        width: '100%',
-        height: '600px',
-        sandbox: 'allow-scripts',
-      },
-      methods: {
-        getUserInfo: async () => ({ id: '1', name: 'John Doe', email: 'john.doe@example.com' }),
-      },
-    };
-    expect(baseHostSchema.version).toBe('1.0');
-    expect(baseHostSchema.iframeMetadata.width).toBe('100%');
-    const userInfo = await baseHostSchema.methods.getUserInfo();
-    expect(userInfo.name).toBe('John Doe');
-  });
-
   test('UserInfo should have correct properties', () => {
     const userInfo: UserInfo = {
       id: '1',
@@ -128,41 +94,5 @@ describe('Types', () => {
     expect(userInfo.id).toBe('1');
     expect(userInfo.name).toBe('John Doe');
     expect(userInfo.email).toBe('john.doe@example.com');
-  });
-
-  test('SecurityConfig should have correct properties', () => {
-    const securityConfig: SecurityConfig = {
-      trustedOrigins: ['https://example.com'],
-      encryptionKey: 'secretKey',
-    };
-    expect(securityConfig.trustedOrigins).toContain('https://example.com');
-    expect(securityConfig.encryptionKey).toBe('secretKey');
-  });
-
-  test('PortalSchema should extend BaseHostSchema and have additional methods', async () => {
-    const portalSchema: PortalSchema = {
-      version: '1.0',
-      iframeMetadata: {
-        width: '100%',
-        height: '600px',
-        sandbox: 'allow-scripts',
-      },
-      methods: {
-        getUserInfo: async () => ({ id: '1', name: 'John Doe', email: 'john.doe@example.com' }),
-        getAdditionalData: async () => ({ featureFlag: true }),
-      },
-    };
-    expect(portalSchema.version).toBe('1.0');
-    const additionalData = await portalSchema.methods.getAdditionalData();
-    expect(additionalData.featureFlag).toBe(true);
-  });
-
-  test('AdditionalData should have correct properties', () => {
-    const additionalData: AdditionalData = {
-      featureFlag: true,
-      extra: 'value',
-    };
-    expect(additionalData.featureFlag).toBe(true);
-    expect(additionalData.extra).toBe('value');
   });
 });

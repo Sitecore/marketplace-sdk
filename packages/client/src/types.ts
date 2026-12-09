@@ -1,4 +1,4 @@
-import { CoreSDKConfig } from '@sitecore-marketplace-sdk/core';
+import { CoreSDKConfig, Logger } from '@sitecore-marketplace-sdk/core';
 import {
   MutationKey,
   MutationMap,
@@ -95,10 +95,35 @@ export interface ClientSDKConfig extends CoreSDKConfig {
   navbarItems?: NavbarItemsProps;
 }
 
+/**
+ * What the host reported in the handshake.
+ */
+export interface HostInfo {
+  /**
+   * The handshake protocol of the host: 2 for hosts on host-sdk 2.8 or later, which send their
+   * version and capabilities; 1 for older hosts, which send neither.
+   */
+  protocol: number;
+  /** The version of the host's SDK, or `undefined` when the host did not send it */
+  version: string | undefined;
+  /**
+   * The actions the host supports, by wire name (see `ClientSDK.supports`). Empty when the host
+   * did not send them: an empty list from a protocol-1 host says nothing about what works there.
+   */
+  capabilities: string[];
+}
+
 export type ClientSDKInitConfig = {
   origin?: string;
   target: Window;
   timeout?: number;
+  /**
+   * `true` logs everything the SDK does, including requests and their answers. `false`, the
+   * default, logs warnings and errors only.
+   */
+  debug?: boolean;
+  /** Receives the SDK's log lines instead of `console`. The `debug` switch still applies. */
+  logger?: Logger;
   modules?: SDKModule[];
   events?: ClientSDKConfig['events'];
   navbarItems?: NavbarItemsProps;
@@ -108,11 +133,12 @@ export { UserInfo, ApplicationContext } from '@sitecore-marketplace-sdk/core';
 
 // Errors and URL state types, so apps can type their state and check `details.reason` without a
 // direct dependency on core.
-export { CoreError, ErrorCode, UrlStateErrorReason } from '@sitecore-marketplace-sdk/core';
+export { CoreError, ErrorCode, UrlStateErrorReason, isCoreError } from '@sitecore-marketplace-sdk/core';
 export type {
   JsonObject,
   JsonPrimitive,
   JsonValue,
+  Logger,
   UrlStateGetResponse,
   UrlStateSetPayload,
   UrlStateSetResponse,

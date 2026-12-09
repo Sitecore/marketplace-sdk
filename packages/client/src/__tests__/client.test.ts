@@ -1,12 +1,13 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { ClientSDK } from '../client';
-import { CoreSDK } from '@sitecore-marketplace-sdk/core';
+import { CoreSDK, createLogger } from '@sitecore-marketplace-sdk/core';
 import { StateManager } from '../state';
-import { logger } from '../logger';
 
 vi.mock('@sitecore-marketplace-sdk/core');
 vi.mock('../state');
-vi.mock('../logger');
+
+/** What the client logs through: core's logger, which is mocked with the rest of core. */
+const logger = { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() };
 
 describe('ClientSDK', () => {
   let client: ClientSDK;
@@ -25,6 +26,7 @@ describe('ClientSDK', () => {
 
   beforeEach(async () => {
     vi.resetAllMocks();
+    vi.mocked(createLogger).mockReturnValue(logger);
   });
 
   afterEach(() => {
@@ -66,6 +68,8 @@ describe('ClientSDK', () => {
 
     await expect(ClientSDK.init(config)).rejects.toThrow('failed initialization');
     expect(logger.error).toHaveBeenCalledWith('Client handshake failed:', mockError);
+    // The client that failed to connect stops listening.
+    expect(CoreSDK.prototype.destroy).toHaveBeenCalledTimes(1);
   });
 
   it('should log info on successful initialization', async () => {
@@ -337,7 +341,9 @@ describe('ClientSDK', () => {
 
     expect(result.data).toEqual(mockData);
     expect(result.isSuccess).toBe(true);
-    expect(logger.info).toHaveBeenCalledWith(`Query (${key}) success:`, mockData);
+    // The answer is logged at debug level only.
+    expect(logger.debug).toHaveBeenCalledWith(`Query (${key}) success:`, mockData);
+    expect(logger.info).not.toHaveBeenCalledWith(expect.anything(), mockData);
   });
 
   it('should handle query error', async () => {
@@ -367,7 +373,7 @@ describe('ClientSDK', () => {
 
     // Verify the request was made with correct endpoint and parameters
     expect(CoreSDK.prototype.request).toHaveBeenCalledWith('pages.reloadCanvas:mutation', undefined);
-    expect(logger.info).toHaveBeenCalledWith(`Mutation (${mutationKey}) success:`, undefined);
+    expect(logger.debug).toHaveBeenCalledWith(`Mutation (${mutationKey}) success:`, undefined);
     expect(onSuccessMock).toHaveBeenCalledWith(undefined);
     expect(onErrorMock).not.toHaveBeenCalled();
   });

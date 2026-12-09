@@ -117,23 +117,6 @@ export interface ApplicationResourceContext {
     live: string;
     preview: string;
   };
-  [key: string]: any;
-}
-
-/**
- * Represents a touchpoint metadata in an application runtime context.
- * @deprecated Use ApplicationExtensionPointMetaContext instead
- */
-export interface ApplicationTouchpointMetaContext {
-  route: string;
-  id: string;
-  title?: string;
-  description?: string;
-  iconUrl?: string;
-  pictureUrl?: string;
-  developerName?: string;
-  display?: string;
-  [key: string]: any;
 }
 
 /**
@@ -148,18 +131,6 @@ export interface ApplicationExtensionPointMetaContext {
   pictureUrl?: string;
   developerName?: string;
   display?: string;
-  [key: string]: any;
-}
-
-/**
- * Represents a touchpoint in an application runtime context.
- * @deprecated Use ApplicationExtensionPointContext instead
- */
-export interface ApplicationTouchpointContext {
-  touchpointId: string;
-  route?: string;
-  meta?: ApplicationTouchpointMetaContext[];
-  [key: string]: any;
 }
 
 /**
@@ -167,37 +138,40 @@ export interface ApplicationTouchpointContext {
  */
 export interface ApplicationExtensionPointContext {
   extensionPointId: string;
-  route?: string;
+  /** `null` when the extension point has no route of its own */
+  route?: string | null;
   meta?: ApplicationExtensionPointMetaContext[];
-  [key: string]: any;
 }
 
+/**
+ * What an app gets from `client.query('application.context')`: the host sends the
+ * {@link ApplicationRuntimeContext} it was given, with the fields of `application` at the top
+ * level.
+ *
+ * A field typed `| null` is sent as `null` when it is empty, so check it with `!= null` or `?.`,
+ * not `!== undefined`. `url` is never empty: a host doesn't start an app without it.
+ */
 export interface ApplicationContext {
   id: string;
   url: string;
   name?: string;
   type?: string;
-  iconUrl?: string;
-  state?: string;
+  iconUrl?: string | null;
+  state?: string | null;
   installationId?: string;
-  MarketplaceAppTenantId?: string;
+  marketplaceAppTenantId?: string | null;
   organizationId?: string;
-  permissions?: Permissions;
-  /** @deprecated Use resourceAccess instead */
-  resources?: ApplicationResourceContext[];
-  /** @deprecated Use extensionPoints instead */
-  touchpoints?: ApplicationTouchpointContext[];
+  permissions?: AppPermissions;
   resourceAccess?: ApplicationResourceContext[];
   extensionPoints?: ApplicationExtensionPointContext[];
-  [key: string]: any;
+  developer?: DeveloperInfo | null;
 }
 
 /**
  * Represents a collection of permission settings for different contexts.
  */
-export interface Permissions {
+export interface AppPermissions {
   iframe?: IFramePermission;
-  [key: string]: any;
 }
 
 /**
@@ -208,34 +182,28 @@ export interface IFramePermission {
   sandbox?: string[];
   /** Array of allow permissions (e.g., "clipboard-write", "clipboard-read") */
   allow?: string[];
-  [key: string]: any;
 }
 
 /**
- * Represents the runtime context of an application.
+ * Represents the runtime context of an application. A field typed `| null` is sent as `null`
+ * when it is empty.
  */
 export interface ApplicationRuntimeContext {
   installationId: string;
-  MarketplaceAppTenantId?: string;
+  marketplaceAppTenantId?: string | null;
   organizationId?: string;
   application: {
     id: string;
     name: string;
     type: string;
     url: string;
-    iconUrl?: string;
-    state: string;
-    [key: string]: any;
+    iconUrl?: string | null;
+    state: string | null;
   };
-  permissions?: Permissions;
-  /** @deprecated Use resourceAccess instead */
-  resources?: ApplicationResourceContext[];
-  /** @deprecated Use extensionPoints instead */
-  touchpoints?: ApplicationTouchpointContext[];
+  permissions?: AppPermissions;
   resourceAccess?: ApplicationResourceContext[];
   extensionPoints?: ApplicationExtensionPointContext[];
-  developer?: DeveloperInfo;
-  [key: string]: any;
+  developer?: DeveloperInfo | null;
 }
 
 /**

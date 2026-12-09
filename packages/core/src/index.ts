@@ -1,9 +1,12 @@
 // Re-export types and errors for consumers
 export * from './types';
-export * from './errors';
+export { CoreError, ErrorCode, isCoreError } from './errors';
+export type { CoreErrorOptions, HandshakeFailureContext, SDKError, TimeoutContext } from './errors';
 export * from './shared-types';
 export * from './constants';
 export * from './url-state';
+export { createLogger } from './logger';
+export type { Logger, LoggerOptions } from './logger';
 
 import { PostMessageBridge } from './post-message';
 import { CoreSDKConfig, HandshakeConfig, PeerInfo } from './types';

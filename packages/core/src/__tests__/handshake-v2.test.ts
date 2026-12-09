@@ -115,6 +115,151 @@ describe('handshake v2 fields', () => {
       expect(connectedInHandler).toBe(true);
     });
 
+    test('ignores a response to an init it did not send', async () => {
+      bridge.initialize({ type: 'client', targetOrigin, selfOrigin, version: '1' });
+      const onHandshake = vi.fn();
+      bridge.onHandshake(onHandshake);
+      const connected = bridge.connect();
+      const init = lastSent(target);
+
+      // The host's answer to another client in this window, or to the page before a reload.
+      dispatch(hostResponse('someone-elses-init', { protocol: 2, capabilities: ['host.request'] }));
+      await tick();
+      expect(bridge.isConnected()).toBe(false);
+      expect(onHandshake).not.toHaveBeenCalled();
+
+      dispatch(hostResponse(init.id));
+      await connected;
+      expect(bridge.getPeer()).toEqual({ protocol: 1, capabilities: [] });
+    });
+
+    test('accepts the response to an earlier init after it has sent another', async () => {
+      vi.useFakeTimers();
+      try {
+        bridge.initialize({ type: 'client', targetOrigin, selfOrigin, version: '1' });
+        const connected = bridge.connect();
+        const first = lastSent(target);
+        await vi.advanceTimersByTimeAsync(4100);
+        const second = lastSent(target);
+        expect(second.id).not.toBe(first.id);
+
+        dispatch(hostResponse(first.id));
+        await connected;
+        expect(bridge.isConnected()).toBe(true);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    test('fails with HANDSHAKE_FAILED when the host answers success: false, and stops retrying', async () => {
+      vi.useFakeTimers();
+      try {
+        bridge.initialize({ type: 'client', targetOrigin, selfOrigin, version: '1' });
+        const onHandshake = vi.fn();
+        bridge.onHandshake(onHandshake);
+        const connected = bridge.connect().catch((error) => error);
+        const init = lastSent(target);
+
+        dispatch(
+          hostResponse(init.id, {
+            success: false,
+            error: { code: 'INVALID_ORIGIN', message: 'This app is not installed here' },
+          }),
+        );
+        const error = await connected;
+        expect(error).toBeInstanceOf(CoreError);
+        expect(error).toMatchObject({
+          code: ErrorCode.HANDSHAKE_FAILED,
+          message: expect.stringContaining('This app is not installed here'),
+        });
+        expect(bridge.isConnected()).toBe(false);
+        expect(bridge.getPeer()).toBeNull();
+        expect(onHandshake).not.toHaveBeenCalled();
+
+        const sent = (target.postMessage as Mock).mock.calls.length;
+        await vi.advanceTimersByTimeAsync(30000);
+        expect((target.postMessage as Mock).mock.calls.length).toBe(sent);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    test('fails with HANDSHAKE_FAILED, not TIMEOUT, when no host answers', async () => {
+      vi.useFakeTimers();
+      try {
+        bridge.initialize({ type: 'client', targetOrigin, selfOrigin, version: '1' });
+        const connected = bridge.connect().catch((error) => error);
+        await vi.advanceTimersByTimeAsync(30000);
+
+        const error = await connected;
+        expect(error).toBeInstanceOf(CoreError);
+        expect(error).toMatchObject({
+          code: ErrorCode.HANDSHAKE_FAILED,
+          message: '[client SDK] No host answered the handshake within 30000 ms',
+          suggestion: expect.stringContaining('`origin` in ClientSDK.init()'),
+        });
+        expect(bridge.isConnected()).toBe(false);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    // A host on protocol 2 asks the page whether it is connected straight after it has answered
+    // the handshake, with a request no client handles. An answer means "connected".
+    test('answers a request that arrives right after the handshake response', async () => {
+      bridge.initialize({ type: 'client', targetOrigin, selfOrigin, version: '1' });
+      const connected = bridge.connect();
+      const init = lastSent(target);
+
+      // Both are handled before connect() resumes.
+      dispatch(hostResponse(init.id));
+      dispatch({ id: 'ping-1', type: 'request', action: 'host.ping', timestamp: Date.now() });
+      await tick();
+
+      expect(lastSent(target)).toMatchObject({
+        id: 'ping-1',
+        type: 'response',
+        success: false,
+        error: { code: ErrorCode.METHOD_NOT_FOUND, action: 'host.ping' },
+      });
+      await connected;
+    });
+
+    test('a second client in the same window answers only after its own handshake is answered', async () => {
+      vi.spyOn(console, 'warn').mockImplementation(() => {});
+      // Two clients on one page, as React StrictMode creates them in development.
+      const otherTarget = { postMessage: vi.fn() } as unknown as Window;
+      const other = new PostMessageBridge({ target: otherTarget, targetOrigin, selfOrigin, debug: false });
+      try {
+        bridge.initialize({ type: 'client', targetOrigin, selfOrigin, version: '1' });
+        other.initialize({ type: 'client', targetOrigin, selfOrigin, version: '1' });
+        const connected = Promise.all([bridge.connect(), other.connect()]);
+        const firstInit = lastSent(target);
+        const secondInit = lastSent(otherTarget);
+        const answers = (to: Window) =>
+          (to.postMessage as Mock).mock.calls.map(([message]) => message).filter((m) => m.type === 'response');
+
+        // The host answers the first init, and checks the connection.
+        dispatch(hostResponse(firstInit.id));
+        dispatch({ id: 'ping-1', type: 'request', action: 'host.ping', timestamp: Date.now() });
+        await tick();
+        expect(bridge.isConnected()).toBe(true);
+        expect(other.isConnected()).toBe(false);
+        expect(answers(target).map((m) => m.id)).toEqual(['ping-1']);
+        expect(answers(otherTarget)).toEqual([]);
+
+        // Then the second, and checks again.
+        dispatch(hostResponse(secondInit.id));
+        dispatch({ id: 'ping-2', type: 'request', action: 'host.ping', timestamp: Date.now() });
+        await tick();
+        await connected;
+        expect(answers(target).map((m) => m.id)).toEqual(['ping-1', 'ping-2']);
+        expect(answers(otherTarget).map((m) => m.id)).toEqual(['ping-2']);
+      } finally {
+        other.destroy();
+      }
+    });
+
     test('ignores malformed handshake fields', async () => {
       bridge.initialize({ type: 'client', targetOrigin, selfOrigin, version: '1' });
       const connected = bridge.connect();
@@ -342,8 +487,95 @@ describe('error context across the bridge', () => {
       timestamp: Date.now(),
     });
     const error = await pending;
-    expect(error).not.toHaveProperty('suggestion');
-    expect(error).not.toHaveProperty('action');
+    // Not what was sent: the suggestion of the code, and the action of the request.
+    expect(error.suggestion).toBe(new CoreError(ErrorCode.EXECUTION_ERROR).suggestion);
+    expect(error.action).toBe('x');
+  });
+
+  test('the client adds the suggestion, the action and the docs link an older host does not send', async () => {
+    bridge.initialize({ type: 'client', targetOrigin, selfOrigin, version: '1' });
+    (bridge as any).connected = true;
+
+    const pending = bridge.request('pages.context:query').catch((error) => error);
+    // All that a host on core 0.5 sends for an error.
+    dispatch({
+      id: lastSent(target).id,
+      type: 'response',
+      success: false,
+      error: { code: 'METHOD_NOT_FOUND', message: 'No handler found for request action "pages.context:query".' },
+      timestamp: Date.now(),
+    });
+    const error = await pending;
+    expect(error).toMatchObject({
+      code: ErrorCode.METHOD_NOT_FOUND,
+      action: 'pages.context:query',
+      suggestion: new CoreError(ErrorCode.METHOD_NOT_FOUND).suggestion,
+      docsUrl: expect.stringMatching(/#METHOD_NOT_FOUND$/),
+    });
+  });
+
+  test('a failed response without an error is UNKNOWN_ERROR for the action', async () => {
+    bridge.initialize({ type: 'client', targetOrigin, selfOrigin, version: '1' });
+    (bridge as any).connected = true;
+
+    const pending = bridge.request('pages.setValue').catch((error) => error);
+    dispatch({ id: lastSent(target).id, type: 'response', success: false, timestamp: Date.now() });
+    expect(await pending).toMatchObject({ code: ErrorCode.UNKNOWN_ERROR, action: 'pages.setValue' });
+  });
+
+  test('a request that gets no answer times out with the action and the time', async () => {
+    vi.useFakeTimers();
+    try {
+      bridge.initialize({ type: 'client', targetOrigin, selfOrigin, version: '1' });
+      (bridge as any).connected = true;
+
+      const pending = bridge.request('pages.context:query', undefined, { timeoutMs: 1500 }).catch((error) => error);
+      await vi.advanceTimersByTimeAsync(1500);
+      expect(await pending).toMatchObject({
+        code: ErrorCode.TIMEOUT,
+        message: '[client SDK] Request "pages.context" timed out after 1500 ms',
+        action: 'pages.context:query',
+        details: { action: 'pages.context:query', timeoutMs: 1500 },
+        suggestion: expect.stringContaining('Raise `timeout`'),
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  test('the suggestion every error of a code gets stays on the side that threw it', async () => {
+    bridge.initialize({ type: 'host', targetOrigin, selfOrigin, version: '1' });
+    bridge.onRequest('a', () => {
+      throw new CoreError(ErrorCode.INVALID_STATE, 'The organization changed');
+    });
+    bridge.onRequest('b', () => {
+      throw new CoreError(ErrorCode.INVALID_STATE, 'The organization changed', undefined, {
+        suggestion: 'Reload the page.',
+      });
+    });
+
+    request('a');
+    await tick();
+    expect(lastSent(target).error).toEqual({ code: 'INVALID_STATE', message: 'The organization changed' });
+
+    request('b');
+    await tick();
+    expect(lastSent(target).error).toEqual({
+      code: 'INVALID_STATE',
+      message: 'The organization changed',
+      suggestion: 'Reload the page.',
+    });
+  });
+
+  test('an action with no handler gets exactly what every core has sent, plus the action', async () => {
+    bridge.initialize({ type: 'host', targetOrigin, selfOrigin, version: '1' });
+    request('host.ping');
+    await tick();
+    expect(lastSent(target).error).toEqual({
+      code: 'METHOD_NOT_FOUND',
+      message: 'No handler found for request action "host.ping".',
+      action: 'host.ping',
+    });
   });
 });
 
@@ -369,9 +601,9 @@ describe('debug switch', () => {
     expect(debug).not.toHaveBeenCalled();
   });
 
-  test('unset keeps the 0.5 output', () => {
+  test('unset is quiet too: 1.0 logs warnings and errors only by default', () => {
     run({});
-    expect(debug).toHaveBeenCalled();
+    expect(debug).not.toHaveBeenCalled();
   });
 
   test('debug: true logs', () => {
