@@ -7,6 +7,7 @@ import {
   dropProperty,
   HOST_EVENT_KEYS,
   HOST_QUERY_KEYS,
+  isApiCall,
   isSdkImport,
   propertyValue,
   type ClientCall,
@@ -46,7 +47,7 @@ const moved = (text: string, edits: FileEdits) => dedent(text, edits.indentUnit)
 export const events: Transform = {
   name: 'events',
   run(sourceFile, edits) {
-    for (const query of clientCalls(sourceFile, 'query', HOST_QUERY_KEYS, true)) subscribedQuery(query, edits);
+    for (const query of clientCalls(sourceFile, 'query', HOST_QUERY_KEYS)) if (!isApiCall(query)) subscribedQuery(query, edits);
     for (const call of clientCalls(sourceFile, 'subscribe', HOST_EVENT_KEYS)) subscribeCall(call, edits);
     for (const call of sourceFile.getDescendantsOfKind(SyntaxKind.CallExpression)) initEvents(call, edits);
   },

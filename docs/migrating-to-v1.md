@@ -1,10 +1,10 @@
 # Migrating to Marketplace SDK v1
 
-v1 is the first stable major version of the Marketplace SDK. It changes how an app connects to its host, hears from it and handles errors, and it makes the types match what hosts send. Every breaking change of `@sitecore-marketplace-sdk/client` and `@sitecore-marketplace-sdk/core` is on this page.
+v1 is the first stable major version of the Marketplace SDK. It changes how an app connects to its host, hears from it, handles errors and calls Sitecore APIs, and it makes the types match what hosts send. Every breaking change of `@sitecore-marketplace-sdk/client` and `@sitecore-marketplace-sdk/core` is on this page, and the move from `@sitecore-marketplace-sdk/xmc` and `@sitecore-marketplace-sdk/ai` to `@sitecore-marketplace-sdk/api`.
 
 Your migrated app runs in every Sitecore host that is deployed today. Nothing on this page needs a newer host.
 
-> This page covers `client` and `core` 1.0. The steps for calling Sitecore APIs, which move from the `xmc` and `ai` packages to `@sitecore-marketplace-sdk/api`, are added when that package is released. `xmc` and `ai` 0.x can't be installed next to client 1.0.
+> `xmc` and `ai` get no 1.0, and their 0.x releases can't be installed next to client 1.0: `@sitecore-marketplace-sdk/api` replaces both.
 
 ## How an app talks to its host in v1
 
@@ -15,8 +15,9 @@ Your migrated app runs in every Sitecore host that is deployed today. Nothing on
 | Hear a host event | `client.on`, by event name | `client.on('host.route', ({ route }) => navigate(route))` |
 | Change something in the host | `client.mutate`, by key | `await client.mutate('application.urlState', { params: { state } })` |
 | Tell the host to do something | A `client` method | `client.closeApp()`, `client.setRoute(path)` |
+| Call a Sitecore REST API | A method of the API client, the same on a server | `await api.sites.listSites({ query })` |
 
-The keys and the direct methods keep their 0.x names. What changes is how results, errors and events arrive.
+The keys and the direct methods keep their 0.x names. What changes is how results, errors and events arrive. Sitecore API calls change from keys to methods ([step 4](#step-4-call-sitecore-apis-through-the-api-client)).
 
 ## Before you start
 
@@ -32,6 +33,9 @@ The keys and the direct methods keep their 0.x names. What changes is how result
 
   ```sh
   npm install @sitecore-marketplace-sdk/client@1
+  # If the app calls Sitecore APIs:
+  npm remove @sitecore-marketplace-sdk/xmc @sitecore-marketplace-sdk/ai
+  npm install @sitecore-marketplace-sdk/api@1
   ```
 
   `core` is installed as a dependency of `client`. An app imports it only for types `client` doesn't re-export.
@@ -168,7 +172,125 @@ A failed request is no longer logged as an error on the console, because your co
 
 Loading state belongs to your app, or to a data library. `query` works with libraries that expect a promise that rejects, such as TanStack Query and SWR.
 
-## Step 4: the route APIs
+## Step 4: call Sitecore APIs through the API client
+
+`@sitecore-marketplace-sdk/api` replaces `xmc` and `ai`. In the browser, create the API client from your `ClientSDK`. Calls go through the host, which adds the user's token, exactly as before. Every operation is now a typed method: you no longer pick `query` or `mutate` by the operation's HTTP method, which made GraphQL reads mutations in 0.x. `ClientSDK.init()` has no `modules` option in 1.0: remove it. An app's own module sends its requests with `client.fetch()` instead.
+
+```ts
+// 0.x
+const client = await ClientSDK.init({ target: window.parent, modules: [XMC] });
+const res = await client.query('xmc.sites.listSites', { params: { query: { sitecoreContextId } } });
+if (res.isError) …; else if (res.data?.error) …; else renderSites(res.data?.data);
+
+// 1.0
+import { createAPIClient, isAPIError } from '@sitecore-marketplace-sdk/api';
+
+const client = await ClientSDK.init({ target: window.parent });
+const api = createAPIClient(client);
+try {
+  const sites = await api.sites.listSites({ query: { sitecoreContextId } });
+  renderSites(sites);
+} catch (error) {
+  if (isAPIError(error) && error.status === 404) …;
+}
+```
+
+On a server, the same calls with your app's own token:
+
+```ts
+// 0.x
+const xmc = await experimental_createXMCClient({ getAccessToken });
+const { data, error } = await xmc.sites.listSites({ query: { sitecoreContextId } });
+
+// 1.0
+import { createAPIServerClient } from '@sitecore-marketplace-sdk/api/server';
+
+const api = createAPIServerClient({ getAccessToken }); // no await
+const sites = await api.sites.listSites({ query: { sitecoreContextId } });
+```
+
+A call takes the `params` of 0.x as they were, and resolves with the data: what 0.x had in `.data.data` for a `query`, and in `.data` for a `mutate` or a server call. When the API answers with an HTTP error status, the call rejects with an `APIError`, a `CoreError` with code `API_ERROR`. It carries `status`, `operation` (`'sites.listSites'`), the parsed `body`, the `requestId` the API sent and `retryable`. A request that can't be made rejects with a `CoreError`, such as `TIMEOUT`. For the response headers, pass `raw: true` to get `{ data, response }`.
+
+| 0.x | 1.0 |
+| --- | --- |
+| `client.query('xmc.<api>.<operation>', { params })` | `api.<api>.<operation>(params)` |
+| `client.mutate('xmc.<api>.<operation>', { params })` | `api.<api>.<operation>(params)` |
+| `client.query('ai.skills.<operation>', …)` | `api.skills.<operation>(params)` |
+| `xmc.preview.graphql(…)`, `xmc.live.graphql(…)` | `api.content.graphql(…)`. Preview and Live are one Content API: the context ID says which. |
+| `await experimental_createXMCClient(options)`, `await experimental_createAIClient(options)` | `createAPIServerClient(options)`, without `await`: one client for every API |
+| `res.isError`, `res.data?.error`, `{ data, error }` | `try`/`catch`, with `isAPIError(error)` |
+| `experimental_Sites.Site`, `Agent.FieldModel` | `Sites.Site`, `Agent.FieldModel`, from `@sitecore-marketplace-sdk/api`. The namespaces keep their names, without `experimental_`. |
+| `experimental_XMC`, `SitesApi` | `APIClient`, `SitesClient` |
+
+The server client takes `getAccessToken`, which it calls for every request; after a 401 it calls it once more with `{ forceRefresh: true }` and sends the request again. The SDK never keeps a token: your `getAccessToken` decides how long one is reused. The other options are `baseUrl` (the SDK no longer reads `EDGE_PLATFORM_PROXY_URL`), `timeout`, `retry`, `headers`, `fetch` for edge runtimes, and `debug` and `logger`.
+
+An app that uses only some APIs can import just those, and its bundle carries only them:
+
+```ts
+import { createSitesClient } from '@sitecore-marketplace-sdk/api/sites';
+import { httpTransport } from '@sitecore-marketplace-sdk/api/server';
+
+const sites = createSitesClient(httpTransport({ getAccessToken }));
+```
+
+The XM Apps API, the `xmapp` keys of 0.x, is removed. Each of its operations is in the Sites or Pages API, with the same name, the same parameters and the same URL. Its types are in `Sites` and `Pages`, under the same names.
+
+| `xmc.xmapp.*` operation | 1.0 |
+| --- | --- |
+| `addFavoriteSite` | `api.sites.addFavoriteSite` |
+| `aggregateLivePageVariants` | `api.sites.aggregateLivePageVariants` |
+| `aggregatePageData` | `api.sites.aggregatePageData` |
+| `copySite` | `api.sites.copySite` |
+| `createCollection` | `api.sites.createCollection` |
+| `createHost` | `api.sites.createHost` |
+| `createLanguage` | `api.sites.createLanguage` |
+| `createSite` | `api.sites.createSite` |
+| `deleteCollection` | `api.sites.deleteCollection` |
+| `deleteHost` | `api.sites.deleteHost` |
+| `deleteLanguage` | `api.sites.deleteLanguage` |
+| `deleteSite` | `api.sites.deleteSite` |
+| `detachAnalyticsIdentifier` | `api.sites.detachAnalyticsIdentifier` |
+| `getFavoriteSites` | `api.sites.getFavoriteSites` |
+| `getLivePageState` | `api.pages.getLivePageState` |
+| `getRenderingHosts` | `api.sites.getRenderingHosts` |
+| `listCollections` | `api.sites.listCollections` |
+| `listCollectionSites` | `api.sites.listCollectionSites` |
+| `listHosts` | `api.sites.listHosts` |
+| `listJobs` | `api.sites.listJobs` |
+| `listLanguages` | `api.sites.listLanguages` |
+| `listPageAncestors` | `api.sites.listPageAncestors` |
+| `listPageChildren` | `api.sites.listPageChildren` |
+| `listPageVariants` | `api.pages.listPageVariants` |
+| `listSites` | `api.sites.listSites` |
+| `listSiteTemplates` | `api.sites.listSiteTemplates` |
+| `listSupportedLanguages` | `api.sites.listSupportedLanguages` |
+| `listTrackedSites` | `api.sites.listTrackedSites` |
+| `removeFavoriteSite` | `api.sites.removeFavoriteSite` |
+| `renameCollection` | `api.sites.renameCollection` |
+| `renameSite` | `api.sites.renameSite` |
+| `retrieveCollection` | `api.sites.retrieveCollection` |
+| `retrieveHost` | `api.sites.retrieveHost` |
+| `retrieveJob` | `api.sites.retrieveJob` |
+| `retrieveLocalizationStatistics` | `api.sites.retrieveLocalizationStatistics` |
+| `retrievePageHierarchy` | `api.sites.retrievePageHierarchy` |
+| `retrieveSite` | `api.sites.retrieveSite` |
+| `retrieveSiteHierarchy` | `api.sites.retrieveSiteHierarchy` |
+| `retrieveSitemapConfiguration` | `api.sites.retrieveSitemapConfiguration` |
+| `retrieveWorkflowStatistics` | `api.sites.retrieveWorkflowStatistics` |
+| `sortCollections` | `api.sites.sortCollections` |
+| `sortSites` | `api.sites.sortSites` |
+| `updateCollection` | `api.sites.updateCollection` |
+| `updateHost` | `api.sites.updateHost` |
+| `updateLanguage` | `api.sites.updateLanguage` |
+| `updateSite` | `api.sites.updateSite` |
+| `updateSitemapConfiguration` | `api.sites.updateSitemapConfiguration` |
+| `uploadSiteThumbnail` | `api.sites.uploadSiteThumbnail` |
+| `validateCollectionName` | `api.sites.validateCollectionName` |
+| `validateSiteName` | `api.sites.validateSiteName` |
+
+The codemod rewrites the imports, removes `XMC` and `AI` from `modules` (and flags an app's own module that is left), creates the API client, turns each `xmc.*` and `ai.*` key with written-out `params` into a method call, removes the `.data` that 0.x needed where the code reads it, and creates the server client without `await`. It leaves a `TODO(v1)` where the result's error is read, where nothing catches a failed call, on an `xmapp` call (with the operation that replaces it), on a call with other options, and on `EDGE_PLATFORM_PROXY_URL`.
+
+## Step 5: the route APIs
 
 Three 0.x APIs have "route" in their name and do unrelated things.
 
@@ -184,7 +306,7 @@ const location = useLocation();
 useEffect(() => client.setRoute(location.pathname + location.search + location.hash), [client, location]);
 ```
 
-## Step 5: types
+## Step 6: types
 
 Deprecated names are removed, and the context types accept only the fields they declare. A field that is not declared, a typo included, is a compile error. In 0.x it was `any`.
 
@@ -202,6 +324,7 @@ Deprecated names are removed, and the context types accept only the fields they 
 | `client.query('host.user')` | `(await client.query('host.state')).userInfo`, or `application.context` |
 | `NavBarItem.icon: Element` | `icon: string`, the URL of the icon |
 | `QueryResult`, `QueryOptions['onSuccess']`, `SubscribeOptions`, `ClientSDKConfig` | Removed, see steps 1 to 3 |
+| `experimental_Sites`, `experimental_Skills`, … | `Sites`, `Skills`, … from `@sitecore-marketplace-sdk/api`, see step 4 |
 | `ErrorCode.CONNECTION_ERROR`, `SUBSCRIPTION_ERROR`, `HOST_NOT_READY`, `CLIENT_NOT_READY` | Removed. Nothing ever raised them. |
 
 Parts of the Pages context whose shape is not described, such as `pageInfo.fields` and `pageInfo.workflow`, are `unknown` instead of `any`: check the value before you use it.
@@ -212,7 +335,7 @@ The application context that hosts send also carries `deletion`, `credentials` a
 
 If your app reads a field that hosts send and the types don't declare, please open an issue: declaring a field is a small change.
 
-## Step 6: clean up
+## Step 7: clean up
 
 - Remove every read of `window.sitecore_marketplace__clientSdk`. The SDK no longer writes it; keep the client `init` resolves with.
 - Call `client.destroy()` when your app is done with the client, for example when it unmounts. It removes every listener and rejects the requests that still wait for an answer. A destroyed client can't be used again; the next `ClientSDK.init()` creates a new one.

@@ -206,25 +206,6 @@ describe('query() returns the data', () => {
     );
   });
 
-  it('only flags the result of an API key, where .data is also a field of the HTTP result', () => {
-    const input = code`
-      export async function sites(client: any, contextId: string) {
-        try {
-          const result = await client.query('xmc.sites.listSites', { params: { query: { sitecoreContextId: contextId } } });
-          return result.data?.data ?? [];
-        } catch {
-          return [];
-        }
-      }
-    `;
-    const output = migrateOne(input);
-
-    expect(output).toContain('return result.data?.data ?? [];');
-    expect(output).toContain(
-      '// TODO(v1): query() now returns what 0.x had in .data, and throws a CoreError when the request can not be made. For an API key that is the HTTP result ({ data, error, response }): remove one .data, and replace .error and .isError on this result with try/catch.',
-    );
-  });
-
   it('takes code that reads no field of the 0.x result, and passes nothing on, for migrated', () => {
     const input = code`
       import { ClientSDK } from '@sitecore-marketplace-sdk/client';

@@ -4,6 +4,7 @@ import { Project, ts, type SourceFile } from 'ts-morph';
 import { FileEdits } from './edits.js';
 import { SDK_PACKAGES } from './sdk.js';
 import type { Transform } from './transform.js';
+import { api } from './transforms/api.js';
 import { coreRenames } from './transforms/core-renames.js';
 import { events } from './transforms/events.js';
 import { flags } from './transforms/flags.js';
@@ -13,9 +14,10 @@ import { typeRenames } from './transforms/type-renames.js';
 
 /**
  * The transforms of the 0.x → 1.0 migration, in the order they run. The field renames come
- * first: they read the 0.x types, which the later rewrites no longer match.
+ * first: they read the 0.x types, which the later rewrites no longer match. The API calls move
+ * to the API client next; the transforms after it leave calls with an API key alone.
  */
-export const V1_TRANSFORMS: Transform[] = [coreRenames, typeRenames, events, results, routes, flags];
+export const V1_TRANSFORMS: Transform[] = [coreRenames, typeRenames, api, events, results, routes, flags];
 
 export interface RunOptions {
   /** Files and folders to migrate. Folders are searched for `.ts`, `.tsx`, `.mts` and `.cts` files. */
@@ -51,7 +53,7 @@ export interface RunResult {
 
 /** Text that only files with something to migrate contain. Saves type-checking the rest. */
 const CANDIDATE =
-  /marketplace-sdk|\.(query|mutate|subscribe|emitRouteEvent)\s*\(|sitecore_marketplace__clientSdk|\b(resources|touchpoints|touchpointId|MarketplaceAppTenantId|icon)\b/;
+  /marketplace-sdk|\.(query|mutate|subscribe|emitRouteEvent)\s*\(|sitecore_marketplace__clientSdk|\b(resources|touchpoints|touchpointId|MarketplaceAppTenantId|icon|EDGE_PLATFORM_PROXY_URL)\b|\.(agent|authoring|contentTransfer|live|pages|preview|search|sites|skills)\s*\.\s*\w+\s*\(/;
 
 /**
  * Runs the transforms over files that are already in a ts-morph project and changes them in

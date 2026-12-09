@@ -16,10 +16,13 @@ const SDK_0X = {
   '@sitecore-marketplace-sdk/core': [join(packageRoot, 'node_modules', 'core-0.5.1', 'dist', 'index.d.ts')],
 };
 
-/** The 1.0 client of this repository, from source. */
+/** The 1.0 client and API packages of this repository, from source. */
 const SDK_1X = {
   '@sitecore-marketplace-sdk/client': [join(packageRoot, '..', 'client', 'src', 'index.ts')],
   '@sitecore-marketplace-sdk/core': [join(packageRoot, '..', 'core', 'src', 'index.ts')],
+  '@sitecore-marketplace-sdk/api': [join(packageRoot, '..', 'api', 'src', 'index.ts')],
+  '@sitecore-marketplace-sdk/api/server': [join(packageRoot, '..', 'api', 'src', 'server.ts')],
+  '@sitecore-marketplace-sdk/api/*': [join(packageRoot, '..', 'api', 'src', 'clients', '*.ts')],
 };
 
 export type Files = Record<string, string>;
@@ -50,7 +53,7 @@ function project(files: Files, sdk: Record<string, string[]>, strict = true): Pr
 /** A project that sees the 0.x SDK types, as the codemod does in an app that has not upgraded yet. */
 export const project0x = (files: Files) => project(files, SDK_0X);
 
-/** A project that sees the 1.0 client of this repository. */
+/** A project that sees the 1.0 client and API packages of this repository. */
 export const project1x = (files: Files) => project(files, SDK_1X);
 
 /** Runs the codemod over files, in memory. Returns the new text of every file, and the TODO counts. */
@@ -81,7 +84,7 @@ export function typeErrors(created: Project): string[] {
   });
 }
 
-/** The type errors of the app's own files against the 1.0 client of this repository. */
+/** The type errors of the app's own files against the 1.0 client and API packages of this repository. */
 export function errors1x(files: Files): string[] {
   const names = Object.keys(files);
   return typeErrors(project1x(files)).filter((error) => names.some((name) => error.startsWith(`${name}(`)));

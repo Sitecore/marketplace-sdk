@@ -13,6 +13,8 @@ import {
 export const CLIENT_PACKAGE = '@sitecore-marketplace-sdk/client';
 export const CORE_PACKAGE = '@sitecore-marketplace-sdk/core';
 export const SDK_PACKAGES = [CLIENT_PACKAGE, CORE_PACKAGE];
+/** The 0.x packages of the Sitecore APIs, which `@sitecore-marketplace-sdk/api` replaces. */
+export const API_PACKAGES = ['@sitecore-marketplace-sdk/xmc', '@sitecore-marketplace-sdk/ai'];
 
 /** The keys a 0.x client knows without a module: host features. */
 export const HOST_QUERY_KEYS = [
@@ -30,27 +32,30 @@ export const HOST_EVENT_KEYS = ['pages.content.layoutUpdated', 'pages.content.fi
 /** Keys the `xmc` and `ai` modules add. */
 const isModuleKey = (key: string) => /^(xmc|ai)\.[\w.]+$/.test(key);
 
-/** The named imports of a file that come from the SDK packages. */
-export function sdkImportSpecifiers(sourceFile: SourceFile): ImportSpecifier[] {
+/** Whether a call has the key of a Sitecore API operation. The api transform rewrites those. */
+export const isApiCall = ({ key }: { key: string | undefined }) => key !== undefined && isModuleKey(key);
+
+/** The named imports of a file that come from the SDK packages, or from `packages`. */
+export function sdkImportSpecifiers(sourceFile: SourceFile, packages = SDK_PACKAGES): ImportSpecifier[] {
   return sourceFile
     .getImportDeclarations()
-    .filter((declaration) => SDK_PACKAGES.includes(declaration.getModuleSpecifierValue()))
+    .filter((declaration) => packages.includes(declaration.getModuleSpecifierValue()))
     .flatMap((declaration) => declaration.getNamedImports());
 }
 
 /** The local names under which a file imports the SDK packages as a namespace (`import * as sdk`). */
-export function sdkNamespaceNames(sourceFile: SourceFile): string[] {
+export function sdkNamespaceNames(sourceFile: SourceFile, packages = SDK_PACKAGES): string[] {
   return sourceFile
     .getImportDeclarations()
-    .filter((declaration) => SDK_PACKAGES.includes(declaration.getModuleSpecifierValue()))
+    .filter((declaration) => packages.includes(declaration.getModuleSpecifierValue()))
     .map((declaration) => declaration.getNamespaceImport()?.getText())
     .filter((name): name is string => name !== undefined);
 }
 
 /** Whether an identifier in this file is the SDK export `exportName`, under any local name. */
-export function isSdkImport(node: Node, exportName: string): boolean {
+export function isSdkImport(node: Node, exportName: string, packages = SDK_PACKAGES): boolean {
   if (Node.isIdentifier(node)) {
-    return sdkImportSpecifiers(node.getSourceFile()).some(
+    return sdkImportSpecifiers(node.getSourceFile(), packages).some(
       (specifier) =>
         specifier.getName() === exportName &&
         (specifier.getAliasNode()?.getText() ?? specifier.getName()) === node.getText(),
@@ -59,7 +64,7 @@ export function isSdkImport(node: Node, exportName: string): boolean {
   if (Node.isPropertyAccessExpression(node)) {
     return (
       node.getName() === exportName &&
-      sdkNamespaceNames(node.getSourceFile()).includes(node.getExpression().getText())
+      sdkNamespaceNames(node.getSourceFile(), packages).includes(node.getExpression().getText())
     );
   }
   return false;
@@ -181,12 +186,18 @@ export function callOf(text: string, argument: string): string {
 
 /**
  * Replaces `object.property` with `object`, and keeps an optional chain whole:
- * `res?.data.items` becomes `res?.items`, not `res.items`.
+ * `res?.data.items` becomes `res?.items`, not `res.items`. `optional` says whether the chain that
+ * goes is optional, when it is longer than one property: `res.data?.data.items` is `res?.items`.
  */
-export function dropProperty(edits: FileEdits, access: PropertyAccessExpression, objectText: string): void {
+export function dropProperty(
+  edits: FileEdits,
+  access: PropertyAccessExpression,
+  objectText: string,
+  optional = access.hasQuestionDotToken(),
+): void {
   const parent = access.getParent();
   let suffix = '';
-  if (access.hasQuestionDotToken() && parent) {
+  if (optional && parent) {
     const continues =
       (Node.isPropertyAccessExpression(parent) || Node.isElementAccessExpression(parent) || Node.isCallExpression(parent)) &&
       parent.getExpression() === access &&

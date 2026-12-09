@@ -32,6 +32,8 @@ const REMOVED: Record<string, string> = {
   XmcXmAppsHostState: 'No host answers host.state with that shape. Use HostState.',
   ApplicationMetadata: 'It has no replacement.',
   objectToJsonArrayBuffer: 'It has no replacement.',
+  SDKModule:
+    'ClientSDK.init() has no modules option: @sitecore-marketplace-sdk/api replaces the xmc and ai modules, and a module of the app sends its requests with client.fetch().',
   // core
   MessageHandler: 'It has no replacement.',
   HandshakeResponse: 'It has no replacement.',

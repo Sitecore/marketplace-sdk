@@ -17,6 +17,7 @@ import {
   dropProperty,
   HOST_MUTATION_KEYS,
   HOST_QUERY_KEYS,
+  isApiCall,
   propertyValue,
   type ClientCall,
 } from '../sdk.js';
@@ -24,8 +25,6 @@ import type { Transform } from '../transform.js';
 
 const GENERIC =
   'query() now returns the data itself and throws a CoreError on failure. Replace .data, .error and .isError on this result: the value is the data, and a failure goes to try/catch.';
-const API_KEY =
-  'query() now returns what 0.x had in .data, and throws a CoreError when the request can not be made. For an API key that is the HTTP result ({ data, error, response }): remove one .data, and replace .error and .isError on this result with try/catch.';
 const PASSED_ON =
   'This now resolves with the data itself, not with { data, error, isError }, and rejects on failure. Check the code that uses it.';
 const UNGUARDED =
@@ -45,14 +44,14 @@ const RESULT_FIELDS = ['data', 'error', 'isError', ...LEGACY];
  * code that reads a field of the 0.x result is kept and gets a TODO. Code that reads none is
  * taken for migrated, so a second run changes nothing.
  *
- * A result of an API key (`xmc.*`, `ai.*`) is only flagged: there `.data` is also a field of the
- * HTTP result, so a rewrite could not tell migrated code from 0.x code.
+ * A call with an API key (`xmc.*`, `ai.*`) is left to the api transform, which moves it to the API
+ * client and rewrites its result.
  */
 export const results: Transform = {
   name: 'results',
   run(sourceFile, edits) {
-    for (const query of clientCalls(sourceFile, 'query', HOST_QUERY_KEYS, true)) queryResult(query, edits);
-    for (const mutation of clientCalls(sourceFile, 'mutate', HOST_MUTATION_KEYS, true)) mutationCallbacks(mutation, edits);
+    for (const query of clientCalls(sourceFile, 'query', HOST_QUERY_KEYS)) if (!isApiCall(query)) queryResult(query, edits);
+    for (const mutation of clientCalls(sourceFile, 'mutate', HOST_MUTATION_KEYS)) if (!isApiCall(mutation)) mutationCallbacks(mutation, edits);
   },
 };
 
@@ -80,7 +79,7 @@ function queryResult({ call, key }: ClientCall, edits: FileEdits): void {
   }
 
   if (key === undefined || !HOST_QUERY_KEYS.includes(key)) {
-    edits.todo(call, key === undefined ? GENERIC : API_KEY);
+    edits.todo(call, GENERIC);
     return;
   }
 
@@ -162,7 +161,7 @@ function usage(reference: Node): { kind: 'data' | 'error' | 'isError' | 'legacy'
  * The places in the file where a local variable is used. For `const { error } = …` the language
  * service also lists every `.error` property of the same type: those are left out.
  */
-function referencesTo(name: Node): Node[] {
+export function referencesTo(name: Node): Node[] {
   if (!Node.isIdentifier(name)) return [];
   return name.findReferencesAsNodes().filter((node) => {
     if (node === name || node.getSourceFile() !== name.getSourceFile()) return false;
@@ -360,8 +359,8 @@ function thenCallback(callback: Node, edits: FileEdits): Outcome {
   return false;
 }
 
-/** Adds a note when nothing catches a rejection of this query inside its function. */
-function noteIfUnguarded(call: CallExpression, edits: FileEdits): void {
+/** Adds a note when nothing catches a rejection of this call inside its function. */
+export function noteIfUnguarded(call: CallExpression, edits: FileEdits, message = UNGUARDED): void {
   for (let node: Node | undefined = call; node; node = node.getParent()) {
     const parent = node.getParent();
     if (!parent) break;
@@ -380,7 +379,7 @@ function noteIfUnguarded(call: CallExpression, edits: FileEdits): void {
       break;
     }
   }
-  edits.todo(call, UNGUARDED);
+  edits.todo(call, message);
 }
 
 /** `client.mutate(key, { params, onSuccess, onError })` */
