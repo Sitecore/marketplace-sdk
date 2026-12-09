@@ -36,6 +36,7 @@ export default [
       }),
       terser(), // Minify the output
     ],
+    external: ['@sitecore-marketplace-sdk/core'],
   },
   {
     // One declaration file per module format: index.d.ts for `import`, index.d.cts for `require`.
@@ -43,5 +44,6 @@ export default [
     input: 'src/index.ts',
     output: [{ file: 'dist/index.d.ts' }, { file: 'dist/index.d.cts' }],
     plugins: [dts()],
+    external: ['@sitecore-marketplace-sdk/core'],
   },
 ];

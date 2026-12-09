@@ -39,6 +39,9 @@
     "api",
     "sitecoreai"
   ],
+  "dependencies": {
+    "@sitecore-marketplace-sdk/core": "workspace:^"
+  },
   "devDependencies": {
     "@hey-api/openapi-ts": "0.99.0",
     "@rollup/plugin-node-resolve": "^16.0.0",

@@ -27,9 +27,12 @@ const apis = {
   skills: { sdk: skills, operations: 1 },
 };
 
+// The folders under src that are written by hand. Every other folder is generated from a schema.
+const handWritten = ['__tests__', 'clients', 'transport'];
+
 const generatedFolders = () =>
   readdirSync(src, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && entry.name !== '__tests__')
+    .filter((entry) => entry.isDirectory() && !handWritten.includes(entry.name))
     .map((entry) => entry.name)
     .sort();
 

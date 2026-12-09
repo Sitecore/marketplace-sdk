@@ -12,7 +12,13 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'lcov'],
       include: ['src/**/*.ts'],
-      exclude: ['src/*/*.gen.ts'],
+      exclude: ['src/*/*.gen.ts', 'src/__tests__/**'],
+    },
+    // Type-level tests (*.test-d.ts) run through tsc, so a broken public type fails CI.
+    typecheck: {
+      enabled: true,
+      include: ['src/__tests__/**/*.test-d.ts'],
+      tsconfig: './tsconfig.test.json',
     },
     watch: false,
   },
