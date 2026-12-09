@@ -75,7 +75,7 @@ const sameList = (a: readonly unknown[] = [], b: readonly unknown[] = []) =>
 
 /**
  * Whether two sets of options ask for the same client. Options that are objects of the app
- * (`target`, `logger`, each module) are the same when they are the same object; `navbarItems` is
+ * (`target`, `logger`) are the same when they are the same object; `navbarItems` is
  * compared by content, because apps write it inline.
  */
 export function sameOptions(a: ClientSDKInitConfig, b: ClientSDKInitConfig): boolean {
@@ -85,7 +85,6 @@ export function sameOptions(a: ClientSDKInitConfig, b: ClientSDKInitConfig): boo
     a.timeout === b.timeout &&
     (a.debug ?? false) === (b.debug ?? false) &&
     a.logger === b.logger &&
-    sameList(a.modules, b.modules) &&
     JSON.stringify(a.navbarItems) === JSON.stringify(b.navbarItems)
   );
 }

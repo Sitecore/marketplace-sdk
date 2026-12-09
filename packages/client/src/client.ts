@@ -46,9 +46,11 @@ import type {
   MutationKey,
   MutationMap,
   NavbarItemsProps,
-  SDKModule,
   WatchKey,
 } from './sdk-types';
+
+/** A key of the 0.x `xmc` and `ai` API modules, such as `xmc.sites.listSites`. */
+const API_MODULE_KEY = /^(xmc|ai)\.[\w.]+$/;
 
 /** A value as logged: URL state is never logged. */
 const loggable = (key: string, value: unknown) =>
@@ -63,7 +65,6 @@ export class ClientSDK {
   };
 
   private coreSdk: CoreSDK;
-  private modules: Map<string, SDKModule> = new Map();
   /** Core's logger with this instance's `debug` and `logger` options. Core logs through the same options. */
   private logger: Logger;
   /** One entry per listener that `on()` or `watch()` added: the function that removes it. */
@@ -93,7 +94,6 @@ export class ClientSDK {
       debug: options.debug,
       logger: options.logger,
     });
-    for (const module of options.modules ?? []) this.registerModule(module);
 
     // From here on the client takes nothing from the host until its handshake is answered.
     this.coreSdk.initialize({
@@ -290,40 +290,21 @@ export class ClientSDK {
     }
   }
 
-  private registerModule(module: SDKModule): void {
-    this.modules.set(module.namespace, module);
-  }
-
-  private hasModule(namespace: string): boolean {
-    return this.modules.has(namespace);
-  }
-
-  private availableModules(): string[] {
-    return Array.from(this.modules.keys());
-  }
-
   private resolveOperation(keyOrOperationKey: string, type: 'query' | 'mutation'): { request: Function; operation: string } {
     let request = this.request.bind(this); // Bind to preserve context
-    let operation = keyOrOperationKey + ':' + type; // Default operation name
+    const operation = keyOrOperationKey + ':' + type;
 
-    if (keyOrOperationKey.includes('.')) {
-      const firstDotIndex = keyOrOperationKey.indexOf('.');
-      const namespace = keyOrOperationKey.substring(0, firstDotIndex); // Everything before the first `.`
-      const operationName = keyOrOperationKey.substring(firstDotIndex + 1); // Everything after the first `.`
-
-      const module = this.modules.get(namespace);
-
-      if (module) {
-        request = (operation: string, params: any, options?: { timeoutMs?: number }) =>
-          module.invokeOperation(operation, {
-            ...params,
-            fetch: params?.fetch ?? ((input: globalThis.Request) => this.fetch(input, options)),
-          });
-        operation = operationName;
-      }
-    }
-
-    if (keyOrOperationKey === URL_STATE_ACTION) {
+    // The 0.x API modules answered these keys in the app. Client 1.0 has no modules and no host
+    // answers them, so the call fails here and says what replaces them.
+    if (API_MODULE_KEY.test(keyOrOperationKey)) {
+      request = () =>
+        Promise.reject(
+          CoreError.notSupported(
+            keyOrOperationKey,
+            'Client 1.0 has no API modules. Create an API client with createAPIClient(client) from @sitecore-marketplace-sdk/api and call its method, such as api.sites.listSites().',
+          ),
+        );
+    } else if (keyOrOperationKey === URL_STATE_ACTION) {
       request = this.urlStateRequest(request);
     }
 

@@ -39,6 +39,7 @@ Client 1.0: one way to hear from the host, requests that return data and throw, 
 **No `window` global, and a `destroy()` that ends the client**
 
 - **Removed:** `ClientSDK.init()` no longer writes `window.sitecore_marketplace__clientSdk`. Keep the client it resolves with. Only the 0.x `xmc` and `ai` packages read the global, and they can't be used with this client.
+- **Removed:** the `modules` option of `ClientSDK.init()` and the `SDKModule` type. `@sitecore-marketplace-sdk/api` replaces the `xmc` and `ai` modules: create its client with `createAPIClient(client)`. A module of the app sends its requests with `client.fetch()`. A key such as `xmc.sites.listSites` now fails at once with `NOT_SUPPORTED`, and the error's suggestion names `createAPIClient(client)`.
 - **Changed:** `client.destroy()` now ends the client: it removes every listener, stops listening to the host, and rejects the requests that still wait for an answer, and a `connect()` that still waits for the host, with `NOT_CONNECTED`. In 0.x it only removed the query subscriptions.
 - A destroyed client can't be used: its requests and `connect()` reject, and `on()` and `watch()` throw, with `NOT_CONNECTED` ("This client was destroyed"). The next `ClientSDK.init()` creates a new client. `destroy()` can be called more than once.
 - Several clients can live in one window, each created with `ClientSDK.create()`.

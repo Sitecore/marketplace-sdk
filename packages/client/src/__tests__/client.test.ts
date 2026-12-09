@@ -57,54 +57,21 @@ describe('ClientSDK.init()', () => {
     expect(request).toHaveBeenCalledExactlyOnceWith('host.setNavbarItems', navbarItems);
   });
 
-  it('registers the modules it is given', async () => {
-    host();
-    const module = { namespace: 'testModule', invokeOperation: vi.fn().mockResolvedValue('answer') };
-    const client = await ClientSDK.init({ ...config, modules: [module] });
-
-    await client.query('testModule.operation' as never, { params: { query: { id: '1' } } } as never);
-    expect(module.invokeOperation).toHaveBeenCalledWith(
-      'operation',
-      expect.objectContaining({ query: { id: '1' }, fetch: expect.any(Function) }),
-    );
-  });
 });
 
-describe('modules', () => {
-  it('send their HTTP requests through the host, with the timeout of the call', async () => {
+describe('keys of the 0.x API modules', () => {
+  it.each([
+    ['query', 'xmc.sites.listSites'],
+    ['mutate', 'ai.skills.generateBrandReview'],
+  ] as const)('fail at once on %s with NOT_SUPPORTED, naming what replaces them', async (method, key) => {
     const { client, request } = testClient();
-    request.mockResolvedValue({ status: 200 });
-    client['registerModule']({
-      namespace: 'timeoutTest',
-      invokeOperation: async (_operation, options) =>
-        options.fetch(new Request('https://example.com/test?x=1', { headers: { 'x-app': 'yes' } })),
+
+    await expect(client[method](key as never)).rejects.toMatchObject({
+      code: ErrorCode.NOT_SUPPORTED,
+      action: key,
+      suggestion: expect.stringContaining('createAPIClient(client)'),
     });
-
-    await client.query('timeoutTest.get' as never, { params: { query: {} }, timeoutMs: 100 } as never);
-
-    // The timeout goes to the bridge, not into the HTTP request.
-    expect(request).toHaveBeenLastCalledWith(
-      'host.request',
-      expect.objectContaining({ path: '/test?x=1', method: 'GET', requiresAuth: true }),
-      { timeoutMs: 100 },
-    );
-    expect(request.mock.lastCall![1]).not.toHaveProperty('timeoutMs');
-    expect((request.mock.lastCall![1] as { headers: Record<string, string> }).headers).toMatchObject({
-      'x-app': 'yes',
-    });
-  });
-
-  it('are found by the part of the key before the first dot', async () => {
-    const { client, request } = testClient();
-    const invokeOperation = vi.fn().mockResolvedValue('from the module');
-    client['registerModule']({ namespace: 'testModule', invokeOperation });
-
-    await client.mutate('testModule.sites.create' as never);
-    await client.query('host.state');
-
-    expect(invokeOperation).toHaveBeenCalledExactlyOnceWith('sites.create', expect.any(Object));
-    // A key without a module goes to the host.
-    expect(request).toHaveBeenCalledExactlyOnceWith('host.state:query', undefined);
+    expect(request).not.toHaveBeenCalled();
   });
 });
 

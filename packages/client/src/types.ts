@@ -5,7 +5,6 @@ import {
   NavbarItemsProps,
   QueryKey,
   QueryMap,
-  SDKModule,
 } from './sdk-types';
 
 /**
@@ -94,7 +93,6 @@ export type ClientSDKInitConfig = {
   debug?: boolean;
   /** Receives the SDK's log lines instead of `console`. The `debug` switch still applies. */
   logger?: Logger;
-  modules?: SDKModule[];
   /** The app's items for the top bar of a host that has one. Sent once the client is connected. */
   navbarItems?: NavbarItemsProps;
 };
