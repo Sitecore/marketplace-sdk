@@ -216,11 +216,39 @@ describe('the direct methods', () => {
     expect(request).not.toHaveBeenCalled();
   });
 
-  it('emitRouteEvent() tells the host the route of the app', async () => {
+  it('setRoute() tells the host the route of the app, and returns at once', () => {
     const { client, send } = testClient();
-    await client.emitRouteEvent('/products/123');
 
-    expect(send).toHaveBeenCalledExactlyOnceWith('client.route', { route: '/products/123' });
-    await expect(client.emitRouteEvent('')).rejects.toThrow('Route is required for sendRouteEvent');
+    expect(client.setRoute('/products/123?tab=seo#top')).toBeUndefined();
+
+    expect(send).toHaveBeenCalledExactlyOnceWith('client.route', { route: '/products/123?tab=seo#top' });
+  });
+
+  it('setRoute() needs a path', () => {
+    const { client, send } = testClient();
+    let failure: unknown;
+    try {
+      client.setRoute('');
+    } catch (error) {
+      failure = error;
+    }
+
+    expect(failure).toBeInstanceOf(CoreError);
+    expect(failure).toMatchObject({ code: ErrorCode.INVALID_REQUEST, message: 'A path is required for setRoute' });
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it('setRoute() fails with NOT_CONNECTED before the client is connected, and after destroy()', () => {
+    const notConnected = ClientSDK.create({ target: window.parent, origin: 'https://host.app' });
+    expect(() => notConnected.setRoute('/a')).toThrow(expect.objectContaining({ code: ErrorCode.NOT_CONNECTED }));
+    notConnected.destroy();
+    expect(() => notConnected.setRoute('/a')).toThrow(
+      expect.objectContaining({ code: ErrorCode.NOT_CONNECTED, message: expect.stringContaining('destroyed') }),
+    );
+  });
+
+  it('has no emitRouteEvent(): it is setRoute() now', () => {
+    const { client } = testClient();
+    expect('emitRouteEvent' in client).toBe(false);
   });
 });

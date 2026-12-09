@@ -71,7 +71,7 @@ describe('client.watch()', () => {
     client.watch('host.state', () => {});
     // @ts-expect-error a query only
     client.watch('application.context', () => {});
-    // @ts-expect-error an event only: no host answers it as a query
+    // @ts-expect-error an event only: it is not a query
     client.watch('host.route', () => {});
     // @ts-expect-error an event only
     client.watch('pages.content.fieldsUpdated', () => {});

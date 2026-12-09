@@ -48,3 +48,9 @@ Client 1.0: one way to hear from the host, requests that return data and throw, 
 - New `client.fetch(request, { timeoutMs? })` sends an HTTP request to a Sitecore API through the host and resolves with the `Response`. It is the transport of the API package; apps normally call that package's typed methods. Like the browser's `fetch`, it resolves for every HTTP status, 4xx and 5xx included, and rejects with a `CoreError` when the host can't send the request. Nothing new is sent: it is the `host.request` action that modules have used since 0.x, through what was a private method. The host forwards to Sitecore APIs only, through the edge proxy; the origin of the request's URL is not sent.
 - A response with status 204, 205 or 304 resolves without a body. It used to fail inside the client when the host sent an empty body with it.
 - In a host that can't call APIs for apps, because the host app gave it no way to get a token, it rejects with `NOT_SUPPORTED`. A host on 2.7 or earlier answers with `EXECUTION_ERROR` "Authentication required but getAccessToken method not provided.", which the client reads as `NOT_SUPPORTED`.
+
+**The route APIs**
+
+- **Renamed:** `await client.emitRouteEvent(route)` is `client.setRoute(path)`. It tells the host the app's current route, which the host keeps in its own URL at the `standalone` and `xmc:fullscreen` extension points, so a reload reopens the app there. It returns nothing and is not a promise. An empty path throws a `CoreError` (`INVALID_REQUEST`); it was a plain `Error` in a rejected promise. The message on the wire, `client.route`, is the same.
+- **Removed:** the `host.route` entry of `QueryMap`, so `client.query('host.route')` no longer compiles. No host ever answered it.
+- The `host.route` event, which the Portal sends when the user picks one of the app's top-bar items, is `client.on('host.route', ({ route }) => …)`.

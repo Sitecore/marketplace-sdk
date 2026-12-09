@@ -161,10 +161,6 @@ export interface QueryMap {
     params: void;
     response: SiteContext;
   };
-  'host.route': {
-    params: void;
-    response: string;
-  };
   /**
    * Current URL state of this app instance, or `null`. Always asks the host for its latest value.
    */
@@ -198,9 +194,9 @@ export type QueryKey = keyof QueryMap;
 export type MutationKey = keyof MutationMap;
 /**
  * The keys `client.watch()` takes: what a host both answers as a query and sends as an event when
- * it changes. `host.route` is not one of them: no host answers it as a query.
+ * it changes.
  */
-export type WatchKey = Exclude<Extract<QueryKey, EventName>, 'host.route'>;
+export type WatchKey = Extract<QueryKey, EventName>;
 
 export interface SDKModule {
   namespace: string;

@@ -235,6 +235,22 @@ describe.each(RELEASED_HOST_CORES)('client 1.0 in a protocol-1 host on $label', 
     });
   });
 
+  it('setRoute() reaches the host as the client.route event it has always listened for', async () => {
+    const routes: unknown[] = [];
+    pair.host.on('client.route', (payload) => routes.push(payload));
+    const client = await init();
+
+    client.setRoute('/reports/42?tab=seo#summary');
+    client.setRoute('/settings');
+    await settle();
+
+    expect(routes).toEqual([{ route: '/reports/42?tab=seo#summary' }, { route: '/settings' }]);
+    expect(pair.toHost.filter((message) => message.type === 'event').map((message) => message.event)).toEqual([
+      'client.route',
+      'client.route',
+    ]);
+  });
+
   it('sends the top-bar items, as the host has no way to say it has no top bar', async () => {
     // A host without a top bar answers with an empty success.
     const received = vi.fn();

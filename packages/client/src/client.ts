@@ -644,26 +644,31 @@ export class ClientSDK {
   }
 
   /**
-   * Sends a route event to consumers without triggering navigation.
-   * This method broadcasts route information that can be received by listeners
-   * registered to the 'host.route' event.
+   * Tells the host the app's current route, so the host can keep it in its own URL: a reload of
+   * the host page, or a link someone shares, then opens the app on the same screen.
    *
-   * @param route - The route path or identifier to broadcast
-   * @returns A Promise that resolves when the event has been sent
+   * Call it whenever the app's route changes. The host saves the route at the `standalone` and
+   * `xmc:fullscreen` extension points and ignores it at the others. Nothing is answered, so the
+   * call returns at once. It does not navigate, and it is not what `on('host.route')` listens for:
+   * that event is the host asking the app to show a route.
+   *
+   * @param path - The app's route, such as `'/reports/42?tab=seo'`: path, query and hash
+   * @throws {CoreError} `INVALID_REQUEST` for an empty path, `NOT_CONNECTED` before the client
+   * is connected
    *
    * @example
    * ```typescript
-   * // Send a route event with additional context data
-   * await client.emitRouteEvent('/products/123');
+   * // React Router: keep the host URL in step with the app's route
+   * useEffect(() => client.setRoute(location.pathname + location.search + location.hash), [location]);
+   * ```
    */
-  async emitRouteEvent(route: string): Promise<void> {
-    if (!route) {
-      throw new Error('Route is required for sendRouteEvent');
+  setRoute(path: string): void {
+    if (this.destroyed) throw this.destroyedError();
+    if (!path) {
+      throw new CoreError(ErrorCode.INVALID_REQUEST, 'A path is required for setRoute');
     }
-    this.logger.debug(`Sending route event: ${route}`);
-
-    const payload = { route };
-    this.coreSdk.emit('client.route', payload);
+    this.logger.debug(`Sending the app's route to the host: ${path}`);
+    this.coreSdk.emit('client.route', { route: path });
   }
 
   /**
