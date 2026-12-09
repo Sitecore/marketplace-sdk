@@ -19,7 +19,7 @@ export function deferred<T>() {
  */
 export function resetInit(): void {
   const scope = ClientSDK as unknown as { initialized?: { client: ClientSDK } };
-  scope.initialized?.client['coreSdk'].destroy();
+  scope.initialized?.client.destroy();
   scope.initialized = undefined;
 }
 
@@ -66,6 +66,52 @@ export function testClient(options: { connected?: boolean; peer?: PeerInfo | nul
         state.connected = true;
       });
       await client.connect();
+    },
+  };
+}
+
+/**
+ * The window of a host: it records what the client posts, and `answer()` sends the handshake
+ * response to the client's last init, from a page of the given origin.
+ */
+export function hostWindow() {
+  const posted: Array<{ message: Record<string, unknown>; targetOrigin: string }> = [];
+  const target = {
+    postMessage: (message: Record<string, unknown>, targetOrigin: string) => {
+      posted.push({ message: structuredClone(message), targetOrigin });
+    },
+  } as unknown as Window;
+  const dispatch = (origin: string, data: Record<string, unknown>) =>
+    window.dispatchEvent(
+      new MessageEvent('message', {
+        origin,
+        data: { source: 'sitecore-marketplace-sdk', timestamp: Date.now(), ...data },
+      }),
+    );
+  return {
+    target,
+    posted,
+    inits: () => posted.filter(({ message }) => message.type === 'handshake'),
+    requests: () => posted.filter(({ message }) => message.type === 'request'),
+    answer(origin: string) {
+      const init = posted.filter(({ message }) => message.type === 'handshake').at(-1)!.message;
+      dispatch(origin, {
+        id: init.id,
+        type: 'handshake',
+        event: 'handshake:response',
+        handshakeType: 'response',
+        sdkType: 'host',
+        success: true,
+        version: '1',
+      });
+    },
+    /** Answers the client's last request with nothing. */
+    respond(origin: string) {
+      const request = posted.filter(({ message }) => message.type === 'request').at(-1)!.message;
+      dispatch(origin, { id: request.id, type: 'response', success: true });
+    },
+    emit(origin: string, event: string, payload: unknown) {
+      dispatch(origin, { id: `event-${posted.length}`, type: 'event', event, payload });
     },
   };
 }

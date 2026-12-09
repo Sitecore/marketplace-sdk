@@ -35,3 +35,10 @@ Client 1.0: one way to hear from the host, requests that return data and throw, 
 - A client that is created and not yet connected takes nothing from the host: an event that arrives before the handshake is answered is dropped with a warning. A `watch()` that started before asks for its value once the client is connected.
 - The top-bar items are sent by `connect()`, after the handshake. When the host fails that request, `connect()` rejects and the client stops listening.
 - Core: new `allowedOrigins` option for a client that is given no `targetOrigin`, and the lists `SITECORE_ORIGINS` and `SITECORE_STAGING_ORIGINS`. **Changed:** such a client no longer accepts the staging domain by default, and it takes the host's origin only from a handshake of its `target` window: another frame on an allowed domain can no longer set it.
+
+**No `window` global, and a `destroy()` that ends the client**
+
+- **Removed:** `ClientSDK.init()` no longer writes `window.sitecore_marketplace__clientSdk`. Keep the client it resolves with. Only the 0.x `xmc` and `ai` packages read the global, and they can't be used with this client.
+- **Changed:** `client.destroy()` now ends the client: it removes every listener, stops listening to the host, and rejects the requests that still wait for an answer, and a `connect()` that still waits for the host, with `NOT_CONNECTED`. In 0.x it only removed the query subscriptions.
+- A destroyed client can't be used: its requests and `connect()` reject, and `on()` and `watch()` throw, with `NOT_CONNECTED` ("This client was destroyed"). The next `ClientSDK.init()` creates a new client. `destroy()` can be called more than once.
+- Several clients can live in one window, each created with `ClientSDK.create()`.

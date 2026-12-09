@@ -72,6 +72,7 @@ export class ClientSDK {
   private afterConnect: Array<() => void> = [];
   /** The handshake, once `connect()` has started it. */
   private connecting?: Promise<void>;
+  private destroyed = false;
 
   /**
    * Creates a client that is not connected yet. `ClientSDK.create()` does the same; most apps
@@ -166,15 +167,7 @@ export class ClientSDK {
     } catch (error) {
       return Promise.reject(error);
     }
-    const entry = {
-      options,
-      client,
-      promise: client.connect().then(() => {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        (window as any).sitecore_marketplace__clientSdk = client;
-        return client;
-      }),
-    };
+    const entry = { options, client, promise: client.connect().then(() => client) };
     ClientSDK.initialized = entry;
     // A client that could not connect is gone: the next init() starts again.
     entry.promise.catch(() => {
@@ -193,6 +186,7 @@ export class ClientSDK {
    * @throws {CoreError} `HANDSHAKE_FAILED` when no host answers within `timeout`
    */
   connect(): Promise<void> {
+    if (this.destroyed) return Promise.reject(this.destroyedError());
     this.connecting ??= this.handshake();
     return this.connecting;
   }
@@ -207,11 +201,26 @@ export class ClientSDK {
       for (const ask of this.afterConnect.splice(0)) ask();
       await this.setNavbarItems(this.options.navbarItems);
     } catch (error) {
-      this.logger.error('Client handshake failed:', error);
+      // An app that destroys a client while it connects knows why the handshake ended.
+      if (!this.destroyed) this.logger.error('Client handshake failed:', error);
       // Nothing can use this instance: stop listening, so a late answer finds nobody.
       this.coreSdk.destroy();
       throw error;
     }
+  }
+
+  /** The error of every call on a client after `destroy()`. */
+  private destroyedError(action?: string): CoreError {
+    return new CoreError(
+      ErrorCode.NOT_CONNECTED,
+      'This client was destroyed',
+      undefined,
+      {
+        action,
+        suggestion:
+          'A client can not be used after destroy(). Create a new one with ClientSDK.init(), and call destroy() only when the app is done with the client.',
+      },
+    );
   }
 
   /**
@@ -265,6 +274,7 @@ export class ClientSDK {
    * `compat/protocol-1.ts`.
    */
   private async request<T, R>(action: string, payload?: T, options?: { timeoutMs?: number }): Promise<R> {
+    if (this.destroyed) throw this.destroyedError(action.split(':')[0]);
     const { protocol, capabilities } = this.host;
     const key = action.split(':')[0];
     if (this.hostListsCapabilities && !capabilities.includes(action) && !capabilities.includes(key)) {
@@ -481,6 +491,7 @@ export class ClientSDK {
     options: WatchOptions = {},
   ): () => void {
     const { signal, onError } = options;
+    if (this.destroyed) throw this.destroyedError();
     if (signal?.aborted) return () => {};
 
     let stopped = false;
@@ -533,6 +544,7 @@ export class ClientSDK {
     signal?: AbortSignal,
     onRemove?: () => void,
   ): () => void {
+    if (this.destroyed) throw this.destroyedError();
     if (signal?.aborted) return () => {};
 
     // A function of its own per call: core keeps one entry per function, so two listeners with
@@ -667,12 +679,21 @@ export class ClientSDK {
   }
 
   /**
-   * Removes every listener that `on()` and `watch()` added.
-   * Call this when the SDK instance is no longer needed.
+   * Ends this client. Call it when the app is done with the client, for example when it unmounts.
+   *
+   * It removes every listener that `on()` and `watch()` added and stops listening to the host. A
+   * request that still waits for its answer, and a `connect()` that still waits for the host,
+   * reject with `NOT_CONNECTED`.
+   *
+   * The client can't be used afterwards: its methods fail with `NOT_CONNECTED`. The next
+   * `ClientSDK.init()` creates a new client. Calling `destroy()` again does nothing.
    */
   destroy(): void {
+    if (this.destroyed) return;
+    this.destroyed = true;
     for (const off of [...this.listeners]) off();
     this.afterConnect = [];
+    this.coreSdk.destroy();
     // The next ClientSDK.init() creates a new client.
     if (ClientSDK.initialized?.client === this) ClientSDK.initialized = undefined;
   }

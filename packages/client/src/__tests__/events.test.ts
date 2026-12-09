@@ -287,7 +287,7 @@ describe('client.destroy()', () => {
     client.watch('pages.context', vi.fn());
 
     client.destroy();
-    await connect();
+    await expect(connect()).rejects.toMatchObject({ code: 'NOT_CONNECTED' });
     await flush();
 
     expect(request).not.toHaveBeenCalled();

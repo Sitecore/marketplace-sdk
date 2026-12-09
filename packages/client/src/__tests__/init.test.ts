@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CoreError, ErrorCode } from '@sitecore-marketplace-sdk/core';
 import { ClientSDK } from '../client';
 import { resolveOrigin, sameOptions } from '../options';
-import { flush, resetInit } from './test-client';
+import { flush, hostWindow, resetInit } from './test-client';
 
 const PAGES = 'https://pages.sitecorecloud.io';
 const PAGES_STAGING = 'https://pages-staging.sitecore-staging.cloud';
@@ -11,52 +11,6 @@ const NAVBAR = { appLogo: 'logo.svg', appName: 'App', menu: [], helpLinks: [] };
 /** The test page's address. vitest's jsdom serves it from localhost; a deployed app is elsewhere. */
 function appRunsAt(url: string): void {
   (globalThis as unknown as { jsdom: { reconfigure(options: { url: string }): void } }).jsdom.reconfigure({ url });
-}
-
-/**
- * The window of a host: it records what the client posts, and `answer()` sends the handshake
- * response to the client's last init, from a page of the given origin.
- */
-function hostWindow() {
-  const posted: Array<{ message: Record<string, unknown>; targetOrigin: string }> = [];
-  const target = {
-    postMessage: (message: Record<string, unknown>, targetOrigin: string) => {
-      posted.push({ message: structuredClone(message), targetOrigin });
-    },
-  } as unknown as Window;
-  const dispatch = (origin: string, data: Record<string, unknown>) =>
-    window.dispatchEvent(
-      new MessageEvent('message', {
-        origin,
-        data: { source: 'sitecore-marketplace-sdk', timestamp: Date.now(), ...data },
-      }),
-    );
-  return {
-    target,
-    posted,
-    inits: () => posted.filter(({ message }) => message.type === 'handshake'),
-    requests: () => posted.filter(({ message }) => message.type === 'request'),
-    answer(origin: string) {
-      const init = posted.filter(({ message }) => message.type === 'handshake').at(-1)!.message;
-      dispatch(origin, {
-        id: init.id,
-        type: 'handshake',
-        event: 'handshake:response',
-        handshakeType: 'response',
-        sdkType: 'host',
-        success: true,
-        version: '1',
-      });
-    },
-    /** Answers the client's last request with nothing. */
-    respond(origin: string) {
-      const request = posted.filter(({ message }) => message.type === 'request').at(-1)!.message;
-      dispatch(origin, { id: request.id, type: 'response', success: true });
-    },
-    emit(origin: string, event: string, payload: unknown) {
-      dispatch(origin, { id: `event-${posted.length}`, type: 'event', event, payload });
-    },
-  };
 }
 
 /** Whether `ClientSDK.init(options)` connects to a host that answers from `origin`. */
@@ -287,7 +241,6 @@ describe('a second ClientSDK.init()', () => {
     const first = await connecting;
 
     first.destroy();
-    first['coreSdk'].destroy();
     const again = ClientSDK.init(options);
     await flush();
     host.answer(PAGES);

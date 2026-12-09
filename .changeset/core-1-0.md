@@ -44,7 +44,7 @@ Core 1.0: the deprecated types are gone, and the context types only accept the f
 **Start-up, teardown and hardening**
 
 - **Timing:** the handshake waits for the configured `timeout` (30 seconds by default) and then fails with `HANDSHAKE_FAILED`. It gave up after a fixed 22 seconds, whatever the `timeout`. The init is still sent again every 4 seconds until a host answers. An app that sets a short `timeout` now also has a short handshake.
-- `CoreSDK.destroy()` rejects the requests that still wait for an answer, and a `connect()` that still waits for the host, with `NOT_CONNECTED` ("SDK destroyed"). Before, those promises never settled, and a handshake in progress kept sending inits. `ClientSDK.destroy()` does not call it yet.
+- `CoreSDK.destroy()` rejects the requests that still wait for an answer, and a `connect()` that still waits for the host, with `NOT_CONNECTED` ("SDK destroyed"). Before, those promises never settled, and a handshake in progress kept sending inits. `ClientSDK.destroy()` calls it.
 - A handshake that failed stays failed: a late answer from the host no longer connects a client whose `ClientSDK.init()` has already rejected, and that client stops listening.
 - Messages are accepted from `https:` origins only, plus `http:` for a page on the same machine (`localhost`, `*.localhost`, `127.0.0.1`, `[::1]`), which is how apps and hosts run during development. `http://x.sitecorecloud.io` used to pass the default allow-list. An `origin` that can never be accepted now fails at initialization with `INVALID_ORIGIN`.
 - A window message that is `null` or not an object is ignored. It used to throw inside the SDK's listener.
