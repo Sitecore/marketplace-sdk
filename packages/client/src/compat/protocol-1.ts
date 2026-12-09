@@ -16,6 +16,9 @@ import { CoreError, ErrorCode, URL_STATE_ACTION } from '@sitecore-marketplace-sd
 /** `<method> method is not implemented.`: a host method the host app did not supply. */
 const METHOD_NOT_IMPLEMENTED = /\bmethod is not implemented\.?$/;
 
+/** What host-sdk 2.7 and earlier throw for `host.request` when the host app supplied no `getAccessToken`. */
+const NO_ACCESS_TOKEN = 'Authentication required but getAccessToken method not provided.';
+
 /** The key of an action: `pages.context` for `pages.context:query`. */
 const keyOf = (action: string) => action.split(':')[0];
 
@@ -33,6 +36,8 @@ export function notSupportedByHost(action: string): CoreError {
  *   URL state is off.
  * - `EXECUTION_ERROR` with "<method> method is not implemented.": the host app did not supply
  *   the method behind the action.
+ * - For `host.request`, `EXECUTION_ERROR` with "Authentication required but getAccessToken
+ *   method not provided.": the host app can't get a token, so the host can't call APIs for apps.
  * - For URL state only, `EXECUTION_ERROR` with "No schema available for key": a host from
  *   before URL state passed the action to a route that doesn't know it.
  */
@@ -41,6 +46,7 @@ function isNotSupported(action: string, error: unknown): boolean {
   if (code === ErrorCode.METHOD_NOT_FOUND) return true;
   if (code !== ErrorCode.EXECUTION_ERROR || typeof message !== 'string') return false;
   if (METHOD_NOT_IMPLEMENTED.test(message)) return true;
+  if (keyOf(action) === 'host.request' && message.endsWith(NO_ACCESS_TOKEN)) return true;
   return (
     keyOf(action) === URL_STATE_ACTION &&
     message.includes(`No schema available for key: ${URL_STATE_ACTION}`)

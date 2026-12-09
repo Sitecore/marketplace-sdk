@@ -45,6 +45,22 @@ const BRIDGE_HANDSHAKE: HostHandshake = {
   capabilities: ['application.context', 'pages.context', 'pages.getValue', 'host.request'],
 };
 
+/**
+ * The Host SDK's answer to `host.request`: it calls the API and posts the response back with the
+ * body as bytes. `seen` gets what the app's request looked like on the host's side.
+ */
+function apiThroughHost(host: ReleasedHost['host'], seen: Array<Record<string, unknown>>, status = 200) {
+  host.onRequest('host.request', (payload) => {
+    seen.push({ ...payload, body: payload.body ? new TextDecoder().decode(payload.body) : undefined });
+    return {
+      status,
+      statusText: status === 200 ? 'OK' : 'Not Found',
+      headers: { 'content-type': 'application/json' },
+      body: new TextEncoder().encode(JSON.stringify(status === 200 ? [{ id: 'site-1' }] : { title: 'Not found' })).buffer,
+    };
+  });
+}
+
 function quietConsole() {
   for (const level of ['debug', 'info', 'warn', 'error'] as const) {
     vi.spyOn(console, level).mockImplementation(() => {});
@@ -169,6 +185,54 @@ describe.each(RELEASED_HOST_CORES)('client 1.0 in a protocol-1 host on $label', 
       client.mutate('application.urlState', { params: { state: { tab: 'seo' } } }),
     ).resolves.toEqual({ ok: true });
     await expect(client.query('application.urlState')).resolves.toEqual({ state: { tab: 'seo' } });
+  });
+
+  it('fetch() sends an API request through the host and gets the response back, bytes included', async () => {
+    const seen: Array<Record<string, unknown>> = [];
+    apiThroughHost(pair.host, seen);
+    const client = await init();
+
+    const response = await client.fetch(
+      new Request('https://example.com/api/v1/sites?sitecoreContextId=ctx-1', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'sc-resource': 'app-value' },
+        body: JSON.stringify({ name: 'Site' }),
+      }),
+    );
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get('content-type')).toBe('application/json');
+    await expect(response.json()).resolves.toEqual([{ id: 'site-1' }]);
+    // What reached the host: the 0.x shape of host.request, unchanged.
+    expect(seen).toEqual([
+      {
+        path: '/api/v1/sites?sitecoreContextId=ctx-1',
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'sc-resource': 'app-value' },
+        body: '{"name":"Site"}',
+        requiresAuth: true,
+      },
+    ]);
+    expect(pair.toHost.at(-1)).toMatchObject({ type: 'request', action: 'host.request' });
+  });
+
+  it('fetch() resolves with an HTTP error of the API, and rejects when the host can’t call APIs', async () => {
+    apiThroughHost(pair.host, [], 404);
+    const client = await init();
+
+    const response = await client.fetch(new Request('https://example.com/api/v1/sites/none'));
+    expect(response.ok).toBe(false);
+    expect(response.status).toBe(404);
+    await expect(response.json()).resolves.toEqual({ title: 'Not found' });
+
+    // A host that was given no getAccessToken: the text host-sdk 2.6 and 2.7 throw.
+    pair.host.onRequest('host.request', () => {
+      throw new Error('Authentication required but getAccessToken method not provided.');
+    });
+    await expect(client.fetch(new Request('https://example.com/api/v1/sites'))).rejects.toMatchObject({
+      code: ErrorCode.NOT_SUPPORTED,
+      action: 'host.request',
+    });
   });
 
   it('sends the top-bar items, as the host has no way to say it has no top bar', async () => {
@@ -370,6 +434,35 @@ describe.each(RELEASED_HOST_CORES.filter((released) => released.handshakeV2))(
 
       await expect(client.query('pages.context')).resolves.toEqual({ pageInfo: { id: 'page-1' } });
       await expect(client.getValue()).resolves.toBe('value');
+    });
+
+    it('fetch() sends an API request through a host that lists host.request', async () => {
+      const init = start();
+      const seen: Array<Record<string, unknown>> = [];
+      apiThroughHost(pair.host, seen);
+      const client = await init();
+
+      expect(client.supports('host.request')).toBe(true);
+      const response = await client.fetch(new Request('https://example.com/api/v1/sites?sitecoreContextId=ctx-1'));
+
+      expect(response.status).toBe(200);
+      await expect(response.json()).resolves.toEqual([{ id: 'site-1' }]);
+      expect(seen).toEqual([
+        { path: '/api/v1/sites?sitecoreContextId=ctx-1', method: 'GET', headers: {}, body: undefined, requiresAuth: true },
+      ]);
+    });
+
+    it('fetch() fails with NOT_SUPPORTED, without asking, in a host that lists no host.request', async () => {
+      const init = start({ ...BRIDGE_HANDSHAKE, capabilities: ['application.context'] });
+      const client = await init();
+      const sent = pair.toHost.length;
+
+      await expect(client.fetch(new Request('https://example.com/api/v1/sites'))).rejects.toMatchObject({
+        code: ErrorCode.NOT_SUPPORTED,
+        action: 'host.request',
+      });
+      await settle();
+      expect(pair.toHost.length).toBe(sent);
     });
 
     it('passes the host’s own NOT_SUPPORTED on, with its suggestion', async () => {

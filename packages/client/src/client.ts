@@ -317,7 +317,7 @@ export class ClientSDK {
         request = (operation: string, params: any, options?: { timeoutMs?: number }) =>
           module.invokeOperation(operation, {
             ...params,
-            fetch: params?.fetch ?? ((input: globalThis.Request) => this._fetch(input, options)),
+            fetch: params?.fetch ?? ((input: globalThis.Request) => this.fetch(input, options)),
           });
         operation = operationName;
       }
@@ -564,13 +564,42 @@ export class ClientSDK {
     return off;
   }
 
-  private async _fetch(input: globalThis.Request, options?: { timeoutMs?: number }): Promise<Response> {
-    const url = new URL(input.url);
+  /**
+   * Sends an HTTP request to a Sitecore API through the host, and resolves with the response.
+   *
+   * This is the transport of the API package (`@sitecore-marketplace-sdk/api`); apps normally call
+   * its typed methods instead. The host adds the user's access token and forwards the request
+   * through the Sitecore edge proxy. It forwards to Sitecore APIs only: the path, query and hash of
+   * the request's URL are sent, and its origin is not, so the request can't reach another server.
+   *
+   * Like the browser's `fetch`, it resolves with the response for every HTTP status, 4xx and 5xx
+   * included: check `response.ok`. The host reads the whole body before it answers, so a
+   * streamed response arrives complete.
+   *
+   * On the wire this is the `host.request` action, which is also its capability name:
+   * `client.supports('host.request')`.
+   *
+   * @param request - The request. Its method, headers and body are sent with the path of its URL.
+   * @param options.timeoutMs - How long to wait for the host's answer, instead of the client's `timeout`
+   * @returns The response of the API
+   * @throws {CoreError} When the host can't send the request or does not answer: `NOT_SUPPORTED`
+   * in a host that can't call APIs for apps, `TIMEOUT`, or the host's own error
+   *
+   * @example
+   * ```typescript
+   * const response = await client.fetch(
+   *   new Request('https://edge-platform.sitecorecloud.io/v1/sites?sitecoreContextId=' + contextId),
+   * );
+   * if (response.ok) render(await response.json());
+   * ```
+   */
+  async fetch(request: globalThis.Request, options?: { timeoutMs?: number }): Promise<Response> {
+    const url = new URL(request.url);
     const path = url.pathname + url.search + url.hash;
 
-    const method = input.method || 'GET';
-    const headers = input?.headers ? Object.fromEntries(new Headers(input.headers)) : undefined;
-    const body = await input.arrayBuffer();
+    const method = request.method || 'GET';
+    const headers = request?.headers ? Object.fromEntries(new Headers(request.headers)) : undefined;
+    const body = await request.arrayBuffer();
 
     const genericRequest: GenericRequestData = {
       body: body.byteLength > 0 ? body : undefined,
@@ -580,15 +609,19 @@ export class ClientSDK {
       requiresAuth: true,
     };
 
-    return this.request<GenericRequestData, GenericResponseData>('host.request', genericRequest, options)
-      .then((response) => {
-        const init: ResponseInit = {
-          headers: response.headers || {},
-          status: response.status || 200,
-          statusText: response.statusText || '',
-        };
-        return new Response(response.body, init);
-      });
+    const response = await this.request<GenericRequestData, GenericResponseData>(
+      'host.request',
+      genericRequest,
+      options,
+    );
+    const status = response.status || 200;
+    // A response with one of these statuses has no body, and `Response` refuses to take one.
+    const withoutBody = status === 204 || status === 205 || status === 304;
+    return new Response(withoutBody ? null : response.body, {
+      headers: response.headers || {},
+      status,
+      statusText: response.statusText || '',
+    });
   }
 
   async logout(): Promise<void> {
