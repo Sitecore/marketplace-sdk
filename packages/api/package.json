@@ -43,6 +43,7 @@
     "@sitecore-marketplace-sdk/core": "workspace:^"
   },
   "devDependencies": {
+    "@edge-runtime/vm": "^5.0.0",
     "@hey-api/openapi-ts": "0.99.0",
     "@rollup/plugin-node-resolve": "^16.0.0",
     "@rollup/plugin-terser": "^1.0.0",

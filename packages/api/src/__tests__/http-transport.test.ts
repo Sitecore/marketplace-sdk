@@ -123,6 +123,45 @@ describe('the HTTP transport', () => {
     expect(await streamed).toBeInstanceOf(ReadableStream);
   });
 
+  it('lets the app stop a streamed body after the headers arrived', async () => {
+    const { api, respondWith } = overHttp();
+    respondWith(
+      (request) =>
+        new Response(
+          new ReadableStream({
+            start(controller) {
+              controller.enqueue(new TextEncoder().encode('data: one\n\n'));
+              request.signal.addEventListener(
+                'abort',
+                () => controller.error(request.signal.reason),
+                {
+                  once: true,
+                },
+              );
+            },
+          }),
+          { headers: { 'Content-Type': 'text/event-stream' } },
+        ),
+    );
+    const controller = new AbortController();
+
+    const stream = (await api.sites.listSites({
+      parseAs: 'stream',
+      signal: controller.signal,
+    })) as unknown as ReadableStream<Uint8Array>;
+    const reader = stream.getReader();
+    await reader.read();
+    controller.abort(new Error('the user left the page'));
+    const next = reader.read().then(
+      () => 'still open',
+      (error: Error) => error.message,
+    );
+
+    expect(
+      await Promise.race([next, new Promise((resolve) => setTimeout(resolve, 500, 'still open'))]),
+    ).toBe('the user left the page');
+  });
+
   it('stops when the app aborts the call', async () => {
     const { api, respondWith } = overHttp();
     respondWith(neverAnswers);

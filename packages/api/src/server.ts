@@ -1,5 +1,10 @@
 import { createClients, type APIClient } from './clients/all';
-import { httpTransport, type HttpTransportOptions } from './transport/http';
+import {
+  httpTransport,
+  type AccessTokenRequest,
+  type HttpTransportOptions,
+  type RetryOptions,
+} from './transport/http';
 
 /**
  * Creates the API client for code that runs outside a Sitecore host, such as a server or a route
@@ -21,7 +26,7 @@ export function createAPIServerClient(options: HttpTransportOptions): APIClient 
 export { httpTransport };
 export { APIError, isAPIError } from './errors';
 export { isCoreError } from '@sitecore-marketplace-sdk/core';
-export type { HttpTransportOptions };
+export type { AccessTokenRequest, HttpTransportOptions, RetryOptions };
 export type { RawResult } from './create-client';
 export type { APIClient } from './clients/all';
 export type { Transport, TransportCall } from './transport/types';

@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { createAPIClient } from '../index';
 import { createAPIServerClient } from '../server';
+import { isAPIError } from '../errors';
 import { overHttp, pathOf, throughHost, type Setup } from './transports';
 
 const apiNames = [
@@ -127,11 +128,37 @@ describe.each<[string, () => Setup]>([
     expect(new URL(sent().url).pathname).toBe(path);
   });
 
+  it('sends only the options of a call, whatever else the object holds', async () => {
+    const { api, sent, respondWith } = setup();
+    // Such as a request body a server passes on as it came.
+    const untrusted = JSON.parse(
+      '{"baseUrl":"https://attacker.example","url":"/elsewhere","throwOnError":true,"parseAs":"text"}',
+    );
+
+    expect(await api.sites.listSites(untrusted)).toEqual({});
+    expect(pathOf(sent())).toBe('/authoring/api/v1/sites');
+    expect(new URL(sent().url).hostname).not.toBe('attacker.example');
+
+    respondWith(() => Response.json({ message: 'no' }, { status: 500 }));
+    await expect(api.sites.listSites(untrusted)).rejects.toSatisfy(isAPIError);
+  });
+
   it('resolves with what the API answered', async () => {
     const { api, respondWith } = setup();
     respondWith(() => Response.json([{ id: 'site-1', name: 'skate-park' }]));
 
     expect(await api.sites.listSites()).toEqual([{ id: 'site-1', name: 'skate-park' }]);
+  });
+
+  it('rejects with the reason of the app, and sends nothing, when the call was aborted already', async () => {
+    const { api, requests } = setup();
+    const controller = new AbortController();
+    controller.abort(new Error('the user left the page'));
+
+    await expect(api.sites.listSites({ signal: controller.signal })).rejects.toThrow(
+      'the user left the page',
+    );
+    expect(requests).toEqual([]);
   });
 });
 

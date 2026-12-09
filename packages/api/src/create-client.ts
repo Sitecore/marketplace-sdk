@@ -5,15 +5,26 @@ import type { Transport } from './transport/types';
 
 /**
  * The options of a call an app may set. The rest of what a generated function takes, such as the
- * HTTP client and `fetch`, belongs to the transport.
+ * HTTP client and `fetch`, belongs to the transport. `parseAs` is typed by {@link Method}: only
+ * `'stream'` changes what a call resolves with.
  */
-type CallOptionKey = 'body' | 'path' | 'query' | 'headers' | 'signal' | 'parseAs' | 'timeoutMs';
+type CallOptionKey = 'body' | 'path' | 'query' | 'headers' | 'signal' | 'timeoutMs';
+
+/**
+ * The options of a call that go to the generated function, with `parseAs` when it is `'stream'`.
+ * Nothing else does, whatever the object holds, so a call made with an untrusted object can't
+ * change the base URL, the path or how the response is read.
+ */
+const forwardedKeys = ['body', 'path', 'query', 'headers', 'signal'] as const;
 
 /**
  * The options of one call: the parameters of the operation (`path`, `query`, `body`), plus
- * `headers`, `signal`, `parseAs` and `timeoutMs`.
+ * `headers`, `signal` and `timeoutMs`, and `parseAs: 'stream'`.
  */
 export type CallOptions<TOptions> = Pick<TOptions, Extract<keyof TOptions, CallOptionKey>>;
+
+/** What a call made with `parseAs: 'stream'` resolves with: the body, unread. */
+type Stream = ReadableStream<Uint8Array>;
 
 /**
  * What a call made with `raw: true` resolves with: the data, and the response it came in, for
@@ -34,18 +45,29 @@ type DataOf<TReturn> = Exclude<
 /**
  * One method of an API client. It resolves with the body of the response, or with
  * `{ data, response }` when the call sets `raw: true`, and rejects with an `APIError` when the
- * API answers with an HTTP error status.
+ * API answers with an HTTP error status. With `parseAs: 'stream'`, the body is a stream.
+ *
+ * The plain call comes first, because TypeScript picks the first overload for an argument typed
+ * `any`, and again last, because `ReturnType` and `Parameters` read the last one.
  */
 type Method<TCall, TData> = object extends TCall
   ? {
-      (options: TCall & { raw: true }): Promise<RawResult<TData>>;
-      (options?: TCall & { raw?: false }): Promise<TData>;
-      (options: TCall & { raw: boolean }): Promise<TData | RawResult<TData>>;
+      (options?: TCall & { parseAs?: undefined; raw?: false }): Promise<TData>;
+      (options: TCall & { parseAs?: undefined; raw: true }): Promise<RawResult<TData>>;
+      (options: TCall & { parseAs?: undefined; raw: boolean }): Promise<TData | RawResult<TData>>;
+      (options: TCall & { parseAs: 'stream'; raw?: false }): Promise<Stream>;
+      (options: TCall & { parseAs: 'stream'; raw: true }): Promise<RawResult<Stream>>;
+      (options: TCall & { parseAs: 'stream'; raw: boolean }): Promise<Stream | RawResult<Stream>>;
+      (options?: TCall & { parseAs?: undefined; raw?: false }): Promise<TData>;
     }
   : {
-      (options: TCall & { raw: true }): Promise<RawResult<TData>>;
-      (options: TCall & { raw?: false }): Promise<TData>;
-      (options: TCall & { raw: boolean }): Promise<TData | RawResult<TData>>;
+      (options: TCall & { parseAs?: undefined; raw?: false }): Promise<TData>;
+      (options: TCall & { parseAs?: undefined; raw: true }): Promise<RawResult<TData>>;
+      (options: TCall & { parseAs?: undefined; raw: boolean }): Promise<TData | RawResult<TData>>;
+      (options: TCall & { parseAs: 'stream'; raw?: false }): Promise<Stream>;
+      (options: TCall & { parseAs: 'stream'; raw: true }): Promise<RawResult<Stream>>;
+      (options: TCall & { parseAs: 'stream'; raw: boolean }): Promise<Stream | RawResult<Stream>>;
+      (options: TCall & { parseAs?: undefined; raw?: false }): Promise<TData>;
     };
 
 /**
@@ -91,8 +113,15 @@ export function createClientFor<TOperations extends Operations>(
 
   for (const key of Object.keys(operations)) {
     const operation = `${name}.${key}`;
-    api[key] = async (options: { timeoutMs?: number; parseAs?: string; raw?: boolean } = {}) => {
-      const { timeoutMs, raw, ...parameters } = options;
+    api[key] = async (options: Record<string, unknown> = {}) => {
+      const { timeoutMs, raw } = options as { timeoutMs?: number; raw?: boolean };
+      // Copy only the options of a call. An absent one stays absent: `parseAs: undefined` would
+      // replace the default of the HTTP client.
+      const parameters: Record<string, unknown> = {};
+      for (const name of forwardedKeys) {
+        if (options[name] !== undefined) parameters[name] = options[name];
+      }
+      if (options.parseAs === 'stream') parameters.parseAs = 'stream';
       const { data, error, response } = await operations[key]({
         ...parameters,
         client,

@@ -35,7 +35,42 @@ const api = createAPIServerClient({ getAccessToken });
 const sites = await api.sites.listSites({ query: { sitecoreContextId } });
 ```
 
-`getAccessToken` is called for every request, and the SDK keeps no token. Your function knows which user, organization and tenant a request is for, so it is the place to reuse a token until it expires.
+`getAccessToken` is called for every request, and the SDK keeps no token. Your function knows which user, organization and tenant a request is for, so it is the place to reuse a token until it expires. After a 401 the client calls it once more with `{ forceRefresh: true }` and sends the request again. A server that signs in with client credentials can keep its token like this:
+
+```ts
+let cached: { token: string; expiresAt: number } | undefined;
+
+async function getAccessToken({ forceRefresh = false } = {}) {
+  if (!forceRefresh && cached && cached.expiresAt > Date.now() + 60_000) return cached.token;
+  const response = await fetch('https://auth.sitecorecloud.io/oauth/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      grant_type: 'client_credentials',
+      client_id: process.env.SITECORE_CLIENT_ID!,
+      client_secret: process.env.SITECORE_CLIENT_SECRET!,
+      audience: 'https://api.sitecorecloud.io',
+    }),
+  });
+  const { access_token, expires_in } = await response.json();
+  cached = { token: access_token, expiresAt: Date.now() + expires_in * 1000 };
+  return cached.token;
+}
+```
+
+A token kept like this belongs to one app. For calls on behalf of signed-in users, keep a token per user, never one for all.
+
+The server client takes these options. It reads no environment variables, so it runs the same in Node.js and in edge runtimes:
+
+| Option | Default | What it does |
+| --- | --- | --- |
+| `getAccessToken` | required | Returns the token of a request, as above. |
+| `baseUrl` | `https://edge-platform.sitecorecloud.io` | Where the APIs are. |
+| `timeout` | `30_000` | How long one attempt of a call may take, in milliseconds. A call's `timeoutMs` replaces it. |
+| `retry` | `{ retries: 2, on: [429, 502, 503, 504] }` | Sends a GET, HEAD, OPTIONS, PUT or DELETE again after these statuses, waiting 0.5 s, then 1 s, or as long as `Retry-After` asks. A `Retry-After` over a minute ends the retries. `{ retries: 0 }` turns them off. |
+| `headers` | none | Headers for every request. They replace the SDK's headers of the same name, except `Authorization` and `sc-marketplace-auth`. A call's `headers` replace these. |
+| `debug`, `logger` | `false`, `console` | `debug: true` logs each request and retry, without the token. |
+| `fetch` | the global `fetch` | The `fetch` to send with, for an edge runtime or a test. |
 
 A call takes the parameters of its operation (`path`, `query`, `body`), and `headers`, `signal` and `timeoutMs` for this call only.
 

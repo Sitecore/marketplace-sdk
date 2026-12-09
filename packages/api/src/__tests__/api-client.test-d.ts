@@ -13,11 +13,30 @@ declare const client: HostClient;
 describe('the API client', () => {
   test('is the same type in an app and on a server', () => {
     expectTypeOf(createAPIClient(client)).toEqualTypeOf<APIClient>();
-    expectTypeOf(createAPIServerClient({ getAccessToken: () => 'token' })).toEqualTypeOf<APIClient>();
+    expectTypeOf(
+      createAPIServerClient({ getAccessToken: () => 'token' }),
+    ).toEqualTypeOf<APIClient>();
   });
 
   test('is created without a promise on a server', () => {
     expectTypeOf(createAPIServerClient).returns.not.toExtend<Promise<unknown>>();
+  });
+
+  test('takes the server options, and a getAccessToken with or without the refresh flag', () => {
+    createAPIServerClient({
+      getAccessToken: async ({ forceRefresh } = {}) => (forceRefresh ? 'new' : 'kept'),
+      baseUrl: 'https://edge-platform.sitecorecloud.io',
+      timeout: 30_000,
+      retry: { retries: 2, on: [429, 502, 503, 504] },
+      headers: { 'x-correlation-id': 'c-1' },
+      debug: false,
+      logger: console,
+      fetch: (request) => fetch(request),
+    });
+    // @ts-expect-error getAccessToken is required
+    createAPIServerClient({});
+    // @ts-expect-error retries is a number
+    createAPIServerClient({ getAccessToken: () => 't', retry: { retries: 'two' } });
   });
 
   test('has a client per API, and each takes either transport', () => {
@@ -29,7 +48,11 @@ describe('the API client', () => {
 
   test('types the parameters of an operation', () => {
     api.sites.listSites();
-    api.sites.listSites({ query: { sitecoreContextId: 'ctx' }, timeoutMs: 1000, headers: { 'x-id': '1' } });
+    api.sites.listSites({
+      query: { sitecoreContextId: 'ctx' },
+      timeoutMs: 1000,
+      headers: { 'x-id': '1' },
+    });
     api.pages.retrievePage({ path: { pageId: 'p' }, query: { site: 's', language: 'en' } });
 
     // @ts-expect-error unknown query parameter
@@ -55,23 +78,63 @@ describe('the API client', () => {
 
   test('resolves with the data of the operation', () => {
     expectTypeOf(api.sites.listSites()).resolves.toEqualTypeOf<Array<Sites.Site>>();
-    expectTypeOf(api.sites.listSites({ query: { sitecoreContextId: 'ctx' } })).resolves.toEqualTypeOf<
-      Array<Sites.Site>
-    >();
+    expectTypeOf(
+      api.sites.listSites({ query: { sitecoreContextId: 'ctx' } }),
+    ).resolves.toEqualTypeOf<Array<Sites.Site>>();
     expectTypeOf(api.sites.listSites({ raw: false })).resolves.toEqualTypeOf<Array<Sites.Site>>();
-    expectTypeOf(api.sites.deleteSite({ path: { siteId: 's' } })).resolves.toEqualTypeOf<Sites.DeleteSiteResponse>();
+    expectTypeOf(
+      api.sites.deleteSite({ path: { siteId: 's' } }),
+    ).resolves.toEqualTypeOf<Sites.DeleteSiteResponse>();
   });
 
   test('resolves with the data and the response when the call sets raw', () => {
-    expectTypeOf(api.sites.listSites({ raw: true })).resolves.toEqualTypeOf<RawResult<Array<Sites.Site>>>();
+    expectTypeOf(api.sites.listSites({ raw: true })).resolves.toEqualTypeOf<
+      RawResult<Array<Sites.Site>>
+    >();
     expectTypeOf(
-      api.pages.retrievePage({ path: { pageId: 'p' }, query: { site: 's', language: 'en' }, raw: true }),
+      api.pages.retrievePage({
+        path: { pageId: 'p' },
+        query: { site: 's', language: 'en' },
+        raw: true,
+      }),
     ).resolves.toHaveProperty('response');
 
     const raw = true as boolean;
     expectTypeOf(api.sites.listSites({ raw })).resolves.toEqualTypeOf<
       Array<Sites.Site> | RawResult<Array<Sites.Site>>
     >();
+  });
+
+  test("resolves with the body as a stream when the call sets parseAs: 'stream'", () => {
+    expectTypeOf(api.sites.listSites({ parseAs: 'stream' })).resolves.toEqualTypeOf<
+      ReadableStream<Uint8Array>
+    >();
+    expectTypeOf(api.sites.listSites({ parseAs: 'stream', raw: true })).resolves.toEqualTypeOf<
+      RawResult<ReadableStream<Uint8Array>>
+    >();
+    const raw = true as boolean;
+    expectTypeOf(api.sites.listSites({ parseAs: 'stream', raw })).resolves.toEqualTypeOf<
+      ReadableStream<Uint8Array> | RawResult<ReadableStream<Uint8Array>>
+    >();
+    // @ts-expect-error only 'stream' changes how the body is read
+    api.sites.listSites({ parseAs: 'text' });
+  });
+
+  test('gives ReturnType and Parameters of a method the plain call', () => {
+    type ListSites = typeof api.sites.listSites;
+    expectTypeOf<Awaited<ReturnType<ListSites>>>().toEqualTypeOf<Array<Sites.Site>>();
+    // No argument, or the parameters alone: neither parseAs nor raw is required.
+    expectTypeOf<undefined>().toExtend<Parameters<ListSites>[0]>();
+    expectTypeOf<{ query: { sitecoreContextId: string } }>().toExtend<
+      NonNullable<Parameters<ListSites>[0]>
+    >();
+    type RetrieveSite = typeof api.sites.retrieveSite;
+    expectTypeOf<Awaited<ReturnType<RetrieveSite>>>().toEqualTypeOf<Sites.RetrieveSiteResponse>();
+  });
+
+  test('resolves with the data when the options are typed any', () => {
+    const options = {} as any; // eslint-disable-line @typescript-eslint/no-explicit-any
+    expectTypeOf(api.sites.listSites(options)).resolves.toEqualTypeOf<Array<Sites.Site>>();
   });
 
   test('types an error of the API', () => {

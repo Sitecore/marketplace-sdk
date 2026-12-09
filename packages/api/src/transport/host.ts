@@ -22,6 +22,16 @@ export interface HostClient {
  */
 const PLACEHOLDER_ORIGIN = 'https://example.com';
 
+/** Settles as `promise` does, or rejects with the reason of the app when it aborts first. */
+function untilAborted<T>(promise: Promise<T>, signal: AbortSignal): Promise<T> {
+  let stop: () => void = () => undefined;
+  const aborted = new Promise<never>((_resolve, reject) => {
+    stop = () => reject(signal.reason);
+    signal.addEventListener('abort', stop, { once: true });
+  });
+  return Promise.race([promise, aborted]).finally(() => signal.removeEventListener('abort', stop));
+}
+
 /**
  * Sends API requests through the host the app runs in. The host adds the access token of the
  * signed-in user and the headers the Edge Platform needs, so the app handles neither.
@@ -52,11 +62,14 @@ export function hostTransport(client: HostClient): Transport {
   return {
     baseUrl: PLACEHOLDER_ORIGIN,
     async send(request, { operation, timeoutMs }) {
+      // The host does not know the signal of the call, so the transport stops waiting itself.
+      const { signal } = request;
+      signal.throwIfAborted();
       try {
         // Without a limit of its own, the call waits as long as the client's `timeout` allows.
-        return await (timeoutMs === undefined
-          ? client.fetch(request)
-          : client.fetch(request, { timeoutMs }));
+        const sent =
+          timeoutMs === undefined ? client.fetch(request) : client.fetch(request, { timeoutMs });
+        return await untilAborted(sent, signal);
       } catch (error) {
         // The client SDK names the host action that timed out, `host.request`, which is the same
         // for every API call. The app needs the operation.

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { createAPIClient } from '../index';
 import { hostTransport, type HostClient } from '../transport/host';
@@ -42,6 +42,20 @@ describe('the host transport', () => {
     await api.sites.listSites();
 
     expect(fetch.mock.calls[0]).toHaveLength(1);
+  });
+
+  // The client SDK sends the request to the host in a message, and the signal does not go with it.
+  it('stops waiting when the app aborts the call, though the client SDK ignores the signal', async () => {
+    const { api, fetch, respondWith } = throughHost();
+    respondWith(() => new Promise<Response>(() => undefined));
+    const controller = new AbortController();
+
+    const call = api.sites.listSites({ signal: controller.signal });
+    // Abort once the request is with the client SDK, not before.
+    await vi.waitFor(() => expect(fetch).toHaveBeenCalled());
+    controller.abort(new Error('the user left the page'));
+
+    await expect(call).rejects.toThrow('the user left the page');
   });
 
   it('rejects with what the client SDK rejected with', async () => {

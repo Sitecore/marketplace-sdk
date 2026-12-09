@@ -34,16 +34,29 @@ export interface APIClient {
   readonly skills: SkillsClient;
 }
 
-/** Creates the client of every API on one transport. */
+const factories: { [TName in keyof APIClient]: (transport: Transport) => APIClient[TName] } = {
+  agent: createAgentClient,
+  authoring: createAuthoringClient,
+  content: createContentClient,
+  contentTransfer: createContentTransferClient,
+  pages: createPagesClient,
+  search: createSearchClient,
+  sites: createSitesClient,
+  skills: createSkillsClient,
+};
+
+/**
+ * Creates the client of every API on one transport. The client of an API is created the first
+ * time the app uses it, and then kept.
+ */
 export function createClients(transport: Transport): APIClient {
-  return {
-    agent: createAgentClient(transport),
-    authoring: createAuthoringClient(transport),
-    content: createContentClient(transport),
-    contentTransfer: createContentTransferClient(transport),
-    pages: createPagesClient(transport),
-    search: createSearchClient(transport),
-    sites: createSitesClient(transport),
-    skills: createSkillsClient(transport),
-  };
+  const api = {} as APIClient;
+  for (const name of Object.keys(factories) as (keyof APIClient)[]) {
+    let client: APIClient[typeof name] | undefined;
+    Object.defineProperty(api, name, {
+      enumerable: true,
+      get: () => (client ??= factories[name](transport)),
+    });
+  }
+  return api;
 }

@@ -28,7 +28,10 @@ const ok: Respond = () => Response.json({});
  * The host transport on a fake of the client SDK's request path: `fetch(request, options)`,
  * which in the client SDK sends the request to the host as `host.request`.
  */
-export function throughHost(): Setup & { client: HostClient; fetch: ReturnType<typeof vi.fn<HostClient['fetch']>> } {
+export function throughHost(): Setup & {
+  client: HostClient;
+  fetch: ReturnType<typeof vi.fn<HostClient['fetch']>>;
+} {
   let respond = ok;
   const requests: Request[] = [];
   const fetch = vi.fn<HostClient['fetch']>(async (request) => {
@@ -64,7 +67,12 @@ export function overHttp(options: Partial<HttpTransportOptions> = {}): Setup & {
     return respond(request);
   });
   vi.stubGlobal('fetch', fetch);
-  const transport = httpTransport({ getAccessToken: () => 'app-token', ...options });
+  // No retries unless a test asks for them, so a 503 rejects at once in the tests of results.
+  const transport = httpTransport({
+    getAccessToken: () => 'app-token',
+    retry: { retries: 0 },
+    ...options,
+  });
   return {
     api: createClients(transport),
     transport,
