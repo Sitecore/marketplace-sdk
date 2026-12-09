@@ -16,7 +16,7 @@ It is an internal package: apps don't use it directly. The client installs it an
 
 ## Messages
 
-The message types are in [`src/types.ts`](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts): handshake, request, response and event. Every message carries an `id`, a `type`, a `timestamp` and a `source`. The names on the wire never change within a major version: deployed apps and hosts depend on them.
+The message types are in [`src/types.ts`](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts): handshake, request, response and event. Every message carries an `id`, a `type`, a `timestamp` and a `source`. `RequestMessage.action` in that file says how a request names its action: `<key>:query` or `<key>:mutation` for a query or a mutation, and the plain action, such as `pages.getValue`, for a direct method. The names on the wire never change within a major version: deployed apps and hosts depend on them.
 
 ## Prerequisites
 
