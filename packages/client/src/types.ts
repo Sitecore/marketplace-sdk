@@ -99,7 +99,7 @@ export type ClientSDKInitConfig = {
   navbarItems?: NavbarItemsProps;
 };
 
-export { UserInfo, ApplicationContext } from '@sitecore-marketplace-sdk/core';
+export type { UserInfo, ApplicationContext } from '@sitecore-marketplace-sdk/core';
 
 // Errors and URL state types, so apps can type their state and check `details.reason` without a
 // direct dependency on core.

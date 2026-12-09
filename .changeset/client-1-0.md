@@ -54,3 +54,16 @@ Client 1.0: one way to hear from the host, requests that return data and throw, 
 - **Renamed:** `await client.emitRouteEvent(route)` is `client.setRoute(path)`. It tells the host the app's current route, which the host keeps in its own URL at the `standalone` and `xmc:fullscreen` extension points, so a reload reopens the app there. It returns nothing and is not a promise. An empty path throws a `CoreError` (`INVALID_REQUEST`); it was a plain `Error` in a rejected promise. The message on the wire, `client.route`, is the same.
 - **Removed:** the `host.route` entry of `QueryMap`, so `client.query('host.route')` no longer compiles. No host ever answered it.
 - The `host.route` event, which the Portal sends when the user picks one of the app's top-bar items, is `client.on('host.route', ({ route }) => …)`.
+
+**Types that match what hosts send**
+
+- **Removed:** the `host.user` entry of `QueryMap`. The host method behind it is deprecated. Read the user from `client.query('host.state')` (`userInfo`), or use `application.context`.
+- **Changed:** `HostState` is keyed by extension point: `HostState<'xmc:pages:contextpanel'>`, or `HostState<AllowedExtensionPoints.xmcPagesContextPanel>`, is `PagesHostState`. `HostStateMap` lists the type of each extension point, and `StandaloneHostState` and `FullscreenHostState` are new. `AppType` and the old conditional `HostState<'portal' | 'xmc:xmapps' | 'xmc:pages-contextview'>` are removed.
+- **Renamed:** `XmcPagesContextViewHostState` is `PagesHostState`, `XmcPagesContextViewTenantInfo` is `HostTenantInfo`, and `XmcPagesContextViewUserInfo` is `HostUserInfo`, which also declares the Sitecore Cloud claims hosts send.
+- **Removed:** `XmcXmAppsHostState` (`environment`, `language`): no host answers `host.state` with it.
+- **Removed:** `[key: string]: any` from the host state types, `SiteContext`, and core's `PagesContext`, `PagesContextSiteInfo`, `PagesContextPageInfo` and `PageInfoPageVersion`, at every level. A field the types don't declare is a compile error. Fields Pages sends that only the index signature covered are declared: `hasPresentation` and `templateId` on the page; `hostnames`, `scheme`, `targetHostname`, `renderingHostName` and `mediaRoot` on the site.
+- **Changed:** the parts of the Pages context that were `any` are `unknown`: `fields`, `workflow`, `ancestors`, `layoutEditingKind`, `children`, `insertOptions`, `hosts`, `errorPagesConfiguration`, and `versions` of a page version. Check the value before using it.
+- **Changed:** `NavBarItem.icon` is a `string`, the URL of the icon. It was typed as a DOM `Element`, which can't be sent to the host.
+- **Changed:** `client.getValue()` resolves with a `string`. It was `any`.
+- `NavBarItem`, `SiteContext` and `PagesContextPageInfo` are exported, and so is `AllowedExtensionPoints`.
+- **Removed:** `ApplicationMetadata` and `objectToJsonArrayBuffer`. Nothing used them.

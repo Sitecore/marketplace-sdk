@@ -672,10 +672,10 @@ export class ClientSDK {
   }
 
   /**
-   * Requests the current value from the host application.
+   * Requests the current value of the custom field from the host application.
    * @returns A Promise resolving to the value returned by the host.
    */
-  async getValue(): Promise<any> {
+  async getValue(): Promise<string> {
     return this.request('pages.getValue', {});
   }
 
