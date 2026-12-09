@@ -1,0 +1,53 @@
+{
+  "name": "@sitecore-marketplace-sdk/codemod",
+  "version": "0.0.0",
+  "description": "Rewrites Marketplace app code from SDK 0.x to 1.0",
+  "type": "module",
+  "bin": {
+    "sitecore-marketplace-sdk-codemod": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "pnpm run clean && tsc -p tsconfig.build.json",
+    "clean": "rimraf dist tsconfig.tsbuildinfo",
+    "test": "vitest"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sitecore/sitecore-marketplace-sdk"
+  },
+  "keywords": [
+    "sitecore",
+    "marketplace",
+    "sdk",
+    "codemod"
+  ],
+  "dependencies": {
+    "ts-morph": "^28.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "client-0.5.1": "npm:@sitecore-marketplace-sdk/client@0.5.1",
+    "core-0.5.1": "npm:@sitecore-marketplace-sdk/core@0.5.1",
+    "rimraf": "^6.0.1",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,102 @@
+# @sitecore-marketplace-sdk/codemod
+
+Rewrites the code of a Sitecore Marketplace app from SDK 0.x to SDK 1.0.
+
+SDK 1.0 changes how an app hears from its host, how requests return their results, and a number of names. This tool makes the changes that can be made safely by a program, and marks the rest with a comment that says what to do. It does not install packages and it does not touch anything outside the paths you give it.
+
+## How to run it
+
+1. Commit your work, so that you can read the changes as a diff and undo them.
+2. Run the codemod **before** you upgrade the SDK packages. Some of its rules go by the 0.x types, so the 0.x packages must still be installed.
+
+   ```sh
+   npx @sitecore-marketplace-sdk/codemod v1 ./src
+   ```
+
+3. Upgrade the packages to 1.0 and build the app.
+4. Search the code for `TODO(v1)` and follow each comment. The compiler points at whatever else is left.
+
+| Option | What it does |
+| --- | --- |
+| `--dry` | Prints the files that would change, and writes nothing |
+| `--tsconfig <file>` | The tsconfig that says how your app resolves its imports. Without it, the codemod takes `tsconfig.app.json` or `tsconfig.json` from the folder of the first path, or the nearest folder above it. |
+
+The codemod reads `.ts`, `.tsx`, `.mts` and `.cts` files. It needs Node.js 22 or later. Running it a second time changes nothing.
+
+## What a `// TODO(v1): …` comment means
+
+The codemod found code that uses a 0.x API and could not rewrite it without the risk of changing what the code does. The code under the comment is unchanged, and the comment says what replaces it. Remove the comment when you have made the change.
+
+## What it rewrites
+
+"Rewrites" means the code is changed for you. "Flags" means a `TODO(v1)` comment.
+
+### Hearing from the host
+
+| 0.x | 1.0 | |
+| --- | --- | --- |
+| `ClientSDK.init({ events: { onPageContextUpdate: f, onRouteUpdate: g } })` | `client.on('pages.context', f)` and `client.on('host.route', ({ route }) => g(route))`, after `init` | Rewrites when the options are written in the call and the client goes into a variable. Flags otherwise. |
+| `client.query('pages.context', { subscribe: true, onSuccess: f, onError: e })` | `client.watch('pages.context', f, { onError: e })` | Rewrites. `result.unsubscribe` becomes the function `watch()` returns. Flags when the result is used for more than that, and when the query was awaited: `watch()` returns at once, before `f` has the current value. |
+| `client.query('host.state', { subscribe: true })` | `client.query('host.state')` | Rewrites. No host sends updates for `host.state`. Flags when the call has `onSuccess` or `onError`. |
+| `client.subscribe(event, { onData: f, onError })` | `client.on(event, f)` | Rewrites. An `onError` is removed and flagged: `on()` has none. |
+
+`onPageContextUpdate` becomes `on()`, because in 0.x it got the updates only, as `on()` does. To also get the current value when the app starts, change it to `watch()`, which gives the current value first and then every update.
+
+### Results and errors
+
+| 0.x | 1.0 | |
+| --- | --- | --- |
+| `const res = await client.query(key)`, then `res.data` | The value itself | Rewrites when `.data` is all the code reads from the result |
+| `if (res.isError) { … }` right after the query, or `const { data, error } = …` with `if (error) { … }` | `try { … } catch (error) { … }` | Rewrites that shape. Flags every other use of `.error`, `.isError`, `.isLoading`, `.isSuccess`, `.status`, `.refetch`. |
+| A query that nothing catches | It now throws a `CoreError` on failure | Flags |
+| A query whose value goes straight to other code: `setState(await client.query(key))`, `return client.query(key)` | That code gets the data, not the result object | Flags |
+| `client.query('xmc.…')`, `client.query('ai.…')` | The value is what 0.x had in `.data`: the HTTP result | Flags. The calls themselves are not rewritten by this version. |
+| `client.query(key, { onSuccess, onError })` | Removed options | Flags |
+| `client.mutate(key, { params, onSuccess: s, onError: e })` | `client.mutate(key, { params }).then(…).catch(…)` | Rewrites, with the 0.x behaviour: `s` gets the data and the data is still returned; `e` gets the error and the error is still thrown. A callback is called as 0.x called it: with `?.` when it may be missing, and without the argument when it takes none. |
+
+### Routes and removed queries
+
+| 0.x | 1.0 | |
+| --- | --- | --- |
+| `await client.emitRouteEvent(path)` | `client.setRoute(path)`, synchronous | Rewrites. Flags a `.then()` or `.catch()` on it. |
+| `client.query('host.route')` | Removed: no host ever answered it | Flags |
+| `client.query('host.user')` | Removed: use `host.state` or `application.context` | Flags |
+
+### Names
+
+| 0.x | 1.0 | |
+| --- | --- | --- |
+| `AllowedTouchpoints`, `ApplicationTouchpointContext`, `ApplicationTouchpointMetaContext` | `AllowedExtensionPoints`, `ApplicationExtensionPointContext`, `ApplicationExtensionPointMetaContext` | Rewrites |
+| `Permissions` | `AppPermissions` | Rewrites |
+| `ctx.resources`, `ctx.touchpoints`, `ctx.MarketplaceAppTenantId`, `point.touchpointId` | `ctx.resourceAccess`, `ctx.extensionPoints`, `ctx.marketplaceAppTenantId`, `point.extensionPointId` | Rewrites where the object has the SDK's type. A field of the same name on an object of your own is left alone. |
+| `XmcPagesContextViewHostState`, `XmcPagesContextViewTenantInfo`, `XmcPagesContextViewUserInfo`, `HostState<'xmc:pages-contextview'>` | `PagesHostState`, `HostTenantInfo`, `HostUserInfo`, `PagesHostState` | Rewrites |
+| `HostState<'portal'>`, `HostState<'xmc:xmapps'>`, `AppType`, `XmcXmAppsHostState` | Removed | Flags |
+| `QueryResult`, `QueryStatus`, `SubscribeOptions`, `SubscribeMap`, `SubscribeKey`, `ClientSDKConfig`, `ApplicationMetadata`, `objectToJsonArrayBuffer` and the other removed exports | Removed | Flags the import |
+| `ErrorCode.CONNECTION_ERROR`, `SUBSCRIPTION_ERROR`, `HOST_NOT_READY`, `CLIENT_NOT_READY` | Removed: nothing ever raised them | Flags |
+
+Only names imported from `@sitecore-marketplace-sdk/client` and `@sitecore-marketplace-sdk/core` are renamed. A type of your own that is called `Permissions` stays as it is.
+
+### What it can find but not fix
+
+| 0.x | 1.0 | |
+| --- | --- | --- |
+| `window.sitecore_marketplace__clientSdk` | No longer set. Keep the `ClientSDK` instance yourself. | Flags |
+| A top-bar `icon` in `navbarItems` that is not a string | An icon URL or name | Flags |
+| Code that compares `error.message` with `'Request timed out'` or `'… method is not implemented'` | Compare `error.code` | Flags |
+
+## What it leaves alone
+
+- Everything that is new in 1.0 and needs no change in your code: the optional `target` and `origin` of `ClientSDK.init()`, `client.fetch()`, `client.host`, `client.supports()`.
+- The API calls themselves, such as `client.query('xmc.sites.listSites', …)`, and `modules: [XMC, AI]`. The rewrite to the API package's typed client is a later version of this codemod.
+- Calls on an object that is not the client. `client.query(…)` counts when `client` has the type `ClientSDK`; when it has no type, such as `any`, it counts only with one of the SDK's own keys as its first argument.
+- A result that your code only passes on as a whole, as in `const res = await client.query(key); setState(res)`. In 0.x `setState` got the result object, in 1.0 it gets the data. The codemod can't tell this from migrated code, because it is also what its own rewrite of `res.data` leaves. The compiler finds it when `setState` names the 0.x result type; when it takes `any`, check it by hand.
+- Formatting. The codemod keeps your code as it is around what it changes. Run your formatter afterwards.
+
+## Using it from a script
+
+```ts
+import { runV1 } from '@sitecore-marketplace-sdk/codemod';
+
+const { changed } = runV1({ paths: ['./src'], dry: true });
+for (const file of changed) console.log(file.path, file.todos);
+```
