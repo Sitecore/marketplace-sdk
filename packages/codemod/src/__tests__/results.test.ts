@@ -154,6 +154,28 @@ describe('query() returns the data', () => {
     expect(output).toContain("const ctx = await client.query('application.context');");
   });
 
+  it('takes the data out of a destructuring with an empty object for a missing client', () => {
+    const input = code`
+      import type { ClientSDK } from '@sitecore-marketplace-sdk/client';
+
+      export async function readState(client: ClientSDK | null) {
+        const { data } = (await client?.query('application.urlState')) ?? {};
+        return data?.state ?? null;
+      }
+    `;
+    const output = migrateOne(input);
+    expect(output).toBe(code`
+      import type { ClientSDK } from '@sitecore-marketplace-sdk/client';
+
+      export async function readState(client: ClientSDK | null) {
+        ${UNGUARDED}
+        const data = await client?.query('application.urlState');
+        return data?.state ?? null;
+      }
+    `);
+    expect(errors1x({ 'app.ts': output })).toEqual([]);
+  });
+
   it('says so when nothing catches the error the query can now throw', () => {
     const input = code`
       import { ClientSDK } from '@sitecore-marketplace-sdk/client';

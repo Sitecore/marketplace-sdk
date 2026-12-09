@@ -107,6 +107,28 @@ function queryResult({ call, key }: ClientCall, edits: FileEdits): void {
     return;
   }
 
+  // const { data } = (await client?.query(key)) ?? {};  is  const data = await client?.query(key);
+  if (isAwaited && Node.isParenthesizedExpression(value) && Node.isBinaryExpression(consumer)) {
+    const declaration = consumer.getParent();
+    const fallback = consumer.getRight();
+    const local = Node.isVariableDeclaration(declaration) ? onlyData(declaration.getNameNode()) : undefined;
+    if (
+      consumer.getOperatorToken().getKind() === SyntaxKind.QuestionQuestionToken &&
+      consumer.getLeft() === value &&
+      Node.isObjectLiteralExpression(fallback) &&
+      fallback.getProperties().length === 0 &&
+      Node.isVariableDeclaration(declaration) &&
+      declaration.getInitializer() === consumer &&
+      !declaration.getTypeNode() &&
+      local
+    ) {
+      edits.replace(declaration.getNameNode(), local);
+      edits.replace(consumer, edits.render(value.getExpression()));
+      noteIfUnguarded(call, edits);
+      return;
+    }
+  }
+
   // client.query(key).then((res) => …)
   if (
     !isAwaited &&
@@ -140,6 +162,16 @@ function queryResult({ call, key }: ClientCall, edits: FileEdits): void {
   // parentheses is what the .data rewrite above leaves: taken for migrated.
   if (!isAwaited || !Node.isParenthesizedExpression(value)) edits.todo(call, PASSED_ON);
   if (isAwaited) noteIfUnguarded(call, edits);
+}
+
+/** The local name of `{ data }` or `{ data: name }`, when that is all a pattern takes. */
+function onlyData(pattern: BindingName): string | undefined {
+  if (!Node.isObjectBindingPattern(pattern)) return undefined;
+  const [only, ...rest] = pattern.getElements();
+  const local = only?.getNameNode();
+  const source = only && (only.getPropertyNameNode() ?? local)?.getText();
+  const plain = only && !only.getInitializer() && !only.getDotDotDotToken();
+  return rest.length === 0 && plain && source === 'data' && Node.isIdentifier(local) ? local.getText() : undefined;
 }
 
 /** How a reference to the result variable uses it. */

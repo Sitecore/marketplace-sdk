@@ -288,7 +288,7 @@ The XM Apps API, the `xmapp` keys of 0.x, is removed. Each of its operations is 
 | `validateCollectionName` | `api.sites.validateCollectionName` |
 | `validateSiteName` | `api.sites.validateSiteName` |
 
-The codemod rewrites the imports, removes `XMC` and `AI` from `modules` (and flags an app's own module that is left), creates the API client, turns each `xmc.*` and `ai.*` key with written-out `params` into a method call, removes the `.data` that 0.x needed where the code reads it, and creates the server client without `await`. It leaves a `TODO(v1)` where the result's error is read, where nothing catches a failed call, on an `xmapp` call (with the operation that replaces it), on a call with other options, and on `EDGE_PLATFORM_PROXY_URL`.
+The codemod rewrites the imports, removes `XMC` and `AI` from `modules` (and flags an app's own module that is left), creates the API client, turns each `xmc.*` and `ai.*` key with written-out `params` into a method call (with `timeoutMs` next to the params, and only when there is a client after `client?.`), removes the `.data` that 0.x needed where the code reads it, and creates the server client without `await`. It leaves a `TODO(v1)` where the result's error is read, where nothing catches a failed call, on an `xmapp` call (with the operation that replaces it), on a call with other options, on a key that can be one of several API keys, and on `EDGE_PLATFORM_PROXY_URL`.
 
 ## Step 5: the route APIs
 

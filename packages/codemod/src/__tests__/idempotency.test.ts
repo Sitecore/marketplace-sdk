@@ -53,10 +53,35 @@ const flagged = code`
   }
 `;
 
+/** The shapes found in the demo and sample apps: a key narrowed by its type, a client that may be missing, timeoutMs. */
+const fromApps = code`
+  import type { ClientSDK } from '@sitecore-marketplace-sdk/client';
+
+  type Endpoint = 'xmc.agent.sitesGetSitesList' | 'xmc.agent.jobsGetJob';
+
+  export async function send(client: ClientSDK | null, endpoint: Endpoint, sitecoreContextId: string) {
+    switch (endpoint) {
+      case 'xmc.agent.sitesGetSitesList':
+        return (await client!.query(endpoint, { params: { query: { sitecoreContextId } } })).data?.data;
+    }
+    const sites = await client?.query('xmc.sites.listSites', { params: { query: { sitecoreContextId } } });
+    await client?.mutate('xmc.sites.deleteSite', { params: { path: { siteId: '1' } } });
+    const status = await client!.query('xmc.contentTransfer.getContentTransferStatus', {
+      params: { path: { transferId: '1' } },
+      timeoutMs: 300000,
+    });
+    const { data } = (await client?.query('application.urlState')) ?? {};
+    return [sites?.data?.data, status.data?.data, data?.state];
+  }
+
+  export const sendAny = (client: ClientSDK, endpoint: Endpoint) => client.query(endpoint);
+`;
+
 describe.each([
   ['code it rewrites', rewritten],
   ['API code it rewrites', rewrittenApi],
   ['code it only flags', flagged],
+  ['the shapes found in the demo and sample apps', fromApps],
 ])('a second run over %s', (_, input) => {
   const project = project0x({ 'main.ts': input });
   const [sourceFile] = project.getSourceFiles();

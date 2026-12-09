@@ -30,10 +30,14 @@ export const HOST_MUTATION_KEYS = ['pages.reloadCanvas', 'pages.context', 'appli
 export const HOST_EVENT_KEYS = ['pages.content.layoutUpdated', 'pages.content.fieldsUpdated'];
 
 /** Keys the `xmc` and `ai` modules add. */
-const isModuleKey = (key: string) => /^(xmc|ai)\.[\w.]+$/.test(key);
+export const isModuleKey = (key: string) => /^(xmc|ai)\.[\w.]+$/.test(key);
 
-/** Whether a call has the key of a Sitecore API operation. The api transform rewrites those. */
-export const isApiCall = ({ key }: { key: string | undefined }) => key !== undefined && isModuleKey(key);
+/**
+ * Whether a call has the key of a Sitecore API operation, or a key that can only be one of
+ * several of them. The api transform rewrites or flags those.
+ */
+export const isApiCall = ({ key, keys }: Pick<ClientCall, 'key' | 'keys'>) =>
+  key !== undefined ? isModuleKey(key) : keys !== undefined && keys.every(isModuleKey);
 
 /** The named imports of a file that come from the SDK packages, or from `packages`. */
 export function sdkImportSpecifiers(sourceFile: SourceFile, packages = SDK_PACKAGES): ImportSpecifier[] {
@@ -116,8 +120,21 @@ export interface ClientCall {
   callee: PropertyAccessExpression;
   /** The expression the method is called on, as written: `client`, `this.sdk`, `(client as any)`. */
   receiver: Node;
-  /** The first argument when it is a string literal. */
+  /**
+   * The first argument when it is a string literal, or an expression whose type is the literal
+   * type of one API key, as in a `case` of a `switch` on the key.
+   */
   key: string | undefined;
+  /** Without `key`: the string literals the type of the first argument allows, when it allows several. */
+  keys?: string[];
+}
+
+/** The string literals the type of an expression allows, in order, or none when it allows any other value. */
+function literalTypes(expression: Node): string[] {
+  const type = expression.getType();
+  const parts = type.isUnion() ? type.getUnionTypes() : [type];
+  if (parts.some((part) => !part.isStringLiteral())) return [];
+  return parts.map((part) => String(part.getLiteralValue())).sort();
 }
 
 /**
@@ -139,16 +156,22 @@ export function clientCalls(
     if (!Node.isPropertyAccessExpression(callee) || callee.getName() !== method) continue;
     const receiver = callee.getExpression();
     const first = call.getArguments()[0];
-    const key = first && Node.isStringLiteral(first) ? first.getLiteralValue() : first && Node.isNoSubstitutionTemplateLiteral(first) ? first.getLiteralValue() : undefined;
+    let key = first && Node.isStringLiteral(first) ? first.getLiteralValue() : first && Node.isNoSubstitutionTemplateLiteral(first) ? first.getLiteralValue() : undefined;
     const kind = clientReceiver(receiver);
     if (kind === 'no') continue;
+    let keys: string[] | undefined;
+    if (key === undefined && first) {
+      const literals = literalTypes(first);
+      if (literals.length === 1 && isModuleKey(literals[0])) key = literals[0];
+      else if (literals.length > 1) keys = literals;
+    }
     if (kind === 'unknown') {
       const unmistakable =
         knownKeys === 'any' ||
         (key !== undefined && (knownKeys.includes(key) || (moduleKeys && isModuleKey(key))));
       if (!unmistakable) continue;
     }
-    found.push({ call, callee, receiver, key });
+    found.push({ call, callee, receiver, key, keys });
   }
   return found;
 }

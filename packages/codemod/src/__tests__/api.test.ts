@@ -245,7 +245,7 @@ describe('API calls', () => {
 
       export async function load(client: ClientSDK | undefined, options: any, untyped: any) {
         try {
-          await client?.query('xmc.sites.listSites');
+          client?.query('xmc.sites.listSites').then(console.log);
           await client!.query('xmc.sites.listSites', { params: {}, onSuccess: console.log });
           await client!.query('xmc.sites.listSites', { params: {}, subscribe: false });
           await client!.mutate('xmc.sites.createSite', options);
@@ -263,10 +263,10 @@ describe('API calls', () => {
       export async function load(client: ClientSDK | undefined, options: any, untyped: any) {
         try {
           // TODO(v1): The client may be missing here, so this call is not rewritten. Rewrite it as createAPIClient(client).sites.listSites(params): in 1.0 an API call is a method of the API client, and resolves with what 0.x had in .data.data.
-          await client?.query('xmc.sites.listSites');
-          // TODO(v1): API methods take the params of 0.x and no other option. Rewrite it as createAPIClient(client).sites.listSites(params): in 1.0 an API call is a method of the API client, and resolves with what 0.x had in .data.data.
+          client?.query('xmc.sites.listSites').then(console.log);
+          // TODO(v1): API methods take the params of 0.x and timeoutMs, and no other option. Rewrite it as createAPIClient(client).sites.listSites(params): in 1.0 an API call is a method of the API client, and resolves with what 0.x had in .data.data.
           await client!.query('xmc.sites.listSites', { params: {}, onSuccess: console.log });
-          // TODO(v1): API methods take the params of 0.x and no other option. Rewrite it as createAPIClient(client).sites.listSites(params): in 1.0 an API call is a method of the API client, and resolves with what 0.x had in .data.data.
+          // TODO(v1): API methods take the params of 0.x and timeoutMs, and no other option. Rewrite it as createAPIClient(client).sites.listSites(params): in 1.0 an API call is a method of the API client, and resolves with what 0.x had in .data.data.
           await client!.query('xmc.sites.listSites', { params: {}, subscribe: false });
           // TODO(v1): The options of this call are not written out, so this call is not rewritten. Rewrite it as createAPIClient(client).sites.createSite(params): in 1.0 an API call is a method of the API client, and resolves with what 0.x had in .data.
           await client!.mutate('xmc.sites.createSite', options);
@@ -309,6 +309,207 @@ describe('API calls', () => {
           return [app?.id, (await store.query('xmc.sites.listSites')).data.data];
         } catch {
           return [];
+        }
+      }
+    `);
+  });
+});
+
+describe('API calls as the demo and sample apps make them', () => {
+  it('reads the key from its type: in a case of a switch on the key, the call is the method of that key', () => {
+    const input = code`
+      import type { ClientSDK } from '@sitecore-marketplace-sdk/client';
+
+      type Endpoint = 'xmc.agent.sitesGetSitesList' | 'xmc.agent.jobsGetJob';
+
+      export async function send(client: ClientSDK, endpoint: Endpoint, sitecoreContextId: string) {
+        try {
+          switch (endpoint) {
+            case 'xmc.agent.sitesGetSitesList': {
+              const params = { query: { sitecoreContextId } };
+              const result = await client.query(endpoint, { params });
+              return result.data?.data;
+            }
+          }
+        } catch {
+          return undefined;
+        }
+      }
+    `;
+    const output = migrateOne(input);
+    expect(output).toBe(code`
+      import type { ClientSDK } from '@sitecore-marketplace-sdk/client';
+      import { createAPIClient } from '@sitecore-marketplace-sdk/api';
+
+      type Endpoint = 'xmc.agent.sitesGetSitesList' | 'xmc.agent.jobsGetJob';
+
+      export async function send(client: ClientSDK, endpoint: Endpoint, sitecoreContextId: string) {
+        try {
+          switch (endpoint) {
+            case 'xmc.agent.sitesGetSitesList': {
+              const params = { query: { sitecoreContextId } };
+              const result = await createAPIClient(client).agent.sitesGetSitesList(params);
+              return result;
+            }
+          }
+        } catch {
+          return undefined;
+        }
+      }
+    `);
+    expect(errors1x({ 'app.ts': output })).toEqual([]);
+  });
+
+  it('flags a key whose type allows several API keys, as an API call', () => {
+    const input = code`
+      import type { ClientSDK } from '@sitecore-marketplace-sdk/client';
+
+      type Endpoint = 'xmc.agent.sitesGetSitesList' | 'xmc.agent.jobsGetJob';
+
+      export async function send(client: ClientSDK, endpoint: Endpoint) {
+        try {
+          const result = await client.query(endpoint);
+          return result.data?.data;
+        } catch {
+          return undefined;
+        }
+      }
+    `;
+    expect(migrateOne(input)).toBe(code`
+      import type { ClientSDK } from '@sitecore-marketplace-sdk/client';
+
+      type Endpoint = 'xmc.agent.sitesGetSitesList' | 'xmc.agent.jobsGetJob';
+
+      export async function send(client: ClientSDK, endpoint: Endpoint) {
+        try {
+          // TODO(v1): The key of this call can be one of several API keys, so this call is not rewritten. In 1.0 an API call is a method of the API client, and resolves with what 0.x had in .data.data: call the method of each key, such as createAPIClient(client).agent.jobsGetJob(params) for 'xmc.agent.jobsGetJob'.
+          const result = await client.query(endpoint);
+          return result.data?.data;
+        } catch {
+          return undefined;
+        }
+      }
+    `);
+  });
+
+  it('calls the method only when there is a client, where the client may be missing', () => {
+    const input = code`
+      import type { ClientSDK } from '@sitecore-marketplace-sdk/client';
+
+      export async function listSites(client: ClientSDK | null, sitecoreContextId: string) {
+        try {
+          const result = await client?.query('xmc.sites.listSites', { params: { query: { sitecoreContextId } } });
+          const site = (await client?.query('xmc.sites.retrieveSite', { params: { path: { siteId: '1' } } }))?.data?.data;
+          await client?.mutate('xmc.sites.deleteSite', { params: { path: { siteId: '2' } } });
+          return [result?.data?.data, site];
+        } catch {
+          return [];
+        }
+      }
+    `;
+    const output = migrateOne(input);
+    expect(output).toBe(code`
+      import type { ClientSDK } from '@sitecore-marketplace-sdk/client';
+      import { createAPIClient } from '@sitecore-marketplace-sdk/api';
+
+      export async function listSites(client: ClientSDK | null, sitecoreContextId: string) {
+        try {
+          const result = client ? await createAPIClient(client).sites.listSites({ query: { sitecoreContextId } }) : undefined;
+          const site = (client ? await createAPIClient(client).sites.retrieveSite({ path: { siteId: '1' } }) : undefined);
+          if (client) await createAPIClient(client).sites.deleteSite({ path: { siteId: '2' } });
+          return [result, site];
+        } catch {
+          return [];
+        }
+      }
+    `);
+    expect(errors1x({ 'app.ts': output })).toEqual([]);
+  });
+
+  it('passes timeoutMs to the method, next to the params', () => {
+    const input = code`
+      import type { ClientSDK } from '@sitecore-marketplace-sdk/client';
+
+      export async function transfer(client: ClientSDK, transferId: string, sitecoreContextId: string) {
+        try {
+          const status = await client.query('xmc.contentTransfer.getContentTransferStatus', {
+            params: { path: { transferId }, query: { sitecoreContextId } },
+            timeoutMs: 300000,
+          });
+          const file = await client.query('xmc.contentTransfer.consumeFile', {
+            params: {
+              query: {
+                sitecoreContextId,
+                databaseName: 'master',
+                fileName: 'items.raif',
+              },
+            },
+            timeoutMs: 300000, // 5 minutes
+          });
+          const params = { query: { sitecoreContextId } };
+          const sites = await client.query('xmc.sites.listSites', { params, timeoutMs: 1000 });
+          return [status.data?.data, file.data?.data, sites.data?.data];
+        } catch {
+          return [];
+        }
+      }
+    `;
+    const output = migrateOne(input);
+    expect(output).toBe(code`
+      import type { ClientSDK } from '@sitecore-marketplace-sdk/client';
+      import { createAPIClient } from '@sitecore-marketplace-sdk/api';
+
+      export async function transfer(client: ClientSDK, transferId: string, sitecoreContextId: string) {
+        try {
+          const status = await createAPIClient(client).contentTransfer.getContentTransferStatus({
+            path: { transferId }, query: { sitecoreContextId },
+            timeoutMs: 300000,
+          });
+          const file = await createAPIClient(client).contentTransfer.consumeFile({
+            query: {
+              sitecoreContextId,
+              databaseName: 'master',
+              fileName: 'items.raif',
+            },
+            timeoutMs: 300000, // 5 minutes
+          });
+          const params = { query: { sitecoreContextId } };
+          const sites = await createAPIClient(client).sites.listSites({ ...params, timeoutMs: 1000 });
+          return [status, file, sites];
+        } catch {
+          return [];
+        }
+      }
+    `);
+    expect(errors1x({ 'app.ts': output })).toEqual([]);
+  });
+
+  it('writes one note for a result that is read and passed on', () => {
+    const input = code`
+      import type { ClientSDK } from '@sitecore-marketplace-sdk/client';
+
+      export async function load(client: ClientSDK, show: (value: unknown) => void) {
+        try {
+          const result = await client.mutate('xmc.sites.createSite', { params: { body: { siteName: 's' } } });
+          show(result);
+          show(result.error);
+        } catch (error) {
+          show(error);
+        }
+      }
+    `;
+    expect(migrateOne(input)).toBe(code`
+      import type { ClientSDK } from '@sitecore-marketplace-sdk/client';
+      import { createAPIClient } from '@sitecore-marketplace-sdk/api';
+
+      export async function load(client: ClientSDK, show: (value: unknown) => void) {
+        try {
+          // TODO(v1): This API call now resolves with what 0.x had in .data, and rejects with an APIError when the API answers with an HTTP error status. Replace the other fields read from this result: handle a failure (.error) with try/catch, and pass raw: true for the response.
+          const result = await createAPIClient(client).sites.createSite({ body: { siteName: 's' } });
+          show(result);
+          show(result.error);
+        } catch (error) {
+          show(error);
         }
       }
     `);

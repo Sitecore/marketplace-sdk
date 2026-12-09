@@ -20,7 +20,12 @@ import { typeRenames } from './transforms/type-renames.js';
 export const V1_TRANSFORMS: Transform[] = [coreRenames, typeRenames, api, events, results, routes, flags];
 
 export interface RunOptions {
-  /** Files and folders to migrate. Folders are searched for `.ts`, `.tsx`, `.mts` and `.cts` files. */
+  /**
+   * Files and folders to migrate. Folders are searched for `.ts`, `.tsx`, `.mts`, `.cts`, `.js`,
+   * `.jsx`, `.mjs` and `.cjs` files, outside `node_modules` and folders whose name starts with a
+   * dot. JavaScript in `dist`, `build`, `out`, `coverage` and `public`, and `*.min.js`, is build
+   * output or copied as it is, and is skipped.
+   */
   paths: string[];
   /** The tsconfig that says how the app resolves its imports. Found next to the paths when not given. */
   tsconfig?: string;
@@ -49,7 +54,14 @@ export interface RunResult {
    * are not installed where the codemod ran. The renames that go by the 0.x types were skipped.
    */
   sdkTypesFound: boolean;
+  /** Files given by their path that the codemod can't read: neither TypeScript nor JavaScript. */
+  skipped: string[];
 }
+
+/** The extensions of the files the codemod reads. */
+const TS_EXTENSIONS = ['ts', 'tsx', 'mts', 'cts'];
+const JS_EXTENSIONS = ['js', 'jsx', 'mjs', 'cjs'];
+const extensionOf = (path: string) => /\.([^./\\]+)$/.exec(path)?.[1].toLowerCase() ?? '';
 
 /** Text that only files with something to migrate contain. Saves type-checking the rest. */
 const CANDIDATE =
@@ -122,18 +134,31 @@ export function runV1(options: RunOptions): RunResult {
     },
   });
 
+  const skipped: string[] = [];
   for (const path of paths) {
     if (existsSync(path) && statSync(path).isDirectory()) {
       const folder = path.replace(/\\/g, '/');
       project.addSourceFilesAtPaths([
-        `${folder}/**/*.{ts,tsx,mts,cts}`,
+        `${folder}/**/*.{${TS_EXTENSIONS.join(',')}}`,
         `!${folder}/**/*.d.ts`,
         `!${folder}/**/node_modules/**`,
       ]);
+      project.addSourceFilesAtPaths([
+        `${folder}/**/*.{${JS_EXTENSIONS.join(',')}}`,
+        `!${folder}/**/*.min.js`,
+        `!${folder}/**/{node_modules,dist,build,out,coverage,public}/**`,
+      ]);
+    } else if (existsSync(path) && ![...TS_EXTENSIONS, ...JS_EXTENSIONS].includes(extensionOf(path))) {
+      skipped.push(path);
     } else {
       project.addSourceFileAtPath(path);
     }
   }
+
+  // The language service leaves JavaScript out of the program unless allowJs is on, and the
+  // transforms need it to find references.
+  const hasJavaScript = project.getSourceFiles().some((sourceFile) => JS_EXTENSIONS.includes(extensionOf(sourceFile.getFilePath())));
+  if (hasJavaScript && !project.getCompilerOptions().allowJs) project.compilerOptions.set({ allowJs: true });
 
   const sourceFiles = project.getSourceFiles();
   const sdkImports = sourceFiles.flatMap((sourceFile) =>
@@ -150,5 +175,5 @@ export function runV1(options: RunOptions): RunResult {
     changed.push({ path: sourceFile.getFilePath(), todos: todos.get(sourceFile) ?? 0, text });
   }
   if (!options.dry) project.saveSync();
-  return { changed, scanned: sourceFiles.length, tsconfig, sdkTypesFound };
+  return { changed, scanned: sourceFiles.length, tsconfig, sdkTypesFound, skipped };
 }

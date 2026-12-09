@@ -21,7 +21,7 @@ SDK 1.0 changes how an app hears from its host, how requests return their result
 | `--dry` | Prints the files that would change, and writes nothing |
 | `--tsconfig <file>` | The tsconfig that says how your app resolves its imports. Without it, the codemod takes `tsconfig.app.json` or `tsconfig.json` from the folder of the first path, or the nearest folder above it. |
 
-The codemod reads `.ts`, `.tsx`, `.mts` and `.cts` files. It needs Node.js 22 or later. Running it a second time changes nothing.
+The codemod reads `.ts`, `.tsx`, `.mts`, `.cts`, `.js`, `.jsx`, `.mjs` and `.cjs` files. In a folder it skips `node_modules` and folders whose name starts with a dot, and, for JavaScript, build output: `dist`, `build`, `out`, `coverage`, `public` and `*.min.js`. JavaScript is read with `allowJs`, whatever the tsconfig says. It needs Node.js 22 or later. Running it a second time changes nothing.
 
 ## What a `// TODO(v1): …` comment means
 
@@ -47,6 +47,7 @@ The codemod found code that uses a 0.x API and could not rewrite it without the 
 | 0.x | 1.0 | |
 | --- | --- | --- |
 | `const res = await client.query(key)`, then `res.data` | The value itself | Rewrites when `.data` is all the code reads from the result |
+| `const { data } = (await client?.query(key)) ?? {}` | `const data = await client?.query(key)` | Rewrites |
 | `if (res.isError) { … }` right after the query, or `const { data, error } = …` with `if (error) { … }` | `try { … } catch (error) { … }` | Rewrites that shape. Flags every other use of `.error`, `.isError`, `.isLoading`, `.isSuccess`, `.status`, `.refetch`. |
 | A query that nothing catches | It now throws a `CoreError` on failure | Flags |
 | A query whose value goes straight to other code: `setState(await client.query(key))`, `return client.query(key)` | That code gets the data, not the result object | Flags |
@@ -59,7 +60,8 @@ The codemod found code that uses a 0.x API and could not rewrite it without the 
 | --- | --- | --- |
 | `import { … } from '@sitecore-marketplace-sdk/xmc'` or `'…/ai'` | `import { … } from '@sitecore-marketplace-sdk/api'`, and `'…/api/server'` for the server client | Rewrites. `experimental_Sites` and the other namespaces lose `experimental_`. Flags a name the API package has no export of, such as `SitesApi` (now `SitesClient`), `experimental_XMC` (now `APIClient`) and `Xmapp`, and a namespace import. |
 | `ClientSDK.init({ modules: [XMC, AI] })` | `ClientSDK.init({})`, then `createAPIClient(client)` | Rewrites: `XMC` and `AI` leave `modules`. Flags an app's own module, since 1.0 has no `modules` option, and `XMC` or `AI` used anywhere else. |
-| `await client.query('xmc.sites.listSites', { params })` | `await api.sites.listSites(params)` | Rewrites when `params` is the only option and is written in the call. `api` is created after `init` when the same function calls an API; otherwise the call becomes `createAPIClient(client).sites.listSites(params)`. Flags a call with other options, or on a client that may be missing. |
+| `await client.query('xmc.sites.listSites', { params })` | `await api.sites.listSites(params)` | Rewrites when the options are written in the call and have only `params` and `timeoutMs`: `{ params: { query }, timeoutMs }` becomes `{ query, timeoutMs }`. `api` is created after `init` when the same function calls an API; otherwise the call becomes `createAPIClient(client).sites.listSites(params)`. A key in a variable counts when its type is that one key, as in a `case` of a `switch` on it. Flags a call with other options, and a key whose type can be several API keys. |
+| `await client?.query('xmc.sites.listSites', { params })`, on a client that may be missing | `client ? await createAPIClient(client).sites.listSites(params) : undefined` | Rewrites, so the value is still `undefined` without a client. `await client?.mutate(…);` on its own line becomes `if (client) await …;`. Flags it when the client is more than a name or a property, and when `.then()` is chained to the call. |
 | `client.mutate('xmc.…', { params })`, `client.query('ai.skills.…', { params })` | The method of the same name | Rewrites, as above |
 | `xmc.preview.…`, `xmc.live.…` | `api.content.…` | Rewrites |
 | `res.data?.data` after a `query`, `res.data` after a `mutate` | `res` | Rewrites where the code reads the value: on the variable, a `{ data }` destructuring, `(await …).data` and a `.then()` callback. Flags every other read of the result, such as `.isError` and `.data.error`. |

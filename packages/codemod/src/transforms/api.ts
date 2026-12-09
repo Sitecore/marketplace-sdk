@@ -13,6 +13,7 @@ import {
   clientCalls,
   dropProperty,
   isApiCall,
+  isModuleKey,
   isSdkImport,
   isSdkType,
   propertyValue,
@@ -144,12 +145,14 @@ export const api: Transform = {
       .getDescendantsOfKind(SyntaxKind.CallExpression)
       .filter(isServerCall);
     for (const call of byPositionDescending(serverCalls)) serverCall(call, edits);
+    // A key that can be an API key among others is flagged here too; the results rule has the rest.
+    const mayCallApi = (call: ClientCall) => isApiCall(call) || !!call.keys?.some(isModuleKey);
     const browserCalls = [
       ...clientCalls(sourceFile, 'query', [], true)
-        .filter(isApiCall)
+        .filter(mayCallApi)
         .map((call) => ({ call, depth: 2 })),
       ...clientCalls(sourceFile, 'mutate', [], true)
-        .filter(isApiCall)
+        .filter(mayCallApi)
         .map((call) => ({ call, depth: 1 })),
     ].sort((a, b) => b.call.call.getStart() - a.call.call.getStart());
     for (const { call, depth } of browserCalls) {
@@ -470,17 +473,69 @@ function serverCall(call: CallExpression, edits: FileEdits): void {
   apiResult(call, 1, edits);
 }
 
+/** The method of the API client that replaces the 0.x key, such as `sites.listSites`. */
+function methodOf(key: string): string | undefined {
+  const [moduleName, apiName, operation, ...more] = key.split('.');
+  const name = APIS[`${moduleName}.${apiName}`];
+  return name && operation && more.length === 0 ? `${name}.${operation}` : undefined;
+}
+
+/** Options of a 0.x API call that the method of the API client takes as they are. */
+const KEPT_OPTIONS = ['timeoutMs'];
+
+/** An expression that can be read twice: `client`, `this.client`, `props.sdk`. */
+function isPlainReference(node: Node): boolean {
+  if (Node.isIdentifier(node) || node.getKind() === SyntaxKind.ThisKeyword) return true;
+  return (
+    Node.isPropertyAccessExpression(node) &&
+    !node.hasQuestionDotToken() &&
+    isPlainReference(node.getExpression())
+  );
+}
+
+/** Whether `a ? b : c` needs parentheses in the place of `node`. */
+function needsParentheses(node: Node): boolean {
+  const parent = node.getParent();
+  if (!parent) return false;
+  if (
+    Node.isParenthesizedExpression(parent) ||
+    Node.isVariableDeclaration(parent) ||
+    Node.isReturnStatement(parent) ||
+    Node.isPropertyAssignment(parent) ||
+    Node.isArrayLiteralExpression(parent) ||
+    Node.isArrowFunction(parent)
+  ) {
+    return false;
+  }
+  if (Node.isCallExpression(parent)) return parent.getExpression() === node;
+  if (Node.isBinaryExpression(parent)) {
+    return (
+      parent.getOperatorToken().getKind() !== SyntaxKind.EqualsToken || parent.getRight() !== node
+    );
+  }
+  return true;
+}
+
 /**
  * `client.query('xmc.sites.listSites', { params })`. Returns whether the call was rewritten, which
  * needs `createAPIClient`.
  */
 function browserCall(
-  { call, callee, receiver, key }: ClientCall,
+  { call, callee, receiver, key, keys }: ClientCall,
   depth: number,
   hoists: Hoist[],
   edits: FileEdits,
 ): boolean {
-  const [moduleName, apiName, operation, ...more] = key!.split('.');
+  if (key === undefined) {
+    // A key whose type allows several API keys: one call for several operations.
+    const example = keys!.filter(isModuleKey).find((candidate) => methodOf(candidate));
+    edits.todo(
+      call,
+      `The key of this call can be one of several API keys, so this call is not rewritten. In 1.0 an API call is a method of the API client, and resolves with what 0.x had in ${dataPath(depth)}: call the method of each key${example ? `, such as createAPIClient(client).${methodOf(example)}(params) for '${example}'` : ''}.`,
+    );
+    return false;
+  }
+  const [moduleName, apiName, operation, ...more] = key.split('.');
   if (apiName === 'xmapp' && moduleName === 'xmc' && operation && more.length === 0) {
     const target = XMAPP_ON_PAGES.includes(operation) ? 'pages' : 'sites';
     edits.todo(
@@ -502,31 +557,60 @@ function browserCall(
     return false;
   };
 
-  if (callee.hasQuestionDotToken())
+  const client = Node.isParenthesizedExpression(receiver) ? receiver.getExpression() : receiver;
+  // client?.query(…) is made when there is a client, and is undefined without one.
+  const optional = callee.hasQuestionDotToken();
+  const { node: value, isAwaited } = awaited(call);
+  const consumer = value.getParent();
+  const chained =
+    (Node.isPropertyAccessExpression(consumer) ||
+      Node.isElementAccessExpression(consumer) ||
+      Node.isCallExpression(consumer)) &&
+    consumer.getExpression() === value;
+  const statement = Node.isExpressionStatement(consumer) ? consumer : undefined;
+  const inBlock = (node: Node | undefined) =>
+    Node.isBlock(node) ||
+    Node.isSourceFile(node) ||
+    Node.isCaseClause(node) ||
+    Node.isDefaultClause(node);
+  if (
+    optional &&
+    (!isPlainReference(client) ||
+      (chained && !isAwaited) ||
+      (statement && !inBlock(statement.getParent())))
+  ) {
     return byHand('The client may be missing here, so this call is not rewritten.');
+  }
+
   const [, options, ...extra] = call.getArguments();
   let params = '';
   if (options) {
     if (!Node.isObjectLiteralExpression(options) || extra.length > 0) {
       return byHand('The options of this call are not written out, so this call is not rewritten.');
     }
+    const named = (property: Node, names: string[]) =>
+      (Node.isPropertyAssignment(property) || Node.isShorthandPropertyAssignment(property)) &&
+      names.includes(property.getName());
     const others = options
       .getProperties()
-      .filter(
-        (property) =>
-          !(Node.isPropertyAssignment(property) || Node.isShorthandPropertyAssignment(property)) ||
-          property.getName() !== 'params',
+      .filter((property) => !named(property, ['params', ...KEPT_OPTIONS]));
+    if (others.length > 0) {
+      return byHand(
+        `API methods take the params of 0.x and ${KEPT_OPTIONS.join(', ')}, and no other option.`,
       );
-    if (others.length > 0) return byHand('API methods take the params of 0.x and no other option.');
-    const value = propertyValue(options, 'params');
-    if (value && Node.isPropertyAssignment(value.node)) {
-      params = dedent(edits.render(value.node.getInitializerOrThrow()), edits.indentUnit);
-    } else if (value) {
-      params = value.text;
+    }
+    const paramsValue = propertyValue(options, 'params');
+    if (options.getProperties().some((property) => named(property, KEPT_OPTIONS))) {
+      // { params: { path, query }, timeoutMs } is { path, query, timeoutMs } in 1.0.
+      if (paramsValue) spreadParams(paramsValue.node, edits);
+      params = edits.render(options);
+    } else if (paramsValue && Node.isPropertyAssignment(paramsValue.node)) {
+      params = dedent(edits.render(paramsValue.node.getInitializerOrThrow()), edits.indentUnit);
+    } else if (paramsValue) {
+      params = paramsValue.text;
     }
   }
 
-  const client = Node.isParenthesizedExpression(receiver) ? receiver.getExpression() : receiver;
   const symbol = Node.isIdentifier(client) ? client.getSymbol()?.compilerSymbol : undefined;
   const hoist = hoists.find(
     (candidate) =>
@@ -542,10 +626,57 @@ function browserCall(
   );
   if (hoist) hoist.used = true;
   const apiClient = hoist ? 'api' : `createAPIClient(${client.getText()})`;
-  edits.replace(call, `${apiClient}.${name}.${operation}(${params})`);
+  const method = `${apiClient}.${name}.${operation}(${params})`;
+  if (!optional) {
+    edits.replace(call, method);
+  } else {
+    // The await goes inside the condition, so the value is still undefined without a client.
+    let target: Node = call;
+    while (Node.isParenthesizedExpression(target.getParent())) target = target.getParentOrThrow();
+    const awaitNode = target.getParent();
+    if (isAwaited && Node.isAwaitExpression(awaitNode)) target = awaitNode;
+    const run = target === call ? method : `await ${method}`;
+    if (statement) {
+      edits.replace(statement, `if (${client.getText()}) ${run};`);
+    } else {
+      const conditional = `${client.getText()} ? ${run} : undefined`;
+      edits.replace(target, needsParentheses(target) ? `(${conditional})` : conditional);
+    }
+  }
   apiResult(call, depth, edits);
   return true;
 }
+
+/**
+ * `params: { path, query }` in options that have more than the params: its properties take its
+ * place, one level of indentation less. `params: value` becomes `...value`.
+ */
+function spreadParams(property: Node, edits: FileEdits): void {
+  if (!Node.isPropertyAssignment(property)) {
+    edits.replace(property, `...${property.getText()}`);
+    return;
+  }
+  const value = property.getInitializerOrThrow();
+  if (!Node.isObjectLiteralExpression(value)) {
+    edits.replace(property, `...${edits.render(value)}`);
+    return;
+  }
+  if (value.getProperties().length === 0) {
+    edits.removeListItem(property);
+    return;
+  }
+  const inside = edits
+    .renderRange(value.getStart() + 1, value.getEnd() - 1)
+    .trim()
+    .replace(/,$/, '');
+  edits.replace(property, dedent(inside, edits.indentUnit));
+}
+
+/**
+ * What the code does with a result that the rewrite can't follow: read another field of it
+ * (`hint`), or pass it on as it is (`passedOn`).
+ */
+type ResultNote = 'hint' | 'passedOn';
 
 /**
  * The result of a rewritten API call. `depth` is how many `.data` the 0.x code read to reach what
@@ -553,21 +684,32 @@ function browserCall(
  * client. Those are dropped where that is all the code reads; anything else gets a TODO.
  */
 function apiResult(call: CallExpression, depth: number, edits: FileEdits): void {
+  const notes = new Set<ResultNote>();
+  const checkGuard = followResult(call, depth, edits, notes);
+  // The hint says what the passed-on note says, and what else to replace: one of them is enough.
+  if (notes.has('hint')) edits.todo(call, resultHint(depth));
+  else if (notes.has('passedOn')) edits.todo(call, passedOn(depth));
+  if (checkGuard) noteIfUnguarded(call, edits, UNGUARDED);
+}
+
+/** Rewrites the reads of the result, and notes the rest. Returns whether to check that something catches the call. */
+function followResult(
+  call: CallExpression,
+  depth: number,
+  edits: FileEdits,
+  notes: Set<ResultNote>,
+): boolean {
   const { node: value, isAwaited } = awaited(call);
   const consumer = value.getParent();
-  if (!consumer) return;
+  if (!consumer) return false;
 
-  if (Node.isExpressionStatement(consumer) || Node.isVoidExpression(consumer)) {
-    noteIfUnguarded(call, edits, UNGUARDED);
-    return;
-  }
+  if (Node.isExpressionStatement(consumer) || Node.isVoidExpression(consumer)) return true;
 
   // const res = await call;  const { data } = await call;
   if (isAwaited && Node.isVariableDeclaration(consumer) && consumer.getInitializer() === value) {
-    if (consumer.getTypeNode()) edits.todo(call, resultHint(depth));
-    else bound(consumer.getNameNode(), depth, depth, call, edits);
-    noteIfUnguarded(call, edits, UNGUARDED);
-    return;
+    if (consumer.getTypeNode()) notes.add('hint');
+    else bound(consumer.getNameNode(), depth, edits, notes);
+    return true;
   }
 
   // (await call).data.data
@@ -576,9 +718,8 @@ function apiResult(call: CallExpression, depth: number, edits: FileEdits): void 
     Node.isPropertyAccessExpression(consumer) &&
     consumer.getExpression() === value
   ) {
-    read(value, depth, depth, () => edits.render(value), call, edits);
-    noteIfUnguarded(call, edits, UNGUARDED);
-    return;
+    read(value, depth, () => edits.render(value), edits, notes);
+    return true;
   }
 
   // call.then((res) => …)
@@ -592,30 +733,23 @@ function apiResult(call: CallExpression, depth: number, edits: FileEdits): void 
     const callback = Node.isCallExpression(then) ? then.getArguments()[0] : undefined;
     if (callback && (Node.isArrowFunction(callback) || Node.isFunctionExpression(callback))) {
       const [parameter] = callback.getParameters();
-      if (parameter?.getTypeNode()) edits.todo(call, resultHint(depth));
-      else if (parameter) bound(parameter.getNameNode(), depth, depth, call, edits);
+      if (parameter?.getTypeNode()) notes.add('hint');
+      else if (parameter) bound(parameter.getNameNode(), depth, edits, notes);
     } else {
-      edits.todo(call, passedOn(depth));
+      notes.add('passedOn');
     }
-    noteIfUnguarded(call, edits, UNGUARDED);
-    return;
+    return true;
   }
 
-  edits.todo(call, passedOn(depth));
-  if (isAwaited) noteIfUnguarded(call, edits, UNGUARDED);
+  notes.add('passedOn');
+  return isAwaited;
 }
 
 /** A name the result goes into: `res`, or `{ data }`, which takes one `.data` off. */
-function bound(
-  name: BindingName,
-  levels: number,
-  depth: number,
-  call: CallExpression,
-  edits: FileEdits,
-): void {
+function bound(name: BindingName, levels: number, edits: FileEdits, notes: Set<ResultNote>): void {
   if (Node.isIdentifier(name)) {
     for (const reference of referencesTo(name))
-      read(reference, levels, depth, () => reference.getText(), call, edits);
+      read(reference, levels, () => reference.getText(), edits, notes);
     return;
   }
   const elements = Node.isObjectBindingPattern(name) ? name.getElements() : [];
@@ -632,21 +766,20 @@ function bound(
     edits.replace(name, local.getText());
     if (levels > 1) {
       for (const reference of referencesTo(local))
-        read(reference, levels - 1, depth, () => reference.getText(), call, edits);
+        read(reference, levels - 1, () => reference.getText(), edits, notes);
     }
     return;
   }
-  edits.todo(call, resultHint(depth));
+  notes.add('hint');
 }
 
 /** One place that reads the result: `res.data?.data` becomes `res`. */
 function read(
   node: Node,
   levels: number,
-  depth: number,
   text: () => string,
-  call: CallExpression,
   edits: FileEdits,
+  notes: Set<ResultNote>,
 ): void {
   let current = node;
   let optional = false;
@@ -661,11 +794,11 @@ function read(
     }
     const access = holder.getParent();
     if (!Node.isPropertyAccessExpression(access) || access.getExpression() !== holder) {
-      edits.todo(call, passedOn(depth));
+      notes.add('passedOn');
       return;
     }
     if (access.getName() !== 'data') {
-      edits.todo(call, resultHint(depth));
+      notes.add('hint');
       return;
     }
     optional ||= access.hasQuestionDotToken();
