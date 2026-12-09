@@ -22,7 +22,10 @@ export function createAPIClient(client: HostClient): APIClient {
 }
 
 export { hostTransport };
+export { APIError, isAPIError } from './errors';
+export { isCoreError } from '@sitecore-marketplace-sdk/core';
 export type { HostClient };
+export type { RawResult } from './create-client';
 export type { APIClient } from './clients/all';
 export type { AgentClient } from './clients/agent';
 export type { AuthoringClient } from './clients/authoring';

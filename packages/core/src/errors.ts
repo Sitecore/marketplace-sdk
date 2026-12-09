@@ -38,6 +38,10 @@ export enum ErrorCode {
   TOKEN_ERROR = 'TOKEN_ERROR',
   /** The host could not load the app's iframe. */
   IFRAME_ERROR = 'IFRAME_ERROR',
+
+  // Sitecore APIs
+  /** A Sitecore API answered a call with an HTTP error status. The API package raises it, as an `APIError`. */
+  API_ERROR = 'API_ERROR',
 }
 
 /**
@@ -113,6 +117,10 @@ const ERROR_INFO: Record<ErrorCode, { message: string; suggestion: string }> = {
   [ErrorCode.IFRAME_ERROR]: {
     message: 'The app could not be loaded in its iframe',
     suggestion: 'Check that the app URL is reachable and may be shown in an iframe by this host.',
+  },
+  [ErrorCode.API_ERROR]: {
+    message: 'The API answered with an error',
+    suggestion: 'The status and the body of the error say what the API refused. Check the parameters of the call against the documentation of the API.',
   },
 };
 

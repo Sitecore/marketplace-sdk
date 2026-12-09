@@ -22,7 +22,7 @@ import { createAPIClient } from '@sitecore-marketplace-sdk/api';
 const client = await ClientSDK.init({ target: window.parent });
 const api = createAPIClient(client);
 
-const { data: sites, error } = await api.sites.listSites({ query: { sitecoreContextId } });
+const sites = await api.sites.listSites({ query: { sitecoreContextId } });
 ```
 
 **On a server**, in a route handler or in a job, create it with a function that returns the access token of your app. The requests go straight to the Edge Platform:
@@ -32,7 +32,7 @@ import { createAPIServerClient } from '@sitecore-marketplace-sdk/api/server';
 
 const api = createAPIServerClient({ getAccessToken });
 
-const { data: sites, error } = await api.sites.listSites({ query: { sitecoreContextId } });
+const sites = await api.sites.listSites({ query: { sitecoreContextId } });
 ```
 
 `getAccessToken` is called for every request, and the SDK keeps no token. Your function knows which user, organization and tenant a request is for, so it is the place to reuse a token until it expires.
@@ -40,6 +40,41 @@ const { data: sites, error } = await api.sites.listSites({ query: { sitecoreCont
 A call takes the parameters of its operation (`path`, `query`, `body`), and `headers`, `signal` and `timeoutMs` for this call only.
 
 The client SDK and the API client have different jobs: `client.query('pages.context')` and the other string keys talk to the host, and `api.pages` is the Pages REST API.
+
+## Results and errors
+
+A call resolves with the body of the response: the list of sites, not an object around it. When the API answers with an HTTP error status, the call rejects with an `APIError`. An HTTP error is never returned as a value.
+
+```ts
+import { isAPIError } from '@sitecore-marketplace-sdk/api';
+
+try {
+  const site = await api.sites.retrieveSite({ path: { siteId }, query: { sitecoreContextId } });
+} catch (error) {
+  if (isAPIError(error) && error.status === 404) {
+    // error.body is what the API answered; error.suggestion says what to check
+  }
+  throw error;
+}
+```
+
+The table lists what an `APIError` carries.
+
+| Property | What it is |
+| --- | --- |
+| `status` | The HTTP status of the response |
+| `operation` | The operation that failed, such as `sites.retrieveSite` |
+| `body` | The body of the response: parsed when it is JSON, the text otherwise |
+| `requestId` | The ID of the request, when the API sent one. Quote it in a support request |
+| `retryable` | `true` for 429, 502, 503 and 504: the same call may succeed when it is sent again |
+| `suggestion` | What to check for this status |
+| `response` | The response, for its headers |
+| `code`, `message`, `docsUrl` | As on every SDK error. The code is `API_ERROR` |
+
+- An `APIError` is a `CoreError`, so `isCoreError(error)` is `true` for it. Use `isAPIError` and `isCoreError` rather than `instanceof`: they also recognise an error created by a second copy of the SDK in the same page.
+- A call that gets no answer in time rejects with a `CoreError` with the code `TIMEOUT`, which names the operation. On a server, a request that cannot be sent rejects with `EXECUTION_ERROR`, and a failing `getAccessToken` with `TOKEN_ERROR`.
+- For the headers or the status of a successful response, pass `raw: true`. The call then resolves with `{ data, response }`.
+- `parseAs: 'stream'` resolves with the body as a stream. On a server it arrives as the API sends it. In the browser the host reads the whole response before it passes it on, so the stream holds the full body at once.
 
 ## APIs
 
@@ -70,6 +105,7 @@ Coming from 0.x:
 
 - `client.query('xmc.sites.listSites', { params: { query } })` and `client.mutate('ai.skills.generateBrandReview', { params: { body } })` become `api.sites.listSites({ query })` and `api.skills.generateBrandReview({ body })`. There is no `modules` option and no choice between `query` and `mutate`.
 - `await experimental_createXMCClient({ getAccessToken })` and `experimental_createAIClient` become `createAPIServerClient({ getAccessToken })`, without `await`. The Edge Platform URL is no longer read from `EDGE_PLATFORM_PROXY_URL`.
+- A result is the data itself: `res.data.data` in the browser and `{ data, error }` on a server become the value the call resolves with. An HTTP error status, which came back as `res.data.error` with `isSuccess: true` or as `error`, now rejects with an `APIError`, and a timeout with a `CoreError` instead of a `DOMException`.
 - `xmc.preview` and `xmc.live` are one API, `api.content`.
 - The types that `xmc` and `ai` exported with an `experimental_` prefix, such as `experimental_Sites`, are the same types without the prefix: `Sites`.
 - The deprecated XM Apps API (`xmapp`) is not part of this package. Use the Sites and Pages APIs.

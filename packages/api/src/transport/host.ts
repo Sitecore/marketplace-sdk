@@ -1,5 +1,6 @@
-import { CoreError, ErrorCode } from '@sitecore-marketplace-sdk/core';
+import { CoreError, ErrorCode, isCoreError } from '@sitecore-marketplace-sdk/core';
 
+import { timeoutError } from '../errors';
 import type { Transport } from './types';
 
 /**
@@ -9,7 +10,8 @@ import type { Transport } from './types';
 export interface HostClient {
   /**
    * Sends the request through the host, which adds the access token of the user and forwards it
-   * to the Edge Platform. Resolves with the response, whatever its HTTP status.
+   * to the Edge Platform. Resolves with the response, whatever its HTTP status, and rejects with
+   * a `CoreError` when the host does not answer.
    */
   fetch(request: Request, options?: { timeoutMs?: number }): Promise<Response>;
 }
@@ -49,8 +51,21 @@ export function hostTransport(client: HostClient): Transport {
 
   return {
     baseUrl: PLACEHOLDER_ORIGIN,
-    send: (request, { timeoutMs }) =>
-      // Without a limit of its own, the call waits as long as the client's `timeout` allows.
-      timeoutMs === undefined ? client.fetch(request) : client.fetch(request, { timeoutMs }),
+    async send(request, { operation, timeoutMs }) {
+      try {
+        // Without a limit of its own, the call waits as long as the client's `timeout` allows.
+        return await (timeoutMs === undefined
+          ? client.fetch(request)
+          : client.fetch(request, { timeoutMs }));
+      } catch (error) {
+        // The client SDK names the host action that timed out, `host.request`, which is the same
+        // for every API call. The app needs the operation.
+        if (isCoreError(error) && error.code === ErrorCode.TIMEOUT) {
+          const waited = (error.details as { timeoutMs?: unknown } | undefined)?.timeoutMs;
+          throw timeoutError(operation, typeof waited === 'number' ? waited : timeoutMs);
+        }
+        throw error;
+      }
+    },
   };
 }

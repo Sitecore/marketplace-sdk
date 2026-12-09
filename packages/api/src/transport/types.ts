@@ -22,7 +22,8 @@ export interface Transport {
    */
   readonly baseUrl: string;
   /**
-   * Sends one request and resolves with the response, whatever its HTTP status.
+   * Sends one request and resolves with the response, whatever its HTTP status. When no response
+   * arrives, it rejects with a `CoreError`: `TIMEOUT` when the time limit of the call ran out.
    */
   send(request: Request, call: TransportCall): Promise<Response>;
 }

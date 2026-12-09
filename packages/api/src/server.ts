@@ -19,6 +19,9 @@ export function createAPIServerClient(options: HttpTransportOptions): APIClient 
 }
 
 export { httpTransport };
+export { APIError, isAPIError } from './errors';
+export { isCoreError } from '@sitecore-marketplace-sdk/core';
 export type { HttpTransportOptions };
+export type { RawResult } from './create-client';
 export type { APIClient } from './clients/all';
 export type { Transport, TransportCall } from './transport/types';

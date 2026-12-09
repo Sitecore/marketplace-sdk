@@ -4,7 +4,16 @@ import { createAPIClient } from '../index';
 import { createAPIServerClient } from '../server';
 import { overHttp, pathOf, throughHost, type Setup } from './transports';
 
-const apiNames = ['agent', 'authoring', 'content', 'contentTransfer', 'pages', 'search', 'sites', 'skills'];
+const apiNames = [
+  'agent',
+  'authoring',
+  'content',
+  'contentTransfer',
+  'pages',
+  'search',
+  'sites',
+  'skills',
+];
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -36,7 +45,10 @@ describe.each<[string, () => Setup]>([
   it('fills in path parameters', async () => {
     const { api, sent } = setup();
 
-    await api.pages.retrievePage({ path: { pageId: 'page-1' }, query: { site: 'site-1', language: 'en' } });
+    await api.pages.retrievePage({
+      path: { pageId: 'page-1' },
+      query: { site: 'site-1', language: 'en' },
+    });
 
     expect(pathOf(sent())).toBe('/authoring/api/v1/pages/page-1?site=site-1&language=en');
   });
@@ -44,7 +56,9 @@ describe.each<[string, () => Setup]>([
   it('sends a JSON body', async () => {
     const { api, sent } = setup();
 
-    await api.skills.generateBrandReview({ body: { brandkitId: 'kit-1', input: { text: 'Hello' } } });
+    await api.skills.generateBrandReview({
+      body: { brandkitId: 'kit-1', input: { text: 'Hello' } },
+    });
 
     expect(sent().method).toBe('POST');
     expect(sent().headers.get('Content-Type')).toBe('application/json');
@@ -69,9 +83,21 @@ describe.each<[string, () => Setup]>([
 
   // One operation of every API: each API sits under its own path behind the Edge Platform.
   const operations: Array<[string, string, (api: Setup['api']) => Promise<unknown>]> = [
-    ['agent.environmentsListLanguages', '/stream/ai-agent-api/api/v1/environments/languages', (api) => api.agent.environmentsListLanguages()],
-    ['authoring.graphql', '/v1/authoring/graphql', (api) => api.authoring.graphql({ body: { query: '{ sites { name } }' } })],
-    ['content.graphql', '/content/api/graphql/v1', (api) => api.content.graphql({ body: { query: '{ item { id } }' } })],
+    [
+      'agent.environmentsListLanguages',
+      '/stream/ai-agent-api/api/v1/environments/languages',
+      (api) => api.agent.environmentsListLanguages(),
+    ],
+    [
+      'authoring.graphql',
+      '/v1/authoring/graphql',
+      (api) => api.authoring.graphql({ body: { query: '{ sites { name } }' } }),
+    ],
+    [
+      'content.graphql',
+      '/content/api/graphql/v1',
+      (api) => api.content.graphql({ body: { query: '{ item { id } }' } }),
+    ],
     [
       'contentTransfer.getContentTransferStatus',
       '/authoring/transfer/content/v1/transfers/t-1/status',
@@ -80,14 +106,16 @@ describe.each<[string, () => Setup]>([
     [
       'pages.retrievePage',
       '/authoring/api/v1/pages/p-1',
-      (api) => api.pages.retrievePage({ path: { pageId: 'p-1' }, query: { site: 's', language: 'en' } }),
+      (api) =>
+        api.pages.retrievePage({ path: { pageId: 'p-1' }, query: { site: 's', language: 'en' } }),
     ],
     ['search.getConfigs', '/search/v1/config', (api) => api.search.getConfigs()],
     ['sites.listSites', '/authoring/api/v1/sites', (api) => api.sites.listSites()],
     [
       'skills.generateBrandReview',
       '/stream/ai-skills-api/api/skills/v1/brandreview/generate',
-      (api) => api.skills.generateBrandReview({ body: { brandkitId: 'kit-1', input: { text: 'Hello' } } }),
+      (api) =>
+        api.skills.generateBrandReview({ body: { brandkitId: 'kit-1', input: { text: 'Hello' } } }),
     ],
   ];
 
@@ -103,10 +131,7 @@ describe.each<[string, () => Setup]>([
     const { api, respondWith } = setup();
     respondWith(() => Response.json([{ id: 'site-1', name: 'skate-park' }]));
 
-    const result = await api.sites.listSites();
-
-    expect(result.data).toEqual([{ id: 'site-1', name: 'skate-park' }]);
-    expect(result.response.status).toBe(200);
+    expect(await api.sites.listSites()).toEqual([{ id: 'site-1', name: 'skate-park' }]);
   });
 });
 
@@ -131,6 +156,8 @@ describe('createAPIServerClient', () => {
 
     expect(Object.keys(api).sort()).toEqual(apiNames);
     expect(fetch).toHaveBeenCalledTimes(1);
-    expect(fetch.mock.calls[0][0].url).toBe('https://edge-platform.sitecorecloud.io/authoring/api/v1/sites');
+    expect(fetch.mock.calls[0][0].url).toBe(
+      'https://edge-platform.sitecorecloud.io/authoring/api/v1/sites',
+    );
   });
 });

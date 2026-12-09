@@ -1,7 +1,9 @@
 import { describe, expectTypeOf, test } from 'vitest';
 
-import type { APIClient, HostClient, Sites, Transport } from '../index';
-import { createAPIClient, hostTransport } from '../index';
+import type { CoreError } from '@sitecore-marketplace-sdk/core';
+
+import type { APIClient, HostClient, RawResult, Sites, Transport } from '../index';
+import { APIError, createAPIClient, hostTransport, isAPIError } from '../index';
 import { createAPIServerClient, httpTransport } from '../server';
 import { createSitesClient, type SitesClient } from '../clients/sites';
 
@@ -51,13 +53,41 @@ describe('the API client', () => {
     api.sites.listSites({ baseUrl: 'https://example.com' });
   });
 
-  test('types what the API answers', async () => {
-    const result = await api.sites.listSites();
-    expectTypeOf(result.response).toEqualTypeOf<Response>();
-    if (result.error === undefined) {
-      expectTypeOf(result.data).toEqualTypeOf<Array<Sites.Site>>();
-    } else {
-      expectTypeOf(result.error).toEqualTypeOf<Sites.ProblemDetails>();
-    }
+  test('resolves with the data of the operation', () => {
+    expectTypeOf(api.sites.listSites()).resolves.toEqualTypeOf<Array<Sites.Site>>();
+    expectTypeOf(api.sites.listSites({ query: { sitecoreContextId: 'ctx' } })).resolves.toEqualTypeOf<
+      Array<Sites.Site>
+    >();
+    expectTypeOf(api.sites.listSites({ raw: false })).resolves.toEqualTypeOf<Array<Sites.Site>>();
+    expectTypeOf(api.sites.deleteSite({ path: { siteId: 's' } })).resolves.toEqualTypeOf<Sites.DeleteSiteResponse>();
+  });
+
+  test('resolves with the data and the response when the call sets raw', () => {
+    expectTypeOf(api.sites.listSites({ raw: true })).resolves.toEqualTypeOf<RawResult<Array<Sites.Site>>>();
+    expectTypeOf(
+      api.pages.retrievePage({ path: { pageId: 'p' }, query: { site: 's', language: 'en' }, raw: true }),
+    ).resolves.toHaveProperty('response');
+
+    const raw = true as boolean;
+    expectTypeOf(api.sites.listSites({ raw })).resolves.toEqualTypeOf<
+      Array<Sites.Site> | RawResult<Array<Sites.Site>>
+    >();
+  });
+
+  test('types an error of the API', () => {
+    // What a catch block gets: unknown until isAPIError() narrows it.
+    const narrow = (error: unknown) => {
+      if (isAPIError(error)) {
+        expectTypeOf(error).toEqualTypeOf<APIError>();
+        expectTypeOf(error.status).toEqualTypeOf<number>();
+        expectTypeOf(error.operation).toEqualTypeOf<string>();
+        expectTypeOf(error.body).toEqualTypeOf<unknown>();
+        expectTypeOf(error.requestId).toEqualTypeOf<string | undefined>();
+        expectTypeOf(error.retryable).toEqualTypeOf<boolean>();
+        expectTypeOf(error.suggestion).toEqualTypeOf<string | undefined>();
+      }
+    };
+    expectTypeOf(narrow).parameter(0).toBeUnknown();
+    expectTypeOf<APIError>().toExtend<CoreError>();
   });
 });

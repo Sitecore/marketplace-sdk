@@ -1,5 +1,8 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { ErrorCode, isCoreError } from '@sitecore-marketplace-sdk/core';
+
+import { isAPIError } from '../index';
 
 import { overHttp } from './transports';
 
@@ -21,7 +24,9 @@ describe('the HTTP transport', () => {
 
     await api.sites.listSites({ query: { sitecoreContextId: 'ctx-1' } });
 
-    expect(sent().url).toBe('https://edge-platform.sitecorecloud.io/authoring/api/v1/sites?sitecoreContextId=ctx-1');
+    expect(sent().url).toBe(
+      'https://edge-platform.sitecorecloud.io/authoring/api/v1/sites?sitecoreContextId=ctx-1',
+    );
   });
 
   it('sends the access token of the app and the headers the Edge Platform needs', async () => {
@@ -64,7 +69,15 @@ describe('the HTTP transport', () => {
     await vi.advanceTimersByTimeAsync(1);
 
     expect(pending).toBe('pending');
-    expect(await call).toMatchObject({ name: 'TimeoutError' });
+    const error = await call;
+    expect(isCoreError(error)).toBe(true);
+    expect(isAPIError(error)).toBe(false);
+    expect(error).toMatchObject({
+      code: ErrorCode.TIMEOUT,
+      message: 'Request "sites.listSites" timed out after 30000 ms',
+      action: 'sites.listSites',
+      details: { action: 'sites.listSites', timeoutMs: 30000 },
+    });
   });
 
   it('uses the time limit of the transport, and the one of a call before it', async () => {
@@ -78,9 +91,36 @@ describe('the HTTP transport', () => {
     const afterShort = await Promise.race([normal, Promise.resolve('pending')]);
     await vi.advanceTimersByTimeAsync(900);
 
-    expect(await short).toMatchObject({ name: 'TimeoutError' });
+    expect(await short).toMatchObject({ code: ErrorCode.TIMEOUT, details: { timeoutMs: 100 } });
     expect(afterShort).toBe('pending');
-    expect(await normal).toMatchObject({ name: 'TimeoutError' });
+    expect(await normal).toMatchObject({ code: ErrorCode.TIMEOUT, details: { timeoutMs: 1000 } });
+  });
+
+  it('counts the time the body takes to arrive, unless the call streams it', async () => {
+    vi.useFakeTimers();
+    const { api, respondWith } = overHttp({ timeout: 1000 });
+    // The headers arrive at once; the body never ends.
+    const slowBody = (request: Request) =>
+      new Response(
+        new ReadableStream({
+          start(controller) {
+            request.signal.addEventListener(
+              'abort',
+              () => controller.error(request.signal.reason),
+              { once: true },
+            );
+          },
+        }),
+        { headers: { 'Content-Type': 'application/json' } },
+      );
+    respondWith(slowBody);
+
+    const buffered = api.sites.listSites().catch((error: unknown) => error);
+    const streamed = api.sites.listSites({ parseAs: 'stream' });
+    await vi.advanceTimersByTimeAsync(1000);
+
+    expect(await buffered).toMatchObject({ code: ErrorCode.TIMEOUT });
+    expect(await streamed).toBeInstanceOf(ReadableStream);
   });
 
   it('stops when the app aborts the call', async () => {
@@ -92,5 +132,35 @@ describe('the HTTP transport', () => {
     controller.abort(new Error('the user left the page'));
 
     await expect(call).rejects.toThrow('the user left the page');
+  });
+
+  it('rejects with TOKEN_ERROR, and sends nothing, when the app cannot provide a token', async () => {
+    const cause = new Error('refresh token expired');
+    const { api, fetch } = overHttp({ getAccessToken: () => Promise.reject(cause) });
+
+    const error = await api.sites.listSites().catch((reason: unknown) => reason);
+
+    expect(error).toMatchObject({
+      code: ErrorCode.TOKEN_ERROR,
+      message: 'Failed to get an access token: refresh token expired',
+      details: cause,
+    });
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('rejects with EXECUTION_ERROR and the operation when the request cannot be sent', async () => {
+    const cause = new TypeError('fetch failed');
+    const { api, respondWith } = overHttp();
+    respondWith(() => Promise.reject(cause));
+
+    const error = await api.sites.listSites().catch((reason: unknown) => reason);
+
+    expect(isCoreError(error)).toBe(true);
+    expect(error).toMatchObject({
+      code: ErrorCode.EXECUTION_ERROR,
+      message: 'sites.listSites could not be sent: fetch failed',
+      action: 'sites.listSites',
+      details: cause,
+    });
   });
 });

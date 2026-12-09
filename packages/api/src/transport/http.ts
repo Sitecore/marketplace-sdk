@@ -1,4 +1,7 @@
-import type { Transport } from './types';
+import { CoreError, ErrorCode } from '@sitecore-marketplace-sdk/core';
+
+import { timeoutError } from '../errors';
+import type { Transport, TransportCall } from './types';
 
 /**
  * The Edge Platform, which every Sitecore API of this package sits behind.
@@ -33,8 +36,10 @@ export interface HttpTransportOptions {
 
 /**
  * Sends the request with a time limit, and reads the body within it unless the caller streams it.
+ * Rejects with `TIMEOUT` when the limit runs out, with the reason of the app when the app aborted
+ * the call, and with `EXECUTION_ERROR` when the request could not be sent.
  */
-async function fetchWithTimeout(request: Request, timeoutMs: number, stream: boolean): Promise<Response> {
+async function fetchWithTimeout(request: Request, timeoutMs: number, call: TransportCall): Promise<Response> {
   const controller = new AbortController();
   const abort = () => controller.abort(request.signal.reason);
   if (request.signal.aborted) {
@@ -42,18 +47,37 @@ async function fetchWithTimeout(request: Request, timeoutMs: number, stream: boo
   } else {
     request.signal.addEventListener('abort', abort, { once: true });
   }
+  let timedOut = false;
   const timer = setTimeout(() => {
-    controller.abort(new DOMException(`Request timed out after ${timeoutMs} ms.`, 'TimeoutError'));
+    timedOut = true;
+    controller.abort();
   }, timeoutMs);
   try {
     const response = await fetch(new Request(request, { signal: controller.signal }));
-    if (!stream && response.body) {
+    if (!call.stream && response.body) {
       await response.clone().arrayBuffer();
     }
     return response;
+  } catch (error) {
+    if (timedOut) throw timeoutError(call.operation, timeoutMs);
+    if (request.signal.aborted) throw request.signal.reason ?? error;
+    const reason = error instanceof Error ? error.message : String(error);
+    throw new CoreError(ErrorCode.EXECUTION_ERROR, `${call.operation} could not be sent: ${reason}`, error, {
+      action: call.operation,
+      suggestion: 'No response arrived. Check the network connection of the server, and the URL the client sends to.',
+    });
   } finally {
     clearTimeout(timer);
     request.signal.removeEventListener('abort', abort);
+  }
+}
+
+/** Asks the app for the access token. A failure there is a `TOKEN_ERROR`, not a failed API call. */
+async function accessTokenFrom(getAccessToken: HttpTransportOptions['getAccessToken']): Promise<string> {
+  try {
+    return await getAccessToken();
+  } catch (error) {
+    throw CoreError.tokenError(error);
   }
 }
 
@@ -74,12 +98,12 @@ export function httpTransport(options: HttpTransportOptions): Transport {
 
   return {
     baseUrl: EDGE_PLATFORM_URL,
-    async send(request, { timeoutMs, stream }) {
+    async send(request, call) {
       const headers = new Headers(request.headers);
       for (const [name, value] of Object.entries(SDK_HEADERS)) headers.set(name, value);
       // A token per request, never kept here: the app knows whose request this is.
-      headers.set('Authorization', `Bearer ${await getAccessToken()}`);
-      return fetchWithTimeout(new Request(request, { headers }), timeoutMs ?? timeout, stream);
+      headers.set('Authorization', `Bearer ${await accessTokenFrom(getAccessToken)}`);
+      return fetchWithTimeout(new Request(request, { headers }), call.timeoutMs ?? timeout, call);
     },
   };
 }

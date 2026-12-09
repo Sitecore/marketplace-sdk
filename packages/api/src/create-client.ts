@@ -1,5 +1,6 @@
 import { createClient, createConfig } from '../../shared/src/http';
 import { basePaths } from './base-paths';
+import { APIError } from './errors';
 import type { Transport } from './transport/types';
 
 /**
@@ -14,37 +15,61 @@ type CallOptionKey = 'body' | 'path' | 'query' | 'headers' | 'signal' | 'parseAs
  */
 export type CallOptions<TOptions> = Pick<TOptions, Extract<keyof TOptions, CallOptionKey>>;
 
+/**
+ * What a call made with `raw: true` resolves with: the data, and the response it came in, for
+ * its headers and status.
+ */
+export interface RawResult<TData> {
+  data: TData;
+  response: Response;
+}
+
 // A generated function returns the result of the HTTP client: the data or the error, with the
-// request and the response.
-type DataOf<TReturn> = Exclude<Awaited<TReturn> extends { data: infer TData } ? TData : never, undefined>;
-type ErrorOf<TReturn> = Exclude<
-  Extract<Awaited<TReturn>, { error: unknown }> extends { error: infer TError } ? TError : never,
+// request and the response. A method of the API client resolves with the data alone.
+type DataOf<TReturn> = Exclude<
+  Awaited<TReturn> extends { data: infer TData } ? TData : never,
   undefined
 >;
 
-/** What a call resolves with. */
-export type CallResult<TReturn> = Promise<
-  ({ data: DataOf<TReturn>; error: undefined } | { data: undefined; error: ErrorOf<TReturn> }) & {
-    request: Request;
-    response: Response;
-  }
->;
+/**
+ * One method of an API client. It resolves with the body of the response, or with
+ * `{ data, response }` when the call sets `raw: true`, and rejects with an `APIError` when the
+ * API answers with an HTTP error status.
+ */
+type Method<TCall, TData> = object extends TCall
+  ? {
+      (options: TCall & { raw: true }): Promise<RawResult<TData>>;
+      (options?: TCall & { raw?: false }): Promise<TData>;
+      (options: TCall & { raw: boolean }): Promise<TData | RawResult<TData>>;
+    }
+  : {
+      (options: TCall & { raw: true }): Promise<RawResult<TData>>;
+      (options: TCall & { raw?: false }): Promise<TData>;
+      (options: TCall & { raw: boolean }): Promise<TData | RawResult<TData>>;
+    };
 
 /**
  * The client of one API: a method per operation of the generated code. A method takes the
  * parameters of its operation, and the argument is optional when none of them is required.
  */
 export type APIClientOf<TOperations> = {
-  [TName in keyof TOperations]: TOperations[TName] extends (options: infer TOptions) => infer TReturn
-    ? object extends CallOptions<TOptions>
-      ? (options?: CallOptions<TOptions>) => CallResult<TReturn>
-      : (options: CallOptions<TOptions>) => CallResult<TReturn>
+  [TName in keyof TOperations]: TOperations[TName] extends (
+    options: infer TOptions,
+  ) => infer TReturn
+    ? Method<CallOptions<TOptions>, DataOf<TReturn>>
     : never;
 };
 
+/** What the HTTP client resolves with: the data of a 2xx response, or the body of any other. */
+interface HttpResult {
+  data?: unknown;
+  error?: unknown;
+  response: Response;
+}
+
 // Each generated function has its own options type.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-type Operations = Record<string, (options: any) => Promise<unknown>>;
+type Operations = Record<string, (options: any) => Promise<HttpResult>>;
 
 /**
  * Creates the client of one API from its generated functions.
@@ -66,14 +91,21 @@ export function createClientFor<TOperations extends Operations>(
 
   for (const key of Object.keys(operations)) {
     const operation = `${name}.${key}`;
-    api[key] = (options: { timeoutMs?: number; parseAs?: string } = {}) => {
-      const { timeoutMs, ...parameters } = options;
-      return operations[key]({
+    api[key] = async (options: { timeoutMs?: number; parseAs?: string; raw?: boolean } = {}) => {
+      const { timeoutMs, raw, ...parameters } = options;
+      const { data, error, response } = await operations[key]({
         ...parameters,
         client,
         fetch: (request: Request) =>
-          transport.send(request, { operation, timeoutMs, stream: parameters.parseAs === 'stream' }),
+          transport.send(request, {
+            operation,
+            timeoutMs,
+            stream: parameters.parseAs === 'stream',
+          }),
       });
+      // An HTTP error status is a failure of the call, never a value.
+      if (!response.ok) throw new APIError(operation, response, error);
+      return raw ? { data, response } : data;
     };
   }
 
