@@ -5,8 +5,7 @@ The open-source Sitecore Marketplace SDK lets JavaScript/TypeScript developers b
 This mono-repository manages the following Marketplace SDK packages:
 - `core` – an internal package that sets up secure communication between a Marketplace application (the client) and Sitecore (the host), using the web browser's [PostMessage API](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage). For more information, refer to the package [README](packages/core/README.md).
 - `client` – required for all Marketplace applications. This package provides secure, bidirectional communication between the Marketplace app and Sitecore. It lets you make queries and mutations. Queries support one-off data requests and subscriptions for live updates. Mutations trigger state changes or HTTP requests in Sitecore. For more information, refer to the package [README](packages/client/README.md).
-- `xmc` – extends the Client SDK and provides type-safe interfaces for interacting with Sitecore XM Cloud APIs. For more information, refer to the package [README](packages/xmc/README.md).
-- `ai` – extends the Client SDK and provides type-safe interfaces for interacting with AI skills APIs. AI skills APIs provide LLM-powered capabilities grounded in SitecoreAI data. For more information, refer to the package [README](packages/ai/README.md).
+- `api` – type-safe interfaces for the Sitecore APIs a Marketplace app can call: Sites, Pages, the Agent API, AI skills and others. It replaces the 0.x packages `xmc` and `ai`, which are maintained on [`release/0.x`](https://github.com/Sitecore/marketplace-sdk/tree/release/0.x). For more information, refer to the package [README](packages/api/README.md).
 
 The packages expose uniform, type-safe, and developer-friendly APIs to speed up your Marketplace app development work.
 
@@ -19,16 +18,13 @@ To use the Marketplace SDK in your app, start by installing the `client` package
 ```bash
 npm install @sitecore-marketplace-sdk/client
 ```
-If your app needs to interact with XM Cloud APIs, you also need to install the `xmc` package:
+If your app needs to call Sitecore APIs, also install the 0.x packages `xmc` (XM Cloud APIs) or `ai` (AI skills APIs):
 ```bash
 npm install @sitecore-marketplace-sdk/xmc
-```
-
-If your app needs to interact with AI skills APIs, install the `ai` package:
-
-```bash
 npm install @sitecore-marketplace-sdk/ai
 ```
+
+In v1, the `api` package replaces both.
 
   > [!NOTE]
   > For Intellisense to work correctly with the SDK packages, make sure all peer dependencies are installed and their versions are compatible. Issues with peer dependencies are logged in your terminal.
@@ -51,8 +47,8 @@ The repository is structured as follows:
 ├── packages
 │     ├── core    // Core SDK (communication layer)
 │     ├── client  // Client SDK (client application integration)
-│     ├── ai      // AI module (integration with Sitecore AI skills APIs)
-│     └── xmc     // XMC module (integration with Sitecore XM Cloud APIs)
+│     ├── api     // API package (type-safe interfaces for Sitecore APIs)
+│     └── shared  // Private: the HTTP client and the code generator plugins used by api
 └── docs          // Reference documentation and project guides
 ```
 
@@ -110,17 +106,16 @@ Here are the main monorepo commands defined in the root `package.json`:
   pnpm generate:client
   ```
 
-- **Generate module clients from OpenAPI schemas**
-  Generate the stable and experimental API clients (for example, `xmc` and `ai`) from their OpenAPI schemas:
+- **Generate the API code from OpenAPI schemas**
+  Generate the code of the `api` package from the OpenAPI schemas in `packages/api/schema`, one folder per schema:
 
   ```bash
-  pnpm generate:module
-  pnpm generate:module:experimental
+  pnpm generate
   ```
 
 #### Controlling client generation with `x-sc-sdk`
 
-Module clients are generated from OpenAPI schemas by the shared `schema-patcher` plugin (`packages/shared/plugins/schema-patcher`). Add the `x-sc-sdk` vendor extension to a path or an operation in the schema to control what gets generated. The same rules apply to both stable and experimental clients.
+The API code is generated from OpenAPI schemas with the shared `schema-patcher` plugin (`packages/shared/plugins/schema-patcher`). Add the `x-sc-sdk` vendor extension to a path or an operation in the schema to control what gets generated.
 
 | Property | Type | Description |
 | --- | --- | --- |

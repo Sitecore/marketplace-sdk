@@ -14,12 +14,7 @@
       "dependsOn": ["build"],
       "outputs": []
     },
-    "generate:module": {
-      "cache": false,
-      "dependsOn": [],
-      "outputs": []
-    },
-    "generate:module:experimental": {
+    "generate": {
       "cache": false,
       "dependsOn": [],
       "outputs": []
