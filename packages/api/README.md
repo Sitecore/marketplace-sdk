@@ -72,9 +72,32 @@ The server client takes these options. It reads no environment variables, so it 
 | `debug`, `logger` | `false`, `console` | `debug: true` logs each request and retry, without the token. |
 | `fetch` | the global `fetch` | The `fetch` to send with, for an edge runtime or a test. |
 
-A call takes the parameters of its operation (`path`, `query`, `body`), and `headers`, `signal` and `timeoutMs` for this call only.
+A call takes the parameters of its operation (`path`, `query`, `body`), and `headers`, `signal` and `timeoutMs` for this call only. When the `signal` aborts, the call rejects with its reason at once. Through the host, a request that has already left still reaches the API: the host finishes it, and the app gets nothing back.
 
 The client SDK and the API client have different jobs: `client.query('pages.context')` and the other string keys talk to the host, and `api.pages` is the Pages REST API.
+
+### Importing one API
+
+`createAPIClient` and `createAPIServerClient` bring every API into your bundle. Each API also has an entry point of its own, with its client factory and its types, so an app that uses one API ships only that one. Pass it the transport for where the code runs:
+
+```ts
+// In an app that runs in a Sitecore host
+import { hostTransport } from '@sitecore-marketplace-sdk/api';
+import { createSitesClient } from '@sitecore-marketplace-sdk/api/sites';
+
+const sites = createSitesClient(hostTransport(client));
+await sites.listSites({ query: { sitecoreContextId } });
+```
+
+```ts
+// On a server
+import { httpTransport } from '@sitecore-marketplace-sdk/api/server';
+import { createSitesClient } from '@sitecore-marketplace-sdk/api/sites';
+
+const sites = createSitesClient(httpTransport({ getAccessToken }));
+```
+
+The entry points are `@sitecore-marketplace-sdk/api/agent`, `/authoring`, `/content`, `/content-transfer`, `/pages`, `/search`, `/sites` and `/skills`. The package has no side effects when it loads, so bundlers leave out what an app does not import.
 
 ## Results and errors
 
@@ -113,18 +136,18 @@ The table lists what an `APIError` carries.
 
 ## APIs
 
-Each API is a property of the API client, and has its own TypeScript namespace, which holds its request and response types. The table lists them with the schema and the folder of generated code behind each one.
+Each API is a property of the API client, has an entry point of its own, and has its own TypeScript namespace, which holds its request and response types. The table lists them with the schema and the folder of generated code behind each one.
 
-| On the client | Namespace | API | Schema | Generated code |
-| --- | --- | --- | --- | --- |
-| `api.agent` | `Agent` | Agent API | `schema/agent.json` | `src/agent` |
-| `api.authoring` | `Authoring` | Authoring and Management GraphQL API | `schema/authoring.yaml` | `src/authoring` |
-| `api.content` | `Content` | Experience Edge Preview and Delivery GraphQL APIs | `schema/content.yaml` | `src/content` |
-| `api.contentTransfer` | `ContentTransfer` | Content Transfer API | `schema/content-transfer.yaml` | `src/content-transfer` |
-| `api.pages` | `Pages` | Pages API | `schema/pages.json` | `src/pages` |
-| `api.search` | `Search` | Search API | `schema/search.json` | `src/search` |
-| `api.sites` | `Sites` | Sites API | `schema/sites.json` | `src/sites` |
-| `api.skills` | `Skills` | AI skills API | `schema/skills.json` | `src/skills` |
+| On the client | Entry point | Namespace | API | Schema | Generated code |
+| --- | --- | --- | --- | --- | --- |
+| `api.agent` | `/agent` | `Agent` | Agent API | `schema/agent.json` | `src/agent` |
+| `api.authoring` | `/authoring` | `Authoring` | Authoring and Management GraphQL API | `schema/authoring.yaml` | `src/authoring` |
+| `api.content` | `/content` | `Content` | Experience Edge Preview and Delivery GraphQL APIs | `schema/content.yaml` | `src/content` |
+| `api.contentTransfer` | `/content-transfer` | `ContentTransfer` | Content Transfer API | `schema/content-transfer.yaml` | `src/content-transfer` |
+| `api.pages` | `/pages` | `Pages` | Pages API | `schema/pages.json` | `src/pages` |
+| `api.search` | `/search` | `Search` | Search API | `schema/search.json` | `src/search` |
+| `api.sites` | `/sites` | `Sites` | Sites API | `schema/sites.json` | `src/sites` |
+| `api.skills` | `/skills` | `Skills` | AI skills API | `schema/skills.json` | `src/skills` |
 
 `api.content` serves both the Preview and the Delivery API: the Sitecore context ID of a call selects one.
 

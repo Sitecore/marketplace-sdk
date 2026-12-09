@@ -6,6 +6,7 @@
   "main": "./dist/index.cjs",
   "module": "./dist/index.esm.js",
   "types": "./dist/index.d.ts",
+  "sideEffects": false,
   "files": [
     "dist",
     "THIRD-PARTY-NOTICES.md"
@@ -59,6 +60,37 @@
     "typescript": "~6.0.3",
     "vitest": "^5.1.2"
   },
+  "typesVersions": {
+    "*": {
+      "server": [
+        "./dist/server.d.ts"
+      ],
+      "agent": [
+        "./dist/agent.d.ts"
+      ],
+      "authoring": [
+        "./dist/authoring.d.ts"
+      ],
+      "content": [
+        "./dist/content.d.ts"
+      ],
+      "content-transfer": [
+        "./dist/content-transfer.d.ts"
+      ],
+      "pages": [
+        "./dist/pages.d.ts"
+      ],
+      "search": [
+        "./dist/search.d.ts"
+      ],
+      "sites": [
+        "./dist/sites.d.ts"
+      ],
+      "skills": [
+        "./dist/skills.d.ts"
+      ]
+    }
+  },
   "exports": {
     ".": {
       "import": {
@@ -68,6 +100,96 @@
       "require": {
         "types": "./dist/index.d.cts",
         "default": "./dist/index.cjs"
+      }
+    },
+    "./server": {
+      "import": {
+        "types": "./dist/server.d.ts",
+        "default": "./dist/server.esm.js"
+      },
+      "require": {
+        "types": "./dist/server.d.cts",
+        "default": "./dist/server.cjs"
+      }
+    },
+    "./agent": {
+      "import": {
+        "types": "./dist/agent.d.ts",
+        "default": "./dist/agent.esm.js"
+      },
+      "require": {
+        "types": "./dist/agent.d.cts",
+        "default": "./dist/agent.cjs"
+      }
+    },
+    "./authoring": {
+      "import": {
+        "types": "./dist/authoring.d.ts",
+        "default": "./dist/authoring.esm.js"
+      },
+      "require": {
+        "types": "./dist/authoring.d.cts",
+        "default": "./dist/authoring.cjs"
+      }
+    },
+    "./content": {
+      "import": {
+        "types": "./dist/content.d.ts",
+        "default": "./dist/content.esm.js"
+      },
+      "require": {
+        "types": "./dist/content.d.cts",
+        "default": "./dist/content.cjs"
+      }
+    },
+    "./content-transfer": {
+      "import": {
+        "types": "./dist/content-transfer.d.ts",
+        "default": "./dist/content-transfer.esm.js"
+      },
+      "require": {
+        "types": "./dist/content-transfer.d.cts",
+        "default": "./dist/content-transfer.cjs"
+      }
+    },
+    "./pages": {
+      "import": {
+        "types": "./dist/pages.d.ts",
+        "default": "./dist/pages.esm.js"
+      },
+      "require": {
+        "types": "./dist/pages.d.cts",
+        "default": "./dist/pages.cjs"
+      }
+    },
+    "./search": {
+      "import": {
+        "types": "./dist/search.d.ts",
+        "default": "./dist/search.esm.js"
+      },
+      "require": {
+        "types": "./dist/search.d.cts",
+        "default": "./dist/search.cjs"
+      }
+    },
+    "./sites": {
+      "import": {
+        "types": "./dist/sites.d.ts",
+        "default": "./dist/sites.esm.js"
+      },
+      "require": {
+        "types": "./dist/sites.d.cts",
+        "default": "./dist/sites.cjs"
+      }
+    },
+    "./skills": {
+      "import": {
+        "types": "./dist/skills.d.ts",
+        "default": "./dist/skills.esm.js"
+      },
+      "require": {
+        "types": "./dist/skills.d.cts",
+        "default": "./dist/skills.cjs"
       }
     }
   }
