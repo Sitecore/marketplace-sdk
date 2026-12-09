@@ -282,3 +282,52 @@ describe('the events option of init()', () => {
     `);
   });
 });
+
+describe('handlers with text that spans lines', () => {
+  // The indentation inside a string or a template that spans lines is part of its value.
+  const template = (text: string) => text.slice(text.indexOf('`page'), text.indexOf('`);') + 1);
+
+  it('moves a subscribed handler without re-indenting its template', () => {
+    const input = code`
+      import { ClientSDK } from '@sitecore-marketplace-sdk/client';
+
+      export async function follow(client: ClientSDK, log: (text: string) => void) {
+        const result = await client.query('pages.context', {
+          subscribe: true,
+          onSuccess: (data) => {
+            log(\`page
+              \${String(data)}\`);
+          },
+        });
+        return () => result.unsubscribe?.();
+      }
+    `;
+    const output = migrateOne(input);
+    expect(output).toContain("client.watch('pages.context'");
+    expect(template(output)).toBe(template(input));
+    expect(errors1x({ 'app.ts': output })).toEqual([]);
+  });
+
+  it('lifts an init handler without re-indenting its template', () => {
+    const input = code`
+      import { ClientSDK } from '@sitecore-marketplace-sdk/client';
+
+      export async function start(log: (text: string) => void) {
+        const client = await ClientSDK.init({
+          target: window.parent,
+          events: {
+            onPageContextUpdate: (context) => {
+              log(\`page
+                \${String(context)}\`);
+            },
+          },
+        });
+        return client;
+      }
+    `;
+    const output = migrateOne(input);
+    expect(output).toContain("client.on('pages.context'");
+    expect(template(output)).toBe(template(input));
+    expect(errors1x({ 'app.ts': output })).toEqual([]);
+  });
+});

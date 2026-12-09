@@ -134,6 +134,41 @@ describe('query() returns the data', () => {
     `);
   });
 
+  it('writes no cast of the error in JavaScript', () => {
+    const input = code`
+      import { ClientSDK } from '@sitecore-marketplace-sdk/client';
+
+      export async function read() {
+        const client = await ClientSDK.init({ target: window.parent });
+        const { data, error } = await client.query('application.urlState');
+        if (error) return { view: null, result: error.message };
+        const res = await client.query('application.urlState');
+        if (res.isError) return { view: null, result: res.error.message };
+        return { view: data?.state ?? res.data?.state, result: 'read' };
+      }
+    `;
+    expect(migrateOne(input, 'app.js')).toBe(code`
+      import { ClientSDK } from '@sitecore-marketplace-sdk/client';
+
+      export async function read() {
+        const client = await ClientSDK.init({ target: window.parent });
+        let data;
+        try {
+          data = await client.query('application.urlState');
+        } catch (error) {
+          return { view: null, result: error.message };
+        }
+        let res;
+        try {
+          res = await client.query('application.urlState');
+        } catch (error) {
+          return { view: null, result: error.message };
+        }
+        return { view: data?.state ?? res?.state, result: 'read' };
+      }
+    `);
+  });
+
   it('takes the data out of a destructuring that only read data', () => {
     const input = code`
       import { ClientSDK } from '@sitecore-marketplace-sdk/client';

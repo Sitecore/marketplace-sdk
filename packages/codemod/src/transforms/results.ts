@@ -18,6 +18,7 @@ import {
   HOST_MUTATION_KEYS,
   HOST_QUERY_KEYS,
   isApiCall,
+  isJavaScript,
   propertyValue,
   type ClientCall,
 } from '../sdk.js';
@@ -351,8 +352,10 @@ function tryCatch(
   const indent = edits.indentAt(at.getStart());
   const inner = indent + edits.indentUnit;
   // A catch variable is `unknown`. Code that read `error.message` gets the type it had in 0.x.
-  const caught = needsCast ? 'caught' : errorName;
-  const cast = needsCast ? `\n${inner}const ${errorName} = caught as Error;` : '';
+  // JavaScript has no types, and no cast.
+  const withCast = needsCast && !isJavaScript(edits.sourceFile);
+  const caught = withCast ? 'caught' : errorName;
+  const cast = withCast ? `\n${inner}const ${errorName} = caught as Error;` : '';
   let block: string;
   if (Node.isBlock(body)) {
     block = '{' + cast + edits.renderRange(body.getStart() + 1, body.getEnd());

@@ -218,14 +218,20 @@ export function dropProperty(
   objectText: string,
   optional = access.hasQuestionDotToken(),
 ): void {
-  const parent = access.getParent();
-  let suffix = '';
-  if (optional && parent) {
-    const continues =
-      (Node.isPropertyAccessExpression(parent) || Node.isElementAccessExpression(parent) || Node.isCallExpression(parent)) &&
-      parent.getExpression() === access &&
-      !parent.hasQuestionDotToken();
-    if (continues) suffix = Node.isPropertyAccessExpression(parent) ? '?' : '?.';
-  }
-  edits.replace(access, objectText + suffix);
+  edits.replace(access, objectText + chainSuffix(access, optional));
 }
+
+/** What keeps an optional chain whole where `access` goes: `?`, `?.`, or nothing. */
+export function chainSuffix(access: PropertyAccessExpression, optional = access.hasQuestionDotToken()): string {
+  const parent = access.getParent();
+  if (!optional || !parent) return '';
+  const continues =
+    (Node.isPropertyAccessExpression(parent) || Node.isElementAccessExpression(parent) || Node.isCallExpression(parent)) &&
+    parent.getExpression() === access &&
+    !parent.hasQuestionDotToken();
+  if (!continues) return '';
+  return Node.isPropertyAccessExpression(parent) ? '?' : '?.';
+}
+
+/** Whether a file is JavaScript, where the output must have no TypeScript syntax. */
+export const isJavaScript = (sourceFile: SourceFile) => /\.(js|jsx|mjs|cjs)$/i.test(sourceFile.getFilePath());

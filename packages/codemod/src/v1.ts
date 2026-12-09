@@ -56,6 +56,15 @@ export interface RunResult {
   sdkTypesFound: boolean;
   /** Files given by their path that the codemod can't read: neither TypeScript nor JavaScript. */
   skipped: string[];
+  /** Files a rule failed on. The run leaves each as it was: migrate it by hand. */
+  notMigrated: NotMigrated[];
+}
+
+export interface NotMigrated {
+  /** Absolute path of the file */
+  path: string;
+  /** What failed */
+  reason: string;
 }
 
 /** The extensions of the files the codemod reads. */
@@ -70,27 +79,56 @@ const CANDIDATE =
 /**
  * Runs the transforms over files that are already in a ts-morph project and changes them in
  * memory. Returns the number of TODO comments added per changed file.
+ *
+ * A file that a transform fails on is left as it was. The rules of other files can go by code in
+ * it, so every file is put back as it was and the run starts again without that file, until no
+ * other file fails. `notMigrated` gets each of those files, with what failed.
  */
 export function transformSourceFiles(
   sourceFiles: SourceFile[],
   transforms: Transform[] = V1_TRANSFORMS,
+  notMigrated = new Map<SourceFile, string>(),
 ): Map<SourceFile, number> {
-  const todos = new Map<SourceFile, number>();
   const candidates = sourceFiles.filter((sourceFile) => CANDIDATE.test(sourceFile.getFullText()));
-  for (const transform of transforms) {
-    // Every file is read before any file is changed, so the types stay valid for the whole pass.
-    const pending = candidates.map((sourceFile) => {
-      const edits = new FileEdits(sourceFile);
-      transform.run(sourceFile, edits);
-      return edits;
-    });
-    for (const edits of pending) {
-      if (edits.apply()) {
-        todos.set(edits.sourceFile, (todos.get(edits.sourceFile) ?? 0) + edits.todos);
+  const original = new Map(candidates.map((sourceFile) => [sourceFile, sourceFile.getFullText()]));
+  const failures = new Set<SourceFile>();
+  for (;;) {
+    const todos = new Map<SourceFile, number>();
+    const known = failures.size;
+    const failed = (sourceFile: SourceFile, transform: Transform, error: unknown) => {
+      notMigrated.set(sourceFile, `${transform.name} transform failed: ${error instanceof Error ? error.message : String(error)}`);
+      failures.add(sourceFile);
+    };
+    for (const transform of transforms) {
+      // Every file is read before any file is changed, so the types stay valid for the whole pass.
+      const pending = candidates
+        .filter((sourceFile) => !failures.has(sourceFile))
+        .map((sourceFile) => {
+          const edits = new FileEdits(sourceFile);
+          try {
+            transform.run(sourceFile, edits);
+          } catch (error) {
+            failed(sourceFile, transform, error);
+          }
+          return edits;
+        });
+      for (const edits of pending) {
+        if (failures.has(edits.sourceFile)) continue;
+        try {
+          if (edits.apply()) {
+            todos.set(edits.sourceFile, (todos.get(edits.sourceFile) ?? 0) + edits.todos);
+          }
+        } catch (error) {
+          failed(edits.sourceFile, transform, error);
+        }
       }
+      if (failures.size > known) break;
+    }
+    if (failures.size === known) return todos;
+    for (const [sourceFile, text] of original) {
+      if (sourceFile.getFullText() !== text) sourceFile.replaceWithText(text);
     }
   }
-  return todos;
 }
 
 /** The tsconfig of the app a path belongs to. A Vite app keeps its settings in tsconfig.app.json. */
@@ -166,7 +204,8 @@ export function runV1(options: RunOptions): RunResult {
   );
   const sdkTypesFound = sdkImports.length === 0 || sdkImports.some((declaration) => declaration.getModuleSpecifierSourceFile());
   const original = new Map(sourceFiles.map((sourceFile) => [sourceFile, sourceFile.getFullText()]));
-  const todos = transformSourceFiles(sourceFiles);
+  const failures = new Map<SourceFile, string>();
+  const todos = transformSourceFiles(sourceFiles, V1_TRANSFORMS, failures);
 
   const changed: FileResult[] = [];
   for (const sourceFile of sourceFiles) {
@@ -174,6 +213,7 @@ export function runV1(options: RunOptions): RunResult {
     if (text === original.get(sourceFile)) continue;
     changed.push({ path: sourceFile.getFilePath(), todos: todos.get(sourceFile) ?? 0, text });
   }
+  const notMigrated = [...failures].map(([sourceFile, reason]) => ({ path: sourceFile.getFilePath(), reason }));
   if (!options.dry) project.saveSync();
-  return { changed, scanned: sourceFiles.length, tsconfig, sdkTypesFound, skipped };
+  return { changed, scanned: sourceFiles.length, tsconfig, sdkTypesFound, skipped, notMigrated };
 }

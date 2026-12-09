@@ -1,3 +1,6 @@
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Project, ts } from 'ts-morph';
@@ -41,6 +44,8 @@ function project(files: Files, sdk: Record<string, string[]>, strict = true): Pr
       noEmit: true,
       skipLibCheck: true,
       allowImportingTsExtensions: true,
+      // JavaScript files of a test are part of the program, as runV1() makes them.
+      allowJs: true,
       paths: sdk,
     },
   });
@@ -88,6 +93,32 @@ export function typeErrors(created: Project): string[] {
 export function errors1x(files: Files): string[] {
   const names = Object.keys(files);
   return typeErrors(project1x(files)).filter((error) => names.some((name) => error.startsWith(`${name}(`)));
+}
+
+/** The syntax errors of a JavaScript file, TypeScript syntax in it among them. */
+export function javaScriptErrors(name: string, text: string): string[] {
+  const { diagnostics = [] } = ts.transpileModule(text, {
+    fileName: name,
+    reportDiagnostics: true,
+    compilerOptions: { allowJs: true, jsx: ts.JsxEmit.Preserve },
+  });
+  return diagnostics.map((diagnostic) => ts.flattenDiagnosticMessageText(diagnostic.messageText, ' '));
+}
+
+/**
+ * What Node.js says of a JavaScript module it can't load, such as one that imports a name twice,
+ * which TypeScript does not report in JavaScript. Empty when Node.js can parse it.
+ */
+export function nodeSyntaxErrors(text: string): string[] {
+  const folder = mkdtempSync(join(tmpdir(), 'codemod-check-'));
+  try {
+    const file = join(folder, 'module.mjs');
+    writeFileSync(file, text);
+    const { status, stderr } = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
+    return status === 0 ? [] : [/SyntaxError: .*/.exec(stderr)?.[0] ?? stderr];
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
 }
 
 /** Removes the common indentation of a template literal, and the empty first line. */

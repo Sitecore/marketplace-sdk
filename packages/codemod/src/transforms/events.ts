@@ -1,5 +1,5 @@
 import { CallExpression, Node, ObjectLiteralExpression, SyntaxKind } from 'ts-morph';
-import { dedent, FileEdits } from '../edits.js';
+import { dedent, FileEdits, spansLines } from '../edits.js';
 import {
   awaited,
   callOf,
@@ -37,8 +37,12 @@ function propertyNames(object: ObjectLiteralExpression): string[] | undefined {
   return names;
 }
 
-/** A handler moved out of an options object, one level of indentation less. */
-const moved = (text: string, edits: FileEdits) => dedent(text, edits.indentUnit);
+/**
+ * A handler moved out of an options object, one level of indentation less, unless a string or a
+ * template in it spans lines: re-indenting would change its value.
+ */
+const moved = ({ node, text }: { node: Node; text: string }, edits: FileEdits) =>
+  spansLines(node) ? text : dedent(text, edits.indentUnit);
 
 /**
  * The three 0.x ways to hear from the host become `on()` and `watch()`:
@@ -133,8 +137,8 @@ function subscribedQuery({ call, callee, key }: ClientCall, edits: FileEdits): v
   }
 
   resultEdits.forEach((apply) => apply());
-  const handler = onSuccess ? moved(onSuccess.text, edits) : '() => {}';
-  const watchOptions = onError ? `, { onError: ${moved(onError.text, edits)} }` : '';
+  const handler = onSuccess ? moved(onSuccess, edits) : '() => {}';
+  const watchOptions = onError ? `, { onError: ${moved(onError, edits)} }` : '';
   const receiver = edits.sourceFile.getFullText().slice(callee.getStart(), callee.getNameNode().getStart());
   const watch = `${receiver}watch('pages.context', ${handler}${watchOptions})`;
   // watch() is synchronous: the await goes, and with it the wait for the first value.
@@ -157,7 +161,7 @@ function subscribeCall({ call, callee }: ClientCall, edits: FileEdits): void {
     );
   }
   edits.replace(callee.getNameNode(), 'on');
-  edits.replace(options, moved(onData.text, edits));
+  edits.replace(options, moved(onData, edits));
 }
 
 /** `ClientSDK.init({ events: { onPageContextUpdate, onRouteUpdate } })` */
@@ -227,11 +231,13 @@ function initEvents(call: CallExpression, edits: FileEdits): void {
   const indent = edits.indentAt(statement.getStart());
   const unit = edits.indentUnit;
   // The handlers move from two levels inside the options to the statement's own level.
-  const lifted = (text: string) => dedent(dedent(text, unit), unit);
+  // A string or a template that spans lines keeps its text: its indentation is part of its value.
+  const lifted = ({ node, text }: { node: Node; text: string }) =>
+    spansLines(node) ? text : dedent(dedent(text, unit), unit);
   const lines: string[] = [];
   // on(), not watch(): onPageContextUpdate got the updates only, as on() does.
-  if (onPageContext) lines.push(`${indent}${clientName}.on('pages.context', ${lifted(onPageContext.text)});`);
-  if (onRoute) lines.push(`${indent}${clientName}.on('host.route', ${routeHandler(onRoute.node, lifted(onRoute.text))});`);
+  if (onPageContext) lines.push(`${indent}${clientName}.on('pages.context', ${lifted(onPageContext)});`);
+  if (onRoute) lines.push(`${indent}${clientName}.on('host.route', ${routeHandler(onRoute.node, lifted(onRoute))});`);
 
   edits.removeListItem(eventsProperty);
   if (lines.length > 0) edits.insert(statement.getEnd(), '\n' + lines.join('\n'));

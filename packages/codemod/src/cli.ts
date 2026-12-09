@@ -67,6 +67,11 @@ function main(argv: string[]): number {
     const note = file.todos > 0 ? `  (${file.todos} TODO${file.todos === 1 ? '' : 's'})` : '';
     console.log(`  ${relative(process.cwd(), file.path)}${note}`);
   }
+  for (const file of result.notMigrated) {
+    console.warn(
+      `Not migrated: ${relative(process.cwd(), file.path)} is unchanged (${file.reason}). Migrate it by hand.`,
+    );
+  }
   console.log(
     `${dry ? 'Would change' : 'Changed'} ${result.changed.length} of ${result.scanned} files; ` +
       `${todos} "// TODO(v1):" comment${todos === 1 ? '' : 's'} ${dry ? 'to add' : 'added'}.`,
