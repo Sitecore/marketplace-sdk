@@ -6,7 +6,7 @@
 
 # Interface: ContentFieldsUpdatedData
 
-Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modules/@sitecore-marketplace-sdk/core/dist/shared-types.d.ts:231
+Defined in: packages/core/dist/index.d.ts:573
 
 ## Extends
 
@@ -18,7 +18,7 @@ Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modul
 
 > **fields**: `Field`[]
 
-Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modules/@sitecore-marketplace-sdk/core/dist/shared-types.d.ts:232
+Defined in: packages/core/dist/index.d.ts:574
 
 ***
 
@@ -26,7 +26,7 @@ Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modul
 
 > **itemId**: `string`
 
-Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modules/@sitecore-marketplace-sdk/core/dist/shared-types.d.ts:216
+Defined in: packages/core/dist/index.d.ts:558
 
 #### Inherited from
 
@@ -38,7 +38,7 @@ Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modul
 
 > **itemVersion**: `number`
 
-Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modules/@sitecore-marketplace-sdk/core/dist/shared-types.d.ts:218
+Defined in: packages/core/dist/index.d.ts:560
 
 #### Inherited from
 
@@ -50,7 +50,7 @@ Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modul
 
 > **language**: `string`
 
-Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modules/@sitecore-marketplace-sdk/core/dist/shared-types.d.ts:217
+Defined in: packages/core/dist/index.d.ts:559
 
 #### Inherited from
 

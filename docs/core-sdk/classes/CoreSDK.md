@@ -6,7 +6,7 @@
 
 # Class: CoreSDK
 
-Defined in: [packages/core/src/index.ts:22](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/index.ts#L22)
+Defined in: [packages/core/src/index.ts:27](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/index.ts#L27)
 
 Core SDK for managing communication between host and client applications.
 Provides a high-level API for bidirectional communication through postMessage.
@@ -25,7 +25,7 @@ Features:
 
 > **new CoreSDK**(`config`): `CoreSDK`
 
-Defined in: [packages/core/src/index.ts:33](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/index.ts#L33)
+Defined in: [packages/core/src/index.ts:38](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/index.ts#L38)
 
 Creates a new instance of the Core SDK.
 
@@ -45,7 +45,7 @@ Creates a new instance of the Core SDK.
 
 > **connect**(): `Promise`\<`void`\>
 
-Defined in: [packages/core/src/index.ts:68](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/index.ts#L68)
+Defined in: [packages/core/src/index.ts:73](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/index.ts#L73)
 
 Connects the SDK by performing the handshake with the other side.
 For the client, this sends the handshake init message.
@@ -67,7 +67,7 @@ If already initialized
 
 > **destroy**(): `void`
 
-Defined in: [packages/core/src/index.ts:132](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/index.ts#L132)
+Defined in: [packages/core/src/index.ts:154](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/index.ts#L154)
 
 Cleans up resources and removes event listeners.
 The SDK instance cannot be used after calling this method.
@@ -82,7 +82,7 @@ The SDK instance cannot be used after calling this method.
 
 > **emit**\<`T`\>(`event`, `payload`): `void`
 
-Defined in: [packages/core/src/index.ts:105](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/index.ts#L105)
+Defined in: [packages/core/src/index.ts:127](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/index.ts#L127)
 
 Emits an event to the other side.
 
@@ -109,11 +109,26 @@ If not initialized
 
 ***
 
+### getPeer()
+
+> **getPeer**(): [`PeerInfo`](../interfaces/PeerInfo.md) \| `null`
+
+Defined in: [packages/core/src/index.ts:97](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/index.ts#L97)
+
+What the other side sent in the last completed handshake: its protocol, SDK and, for a host,
+its capabilities. `null` before the first handshake.
+
+#### Returns
+
+[`PeerInfo`](../interfaces/PeerInfo.md) \| `null`
+
+***
+
 ### initialize()
 
 > **initialize**(`config`): `void`
 
-Defined in: [packages/core/src/index.ts:45](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/index.ts#L45)
+Defined in: [packages/core/src/index.ts:50](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/index.ts#L50)
 
 Initializes the SDK with basic configuration. This method sets up event listeners
 but doesn't perform the handshake yet. For the host, this allows listening for
@@ -139,7 +154,7 @@ If already initialized or handshake fails
 
 > **isConnected**(): `boolean`
 
-Defined in: [packages/core/src/index.ts:76](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/index.ts#L76)
+Defined in: [packages/core/src/index.ts:81](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/index.ts#L81)
 
 Checks if the SDK is connected.
 
@@ -155,7 +170,7 @@ True if connected, false otherwise
 
 > **isInListenerMode**(): `boolean`
 
-Defined in: [packages/core/src/index.ts:84](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/index.ts#L84)
+Defined in: [packages/core/src/index.ts:89](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/index.ts#L89)
 
 Checks if the SDK is in listener mode (no target set yet).
 
@@ -171,7 +186,7 @@ True if in listener mode, false otherwise
 
 > **on**\<`T`\>(`event`, `handler`): () => `void`
 
-Defined in: [packages/core/src/index.ts:115](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/index.ts#L115)
+Defined in: [packages/core/src/index.ts:137](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/index.ts#L137)
 
 Subscribes to events from the other side.
 
@@ -192,11 +207,30 @@ Subscribes to events from the other side.
 
 Function to unsubscribe from the event
 
-> (): `void`
+() => `void`
 
-##### Returns
+***
 
-`void`
+### onHandshake()
+
+> **onHandshake**(`handler`): () => `void`
+
+Defined in: [packages/core/src/index.ts:106](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/index.ts#L106)
+
+Calls `handler` each time a handshake completes, with what the other side sent. A host sees
+one call per handshake it answers, including a new one after the app reloads in its iframe.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `handler` | (`peer`) => `void` |
+
+#### Returns
+
+Function that removes the handler
+
+() => `void`
 
 ***
 
@@ -204,7 +238,7 @@ Function to unsubscribe from the event
 
 > **onRequest**\<`T`, `R`\>(`action`, `handler`): `void`
 
-Defined in: [packages/core/src/index.ts:124](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/index.ts#L124)
+Defined in: [packages/core/src/index.ts:146](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/index.ts#L146)
 
 Registers a request handler for incoming requests.
 
@@ -230,9 +264,9 @@ Registers a request handler for incoming requests.
 
 ### request()
 
-> **request**\<`T`, `R`\>(`action`, `payload?`): `Promise`\<`R`\>
+> **request**\<`T`, `R`\>(`action`, `payload?`, `options?`): `Promise`\<`R`\>
 
-Defined in: [packages/core/src/index.ts:95](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/index.ts#L95)
+Defined in: [packages/core/src/index.ts:117](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/index.ts#L117)
 
 Sends a request to the other side and waits for a response.
 
@@ -249,6 +283,8 @@ Sends a request to the other side and waits for a response.
 | ------ | ------ | ------ |
 | `action` | `string` | The action to perform |
 | `payload?` | `T` | Optional data to send with the request |
+| `options?` | \{ `timeoutMs?`: `number`; \} | - |
+| `options.timeoutMs?` | `number` | - |
 
 #### Returns
 
@@ -266,7 +302,7 @@ If not initialized or request fails
 
 > **setTarget**(`target`): `void`
 
-Defined in: [packages/core/src/index.ts:56](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/index.ts#L56)
+Defined in: [packages/core/src/index.ts:61](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/index.ts#L61)
 
 Sets or updates the target window for communication.
 This is useful for host applications that need to establish the iframe

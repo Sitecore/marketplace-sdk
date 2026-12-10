@@ -6,7 +6,7 @@
 
 # Class: GenericResponseData
 
-Defined in: [packages/core/src/shared-types.ts:47](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L47)
+Defined in: [packages/core/src/shared-types.ts:53](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L53)
 
 ## Constructors
 
@@ -14,7 +14,7 @@ Defined in: [packages/core/src/shared-types.ts:47](https://github.com/Sitecore/m
 
 > **new GenericResponseData**(`status`, `statusText`, `headers`, `body`): `GenericResponseData`
 
-Defined in: [packages/core/src/shared-types.ts:53](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L53)
+Defined in: [packages/core/src/shared-types.ts:59](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L59)
 
 #### Parameters
 
@@ -35,7 +35,7 @@ Defined in: [packages/core/src/shared-types.ts:53](https://github.com/Sitecore/m
 
 > **body**: `ArrayBuffer`
 
-Defined in: [packages/core/src/shared-types.ts:51](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L51)
+Defined in: [packages/core/src/shared-types.ts:57](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L57)
 
 ***
 
@@ -43,7 +43,7 @@ Defined in: [packages/core/src/shared-types.ts:51](https://github.com/Sitecore/m
 
 > **headers**: `Record`\<`string`, `string`\>
 
-Defined in: [packages/core/src/shared-types.ts:50](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L50)
+Defined in: [packages/core/src/shared-types.ts:56](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L56)
 
 ***
 
@@ -51,7 +51,7 @@ Defined in: [packages/core/src/shared-types.ts:50](https://github.com/Sitecore/m
 
 > **status**: `number`
 
-Defined in: [packages/core/src/shared-types.ts:48](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L48)
+Defined in: [packages/core/src/shared-types.ts:54](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L54)
 
 ***
 
@@ -59,7 +59,7 @@ Defined in: [packages/core/src/shared-types.ts:48](https://github.com/Sitecore/m
 
 > **statusText**: `string`
 
-Defined in: [packages/core/src/shared-types.ts:49](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L49)
+Defined in: [packages/core/src/shared-types.ts:55](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L55)
 
 ## Methods
 
@@ -67,7 +67,7 @@ Defined in: [packages/core/src/shared-types.ts:49](https://github.com/Sitecore/m
 
 > **arrayBuffer**(): `Promise`\<`ArrayBuffer`\>
 
-Defined in: [packages/core/src/shared-types.ts:85](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L85)
+Defined in: [packages/core/src/shared-types.ts:91](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L91)
 
 Returns the body as an ArrayBuffer.
 
@@ -83,7 +83,7 @@ The raw binary data.
 
 > **blob**(): `Promise`\<`Blob`\>
 
-Defined in: [packages/core/src/shared-types.ts:93](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L93)
+Defined in: [packages/core/src/shared-types.ts:99](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L99)
 
 Returns the body as a Blob.
 
@@ -99,7 +99,7 @@ The Blob representation of the response body.
 
 > **json**(): `Promise`\<`any`\>
 
-Defined in: [packages/core/src/shared-types.ts:69](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L69)
+Defined in: [packages/core/src/shared-types.ts:75](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L75)
 
 Parses the body of the response as JSON.
 
@@ -115,7 +115,7 @@ The parsed JSON object.
 
 > **text**(): `Promise`\<`string`\>
 
-Defined in: [packages/core/src/shared-types.ts:77](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L77)
+Defined in: [packages/core/src/shared-types.ts:83](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L83)
 
 Parses the body of the response as a string.
 

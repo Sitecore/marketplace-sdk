@@ -6,45 +6,41 @@
 
 # Interface: ApplicationExtensionPointMetaContext
 
-Defined in: [packages/core/src/shared-types.ts:136](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L136)
+Defined in: [packages/core/src/shared-types.ts:125](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L125)
 
 Represents an extension point metadata in an application runtime context.
-
-## Indexable
-
-\[`key`: `string`\]: `any`
 
 ## Properties
 
 ### description?
 
-> `optional` **description**: `string`
+> `optional` **description?**: `string`
 
-Defined in: [packages/core/src/shared-types.ts:140](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L140)
+Defined in: [packages/core/src/shared-types.ts:129](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L129)
 
 ***
 
 ### developerName?
 
-> `optional` **developerName**: `string`
+> `optional` **developerName?**: `string`
 
-Defined in: [packages/core/src/shared-types.ts:143](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L143)
+Defined in: [packages/core/src/shared-types.ts:132](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L132)
 
 ***
 
 ### display?
 
-> `optional` **display**: `string`
+> `optional` **display?**: `string`
 
-Defined in: [packages/core/src/shared-types.ts:144](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L144)
+Defined in: [packages/core/src/shared-types.ts:133](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L133)
 
 ***
 
 ### iconUrl?
 
-> `optional` **iconUrl**: `string`
+> `optional` **iconUrl?**: `string`
 
-Defined in: [packages/core/src/shared-types.ts:141](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L141)
+Defined in: [packages/core/src/shared-types.ts:130](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L130)
 
 ***
 
@@ -52,15 +48,15 @@ Defined in: [packages/core/src/shared-types.ts:141](https://github.com/Sitecore/
 
 > **id**: `string`
 
-Defined in: [packages/core/src/shared-types.ts:138](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L138)
+Defined in: [packages/core/src/shared-types.ts:127](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L127)
 
 ***
 
 ### pictureUrl?
 
-> `optional` **pictureUrl**: `string`
+> `optional` **pictureUrl?**: `string`
 
-Defined in: [packages/core/src/shared-types.ts:142](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L142)
+Defined in: [packages/core/src/shared-types.ts:131](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L131)
 
 ***
 
@@ -68,12 +64,12 @@ Defined in: [packages/core/src/shared-types.ts:142](https://github.com/Sitecore/
 
 > **route**: `string`
 
-Defined in: [packages/core/src/shared-types.ts:137](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L137)
+Defined in: [packages/core/src/shared-types.ts:126](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L126)
 
 ***
 
 ### title?
 
-> `optional` **title**: `string`
+> `optional` **title?**: `string`
 
-Defined in: [packages/core/src/shared-types.ts:139](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L139)
+Defined in: [packages/core/src/shared-types.ts:128](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L128)

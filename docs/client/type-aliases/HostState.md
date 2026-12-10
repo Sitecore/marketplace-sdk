@@ -4,14 +4,19 @@
 
 [@sitecore-marketplace-sdk/client](../README.md) / HostState
 
-# Type Alias: HostState\<T\>
+# Type Alias: HostState\<E\>
 
-> **HostState**\<`T`\> = `T` *extends* `"portal"` ? `null` : `T` *extends* `"xmc:xmapps"` ? [`XmcXmAppsHostState`](../interfaces/XmcXmAppsHostState.md) : `T` *extends* `"xmc:pages-contextview"` ? [`XmcPagesContextViewHostState`](../interfaces/XmcPagesContextViewHostState.md) : `never`
+> **HostState**\<`E`\> = [`HostStateMap`](../interfaces/HostStateMap.md)\[`` `${E}` ``\]
 
-Defined in: [packages/client/src/sdk-types.ts:23](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L23)
+Defined in: [packages/client/src/sdk-types.ts:116](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L116)
+
+What `client.query('host.state')` answers. An app that knows where it runs names the extension
+point: `HostState<AllowedExtensionPoints.xmcPagesContextPanel>`, or
+`HostState<'xmc:pages:contextpanel'>`, is `PagesHostState`. Without one it is the state of any
+extension point.
 
 ## Type Parameters
 
 | Type Parameter | Default type |
 | ------ | ------ |
-| `T` *extends* [`AppType`](AppType.md) | [`AppType`](AppType.md) |
+| `E` *extends* [`AllowedExtensionPoints`](../enumerations/AllowedExtensionPoints.md) \| `` `${AllowedExtensionPoints}` `` | [`AllowedExtensionPoints`](../enumerations/AllowedExtensionPoints.md) |

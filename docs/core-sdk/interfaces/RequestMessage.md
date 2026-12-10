@@ -6,7 +6,7 @@
 
 # Interface: RequestMessage\<T\>
 
-Defined in: [packages/core/src/types.ts:82](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L82)
+Defined in: [packages/core/src/types.ts:142](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L142)
 
 Request message sent to perform an action.
 
@@ -26,9 +26,23 @@ Request message sent to perform an action.
 
 > **action**: `string`
 
-Defined in: [packages/core/src/types.ts:86](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L86)
+Defined in: [packages/core/src/types.ts:162](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L162)
 
-The action to perform (e.g., "host.user")
+The action to perform, by its wire name. The client SDK names actions in two ways:
+
+- `client.query(key)` and `client.mutate(key)` send the key with a suffix, `<key>:query` or
+  `<key>:mutation`: `application.context:query`, `pages.reloadCanvas:mutation`.
+- A direct method sends its action without a suffix: `pages.getValue`, `pages.setValue`,
+  `pages.getPageHTML`, `pages.closeApp`, `host.logout`, `host.openProfile`,
+  `host.navigateTo.externalUrl`, `host.request` (`client.fetch()`) and
+  `host.setNavbarItems` (the `navbarItems` option).
+
+These are the names client 0.x sends too. Hosts on host-sdk 2.x accept both forms, because
+core's request router looks up a handler for the action as sent, then for the action
+without its `:query` or `:mutation` suffix. So a host registers a handler under the key, or under
+the action of a direct method, and its capabilities use the same names (see
+[PeerInfo.capabilities](PeerInfo.md#capabilities)). The names don't change: hosts and apps that are already
+deployed depend on them.
 
 ***
 
@@ -36,7 +50,7 @@ The action to perform (e.g., "host.user")
 
 > **id**: `string`
 
-Defined in: [packages/core/src/types.ts:37](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L37)
+Defined in: [packages/core/src/types.ts:91](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L91)
 
 Unique identifier for the message
 
@@ -48,9 +62,9 @@ Unique identifier for the message
 
 ### payload?
 
-> `optional` **payload**: `T`
+> `optional` **payload?**: `T`
 
-Defined in: [packages/core/src/types.ts:88](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L88)
+Defined in: [packages/core/src/types.ts:164](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L164)
 
 Optional payload data for the request
 
@@ -58,9 +72,9 @@ Optional payload data for the request
 
 ### source?
 
-> `optional` **source**: `string`
+> `optional` **source?**: `string`
 
-Defined in: [packages/core/src/types.ts:43](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L43)
+Defined in: [packages/core/src/types.ts:97](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L97)
 
 Source identifier for the message
 
@@ -74,7 +88,7 @@ Source identifier for the message
 
 > **timestamp**: `number`
 
-Defined in: [packages/core/src/types.ts:41](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L41)
+Defined in: [packages/core/src/types.ts:95](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L95)
 
 Timestamp when the message was created
 
@@ -88,7 +102,7 @@ Timestamp when the message was created
 
 > **type**: `"request"`
 
-Defined in: [packages/core/src/types.ts:84](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L84)
+Defined in: [packages/core/src/types.ts:144](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L144)
 
 Message type is always "request"
 

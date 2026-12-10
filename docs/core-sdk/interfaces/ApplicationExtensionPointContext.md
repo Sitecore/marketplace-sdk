@@ -6,13 +6,9 @@
 
 # Interface: ApplicationExtensionPointContext
 
-Defined in: [packages/core/src/shared-types.ts:162](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L162)
+Defined in: [packages/core/src/shared-types.ts:139](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L139)
 
 Represents an extension point in an application runtime context.
-
-## Indexable
-
-\[`key`: `string`\]: `any`
 
 ## Properties
 
@@ -20,20 +16,22 @@ Represents an extension point in an application runtime context.
 
 > **extensionPointId**: `string`
 
-Defined in: [packages/core/src/shared-types.ts:163](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L163)
+Defined in: [packages/core/src/shared-types.ts:140](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L140)
 
 ***
 
 ### meta?
 
-> `optional` **meta**: [`ApplicationExtensionPointMetaContext`](ApplicationExtensionPointMetaContext.md)[]
+> `optional` **meta?**: [`ApplicationExtensionPointMetaContext`](ApplicationExtensionPointMetaContext.md)[]
 
-Defined in: [packages/core/src/shared-types.ts:165](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L165)
+Defined in: [packages/core/src/shared-types.ts:143](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L143)
 
 ***
 
 ### route?
 
-> `optional` **route**: `string`
+> `optional` **route?**: `string` \| `null`
 
-Defined in: [packages/core/src/shared-types.ts:164](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L164)
+Defined in: [packages/core/src/shared-types.ts:142](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L142)
+
+`null` when the extension point has no route of its own

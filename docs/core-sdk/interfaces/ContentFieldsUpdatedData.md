@@ -6,7 +6,7 @@
 
 # Interface: ContentFieldsUpdatedData
 
-Defined in: [packages/core/src/shared-types.ts:276](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L276)
+Defined in: [packages/core/src/shared-types.ts:251](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L251)
 
 Parameters for Pages Content subscription events.
 
@@ -20,7 +20,7 @@ Parameters for Pages Content subscription events.
 
 > **fields**: [`Field`](Field.md)[]
 
-Defined in: [packages/core/src/shared-types.ts:277](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L277)
+Defined in: [packages/core/src/shared-types.ts:252](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L252)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [packages/core/src/shared-types.ts:277](https://github.com/Sitecore/
 
 > **itemId**: `string`
 
-Defined in: [packages/core/src/shared-types.ts:257](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L257)
+Defined in: [packages/core/src/shared-types.ts:232](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L232)
 
 #### Inherited from
 
@@ -40,7 +40,7 @@ Defined in: [packages/core/src/shared-types.ts:257](https://github.com/Sitecore/
 
 > **itemVersion**: `number`
 
-Defined in: [packages/core/src/shared-types.ts:259](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L259)
+Defined in: [packages/core/src/shared-types.ts:234](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L234)
 
 #### Inherited from
 
@@ -52,7 +52,7 @@ Defined in: [packages/core/src/shared-types.ts:259](https://github.com/Sitecore/
 
 > **language**: `string`
 
-Defined in: [packages/core/src/shared-types.ts:258](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L258)
+Defined in: [packages/core/src/shared-types.ts:233](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L233)
 
 #### Inherited from
 

@@ -6,7 +6,7 @@
 
 # Interface: HandshakeResponseMessage
 
-Defined in: [packages/core/src/types.ts:65](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L65)
+Defined in: [packages/core/src/types.ts:123](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L123)
 
 Handshake response message sent by the host to the client.
 
@@ -16,11 +16,21 @@ Handshake response message sent by the host to the client.
 
 ## Properties
 
+### capabilities?
+
+> `optional` **capabilities?**: `string`[]
+
+Defined in: [packages/core/src/types.ts:129](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L129)
+
+The wire actions the host supports (see [PeerInfo.capabilities](PeerInfo.md#capabilities))
+
+***
+
 ### error?
 
-> `optional` **error**: `object`
+> `optional` **error?**: `object`
 
-Defined in: [packages/core/src/types.ts:71](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L71)
+Defined in: [packages/core/src/types.ts:131](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L131)
 
 Error information if the handshake failed
 
@@ -42,7 +52,7 @@ Error message
 
 > **event**: `string`
 
-Defined in: [packages/core/src/types.ts:53](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L53)
+Defined in: [packages/core/src/types.ts:107](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L107)
 
 The handshake event (e.g., "handshake:init")
 
@@ -56,7 +66,7 @@ The handshake event (e.g., "handshake:init")
 
 > **handshakeType**: `"response"`
 
-Defined in: [packages/core/src/types.ts:67](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L67)
+Defined in: [packages/core/src/types.ts:125](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L125)
 
 Handshake type is always response for this message
 
@@ -70,7 +80,7 @@ Handshake type is always response for this message
 
 > **id**: `string`
 
-Defined in: [packages/core/src/types.ts:37](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L37)
+Defined in: [packages/core/src/types.ts:91](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L91)
 
 Unique identifier for the message
 
@@ -80,11 +90,39 @@ Unique identifier for the message
 
 ***
 
+### protocol?
+
+> `optional` **protocol?**: `number`
+
+Defined in: [packages/core/src/types.ts:115](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L115)
+
+Handshake protocol of the sender. Missing means protocol 1.
+
+#### Inherited from
+
+[`HandshakeMessage`](HandshakeMessage.md).[`protocol`](HandshakeMessage.md#protocol)
+
+***
+
+### sdk?
+
+> `optional` **sdk?**: [`SdkInfo`](SdkInfo.md)
+
+Defined in: [packages/core/src/types.ts:117](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L117)
+
+The sender's SDK name and version
+
+#### Inherited from
+
+[`HandshakeMessage`](HandshakeMessage.md).[`sdk`](HandshakeMessage.md#sdk)
+
+***
+
 ### sdkType
 
 > **sdkType**: `"host"` \| `"client"`
 
-Defined in: [packages/core/src/types.ts:57](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L57)
+Defined in: [packages/core/src/types.ts:111](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L111)
 
 Type of SDK (host or client)
 
@@ -96,9 +134,9 @@ Type of SDK (host or client)
 
 ### source?
 
-> `optional` **source**: `string`
+> `optional` **source?**: `string`
 
-Defined in: [packages/core/src/types.ts:43](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L43)
+Defined in: [packages/core/src/types.ts:97](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L97)
 
 Source identifier for the message
 
@@ -112,7 +150,7 @@ Source identifier for the message
 
 > **success**: `boolean`
 
-Defined in: [packages/core/src/types.ts:69](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L69)
+Defined in: [packages/core/src/types.ts:127](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L127)
 
 Indicates whether the handshake was successful
 
@@ -122,7 +160,7 @@ Indicates whether the handshake was successful
 
 > **timestamp**: `number`
 
-Defined in: [packages/core/src/types.ts:41](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L41)
+Defined in: [packages/core/src/types.ts:95](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L95)
 
 Timestamp when the message was created
 
@@ -136,7 +174,7 @@ Timestamp when the message was created
 
 > **type**: `"handshake"`
 
-Defined in: [packages/core/src/types.ts:51](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L51)
+Defined in: [packages/core/src/types.ts:105](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L105)
 
 Message type is always "handshake"
 
@@ -150,7 +188,7 @@ Message type is always "handshake"
 
 > **version**: `string`
 
-Defined in: [packages/core/src/types.ts:59](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L59)
+Defined in: [packages/core/src/types.ts:113](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L113)
 
 Version of the SDK for compatibility checking
 

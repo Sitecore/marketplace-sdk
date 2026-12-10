@@ -6,27 +6,38 @@
 
 # Interface: ApplicationContext
 
-Defined in: [packages/core/src/shared-types.ts:169](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L169)
+Defined in: [packages/core/src/shared-types.ts:154](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L154)
 
-## Indexable
+What an app gets from `client.query('application.context')`: the host sends the
+[ApplicationRuntimeContext](ApplicationRuntimeContext.md) it was given, with the fields of `application` at the top
+level.
 
-\[`key`: `string`\]: `any`
+A field typed `| null` is sent as `null` when it is empty, so check it with `!= null` or `?.`,
+not `!== undefined`. `url` is never empty: a host doesn't start an app without it.
 
 ## Properties
 
+### developer?
+
+> `optional` **developer?**: [`DeveloperInfo`](DeveloperInfo.md) \| `null`
+
+Defined in: [packages/core/src/shared-types.ts:167](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L167)
+
+***
+
 ### extensionPoints?
 
-> `optional` **extensionPoints**: [`ApplicationExtensionPointContext`](ApplicationExtensionPointContext.md)[]
+> `optional` **extensionPoints?**: [`ApplicationExtensionPointContext`](ApplicationExtensionPointContext.md)[]
 
-Defined in: [packages/core/src/shared-types.ts:185](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L185)
+Defined in: [packages/core/src/shared-types.ts:166](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L166)
 
 ***
 
 ### iconUrl?
 
-> `optional` **iconUrl**: `string`
+> `optional` **iconUrl?**: `string` \| `null`
 
-Defined in: [packages/core/src/shared-types.ts:174](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L174)
+Defined in: [packages/core/src/shared-types.ts:159](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L159)
 
 ***
 
@@ -34,95 +45,71 @@ Defined in: [packages/core/src/shared-types.ts:174](https://github.com/Sitecore/
 
 > **id**: `string`
 
-Defined in: [packages/core/src/shared-types.ts:170](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L170)
+Defined in: [packages/core/src/shared-types.ts:155](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L155)
 
 ***
 
 ### installationId?
 
-> `optional` **installationId**: `string`
+> `optional` **installationId?**: `string`
 
-Defined in: [packages/core/src/shared-types.ts:176](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L176)
+Defined in: [packages/core/src/shared-types.ts:161](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L161)
 
 ***
 
-### MarketplaceAppTenantId?
+### marketplaceAppTenantId?
 
-> `optional` **MarketplaceAppTenantId**: `string`
+> `optional` **marketplaceAppTenantId?**: `string` \| `null`
 
-Defined in: [packages/core/src/shared-types.ts:177](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L177)
+Defined in: [packages/core/src/shared-types.ts:162](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L162)
 
 ***
 
 ### name?
 
-> `optional` **name**: `string`
+> `optional` **name?**: `string`
 
-Defined in: [packages/core/src/shared-types.ts:172](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L172)
+Defined in: [packages/core/src/shared-types.ts:157](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L157)
 
 ***
 
 ### organizationId?
 
-> `optional` **organizationId**: `string`
+> `optional` **organizationId?**: `string`
 
-Defined in: [packages/core/src/shared-types.ts:178](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L178)
+Defined in: [packages/core/src/shared-types.ts:163](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L163)
 
 ***
 
 ### permissions?
 
-> `optional` **permissions**: [`Permissions`](Permissions.md)
+> `optional` **permissions?**: [`AppPermissions`](AppPermissions.md)
 
-Defined in: [packages/core/src/shared-types.ts:179](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L179)
+Defined in: [packages/core/src/shared-types.ts:164](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L164)
 
 ***
 
 ### resourceAccess?
 
-> `optional` **resourceAccess**: [`ApplicationResourceContext`](ApplicationResourceContext.md)[]
+> `optional` **resourceAccess?**: [`ApplicationResourceContext`](ApplicationResourceContext.md)[]
 
-Defined in: [packages/core/src/shared-types.ts:184](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L184)
-
-***
-
-### ~~resources?~~
-
-> `optional` **resources**: [`ApplicationResourceContext`](ApplicationResourceContext.md)[]
-
-Defined in: [packages/core/src/shared-types.ts:181](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L181)
-
-#### Deprecated
-
-Use resourceAccess instead
+Defined in: [packages/core/src/shared-types.ts:165](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L165)
 
 ***
 
 ### state?
 
-> `optional` **state**: `string`
+> `optional` **state?**: `string` \| `null`
 
-Defined in: [packages/core/src/shared-types.ts:175](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L175)
-
-***
-
-### ~~touchpoints?~~
-
-> `optional` **touchpoints**: [`ApplicationTouchpointContext`](ApplicationTouchpointContext.md)[]
-
-Defined in: [packages/core/src/shared-types.ts:183](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L183)
-
-#### Deprecated
-
-Use extensionPoints instead
+Defined in: [packages/core/src/shared-types.ts:160](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L160)
 
 ***
 
 ### type?
 
-> `optional` **type**: `string`
+> `optional` **type?**: `string`
 
-Defined in: [packages/core/src/shared-types.ts:173](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L173)
+Defined in: [packages/core/src/shared-types.ts:158](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L158)
 
 ***
 
@@ -130,4 +117,4 @@ Defined in: [packages/core/src/shared-types.ts:173](https://github.com/Sitecore/
 
 > **url**: `string`
 
-Defined in: [packages/core/src/shared-types.ts:171](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L171)
+Defined in: [packages/core/src/shared-types.ts:156](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L156)
