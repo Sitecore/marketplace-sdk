@@ -17,6 +17,8 @@ import {
   dropProperty,
   HOST_MUTATION_KEYS,
   HOST_QUERY_KEYS,
+  isApiCall,
+  isJavaScript,
   propertyValue,
   type ClientCall,
 } from '../sdk.js';
@@ -24,8 +26,6 @@ import type { Transform } from '../transform.js';
 
 const GENERIC =
   'query() now returns the data itself and throws a CoreError on failure. Replace .data, .error and .isError on this result: the value is the data, and a failure goes to try/catch.';
-const API_KEY =
-  'query() now returns what 0.x had in .data, and throws a CoreError when the request can not be made. For an API key that is the HTTP result ({ data, error, response }): remove one .data, and replace .error and .isError on this result with try/catch.';
 const PASSED_ON =
   'This now resolves with the data itself, not with { data, error, isError }, and rejects on failure. Check the code that uses it.';
 const UNGUARDED =
@@ -45,14 +45,14 @@ const RESULT_FIELDS = ['data', 'error', 'isError', ...LEGACY];
  * code that reads a field of the 0.x result is kept and gets a TODO. Code that reads none is
  * taken for migrated, so a second run changes nothing.
  *
- * A result of an API key (`xmc.*`, `ai.*`) is only flagged: there `.data` is also a field of the
- * HTTP result, so a rewrite could not tell migrated code from 0.x code.
+ * A call with an API key (`xmc.*`, `ai.*`) is left to the api transform, which moves it to the API
+ * client and rewrites its result.
  */
 export const results: Transform = {
   name: 'results',
   run(sourceFile, edits) {
-    for (const query of clientCalls(sourceFile, 'query', HOST_QUERY_KEYS, true)) queryResult(query, edits);
-    for (const mutation of clientCalls(sourceFile, 'mutate', HOST_MUTATION_KEYS, true)) mutationCallbacks(mutation, edits);
+    for (const query of clientCalls(sourceFile, 'query', HOST_QUERY_KEYS)) if (!isApiCall(query)) queryResult(query, edits);
+    for (const mutation of clientCalls(sourceFile, 'mutate', HOST_MUTATION_KEYS)) if (!isApiCall(mutation)) mutationCallbacks(mutation, edits);
   },
 };
 
@@ -80,7 +80,7 @@ function queryResult({ call, key }: ClientCall, edits: FileEdits): void {
   }
 
   if (key === undefined || !HOST_QUERY_KEYS.includes(key)) {
-    edits.todo(call, key === undefined ? GENERIC : API_KEY);
+    edits.todo(call, GENERIC);
     return;
   }
 
@@ -106,6 +106,28 @@ function queryResult({ call, key }: ClientCall, edits: FileEdits): void {
       edits.todo(call, GENERIC);
     }
     return;
+  }
+
+  // const { data } = (await client?.query(key)) ?? {};  is  const data = await client?.query(key);
+  if (isAwaited && Node.isParenthesizedExpression(value) && Node.isBinaryExpression(consumer)) {
+    const declaration = consumer.getParent();
+    const fallback = consumer.getRight();
+    const local = Node.isVariableDeclaration(declaration) ? onlyData(declaration.getNameNode()) : undefined;
+    if (
+      consumer.getOperatorToken().getKind() === SyntaxKind.QuestionQuestionToken &&
+      consumer.getLeft() === value &&
+      Node.isObjectLiteralExpression(fallback) &&
+      fallback.getProperties().length === 0 &&
+      Node.isVariableDeclaration(declaration) &&
+      declaration.getInitializer() === consumer &&
+      !declaration.getTypeNode() &&
+      local
+    ) {
+      edits.replace(declaration.getNameNode(), local);
+      edits.replace(consumer, edits.render(value.getExpression()));
+      noteIfUnguarded(call, edits);
+      return;
+    }
   }
 
   // client.query(key).then((res) => …)
@@ -143,6 +165,16 @@ function queryResult({ call, key }: ClientCall, edits: FileEdits): void {
   if (isAwaited) noteIfUnguarded(call, edits);
 }
 
+/** The local name of `{ data }` or `{ data: name }`, when that is all a pattern takes. */
+function onlyData(pattern: BindingName): string | undefined {
+  if (!Node.isObjectBindingPattern(pattern)) return undefined;
+  const [only, ...rest] = pattern.getElements();
+  const local = only?.getNameNode();
+  const source = only && (only.getPropertyNameNode() ?? local)?.getText();
+  const plain = only && !only.getInitializer() && !only.getDotDotDotToken();
+  return rest.length === 0 && plain && source === 'data' && Node.isIdentifier(local) ? local.getText() : undefined;
+}
+
 /** How a reference to the result variable uses it. */
 function usage(reference: Node): { kind: 'data' | 'error' | 'isError' | 'legacy' | 'other'; access?: PropertyAccessExpression } {
   let holder = reference;
@@ -162,7 +194,7 @@ function usage(reference: Node): { kind: 'data' | 'error' | 'isError' | 'legacy'
  * The places in the file where a local variable is used. For `const { error } = …` the language
  * service also lists every `.error` property of the same type: those are left out.
  */
-function referencesTo(name: Node): Node[] {
+export function referencesTo(name: Node): Node[] {
   if (!Node.isIdentifier(name)) return [];
   return name.findReferencesAsNodes().filter((node) => {
     if (node === name || node.getSourceFile() !== name.getSourceFile()) return false;
@@ -320,8 +352,10 @@ function tryCatch(
   const indent = edits.indentAt(at.getStart());
   const inner = indent + edits.indentUnit;
   // A catch variable is `unknown`. Code that read `error.message` gets the type it had in 0.x.
-  const caught = needsCast ? 'caught' : errorName;
-  const cast = needsCast ? `\n${inner}const ${errorName} = caught as Error;` : '';
+  // JavaScript has no types, and no cast.
+  const withCast = needsCast && !isJavaScript(edits.sourceFile);
+  const caught = withCast ? 'caught' : errorName;
+  const cast = withCast ? `\n${inner}const ${errorName} = caught as Error;` : '';
   let block: string;
   if (Node.isBlock(body)) {
     block = '{' + cast + edits.renderRange(body.getStart() + 1, body.getEnd());
@@ -360,8 +394,8 @@ function thenCallback(callback: Node, edits: FileEdits): Outcome {
   return false;
 }
 
-/** Adds a note when nothing catches a rejection of this query inside its function. */
-function noteIfUnguarded(call: CallExpression, edits: FileEdits): void {
+/** Adds a note when nothing catches a rejection of this call inside its function. */
+export function noteIfUnguarded(call: CallExpression, edits: FileEdits, message = UNGUARDED): void {
   for (let node: Node | undefined = call; node; node = node.getParent()) {
     const parent = node.getParent();
     if (!parent) break;
@@ -380,7 +414,7 @@ function noteIfUnguarded(call: CallExpression, edits: FileEdits): void {
       break;
     }
   }
-  edits.todo(call, UNGUARDED);
+  edits.todo(call, message);
 }
 
 /** `client.mutate(key, { params, onSuccess, onError })` */

@@ -134,6 +134,41 @@ describe('query() returns the data', () => {
     `);
   });
 
+  it('writes no cast of the error in JavaScript', () => {
+    const input = code`
+      import { ClientSDK } from '@sitecore-marketplace-sdk/client';
+
+      export async function read() {
+        const client = await ClientSDK.init({ target: window.parent });
+        const { data, error } = await client.query('application.urlState');
+        if (error) return { view: null, result: error.message };
+        const res = await client.query('application.urlState');
+        if (res.isError) return { view: null, result: res.error.message };
+        return { view: data?.state ?? res.data?.state, result: 'read' };
+      }
+    `;
+    expect(migrateOne(input, 'app.js')).toBe(code`
+      import { ClientSDK } from '@sitecore-marketplace-sdk/client';
+
+      export async function read() {
+        const client = await ClientSDK.init({ target: window.parent });
+        let data;
+        try {
+          data = await client.query('application.urlState');
+        } catch (error) {
+          return { view: null, result: error.message };
+        }
+        let res;
+        try {
+          res = await client.query('application.urlState');
+        } catch (error) {
+          return { view: null, result: error.message };
+        }
+        return { view: data?.state ?? res?.state, result: 'read' };
+      }
+    `);
+  });
+
   it('takes the data out of a destructuring that only read data', () => {
     const input = code`
       import { ClientSDK } from '@sitecore-marketplace-sdk/client';
@@ -152,6 +187,28 @@ describe('query() returns the data', () => {
 
     expect(output).toContain("const data = await client.query('host.state');");
     expect(output).toContain("const ctx = await client.query('application.context');");
+  });
+
+  it('takes the data out of a destructuring with an empty object for a missing client', () => {
+    const input = code`
+      import type { ClientSDK } from '@sitecore-marketplace-sdk/client';
+
+      export async function readState(client: ClientSDK | null) {
+        const { data } = (await client?.query('application.urlState')) ?? {};
+        return data?.state ?? null;
+      }
+    `;
+    const output = migrateOne(input);
+    expect(output).toBe(code`
+      import type { ClientSDK } from '@sitecore-marketplace-sdk/client';
+
+      export async function readState(client: ClientSDK | null) {
+        ${UNGUARDED}
+        const data = await client?.query('application.urlState');
+        return data?.state ?? null;
+      }
+    `);
+    expect(errors1x({ 'app.ts': output })).toEqual([]);
   });
 
   it('says so when nothing catches the error the query can now throw', () => {
@@ -203,25 +260,6 @@ describe('query() returns the data', () => {
     expect(output.split('\n').filter((line) => line.trim() === GENERIC)).toHaveLength(3);
     expect(output).toContain(
       '// TODO(v1): This now resolves with the data itself, not with { data, error, isError }, and rejects on failure. Check the code that uses it.',
-    );
-  });
-
-  it('only flags the result of an API key, where .data is also a field of the HTTP result', () => {
-    const input = code`
-      export async function sites(client: any, contextId: string) {
-        try {
-          const result = await client.query('xmc.sites.listSites', { params: { query: { sitecoreContextId: contextId } } });
-          return result.data?.data ?? [];
-        } catch {
-          return [];
-        }
-      }
-    `;
-    const output = migrateOne(input);
-
-    expect(output).toContain('return result.data?.data ?? [];');
-    expect(output).toContain(
-      '// TODO(v1): query() now returns what 0.x had in .data, and throws a CoreError when the request can not be made. For an API key that is the HTTP result ({ data, error, response }): remove one .data, and replace .error and .isError on this result with try/catch.',
     );
   });
 

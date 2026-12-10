@@ -13,6 +13,8 @@ import {
 export const CLIENT_PACKAGE = '@sitecore-marketplace-sdk/client';
 export const CORE_PACKAGE = '@sitecore-marketplace-sdk/core';
 export const SDK_PACKAGES = [CLIENT_PACKAGE, CORE_PACKAGE];
+/** The 0.x packages of the Sitecore APIs, which `@sitecore-marketplace-sdk/api` replaces. */
+export const API_PACKAGES = ['@sitecore-marketplace-sdk/xmc', '@sitecore-marketplace-sdk/ai'];
 
 /** The keys a 0.x client knows without a module: host features. */
 export const HOST_QUERY_KEYS = [
@@ -28,29 +30,36 @@ export const HOST_MUTATION_KEYS = ['pages.reloadCanvas', 'pages.context', 'appli
 export const HOST_EVENT_KEYS = ['pages.content.layoutUpdated', 'pages.content.fieldsUpdated'];
 
 /** Keys the `xmc` and `ai` modules add. */
-const isModuleKey = (key: string) => /^(xmc|ai)\.[\w.]+$/.test(key);
+export const isModuleKey = (key: string) => /^(xmc|ai)\.[\w.]+$/.test(key);
 
-/** The named imports of a file that come from the SDK packages. */
-export function sdkImportSpecifiers(sourceFile: SourceFile): ImportSpecifier[] {
+/**
+ * Whether a call has the key of a Sitecore API operation, or a key that can only be one of
+ * several of them. The api transform rewrites or flags those.
+ */
+export const isApiCall = ({ key, keys }: Pick<ClientCall, 'key' | 'keys'>) =>
+  key !== undefined ? isModuleKey(key) : keys !== undefined && keys.every(isModuleKey);
+
+/** The named imports of a file that come from the SDK packages, or from `packages`. */
+export function sdkImportSpecifiers(sourceFile: SourceFile, packages = SDK_PACKAGES): ImportSpecifier[] {
   return sourceFile
     .getImportDeclarations()
-    .filter((declaration) => SDK_PACKAGES.includes(declaration.getModuleSpecifierValue()))
+    .filter((declaration) => packages.includes(declaration.getModuleSpecifierValue()))
     .flatMap((declaration) => declaration.getNamedImports());
 }
 
 /** The local names under which a file imports the SDK packages as a namespace (`import * as sdk`). */
-export function sdkNamespaceNames(sourceFile: SourceFile): string[] {
+export function sdkNamespaceNames(sourceFile: SourceFile, packages = SDK_PACKAGES): string[] {
   return sourceFile
     .getImportDeclarations()
-    .filter((declaration) => SDK_PACKAGES.includes(declaration.getModuleSpecifierValue()))
+    .filter((declaration) => packages.includes(declaration.getModuleSpecifierValue()))
     .map((declaration) => declaration.getNamespaceImport()?.getText())
     .filter((name): name is string => name !== undefined);
 }
 
 /** Whether an identifier in this file is the SDK export `exportName`, under any local name. */
-export function isSdkImport(node: Node, exportName: string): boolean {
+export function isSdkImport(node: Node, exportName: string, packages = SDK_PACKAGES): boolean {
   if (Node.isIdentifier(node)) {
-    return sdkImportSpecifiers(node.getSourceFile()).some(
+    return sdkImportSpecifiers(node.getSourceFile(), packages).some(
       (specifier) =>
         specifier.getName() === exportName &&
         (specifier.getAliasNode()?.getText() ?? specifier.getName()) === node.getText(),
@@ -59,7 +68,7 @@ export function isSdkImport(node: Node, exportName: string): boolean {
   if (Node.isPropertyAccessExpression(node)) {
     return (
       node.getName() === exportName &&
-      sdkNamespaceNames(node.getSourceFile()).includes(node.getExpression().getText())
+      sdkNamespaceNames(node.getSourceFile(), packages).includes(node.getExpression().getText())
     );
   }
   return false;
@@ -111,8 +120,21 @@ export interface ClientCall {
   callee: PropertyAccessExpression;
   /** The expression the method is called on, as written: `client`, `this.sdk`, `(client as any)`. */
   receiver: Node;
-  /** The first argument when it is a string literal. */
+  /**
+   * The first argument when it is a string literal, or an expression whose type is the literal
+   * type of one API key, as in a `case` of a `switch` on the key.
+   */
   key: string | undefined;
+  /** Without `key`: the string literals the type of the first argument allows, when it allows several. */
+  keys?: string[];
+}
+
+/** The string literals the type of an expression allows, in order, or none when it allows any other value. */
+function literalTypes(expression: Node): string[] {
+  const type = expression.getType();
+  const parts = type.isUnion() ? type.getUnionTypes() : [type];
+  if (parts.some((part) => !part.isStringLiteral())) return [];
+  return parts.map((part) => String(part.getLiteralValue())).sort();
 }
 
 /**
@@ -134,16 +156,22 @@ export function clientCalls(
     if (!Node.isPropertyAccessExpression(callee) || callee.getName() !== method) continue;
     const receiver = callee.getExpression();
     const first = call.getArguments()[0];
-    const key = first && Node.isStringLiteral(first) ? first.getLiteralValue() : first && Node.isNoSubstitutionTemplateLiteral(first) ? first.getLiteralValue() : undefined;
+    let key = first && Node.isStringLiteral(first) ? first.getLiteralValue() : first && Node.isNoSubstitutionTemplateLiteral(first) ? first.getLiteralValue() : undefined;
     const kind = clientReceiver(receiver);
     if (kind === 'no') continue;
+    let keys: string[] | undefined;
+    if (key === undefined && first) {
+      const literals = literalTypes(first);
+      if (literals.length === 1 && isModuleKey(literals[0])) key = literals[0];
+      else if (literals.length > 1) keys = literals;
+    }
     if (kind === 'unknown') {
       const unmistakable =
         knownKeys === 'any' ||
         (key !== undefined && (knownKeys.includes(key) || (moduleKeys && isModuleKey(key))));
       if (!unmistakable) continue;
     }
-    found.push({ call, callee, receiver, key });
+    found.push({ call, callee, receiver, key, keys });
   }
   return found;
 }
@@ -181,17 +209,29 @@ export function callOf(text: string, argument: string): string {
 
 /**
  * Replaces `object.property` with `object`, and keeps an optional chain whole:
- * `res?.data.items` becomes `res?.items`, not `res.items`.
+ * `res?.data.items` becomes `res?.items`, not `res.items`. `optional` says whether the chain that
+ * goes is optional, when it is longer than one property: `res.data?.data.items` is `res?.items`.
  */
-export function dropProperty(edits: FileEdits, access: PropertyAccessExpression, objectText: string): void {
-  const parent = access.getParent();
-  let suffix = '';
-  if (access.hasQuestionDotToken() && parent) {
-    const continues =
-      (Node.isPropertyAccessExpression(parent) || Node.isElementAccessExpression(parent) || Node.isCallExpression(parent)) &&
-      parent.getExpression() === access &&
-      !parent.hasQuestionDotToken();
-    if (continues) suffix = Node.isPropertyAccessExpression(parent) ? '?' : '?.';
-  }
-  edits.replace(access, objectText + suffix);
+export function dropProperty(
+  edits: FileEdits,
+  access: PropertyAccessExpression,
+  objectText: string,
+  optional = access.hasQuestionDotToken(),
+): void {
+  edits.replace(access, objectText + chainSuffix(access, optional));
 }
+
+/** What keeps an optional chain whole where `access` goes: `?`, `?.`, or nothing. */
+export function chainSuffix(access: PropertyAccessExpression, optional = access.hasQuestionDotToken()): string {
+  const parent = access.getParent();
+  if (!optional || !parent) return '';
+  const continues =
+    (Node.isPropertyAccessExpression(parent) || Node.isElementAccessExpression(parent) || Node.isCallExpression(parent)) &&
+    parent.getExpression() === access &&
+    !parent.hasQuestionDotToken();
+  if (!continues) return '';
+  return Node.isPropertyAccessExpression(parent) ? '?' : '?.';
+}
+
+/** Whether a file is JavaScript, where the output must have no TypeScript syntax. */
+export const isJavaScript = (sourceFile: SourceFile) => /\.(js|jsx|mjs|cjs)$/i.test(sourceFile.getFilePath());

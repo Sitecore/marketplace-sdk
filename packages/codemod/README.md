@@ -2,7 +2,7 @@
 
 Rewrites the code of a Sitecore Marketplace app from SDK 0.x to SDK 1.0.
 
-SDK 1.0 changes how an app hears from its host, how requests return their results, and a number of names. This tool makes the changes that can be made safely by a program, and marks the rest with a comment that says what to do. It does not install packages and it does not touch anything outside the paths you give it.
+SDK 1.0 changes how an app hears from its host, how requests return their results, how it calls Sitecore APIs, and a number of names. This tool makes the changes that can be made safely by a program, and marks the rest with a comment that says what to do. It does not install packages and it does not touch anything outside the paths you give it.
 
 ## How to run it
 
@@ -13,7 +13,7 @@ SDK 1.0 changes how an app hears from its host, how requests return their result
    npx @sitecore-marketplace-sdk/codemod v1 ./src
    ```
 
-3. Upgrade the packages to 1.0 and build the app.
+3. Upgrade the packages to 1.0, and replace `@sitecore-marketplace-sdk/xmc` and `@sitecore-marketplace-sdk/ai` with `@sitecore-marketplace-sdk/api`. Then build the app.
 4. Search the code for `TODO(v1)` and follow each comment. The compiler points at whatever else is left.
 
 | Option | What it does |
@@ -21,7 +21,9 @@ SDK 1.0 changes how an app hears from its host, how requests return their result
 | `--dry` | Prints the files that would change, and writes nothing |
 | `--tsconfig <file>` | The tsconfig that says how your app resolves its imports. Without it, the codemod takes `tsconfig.app.json` or `tsconfig.json` from the folder of the first path, or the nearest folder above it. |
 
-The codemod reads `.ts`, `.tsx`, `.mts` and `.cts` files. It needs Node.js 22 or later. Running it a second time changes nothing.
+The codemod reads `.ts`, `.tsx`, `.mts`, `.cts`, `.js`, `.jsx`, `.mjs` and `.cjs` files. In a folder it skips `node_modules` and folders whose name starts with a dot, and, for JavaScript, build output: `dist`, `build`, `out`, `coverage`, `public` and `*.min.js`. JavaScript is read with `allowJs`, whatever the tsconfig says, and gets no TypeScript syntax. It needs Node.js 22 or later. Running it a second time changes nothing.
+
+Run it over the whole app at once. When a rule fails on a file, the codemod leaves that file as it was, and lists it at the end of its output as not migrated, with the reason (`notMigrated` in the result of `runV1()`): migrate that file by hand. The other files are migrated as if that file were outside the run.
 
 ## What a `// TODO(v1): …` comment means
 
@@ -47,12 +49,30 @@ The codemod found code that uses a 0.x API and could not rewrite it without the 
 | 0.x | 1.0 | |
 | --- | --- | --- |
 | `const res = await client.query(key)`, then `res.data` | The value itself | Rewrites when `.data` is all the code reads from the result |
+| `const { data } = (await client?.query(key)) ?? {}` | `const data = await client?.query(key)` | Rewrites |
 | `if (res.isError) { … }` right after the query, or `const { data, error } = …` with `if (error) { … }` | `try { … } catch (error) { … }` | Rewrites that shape. Flags every other use of `.error`, `.isError`, `.isLoading`, `.isSuccess`, `.status`, `.refetch`. |
 | A query that nothing catches | It now throws a `CoreError` on failure | Flags |
 | A query whose value goes straight to other code: `setState(await client.query(key))`, `return client.query(key)` | That code gets the data, not the result object | Flags |
-| `client.query('xmc.…')`, `client.query('ai.…')` | The value is what 0.x had in `.data`: the HTTP result | Flags. The calls themselves are not rewritten by this version. |
 | `client.query(key, { onSuccess, onError })` | Removed options | Flags |
 | `client.mutate(key, { params, onSuccess: s, onError: e })` | `client.mutate(key, { params }).then(…).catch(…)` | Rewrites, with the 0.x behaviour: `s` gets the data and the data is still returned; `e` gets the error and the error is still thrown. A callback is called as 0.x called it: with `?.` when it may be missing, and without the argument when it takes none. |
+
+### Sitecore APIs
+
+| 0.x | 1.0 | |
+| --- | --- | --- |
+| `import { … } from '@sitecore-marketplace-sdk/xmc'` or `'…/ai'` | `import { … } from '@sitecore-marketplace-sdk/api'`, and `'…/api/server'` for the server client | Rewrites. `experimental_Sites` and the other namespaces lose `experimental_`. Where the file already declares the 1.0 name, as in `function Pages`, the import keeps the 0.x one: `Pages as experimental_Pages`. `export { … } from` moves the same way, under the name it exports. In a file without imports, the import goes below `'use client'` and the other directives. Flags a name the API package has no export of, such as `SitesApi` (now `SitesClient`), `experimental_XMC` (now `APIClient`) and `Xmapp`, a namespace import, and `export * from`. |
+| `ClientSDK.init({ modules: [XMC, AI] })` | `ClientSDK.init({})`, then `createAPIClient(client)` | Rewrites: `XMC` and `AI` leave `modules`. Flags an app's own module, since 1.0 has no `modules` option, and `XMC` or `AI` used anywhere else. |
+| `await client.query('xmc.sites.listSites', { params })` | `await api.sites.listSites(params)` | Rewrites when the options are written in the call and have only `params` and `timeoutMs`: `{ params: { query }, timeoutMs }` becomes `{ query, timeoutMs }`. `api` is created after `init` when the same function calls an API; otherwise the call becomes `createAPIClient(client).sites.listSites(params)`. Where the file has an `api` or a `createAPIClient` of its own, they are `sitecoreAPI` and `createAPIClient as createSitecoreAPIClient`. A key in a variable counts when its type is that one key, as in a `case` of a `switch` on it. Params with a string or a template that spans lines are copied as they are, indentation and all, since it is part of the value. Flags a call with other options, and a key whose type can be several API keys. |
+| `await client?.query('xmc.sites.listSites', { params })`, on a client that may be missing | `client ? await createAPIClient(client).sites.listSites(params) : undefined` | Rewrites, so the value is still `undefined` without a client. `await client?.mutate(…);` on its own line becomes `if (client) await …;`. Flags it when the client is more than a name or a property, as in `ctx?.client.query(…)`, and when `.then()` is chained to the call. |
+| `client.mutate('xmc.…', { params })`, `client.query('ai.skills.…', { params })` | The method of the same name | Rewrites, as above |
+| `xmc.preview.…`, `xmc.live.…` | `api.content.…` | Rewrites |
+| `res.data?.data` after a `query`, `res.data` after a `mutate` | `res` | Rewrites where the code reads the value: on the variable, a `{ data }` destructuring, `(await …).data` and a `.then()` callback. Flags every other read of the result, such as `.isError` and `.data.error`. |
+| An API call that nothing catches, or whose result goes straight to other code | It now rejects with an `APIError` on an HTTP error status | Flags |
+| `client.query('xmc.xmapp.…')` | Removed. The same operation is on `api.sites` or `api.pages`. | Flags, with the operation that replaces it |
+| `await experimental_createXMCClient(options)`, `await experimental_createAIClient(options)` | `createAPIServerClient(options)`, without `await` | Rewrites where the client goes into a variable of its own, `const xmc = await …`, that is not exported and that the file uses for nothing but calls such as `xmc.sites.listSites(…)`. Elsewhere it leaves the client to you: it flags it, with the calls of it that it finds, and rewrites none of them. That is a client that is exported or used in another file, `const { sites } = await …`, a `.then()` on it, `const { sites } = xmc`, `xmc` passed to a function or returned, and a call with type arguments, such as `listSites<false>(…)`, which 1.0 does not take. |
+| `const { data } = await xmc.sites.listSites(…)` on the server client | `const data = await api.sites.listSites(…)` | Rewrites, with the same rules as the browser calls one `.data` down, with the factory call in the same file. Flags, and leaves as it is, a call of a client created in another file or by a factory call it leaves, or known only by its type: rewrite it once the code that creates the client is migrated. Flags `error` and the other fields of the result. |
+| `EDGE_PLATFORM_PROXY_URL` | The `baseUrl` option of `createAPIServerClient()` | Flags |
+| The above in CommonJS: a `.cjs` file, or one with `require()` or `module.exports` and no `import` or `export` | The same, with `require()` | Flags each `require()` of xmc or ai and each API call, and rewrites none of them |
 
 ### Routes and removed queries
 
@@ -87,7 +107,7 @@ Only names imported from `@sitecore-marketplace-sdk/client` and `@sitecore-marke
 ## What it leaves alone
 
 - Everything that is new in 1.0 and needs no change in your code: the optional `target` and `origin` of `ClientSDK.init()`, `client.fetch()`, `client.host`, `client.supports()`.
-- The API calls themselves, such as `client.query('xmc.sites.listSites', …)`, and `modules: [XMC, AI]`. The rewrite to the API package's typed client is a later version of this codemod.
+- `package.json`. Install `@sitecore-marketplace-sdk/api` and remove `xmc` and `ai` yourself.
 - Calls on an object that is not the client. `client.query(…)` counts when `client` has the type `ClientSDK`; when it has no type, such as `any`, it counts only with one of the SDK's own keys as its first argument.
 - A result that your code only passes on as a whole, as in `const res = await client.query(key); setState(res)`. In 0.x `setState` got the result object, in 1.0 it gets the data. The codemod can't tell this from migrated code, because it is also what its own rewrite of `res.data` leaves. The compiler finds it when `setState` names the 0.x result type; when it takes `any`, check it by hand.
 - Formatting. The codemod keeps your code as it is around what it changes. Run your formatter afterwards.

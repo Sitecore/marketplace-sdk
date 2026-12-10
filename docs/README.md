@@ -4,7 +4,7 @@ Welcome to the Sitecore Marketplace SDK documentation. This SDK provides tools f
 
 ## Migrating to v1
 
-- [Migrating to Marketplace SDK v1](./migrating-to-v1.md): every breaking change of `client` and `core` 1.0, and the codemod that rewrites most of them
+- [Migrating to Marketplace SDK v1](./migrating-to-v1.md): every breaking change of `client` and `core` 1.0, the move from `xmc` and `ai` to `api`, and the codemod that rewrites most of them
 - [Versioning in 1.x](./versioning.md): what a 1.x release may change, and what waits for 2.0
 
 ## 📚 SDK Packages

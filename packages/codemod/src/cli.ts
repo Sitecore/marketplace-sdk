@@ -58,9 +58,19 @@ function main(argv: string[]): number {
         'Install the app with its 0.x packages and run the codemod again.',
     );
   }
+  for (const path of result.skipped) {
+    console.warn(
+      `Skipped ${relative(process.cwd(), path)}: the codemod reads .ts, .tsx, .mts, .cts, .js, .jsx, .mjs and .cjs files.`,
+    );
+  }
   for (const file of result.changed) {
     const note = file.todos > 0 ? `  (${file.todos} TODO${file.todos === 1 ? '' : 's'})` : '';
     console.log(`  ${relative(process.cwd(), file.path)}${note}`);
+  }
+  for (const file of result.notMigrated) {
+    console.warn(
+      `Not migrated: ${relative(process.cwd(), file.path)} is unchanged (${file.reason}). Migrate it by hand.`,
+    );
   }
   console.log(
     `${dry ? 'Would change' : 'Changed'} ${result.changed.length} of ${result.scanned} files; ` +
