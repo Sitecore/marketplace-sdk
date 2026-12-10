@@ -1,6 +1,5 @@
 ---
 '@sitecore-marketplace-sdk/core': minor
-'@sitecore-marketplace-sdk/client': patch
 ---
 
 Additive wire support for the next host SDK minor. Nothing changes unless the SDK using core opts in.
