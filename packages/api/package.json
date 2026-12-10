@@ -1,6 +1,6 @@
 {
   "name": "@sitecore-marketplace-sdk/api",
-  "version": "0.0.0",
+  "version": "1.0.0-next.0",
   "description": "Type-safe access to Sitecore APIs for Marketplace apps",
   "type": "module",
   "main": "./dist/index.cjs",
