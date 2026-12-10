@@ -6,11 +6,7 @@
 
 # Interface: PagesContextSiteInfo
 
-Defined in: [packages/client/src/sdk-types.ts:117](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L117)
-
-## Indexable
-
-> \[`key`: `string`\]: `any`
+Defined in: packages/core/dist/index.d.ts:585
 
 ## Properties
 
@@ -18,7 +14,7 @@ Defined in: [packages/client/src/sdk-types.ts:117](https://github.com/Sitecore/m
 
 > `optional` **appName?**: `string`
 
-Defined in: [packages/client/src/sdk-types.ts:123](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L123)
+Defined in: packages/core/dist/index.d.ts:591
 
 ***
 
@@ -26,7 +22,7 @@ Defined in: [packages/client/src/sdk-types.ts:123](https://github.com/Sitecore/m
 
 > `optional` **brandKitId?**: `string`
 
-Defined in: [packages/client/src/sdk-types.ts:151](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L151)
+Defined in: packages/core/dist/index.d.ts:622
 
 ***
 
@@ -34,7 +30,7 @@ Defined in: [packages/client/src/sdk-types.ts:151](https://github.com/Sitecore/m
 
 > `optional` **collectionId?**: `string`
 
-Defined in: [packages/client/src/sdk-types.ts:134](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L134)
+Defined in: packages/core/dist/index.d.ts:607
 
 ***
 
@@ -42,7 +38,7 @@ Defined in: [packages/client/src/sdk-types.ts:134](https://github.com/Sitecore/m
 
 > `optional` **created?**: `string`
 
-Defined in: [packages/client/src/sdk-types.ts:148](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L148)
+Defined in: packages/core/dist/index.d.ts:619
 
 ***
 
@@ -50,7 +46,7 @@ Defined in: [packages/client/src/sdk-types.ts:148](https://github.com/Sitecore/m
 
 > `optional` **createdBy?**: `string`
 
-Defined in: [packages/client/src/sdk-types.ts:149](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L149)
+Defined in: packages/core/dist/index.d.ts:620
 
 ***
 
@@ -58,7 +54,7 @@ Defined in: [packages/client/src/sdk-types.ts:149](https://github.com/Sitecore/m
 
 > `optional` **description?**: `string`
 
-Defined in: [packages/client/src/sdk-types.ts:141](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L141)
+Defined in: packages/core/dist/index.d.ts:613
 
 ***
 
@@ -66,15 +62,15 @@ Defined in: [packages/client/src/sdk-types.ts:141](https://github.com/Sitecore/m
 
 > `optional` **displayName?**: `string`
 
-Defined in: [packages/client/src/sdk-types.ts:121](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L121)
+Defined in: packages/core/dist/index.d.ts:589
 
 ***
 
 ### errorPagesConfiguration?
 
-> `optional` **errorPagesConfiguration?**: `any`
+> `optional` **errorPagesConfiguration?**: `unknown`
 
-Defined in: [packages/client/src/sdk-types.ts:165](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L165)
+Defined in: packages/core/dist/index.d.ts:635
 
 ***
 
@@ -82,15 +78,23 @@ Defined in: [packages/client/src/sdk-types.ts:165](https://github.com/Sitecore/m
 
 > `optional` **hostId?**: `string`
 
-Defined in: [packages/client/src/sdk-types.ts:119](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L119)
+Defined in: packages/core/dist/index.d.ts:587
+
+***
+
+### hostnames?
+
+> `optional` **hostnames?**: `string`[]
+
+Defined in: packages/core/dist/index.d.ts:595
 
 ***
 
 ### hosts?
 
-> `optional` **hosts?**: `any`
+> `optional` **hosts?**: `unknown`
 
-Defined in: [packages/client/src/sdk-types.ts:164](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L164)
+Defined in: packages/core/dist/index.d.ts:634
 
 ***
 
@@ -98,7 +102,7 @@ Defined in: [packages/client/src/sdk-types.ts:164](https://github.com/Sitecore/m
 
 > `optional` **id?**: `string`
 
-Defined in: [packages/client/src/sdk-types.ts:118](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L118)
+Defined in: packages/core/dist/index.d.ts:586
 
 ***
 
@@ -106,7 +110,7 @@ Defined in: [packages/client/src/sdk-types.ts:118](https://github.com/Sitecore/m
 
 > `optional` **language?**: `string`
 
-Defined in: [packages/client/src/sdk-types.ts:122](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L122)
+Defined in: packages/core/dist/index.d.ts:590
 
 ***
 
@@ -114,7 +118,7 @@ Defined in: [packages/client/src/sdk-types.ts:122](https://github.com/Sitecore/m
 
 > `optional` **languages?**: `string`[]
 
-Defined in: [packages/client/src/sdk-types.ts:163](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L163)
+Defined in: packages/core/dist/index.d.ts:633
 
 ***
 
@@ -122,7 +126,15 @@ Defined in: [packages/client/src/sdk-types.ts:163](https://github.com/Sitecore/m
 
 > `optional` **layoutServiceConfig?**: `string`
 
-Defined in: [packages/client/src/sdk-types.ts:124](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L124)
+Defined in: packages/core/dist/index.d.ts:598
+
+***
+
+### mediaRoot?
+
+> `optional` **mediaRoot?**: `string`
+
+Defined in: packages/core/dist/index.d.ts:597
 
 ***
 
@@ -130,7 +142,7 @@ Defined in: [packages/client/src/sdk-types.ts:124](https://github.com/Sitecore/m
 
 > `optional` **name?**: `string`
 
-Defined in: [packages/client/src/sdk-types.ts:120](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L120)
+Defined in: packages/core/dist/index.d.ts:588
 
 ***
 
@@ -138,11 +150,7 @@ Defined in: [packages/client/src/sdk-types.ts:120](https://github.com/Sitecore/m
 
 > `optional` **permissions?**: `object`
 
-Defined in: [packages/client/src/sdk-types.ts:152](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L152)
-
-#### Index Signature
-
-\[`key`: `string`\]: `any`
+Defined in: packages/core/dist/index.d.ts:623
 
 #### canAdmin?
 
@@ -182,11 +190,7 @@ Defined in: [packages/client/src/sdk-types.ts:152](https://github.com/Sitecore/m
 
 > `optional` **pointOfSale?**: `object`[]
 
-Defined in: [packages/client/src/sdk-types.ts:127](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L127)
-
-#### Index Signature
-
-\[`key`: `string`\]: `any`
+Defined in: packages/core/dist/index.d.ts:601
 
 #### language?
 
@@ -202,11 +206,7 @@ Defined in: [packages/client/src/sdk-types.ts:127](https://github.com/Sitecore/m
 
 > `optional` **properties?**: `object`
 
-Defined in: [packages/client/src/sdk-types.ts:135](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L135)
-
-#### Index Signature
-
-\[`key`: `string`\]: `any`
+Defined in: packages/core/dist/index.d.ts:608
 
 #### isLocalDatasourcesEnabled?
 
@@ -226,7 +226,7 @@ Defined in: [packages/client/src/sdk-types.ts:135](https://github.com/Sitecore/m
 
 > `optional` **renderingEngineApplicationUrl?**: `string`
 
-Defined in: [packages/client/src/sdk-types.ts:126](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L126)
+Defined in: packages/core/dist/index.d.ts:600
 
 ***
 
@@ -234,7 +234,25 @@ Defined in: [packages/client/src/sdk-types.ts:126](https://github.com/Sitecore/m
 
 > `optional` **renderingEngineEndpointUrl?**: `string`
 
-Defined in: [packages/client/src/sdk-types.ts:125](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L125)
+Defined in: packages/core/dist/index.d.ts:599
+
+***
+
+### renderingHostName?
+
+> `optional` **renderingHostName?**: `string`
+
+Defined in: packages/core/dist/index.d.ts:596
+
+***
+
+### scheme?
+
+> `optional` **scheme?**: `string`
+
+Defined in: packages/core/dist/index.d.ts:593
+
+The URL scheme of the site, such as `https`
 
 ***
 
@@ -242,11 +260,7 @@ Defined in: [packages/client/src/sdk-types.ts:125](https://github.com/Sitecore/m
 
 > `optional` **settings?**: `object`
 
-Defined in: [packages/client/src/sdk-types.ts:166](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L166)
-
-#### Index Signature
-
-\[`key`: `string`\]: `any`
+Defined in: packages/core/dist/index.d.ts:636
 
 #### generateThumbnails?
 
@@ -262,7 +276,7 @@ Defined in: [packages/client/src/sdk-types.ts:166](https://github.com/Sitecore/m
 
 > `optional` **sortOrder?**: `number`
 
-Defined in: [packages/client/src/sdk-types.ts:150](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L150)
+Defined in: packages/core/dist/index.d.ts:621
 
 ***
 
@@ -270,7 +284,7 @@ Defined in: [packages/client/src/sdk-types.ts:150](https://github.com/Sitecore/m
 
 > `optional` **startItemId?**: `string`
 
-Defined in: [packages/client/src/sdk-types.ts:132](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L132)
+Defined in: packages/core/dist/index.d.ts:605
 
 ***
 
@@ -278,7 +292,15 @@ Defined in: [packages/client/src/sdk-types.ts:132](https://github.com/Sitecore/m
 
 > `optional` **supportedLanguages?**: `string`[]
 
-Defined in: [packages/client/src/sdk-types.ts:133](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L133)
+Defined in: packages/core/dist/index.d.ts:606
+
+***
+
+### targetHostname?
+
+> `optional` **targetHostname?**: `string`
+
+Defined in: packages/core/dist/index.d.ts:594
 
 ***
 
@@ -286,11 +308,7 @@ Defined in: [packages/client/src/sdk-types.ts:133](https://github.com/Sitecore/m
 
 > `optional` **thumbnail?**: `object`
 
-Defined in: [packages/client/src/sdk-types.ts:142](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L142)
-
-#### Index Signature
-
-\[`key`: `string`\]: `any`
+Defined in: packages/core/dist/index.d.ts:614
 
 #### autogenerated?
 

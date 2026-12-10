@@ -6,27 +6,38 @@
 
 # Interface: ApplicationContext
 
-Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modules/@sitecore-marketplace-sdk/core/dist/shared-types.d.ts:133
+Defined in: packages/core/dist/index.d.ts:486
 
-## Indexable
+What an app gets from `client.query('application.context')`: the host sends the
+ApplicationRuntimeContext it was given, with the fields of `application` at the top
+level.
 
-> \[`key`: `string`\]: `any`
+A field typed `| null` is sent as `null` when it is empty, so check it with `!= null` or `?.`,
+not `!== undefined`. `url` is never empty: a host doesn't start an app without it.
 
 ## Properties
+
+### developer?
+
+> `optional` **developer?**: `DeveloperInfo` \| `null`
+
+Defined in: packages/core/dist/index.d.ts:499
+
+***
 
 ### extensionPoints?
 
 > `optional` **extensionPoints?**: `ApplicationExtensionPointContext`[]
 
-Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modules/@sitecore-marketplace-sdk/core/dist/shared-types.d.ts:149
+Defined in: packages/core/dist/index.d.ts:498
 
 ***
 
 ### iconUrl?
 
-> `optional` **iconUrl?**: `string`
+> `optional` **iconUrl?**: `string` \| `null`
 
-Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modules/@sitecore-marketplace-sdk/core/dist/shared-types.d.ts:138
+Defined in: packages/core/dist/index.d.ts:491
 
 ***
 
@@ -34,7 +45,7 @@ Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modul
 
 > **id**: `string`
 
-Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modules/@sitecore-marketplace-sdk/core/dist/shared-types.d.ts:134
+Defined in: packages/core/dist/index.d.ts:487
 
 ***
 
@@ -42,15 +53,15 @@ Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modul
 
 > `optional` **installationId?**: `string`
 
-Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modules/@sitecore-marketplace-sdk/core/dist/shared-types.d.ts:140
+Defined in: packages/core/dist/index.d.ts:493
 
 ***
 
-### MarketplaceAppTenantId?
+### marketplaceAppTenantId?
 
-> `optional` **MarketplaceAppTenantId?**: `string`
+> `optional` **marketplaceAppTenantId?**: `string` \| `null`
 
-Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modules/@sitecore-marketplace-sdk/core/dist/shared-types.d.ts:141
+Defined in: packages/core/dist/index.d.ts:494
 
 ***
 
@@ -58,7 +69,7 @@ Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modul
 
 > `optional` **name?**: `string`
 
-Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modules/@sitecore-marketplace-sdk/core/dist/shared-types.d.ts:136
+Defined in: packages/core/dist/index.d.ts:489
 
 ***
 
@@ -66,15 +77,15 @@ Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modul
 
 > `optional` **organizationId?**: `string`
 
-Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modules/@sitecore-marketplace-sdk/core/dist/shared-types.d.ts:142
+Defined in: packages/core/dist/index.d.ts:495
 
 ***
 
 ### permissions?
 
-> `optional` **permissions?**: `Permissions`
+> `optional` **permissions?**: `AppPermissions`
 
-Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modules/@sitecore-marketplace-sdk/core/dist/shared-types.d.ts:143
+Defined in: packages/core/dist/index.d.ts:496
 
 ***
 
@@ -82,39 +93,15 @@ Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modul
 
 > `optional` **resourceAccess?**: `ApplicationResourceContext`[]
 
-Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modules/@sitecore-marketplace-sdk/core/dist/shared-types.d.ts:148
-
-***
-
-### ~~resources?~~
-
-> `optional` **resources?**: `ApplicationResourceContext`[]
-
-Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modules/@sitecore-marketplace-sdk/core/dist/shared-types.d.ts:145
-
-#### Deprecated
-
-Use resourceAccess instead
+Defined in: packages/core/dist/index.d.ts:497
 
 ***
 
 ### state?
 
-> `optional` **state?**: `string`
+> `optional` **state?**: `string` \| `null`
 
-Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modules/@sitecore-marketplace-sdk/core/dist/shared-types.d.ts:139
-
-***
-
-### ~~touchpoints?~~
-
-> `optional` **touchpoints?**: `ApplicationTouchpointContext`[]
-
-Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modules/@sitecore-marketplace-sdk/core/dist/shared-types.d.ts:147
-
-#### Deprecated
-
-Use extensionPoints instead
+Defined in: packages/core/dist/index.d.ts:492
 
 ***
 
@@ -122,7 +109,7 @@ Use extensionPoints instead
 
 > `optional` **type?**: `string`
 
-Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modules/@sitecore-marketplace-sdk/core/dist/shared-types.d.ts:137
+Defined in: packages/core/dist/index.d.ts:490
 
 ***
 
@@ -130,4 +117,4 @@ Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modul
 
 > **url**: `string`
 
-Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modules/@sitecore-marketplace-sdk/core/dist/shared-types.d.ts:135
+Defined in: packages/core/dist/index.d.ts:488

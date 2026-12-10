@@ -6,19 +6,19 @@
 
 # Interface: PagesContext
 
-Defined in: [packages/client/src/sdk-types.ts:111](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L111)
+Defined in: packages/core/dist/index.d.ts:581
 
-## Indexable
-
-> \[`key`: `string`\]: `any`
+The site and the page that are open in Pages. The fields are the ones Pages sends; a field that
+is not declared here is a compile error, not `any`. Parts whose shape is not described are
+`unknown`: check them before use.
 
 ## Properties
 
 ### pageInfo?
 
-> `optional` **pageInfo?**: `PagesContextPageInfo`
+> `optional` **pageInfo?**: [`PagesContextPageInfo`](PagesContextPageInfo.md)
 
-Defined in: [packages/client/src/sdk-types.ts:113](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L113)
+Defined in: packages/core/dist/index.d.ts:583
 
 ***
 
@@ -26,4 +26,4 @@ Defined in: [packages/client/src/sdk-types.ts:113](https://github.com/Sitecore/m
 
 > `optional` **siteInfo?**: [`PagesContextSiteInfo`](PagesContextSiteInfo.md)
 
-Defined in: [packages/client/src/sdk-types.ts:112](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L112)
+Defined in: packages/core/dist/index.d.ts:582

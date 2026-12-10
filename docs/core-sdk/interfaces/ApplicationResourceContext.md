@@ -6,13 +6,9 @@
 
 # Interface: ApplicationResourceContext
 
-Defined in: [packages/core/src/shared-types.ts:105](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L105)
+Defined in: [packages/core/src/shared-types.ts:111](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L111)
 
 Represents a resource in an application runtime context.
-
-## Indexable
-
-\[`key`: `string`\]: `any`
 
 ## Properties
 
@@ -20,7 +16,7 @@ Represents a resource in an application runtime context.
 
 > **context**: `object`
 
-Defined in: [packages/core/src/shared-types.ts:110](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L110)
+Defined in: [packages/core/src/shared-types.ts:116](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L116)
 
 #### live
 
@@ -36,15 +32,15 @@ Defined in: [packages/core/src/shared-types.ts:110](https://github.com/Sitecore/
 
 > **resourceId**: `string`
 
-Defined in: [packages/core/src/shared-types.ts:106](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L106)
+Defined in: [packages/core/src/shared-types.ts:112](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L112)
 
 ***
 
 ### tenantDisplayName?
 
-> `optional` **tenantDisplayName**: `string`
+> `optional` **tenantDisplayName?**: `string`
 
-Defined in: [packages/core/src/shared-types.ts:109](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L109)
+Defined in: [packages/core/src/shared-types.ts:115](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L115)
 
 ***
 
@@ -52,12 +48,12 @@ Defined in: [packages/core/src/shared-types.ts:109](https://github.com/Sitecore/
 
 > **tenantId**: `string`
 
-Defined in: [packages/core/src/shared-types.ts:107](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L107)
+Defined in: [packages/core/src/shared-types.ts:113](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L113)
 
 ***
 
 ### tenantName?
 
-> `optional` **tenantName**: `string`
+> `optional` **tenantName?**: `string`
 
-Defined in: [packages/core/src/shared-types.ts:108](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L108)
+Defined in: [packages/core/src/shared-types.ts:114](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L114)

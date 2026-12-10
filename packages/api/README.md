@@ -2,7 +2,9 @@
 
 `@sitecore-marketplace-sdk/api` is the typed client for the Sitecore APIs a Marketplace app can call. One client, the same calls in the browser and on a server. The code is generated from the OpenAPI schemas in [`schema`](schema).
 
-> **Work in progress on v1.** This package replaces `@sitecore-marketplace-sdk/xmc` and `@sitecore-marketplace-sdk/ai`, and is published as a `next` preview until 1.0. The 0.x packages are maintained on [`release/0.x`](https://github.com/Sitecore/marketplace-sdk/tree/release/0.x).
+This README is for app developers who call Sitecore APIs, and for contributors who change the generated code.
+
+> **New in v1.** This package replaces `@sitecore-marketplace-sdk/xmc` and `@sitecore-marketplace-sdk/ai`, and is published as a `next` preview until 1.0: install `@sitecore-marketplace-sdk/api@next`. The 0.x packages are maintained on [`release/0.x`](https://github.com/Sitecore/marketplace-sdk/tree/release/0.x).
 
 ## Prerequisites
 
@@ -19,7 +21,7 @@ An API client has one property per API and one method per operation: `api.sites.
 import { ClientSDK } from '@sitecore-marketplace-sdk/client';
 import { createAPIClient } from '@sitecore-marketplace-sdk/api';
 
-const client = await ClientSDK.init({ target: window.parent });
+const client = await ClientSDK.init();
 const api = createAPIClient(client);
 
 const sites = await api.sites.listSites({ query: { sitecoreContextId } });
@@ -62,19 +64,19 @@ A token kept like this belongs to one app. For calls on behalf of signed-in user
 
 The server client takes these options. It reads no environment variables, so it runs the same in Node.js and in edge runtimes:
 
-| Option | Default | What it does |
-| --- | --- | --- |
-| `getAccessToken` | required | Returns the token of a request, as above. |
-| `baseUrl` | `https://edge-platform.sitecorecloud.io` | Where the APIs are. |
-| `timeout` | `30_000` | How long one attempt of a call may take, in milliseconds. A call's `timeoutMs` replaces it. |
-| `retry` | `{ retries: 2, on: [429, 502, 503, 504] }` | Sends a GET, HEAD, OPTIONS, PUT or DELETE again after these statuses, waiting 0.5 s, then 1 s, or as long as `Retry-After` asks. A `Retry-After` over a minute ends the retries. `{ retries: 0 }` turns them off. |
-| `headers` | none | Headers for every request. They replace the SDK's headers of the same name, except `Authorization` and `sc-marketplace-auth`. A call's `headers` replace these. |
-| `debug`, `logger` | `false`, `console` | `debug: true` logs each request and retry, without the token. |
-| `fetch` | the global `fetch` | The `fetch` to send with, for an edge runtime or a test. |
+| Option            | Default                                    | What it does                                                                                                                                                                                                      |
+| ----------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `getAccessToken`  | required                                   | Returns the token of a request, as above.                                                                                                                                                                         |
+| `baseUrl`         | `https://edge-platform.sitecorecloud.io`   | Where the APIs are.                                                                                                                                                                                               |
+| `timeout`         | `30_000`                                   | How long one attempt of a call may take, in milliseconds. A call's `timeoutMs` replaces it.                                                                                                                       |
+| `retry`           | `{ retries: 2, on: [429, 502, 503, 504] }` | Sends a GET, HEAD, OPTIONS, PUT or DELETE again after these statuses, waiting 0.5 s, then 1 s, or as long as `Retry-After` asks. A `Retry-After` over a minute ends the retries. `{ retries: 0 }` turns them off. |
+| `headers`         | none                                       | Headers for every request. They replace the SDK's headers of the same name, except `Authorization` and `sc-marketplace-auth`. A call's `headers` replace these.                                                   |
+| `debug`, `logger` | `false`, `console`                         | `debug: true` logs each request and retry, without the token.                                                                                                                                                     |
+| `fetch`           | the global `fetch`                         | The `fetch` to send with, for an edge runtime or a test.                                                                                                                                                          |
 
 A call takes the parameters of its operation (`path`, `query`, `body`), and `headers`, `signal` and `timeoutMs` for this call only. When the `signal` aborts, the call rejects with its reason at once. Through the host, a request that has already left still reaches the API: the host finishes it, and the app gets nothing back.
 
-The client SDK and the API client have different jobs: `client.query('pages.context')` and the other string keys talk to the host, and `api.pages` is the Pages REST API.
+The client SDK and the API client have different jobs. The string keys of the client talk to the host: `client.query('pages.context')` and the other `pages.*` keys talk to the Pages editor. `api.pages` is the Pages REST API.
 
 ### Importing one API
 
@@ -118,36 +120,38 @@ try {
 
 The table lists what an `APIError` carries.
 
-| Property | What it is |
-| --- | --- |
-| `status` | The HTTP status of the response |
-| `operation` | The operation that failed, such as `sites.retrieveSite` |
-| `body` | The body of the response: parsed when it is JSON, the text otherwise |
-| `requestId` | The ID of the request, when the API sent one. Quote it in a support request |
-| `retryable` | `true` for 429, 502, 503 and 504: the same call may succeed when it is sent again |
-| `suggestion` | What to check for this status |
-| `response` | The response, for its headers |
-| `code`, `message`, `docsUrl` | As on every SDK error. The code is `API_ERROR` |
+| Property                     | What it is                                                                        |
+| ---------------------------- | --------------------------------------------------------------------------------- |
+| `status`                     | The HTTP status of the response                                                   |
+| `operation`                  | The operation that failed, such as `sites.retrieveSite`                           |
+| `body`                       | The body of the response: parsed when it is JSON, the text otherwise              |
+| `requestId`                  | The ID of the request, when the API sent one. Quote it in a support request       |
+| `retryable`                  | `true` for 429, 502, 503 and 504: the same call may succeed when it is sent again |
+| `suggestion`                 | What to check for this status                                                     |
+| `response`                   | The response, for its headers                                                     |
+| `code`, `message`, `docsUrl` | As on every SDK error. The code is `API_ERROR`                                    |
 
 - An `APIError` is a `CoreError`, so `isCoreError(error)` is `true` for it. Use `isAPIError` and `isCoreError` rather than `instanceof`: they also recognise an error created by a second copy of the SDK in the same page.
 - A call that gets no answer in time rejects with a `CoreError` with the code `TIMEOUT`, which names the operation. On a server, a request that cannot be sent rejects with `EXECUTION_ERROR`, and a failing `getAccessToken` with `TOKEN_ERROR`.
 - For the headers or the status of a successful response, pass `raw: true`. The call then resolves with `{ data, response }`.
 - `parseAs: 'stream'` resolves with the body as a stream. On a server it arrives as the API sends it. In the browser the host reads the whole response before it passes it on, so the stream holds the full body at once.
 
+What each status and code means, and what to do about it, is in the [error reference](https://github.com/Sitecore/marketplace-sdk/blob/main/docs/errors.md#API_ERROR). The `docsUrl` of an `APIError` links there.
+
 ## APIs
 
 Each API is a property of the API client, has an entry point of its own, and has its own TypeScript namespace, which holds its request and response types. The table lists them with the schema and the folder of generated code behind each one.
 
-| On the client | Entry point | Namespace | API | Schema | Generated code |
-| --- | --- | --- | --- | --- | --- |
-| `api.agent` | `/agent` | `Agent` | Agent API | `schema/agent.json` | `src/agent` |
-| `api.authoring` | `/authoring` | `Authoring` | Authoring and Management GraphQL API | `schema/authoring.yaml` | `src/authoring` |
-| `api.content` | `/content` | `Content` | Experience Edge Preview and Delivery GraphQL APIs | `schema/content.yaml` | `src/content` |
-| `api.contentTransfer` | `/content-transfer` | `ContentTransfer` | Content Transfer API | `schema/content-transfer.yaml` | `src/content-transfer` |
-| `api.pages` | `/pages` | `Pages` | Pages API | `schema/pages.json` | `src/pages` |
-| `api.search` | `/search` | `Search` | Search API | `schema/search.json` | `src/search` |
-| `api.sites` | `/sites` | `Sites` | Sites API | `schema/sites.json` | `src/sites` |
-| `api.skills` | `/skills` | `Skills` | AI skills API | `schema/skills.json` | `src/skills` |
+| On the client         | Entry point         | Namespace         | API                                               | Schema                         | Generated code         |
+| --------------------- | ------------------- | ----------------- | ------------------------------------------------- | ------------------------------ | ---------------------- |
+| `api.agent`           | `/agent`            | `Agent`           | Agent API                                         | `schema/agent.json`            | `src/agent`            |
+| `api.authoring`       | `/authoring`        | `Authoring`       | Authoring and Management GraphQL API              | `schema/authoring.yaml`        | `src/authoring`        |
+| `api.content`         | `/content`          | `Content`         | Experience Edge Preview and Delivery GraphQL APIs | `schema/content.yaml`          | `src/content`          |
+| `api.contentTransfer` | `/content-transfer` | `ContentTransfer` | Content Transfer API                              | `schema/content-transfer.yaml` | `src/content-transfer` |
+| `api.pages`           | `/pages`            | `Pages`           | Pages API                                         | `schema/pages.json`            | `src/pages`            |
+| `api.search`          | `/search`           | `Search`          | Search API                                        | `schema/search.json`           | `src/search`           |
+| `api.sites`           | `/sites`            | `Sites`           | Sites API                                         | `schema/sites.json`            | `src/sites`            |
+| `api.skills`          | `/skills`           | `Skills`          | AI skills API                                     | `schema/skills.json`           | `src/skills`           |
 
 `api.content` serves both the Preview and the Delivery API: the Sitecore context ID of a call selects one.
 
@@ -159,7 +163,7 @@ function siteNames(sites: Sites.ListSitesResponse): string[] {
 }
 ```
 
-Coming from 0.x:
+Coming from 0.x (the steps for the client are in [Migrating to v1](https://github.com/Sitecore/marketplace-sdk/blob/main/docs/migrating-to-v1.md)):
 
 - `client.query('xmc.sites.listSites', { params: { query } })` and `client.mutate('ai.skills.generateBrandReview', { params: { body } })` become `api.sites.listSites({ query })` and `api.skills.generateBrandReview({ body })`. There is no `modules` option and no choice between `query` and `mutate`.
 - `await experimental_createXMCClient({ getAccessToken })` and `experimental_createAIClient` become `createAPIServerClient({ getAccessToken })`, without `await`. The Edge Platform URL is no longer read from `EDGE_PLATFORM_PROXY_URL`.
@@ -181,6 +185,12 @@ pnpm generate
 ```
 
 CI fails when the committed code differs from what the generator produces. How to leave an operation out or rename it is described in the [root README](../../README.md#controlling-client-generation-with-x-sc-sdk).
+
+## Documentation
+
+- [Migrating to v1](https://github.com/Sitecore/marketplace-sdk/blob/main/docs/migrating-to-v1.md): the breaking changes of 1.0.
+- [Versioning in 1.x](https://github.com/Sitecore/marketplace-sdk/blob/main/docs/versioning.md): what a 1.x release may change.
+- [Error reference](https://github.com/Sitecore/marketplace-sdk/blob/main/docs/errors.md): every error code, its causes and the fix.
 
 ## License
 

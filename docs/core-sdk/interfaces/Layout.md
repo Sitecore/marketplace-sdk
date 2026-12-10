@@ -6,7 +6,7 @@
 
 # Interface: Layout
 
-Defined in: [packages/core/src/shared-types.ts:268](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L268)
+Defined in: [packages/core/src/shared-types.ts:243](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L243)
 
 ## Properties
 
@@ -14,4 +14,4 @@ Defined in: [packages/core/src/shared-types.ts:268](https://github.com/Sitecore/
 
 > **type**: `"FINAL"` \| `"SHARED"`
 
-Defined in: [packages/core/src/shared-types.ts:269](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L269)
+Defined in: [packages/core/src/shared-types.ts:244](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L244)

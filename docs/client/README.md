@@ -4,48 +4,61 @@
 
 # @sitecore-marketplace-sdk/client
 
+## Enumerations
+
+- [AllowedExtensionPoints](enumerations/AllowedExtensionPoints.md)
+- [ErrorCode](enumerations/ErrorCode.md)
+- [UrlStateErrorReason](enumerations/UrlStateErrorReason.md)
+
 ## Classes
 
 - [ClientSDK](classes/ClientSDK.md)
+- [CoreError](classes/CoreError.md)
 
 ## Interfaces
 
 - [ApplicationContext](interfaces/ApplicationContext.md)
-- [ApplicationMetadata](interfaces/ApplicationMetadata.md)
-- [BaseMutationOptions](interfaces/BaseMutationOptions.md)
-- [BaseQueryOptions](interfaces/BaseQueryOptions.md)
-- [BaseQueryResult](interfaces/BaseQueryResult.md)
-- [ClientSDKConfig](interfaces/ClientSDKConfig.md)
 - [ContentFieldsUpdatedData](interfaces/ContentFieldsUpdatedData.md)
 - [ContentLayoutUpdatedData](interfaces/ContentLayoutUpdatedData.md)
+- [EventMap](interfaces/EventMap.md)
+- [FullscreenHostState](interfaces/FullscreenHostState.md)
+- [HostInfo](interfaces/HostInfo.md)
+- [HostRouteEventData](interfaces/HostRouteEventData.md)
+- [HostStateMap](interfaces/HostStateMap.md)
+- [HostTenantInfo](interfaces/HostTenantInfo.md)
+- [HostUserInfo](interfaces/HostUserInfo.md)
+- [ListenerOptions](interfaces/ListenerOptions.md)
+- [Logger](interfaces/Logger.md)
 - [MutationMap](interfaces/MutationMap.md)
 - [MutationOptions](interfaces/MutationOptions.md)
+- [NavBarItem](interfaces/NavBarItem.md)
 - [NavbarItemsProps](interfaces/NavbarItemsProps.md)
 - [PagesContext](interfaces/PagesContext.md)
+- [PagesContextPageInfo](interfaces/PagesContextPageInfo.md)
 - [PagesContextSiteInfo](interfaces/PagesContextSiteInfo.md)
+- [PagesHostState](interfaces/PagesHostState.md)
 - [QueryMap](interfaces/QueryMap.md)
 - [QueryOptions](interfaces/QueryOptions.md)
-- [QueryResult](interfaces/QueryResult.md)
-- [SDKModule](interfaces/SDKModule.md)
-- [StateQueryResult](interfaces/StateQueryResult.md)
-- [SubscribeMap](interfaces/SubscribeMap.md)
-- [SubscribeOptions](interfaces/SubscribeOptions.md)
+- [SiteContext](interfaces/SiteContext.md)
+- [StandaloneHostState](interfaces/StandaloneHostState.md)
+- [UrlStateGetResponse](interfaces/UrlStateGetResponse.md)
+- [UrlStateSetPayload](interfaces/UrlStateSetPayload.md)
+- [UrlStateSetResponse](interfaces/UrlStateSetResponse.md)
 - [UserInfo](interfaces/UserInfo.md)
-- [XmcPagesContextViewHostState](interfaces/XmcPagesContextViewHostState.md)
-- [XmcPagesContextViewTenantInfo](interfaces/XmcPagesContextViewTenantInfo.md)
-- [XmcPagesContextViewUserInfo](interfaces/XmcPagesContextViewUserInfo.md)
-- [XmcXmAppsHostState](interfaces/XmcXmAppsHostState.md)
+- [WatchOptions](interfaces/WatchOptions.md)
 
 ## Type Aliases
 
-- [AppType](type-aliases/AppType.md)
 - [ClientSDKInitConfig](type-aliases/ClientSDKInitConfig.md)
+- [EventName](type-aliases/EventName.md)
 - [HostState](type-aliases/HostState.md)
+- [JsonObject](type-aliases/JsonObject.md)
+- [JsonPrimitive](type-aliases/JsonPrimitive.md)
+- [JsonValue](type-aliases/JsonValue.md)
 - [MutationKey](type-aliases/MutationKey.md)
 - [QueryKey](type-aliases/QueryKey.md)
-- [QueryStatus](type-aliases/QueryStatus.md)
-- [SubscribeKey](type-aliases/SubscribeKey.md)
+- [WatchKey](type-aliases/WatchKey.md)
 
 ## Functions
 
-- [objectToJsonArrayBuffer](functions/objectToJsonArrayBuffer.md)
+- [isCoreError](functions/isCoreError.md)

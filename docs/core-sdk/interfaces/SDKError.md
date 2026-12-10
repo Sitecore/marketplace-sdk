@@ -6,7 +6,7 @@
 
 # Interface: SDKError
 
-Defined in: [packages/core/src/errors.ts:41](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L41)
+Defined in: [packages/core/src/errors.ts:144](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L144)
 
 Interface for SDK errors that includes an error code and optional details.
 All errors thrown by the SDK will implement this interface.
@@ -17,11 +17,21 @@ All errors thrown by the SDK will implement this interface.
 
 ## Properties
 
+### action?
+
+> `optional` **action?**: `string`
+
+Defined in: [packages/core/src/errors.ts:150](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L150)
+
+The action the error belongs to, such as `pages.context`
+
+***
+
 ### cause?
 
-> `optional` **cause**: `unknown`
+> `optional` **cause?**: `unknown`
 
-Defined in: node\_modules/.pnpm/typescript@5.8.2/node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/.pnpm/typescript@6.0.3/node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 #### Inherited from
 
@@ -33,15 +43,25 @@ Defined in: node\_modules/.pnpm/typescript@5.8.2/node\_modules/typescript/lib/li
 
 > **code**: [`ErrorCode`](../enumerations/ErrorCode.md)
 
-Defined in: [packages/core/src/errors.ts:42](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L42)
+Defined in: [packages/core/src/errors.ts:145](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L145)
 
 ***
 
 ### details?
 
-> `optional` **details**: `unknown`
+> `optional` **details?**: `unknown`
 
-Defined in: [packages/core/src/errors.ts:43](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L43)
+Defined in: [packages/core/src/errors.ts:146](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L146)
+
+***
+
+### docsUrl?
+
+> `optional` **docsUrl?**: `string`
+
+Defined in: [packages/core/src/errors.ts:152](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L152)
+
+A page that explains the error
 
 ***
 
@@ -49,7 +69,7 @@ Defined in: [packages/core/src/errors.ts:43](https://github.com/Sitecore/marketp
 
 > **message**: `string`
 
-Defined in: node\_modules/.pnpm/typescript@5.8.2/node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/.pnpm/typescript@6.0.3/node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 #### Inherited from
 
@@ -61,7 +81,7 @@ Defined in: node\_modules/.pnpm/typescript@5.8.2/node\_modules/typescript/lib/li
 
 > **name**: `string`
 
-Defined in: node\_modules/.pnpm/typescript@5.8.2/node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/.pnpm/typescript@6.0.3/node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 #### Inherited from
 
@@ -71,10 +91,20 @@ Defined in: node\_modules/.pnpm/typescript@5.8.2/node\_modules/typescript/lib/li
 
 ### stack?
 
-> `optional` **stack**: `string`
+> `optional` **stack?**: `string`
 
-Defined in: node\_modules/.pnpm/typescript@5.8.2/node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/.pnpm/typescript@6.0.3/node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 #### Inherited from
 
 `Error.stack`
+
+***
+
+### suggestion?
+
+> `optional` **suggestion?**: `string`
+
+Defined in: [packages/core/src/errors.ts:148](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L148)
+
+What the developer can do about the error

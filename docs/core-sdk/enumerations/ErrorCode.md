@@ -6,10 +6,13 @@
 
 # Enumeration: ErrorCode
 
-Defined in: [packages/core/src/errors.ts:5](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L5)
+Defined in: [packages/core/src/errors.ts:8](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L8)
 
 Enumeration of all possible error codes that can be thrown by the SDK.
 These codes help identify the type and source of errors for better error handling.
+
+A code that reaches an app from a newer or older SDK on the other side may not be in this
+list: compare codes as strings and keep a default branch.
 
 ## Enumeration Members
 
@@ -17,23 +20,17 @@ These codes help identify the type and source of errors for better error handlin
 
 > **ALREADY\_INITIALIZED**: `"ALREADY_INITIALIZED"`
 
-Defined in: [packages/core/src/errors.ts:24](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L24)
+Defined in: [packages/core/src/errors.ts:32](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L32)
 
 ***
 
-### CLIENT\_NOT\_READY
+### API\_ERROR
 
-> **CLIENT\_NOT\_READY**: `"CLIENT_NOT_READY"`
+> **API\_ERROR**: `"API_ERROR"`
 
-Defined in: [packages/core/src/errors.ts:33](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L33)
+Defined in: [packages/core/src/errors.ts:44](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L44)
 
-***
-
-### CONNECTION\_ERROR
-
-> **CONNECTION\_ERROR**: `"CONNECTION_ERROR"`
-
-Defined in: [packages/core/src/errors.ts:8](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L8)
+A Sitecore API answered a call with an HTTP error status. The API package raises it, as an `APIError`.
 
 ***
 
@@ -41,7 +38,9 @@ Defined in: [packages/core/src/errors.ts:8](https://github.com/Sitecore/marketpl
 
 > **EXECUTION\_ERROR**: `"EXECUTION_ERROR"`
 
-Defined in: [packages/core/src/errors.ts:16](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L16)
+Defined in: [packages/core/src/errors.ts:25](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L25)
+
+The other side failed while it handled the request.
 
 ***
 
@@ -49,15 +48,9 @@ Defined in: [packages/core/src/errors.ts:16](https://github.com/Sitecore/marketp
 
 > **HANDSHAKE\_FAILED**: `"HANDSHAKE_FAILED"`
 
-Defined in: [packages/core/src/errors.ts:9](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L9)
+Defined in: [packages/core/src/errors.ts:13](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L13)
 
-***
-
-### HOST\_NOT\_READY
-
-> **HOST\_NOT\_READY**: `"HOST_NOT_READY"`
-
-Defined in: [packages/core/src/errors.ts:29](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L29)
+No host answered the handshake, or the host refused it.
 
 ***
 
@@ -65,7 +58,9 @@ Defined in: [packages/core/src/errors.ts:29](https://github.com/Sitecore/marketp
 
 > **IFRAME\_ERROR**: `"IFRAME_ERROR"`
 
-Defined in: [packages/core/src/errors.ts:34](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L34)
+Defined in: [packages/core/src/errors.ts:40](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L40)
+
+The host could not load the app's iframe.
 
 ***
 
@@ -73,7 +68,7 @@ Defined in: [packages/core/src/errors.ts:34](https://github.com/Sitecore/marketp
 
 > **INITIALIZATION\_ERROR**: `"INITIALIZATION_ERROR"`
 
-Defined in: [packages/core/src/errors.ts:26](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L26)
+Defined in: [packages/core/src/errors.ts:34](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L34)
 
 ***
 
@@ -81,7 +76,9 @@ Defined in: [packages/core/src/errors.ts:26](https://github.com/Sitecore/marketp
 
 > **INVALID\_ORIGIN**: `"INVALID_ORIGIN"`
 
-Defined in: [packages/core/src/errors.ts:10](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L10)
+Defined in: [packages/core/src/errors.ts:15](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L15)
+
+A message came from an origin other than the expected one.
 
 ***
 
@@ -89,7 +86,7 @@ Defined in: [packages/core/src/errors.ts:10](https://github.com/Sitecore/marketp
 
 > **INVALID\_REQUEST**: `"INVALID_REQUEST"`
 
-Defined in: [packages/core/src/errors.ts:14](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L14)
+Defined in: [packages/core/src/errors.ts:19](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L19)
 
 ***
 
@@ -97,7 +94,7 @@ Defined in: [packages/core/src/errors.ts:14](https://github.com/Sitecore/marketp
 
 > **INVALID\_STATE**: `"INVALID_STATE"`
 
-Defined in: [packages/core/src/errors.ts:20](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L20)
+Defined in: [packages/core/src/errors.ts:28](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L28)
 
 ***
 
@@ -105,7 +102,9 @@ Defined in: [packages/core/src/errors.ts:20](https://github.com/Sitecore/marketp
 
 > **METHOD\_NOT\_FOUND**: `"METHOD_NOT_FOUND"`
 
-Defined in: [packages/core/src/errors.ts:15](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L15)
+Defined in: [packages/core/src/errors.ts:21](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L21)
+
+The other side has no handler for the action.
 
 ***
 
@@ -113,7 +112,7 @@ Defined in: [packages/core/src/errors.ts:15](https://github.com/Sitecore/marketp
 
 > **NOT\_CONNECTED**: `"NOT_CONNECTED"`
 
-Defined in: [packages/core/src/errors.ts:25](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L25)
+Defined in: [packages/core/src/errors.ts:33](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L33)
 
 ***
 
@@ -121,15 +120,17 @@ Defined in: [packages/core/src/errors.ts:25](https://github.com/Sitecore/marketp
 
 > **NOT\_INITIALIZED**: `"NOT_INITIALIZED"`
 
-Defined in: [packages/core/src/errors.ts:23](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L23)
+Defined in: [packages/core/src/errors.ts:31](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L31)
 
 ***
 
-### SUBSCRIPTION\_ERROR
+### NOT\_SUPPORTED
 
-> **SUBSCRIPTION\_ERROR**: `"SUBSCRIPTION_ERROR"`
+> **NOT\_SUPPORTED**: `"NOT_SUPPORTED"`
 
-Defined in: [packages/core/src/errors.ts:19](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L19)
+Defined in: [packages/core/src/errors.ts:23](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L23)
+
+The other side knows the action but can't perform it, for example a host without the method it needs.
 
 ***
 
@@ -137,7 +138,9 @@ Defined in: [packages/core/src/errors.ts:19](https://github.com/Sitecore/marketp
 
 > **TIMEOUT**: `"TIMEOUT"`
 
-Defined in: [packages/core/src/errors.ts:7](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L7)
+Defined in: [packages/core/src/errors.ts:11](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L11)
+
+The other side did not answer a request in time.
 
 ***
 
@@ -145,7 +148,9 @@ Defined in: [packages/core/src/errors.ts:7](https://github.com/Sitecore/marketpl
 
 > **TOKEN\_ERROR**: `"TOKEN_ERROR"`
 
-Defined in: [packages/core/src/errors.ts:30](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L30)
+Defined in: [packages/core/src/errors.ts:38](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L38)
+
+An access token could not be fetched.
 
 ***
 
@@ -153,4 +158,4 @@ Defined in: [packages/core/src/errors.ts:30](https://github.com/Sitecore/marketp
 
 > **UNKNOWN\_ERROR**: `"UNKNOWN_ERROR"`
 
-Defined in: [packages/core/src/errors.ts:11](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L11)
+Defined in: [packages/core/src/errors.ts:16](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L16)

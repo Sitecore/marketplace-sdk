@@ -6,7 +6,7 @@
 
 # Interface: Field
 
-Defined in: [packages/core/src/shared-types.ts:262](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L262)
+Defined in: [packages/core/src/shared-types.ts:237](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L237)
 
 ## Properties
 
@@ -14,15 +14,15 @@ Defined in: [packages/core/src/shared-types.ts:262](https://github.com/Sitecore/
 
 > **fieldId**: `string`
 
-Defined in: [packages/core/src/shared-types.ts:263](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L263)
+Defined in: [packages/core/src/shared-types.ts:238](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L238)
 
 ***
 
 ### originalValue?
 
-> `optional` **originalValue**: `string`
+> `optional` **originalValue?**: `string`
 
-Defined in: [packages/core/src/shared-types.ts:265](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L265)
+Defined in: [packages/core/src/shared-types.ts:240](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L240)
 
 ***
 
@@ -30,4 +30,4 @@ Defined in: [packages/core/src/shared-types.ts:265](https://github.com/Sitecore/
 
 > **value**: `string`
 
-Defined in: [packages/core/src/shared-types.ts:264](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L264)
+Defined in: [packages/core/src/shared-types.ts:239](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/shared-types.ts#L239)

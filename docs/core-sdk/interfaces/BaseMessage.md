@@ -6,7 +6,7 @@
 
 # Interface: BaseMessage
 
-Defined in: [packages/core/src/types.ts:35](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L35)
+Defined in: [packages/core/src/types.ts:89](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L89)
 
 Base message interface for all message types.
 
@@ -23,7 +23,7 @@ Base message interface for all message types.
 
 > **id**: `string`
 
-Defined in: [packages/core/src/types.ts:37](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L37)
+Defined in: [packages/core/src/types.ts:91](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L91)
 
 Unique identifier for the message
 
@@ -31,9 +31,9 @@ Unique identifier for the message
 
 ### source?
 
-> `optional` **source**: `string`
+> `optional` **source?**: `string`
 
-Defined in: [packages/core/src/types.ts:43](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L43)
+Defined in: [packages/core/src/types.ts:97](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L97)
 
 Source identifier for the message
 
@@ -43,7 +43,7 @@ Source identifier for the message
 
 > **timestamp**: `number`
 
-Defined in: [packages/core/src/types.ts:41](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L41)
+Defined in: [packages/core/src/types.ts:95](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L95)
 
 Timestamp when the message was created
 
@@ -53,6 +53,6 @@ Timestamp when the message was created
 
 > **type**: `"request"` \| `"response"` \| `"event"` \| `"handshake"`
 
-Defined in: [packages/core/src/types.ts:39](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L39)
+Defined in: [packages/core/src/types.ts:93](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L93)
 
 Message type ("request", "response", "event", or "handshake")
