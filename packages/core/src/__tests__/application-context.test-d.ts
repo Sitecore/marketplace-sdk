@@ -2,6 +2,7 @@ import { describe, expectTypeOf, test } from 'vitest';
 import type {
   AppPermissions,
   ApplicationContext,
+  ApplicationCredentialContext,
   ApplicationExtensionPointContext,
   ApplicationExtensionPointMetaContext,
   ApplicationResourceContext,
@@ -61,6 +62,22 @@ describe('application context types', () => {
     void ctx.MarketplaceAppTenantId;
     // @ts-expect-error renamed to marketplaceAppTenantId
     void runtime.MarketplaceAppTenantId;
+  });
+
+  test('credentials expose linked tenants for each declared ref', () => {
+    expectTypeOf<ApplicationContext['credentials']>().toEqualTypeOf<
+      ApplicationCredentialContext[] | undefined
+    >();
+    expectTypeOf<ApplicationRuntimeContext['credentials']>().toEqualTypeOf<
+      ApplicationCredentialContext[] | undefined
+    >();
+    expectTypeOf<ApplicationCredentialContext['ref']>().toEqualTypeOf<string>();
+    expectTypeOf<ApplicationCredentialContext['required']>().toEqualTypeOf<boolean>();
+    expectTypeOf<ApplicationCredentialContext['linkedTenants']>().toEqualTypeOf<string[]>();
+
+    // @ts-expect-error the old boolean is not part of the credential contract
+    void ctx.credentials?.[0].linked;
+    expectTypeOf<HasIndexSignature<ApplicationCredentialContext>>().toEqualTypeOf<false>();
   });
 
   test('permissions use AppPermissions, and the context carries the developer', () => {
