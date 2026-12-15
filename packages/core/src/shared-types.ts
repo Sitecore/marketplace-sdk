@@ -144,6 +144,19 @@ export interface ApplicationExtensionPointContext {
 }
 
 /**
+ * A credential the app declared and the SitecoreAI tenants that have a grant for it.
+ * The linked tenant list is a hint for the UI, not a right: CSM decides every call.
+ */
+export interface ApplicationCredentialContext {
+  /** The ref the app declared and sends as `sc-csm-ref`, e.g. `"openai"`. */
+  ref: string;
+  /** From the app's requirements: `false` means the app works without it. */
+  required: boolean;
+  /** SitecoreAI tenant IDs bound now that have a grant. */
+  linkedTenants: string[];
+}
+
+/**
  * What an app gets from `client.query('application.context')`: the host sends the
  * {@link ApplicationRuntimeContext} it was given, with the fields of `application` at the top
  * level.
@@ -164,6 +177,8 @@ export interface ApplicationContext {
   permissions?: AppPermissions;
   resourceAccess?: ApplicationResourceContext[];
   extensionPoints?: ApplicationExtensionPointContext[];
+  /** The app's declared credentials and the tenants that are linked for each ref. */
+  credentials?: ApplicationCredentialContext[];
   developer?: DeveloperInfo | null;
 }
 
@@ -203,6 +218,8 @@ export interface ApplicationRuntimeContext {
   permissions?: AppPermissions;
   resourceAccess?: ApplicationResourceContext[];
   extensionPoints?: ApplicationExtensionPointContext[];
+  /** The app's declared credentials and the tenants that are linked for each ref. */
+  credentials?: ApplicationCredentialContext[];
   developer?: DeveloperInfo | null;
 }
 
