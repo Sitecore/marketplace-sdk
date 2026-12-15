@@ -6,7 +6,7 @@
 
 # Interface: ResponseMessage\<T\>
 
-Defined in: [packages/core/src/types.ts:94](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L94)
+Defined in: [packages/core/src/types.ts:170](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L170)
 
 Response message sent in reply to a request.
 
@@ -24,9 +24,9 @@ Response message sent in reply to a request.
 
 ### data?
 
-> `optional` **data**: `T`
+> `optional` **data?**: `T`
 
-Defined in: [packages/core/src/types.ts:100](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L100)
+Defined in: [packages/core/src/types.ts:176](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L176)
 
 Response data if the request was successful
 
@@ -34,11 +34,17 @@ Response data if the request was successful
 
 ### error?
 
-> `optional` **error**: `object`
+> `optional` **error?**: `object`
 
-Defined in: [packages/core/src/types.ts:102](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L102)
+Defined in: [packages/core/src/types.ts:178](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L178)
 
 Error information if the request failed
+
+#### action?
+
+> `optional` **action?**: `string`
+
+The action the error belongs to
 
 #### code
 
@@ -48,7 +54,7 @@ Error code
 
 #### details?
 
-> `optional` **details**: `unknown`
+> `optional` **details?**: `unknown`
 
 Optional additional details about the error
 
@@ -58,13 +64,19 @@ Optional additional details about the error
 
 Error message
 
+#### suggestion?
+
+> `optional` **suggestion?**: `string`
+
+What the developer can do about the error
+
 ***
 
 ### id
 
 > **id**: `string`
 
-Defined in: [packages/core/src/types.ts:37](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L37)
+Defined in: [packages/core/src/types.ts:91](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L91)
 
 Unique identifier for the message
 
@@ -76,9 +88,9 @@ Unique identifier for the message
 
 ### source?
 
-> `optional` **source**: `string`
+> `optional` **source?**: `string`
 
-Defined in: [packages/core/src/types.ts:43](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L43)
+Defined in: [packages/core/src/types.ts:97](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L97)
 
 Source identifier for the message
 
@@ -92,7 +104,7 @@ Source identifier for the message
 
 > **success**: `boolean`
 
-Defined in: [packages/core/src/types.ts:98](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L98)
+Defined in: [packages/core/src/types.ts:174](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L174)
 
 Indicates whether the request was successful
 
@@ -102,7 +114,7 @@ Indicates whether the request was successful
 
 > **timestamp**: `number`
 
-Defined in: [packages/core/src/types.ts:41](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L41)
+Defined in: [packages/core/src/types.ts:95](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L95)
 
 Timestamp when the message was created
 
@@ -116,7 +128,7 @@ Timestamp when the message was created
 
 > **type**: `"response"`
 
-Defined in: [packages/core/src/types.ts:96](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L96)
+Defined in: [packages/core/src/types.ts:172](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/types.ts#L172)
 
 Message type is always "response"
 

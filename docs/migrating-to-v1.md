@@ -28,8 +28,15 @@ The keys and the direct methods keep their 0.x names. What changes is how result
   npx @sitecore-marketplace-sdk/codemod v1 ./src
   ```
 
-  It rewrites the common patterns and marks what it can't rewrite safely with a `// TODO(v1): …` comment that says what to do. `--dry` shows what would change without writing.
-- Then upgrade, and follow the steps below for what the codemod marked and for what the compiler reports.
+  It rewrites the common patterns and marks what it can't rewrite safely with a `// TODO(v1): …` comment that says what to do. `--dry` writes nothing: it lists the files it would change and how many `TODO(v1)` comments each would get.
+
+  - Run it once over every folder that holds app code, such as `./app ./lib` in an app without `src`.
+  - It reads the `tsconfig.app.json` or `tsconfig.json` next to the first path or in a folder above it; `--tsconfig <file>` picks another. If it warns that it found no SDK types, install the app with its 0.x packages and run it again.
+  - A file it lists as `Not migrated` is left unchanged: apply the steps below to it by hand.
+  - Running it again is safe. It changes nothing it already migrated and adds no second `TODO(v1)`.
+- Then upgrade, and follow the steps below for what the codemod marked and for what the compiler reports. Two things neither finds:
+  - A query result your code only passes on whole, such as `const res = await client.query(key); setState(res)`, is now the data, not the 0.x result object. Check what receives it.
+  - Code that compares `error.code` with `'METHOD_NOT_FOUND'` (now `NOT_SUPPORTED`, [step 3](#step-3-results-are-the-data-errors-throw)), or with `'TIMEOUT'` for `init` (now `HANDSHAKE_FAILED`, [step 1](#step-1-connect)).
 
   ```sh
   npm install @sitecore-marketplace-sdk/client@1
@@ -39,6 +46,8 @@ The keys and the direct methods keep their 0.x names. What changes is how result
   ```
 
   `core` is installed as a dependency of `client`. An app imports it only for types `client` doesn't re-export.
+
+  The SDK no longer installs `uuid` or `tslib`: if your app imports either without listing it in its own `package.json`, add it. Import SDK types from the package root; a deep import such as `@sitecore-marketplace-sdk/core/dist/types` no longer resolves.
 
 ## Step 1: connect
 
@@ -69,7 +78,7 @@ Other things to know:
 - `timeout` (30 seconds by default) is how long each request waits, and now also how long `init` waits for a host. 0.x always waited about 22 seconds for the host. A host answers once your app's page has loaded, so don't set a `timeout` shorter than your page takes to load.
 - Outside a host, `init` rejects with `HANDSHAKE_FAILED`. It was `TIMEOUT`.
 
-**Calling `init` twice.** A second `ClientSDK.init()` with the same options resolves with the same client, also while the first call is still connecting. React StrictMode mounts every component twice in development; this makes that safe without extra code. A second call with other options rejects with `ALREADY_INITIALIZED`: call `destroy()` on the first client before, or create a second client with `ClientSDK.create()`.
+**Calling `init` twice.** A second `ClientSDK.init()` with the same options resolves with the same client, also while the first call is still connecting. React StrictMode mounts every component twice in development; this makes that safe without extra code, as long as a `logger` or `target` you pass is created once, outside the component: those are the same option only when they are the same object. A second call with other options rejects with `ALREADY_INITIALIZED`: call `destroy()` on the first client before, or create a second client with `ClientSDK.create()`.
 
 **Listening before the first event.** `init` connects first, so your listeners are added after the connection exists. To have them in place earlier, create the client, add them, then connect:
 
@@ -209,13 +218,13 @@ const api = createAPIServerClient({ getAccessToken }); // no await
 const sites = await api.sites.listSites({ query: { sitecoreContextId } });
 ```
 
-A call takes the `params` of 0.x as they were, and resolves with the data: what 0.x had in `.data.data` for a `query`, and in `.data` for a `mutate` or a server call. When the API answers with an HTTP error status, the call rejects with an `APIError`, a `CoreError` with code `API_ERROR`. It carries `status`, `operation` (`'sites.listSites'`), the parsed `body`, the `requestId` the API sent and `retryable`. A request that can't be made rejects with a `CoreError`, such as `TIMEOUT`. For the response headers, pass `raw: true` to get `{ data, response }`.
+A call takes the `path`, `query`, `body`, `headers` and `signal` of the 0.x `params`, and `timeoutMs`. Another option there, such as `throwOnError` or `baseUrl`, is now a compile error: `baseUrl` is an option of the server client, and of `parseAs` only `'stream'` is left. A call resolves with the data: what 0.x had in `.data.data` for a `query`, and in `.data` for a `mutate` or a server call. When the API answers with an HTTP error status, the call rejects with an `APIError`, a `CoreError` with code `API_ERROR`. It carries `status`, `operation` (`'sites.listSites'`), the parsed `body`, the `requestId` the API sent and `retryable`. A request that can't be made rejects with a `CoreError`, such as `TIMEOUT`. For the response headers, pass `raw: true` to get `{ data, response }`.
 
 | 0.x | 1.0 |
 | --- | --- |
 | `client.query('xmc.<api>.<operation>', { params })` | `api.<api>.<operation>(params)` |
 | `client.mutate('xmc.<api>.<operation>', { params })` | `api.<api>.<operation>(params)` |
-| `client.query('ai.skills.<operation>', …)` | `api.skills.<operation>(params)` |
+| `client.mutate('ai.skills.<operation>', { params })` | `api.skills.<operation>(params)` |
 | `xmc.preview.graphql(…)`, `xmc.live.graphql(…)` | `api.content.graphql(…)`. Preview and Live are one Content API: the context ID says which. |
 | `await experimental_createXMCClient(options)`, `await experimental_createAIClient(options)` | `createAPIServerClient(options)`, without `await`: one client for every API |
 | `res.isError`, `res.data?.error`, `{ data, error }` | `try`/`catch`, with `isAPIError(error)` |
@@ -223,6 +232,8 @@ A call takes the `params` of 0.x as they were, and resolves with the data: what 
 | `experimental_XMC`, `SitesApi` | `APIClient`, `SitesClient` |
 
 The server client takes `getAccessToken`, which it calls for every request; after a 401 it calls it once more with `{ forceRefresh: true }` and sends the request again. The SDK never keeps a token: your `getAccessToken` decides how long one is reused. The other options are `baseUrl` (the SDK no longer reads `EDGE_PLATFORM_PROXY_URL`), `timeout`, `retry`, `headers`, `fetch` for edge runtimes, and `debug` and `logger`.
+
+The server client now retries, where 0.x sent each request once. After a 429, 502, 503 or 504 it sends a `GET`, `HEAD`, `OPTIONS`, `PUT` or `DELETE` up to twice more, and waits as long as `Retry-After` asks. `retry: { retries: 0 }` turns this off.
 
 An app that uses only some APIs can import just those, and its bundle carries only them:
 
@@ -233,7 +244,9 @@ import { httpTransport } from '@sitecore-marketplace-sdk/api/server';
 const sites = createSitesClient(httpTransport({ getAccessToken }));
 ```
 
-The XM Apps API, the `xmapp` keys of 0.x, is removed. Each of its operations is in the Sites or Pages API, with the same name, the same parameters and the same URL. Its types are in `Sites` and `Pages`, under the same names.
+The XM Apps API, the `xmapp` keys of 0.x, is removed. Each of its operations is in the Sites or Pages API, with the same name and the same URL. Its types are in `Sites` and `Pages`, under the same names. The parameters are the same, with two exceptions:
+- `uploadSiteThumbnail` takes the image as `body: { File }`, a `Blob` or a `File`.
+- `maxNumberOfPages` and `refreshThreshold` of the sitemap configuration are strings, not numbers.
 
 | `xmc.xmapp.*` operation | 1.0 |
 | --- | --- |
@@ -323,7 +336,12 @@ Deprecated names are removed, and the context types accept only the fields they 
 | `AppType`, `XmcXmAppsHostState` | Removed. `HostState` is keyed by extension point, and no host sends `environment` and `language`. |
 | `client.query('host.user')` | `(await client.query('host.state')).userInfo`, or `application.context` |
 | `NavBarItem.icon: Element` | `icon: string`, the URL of the icon |
-| `QueryResult`, `QueryOptions['onSuccess']`, `SubscribeOptions`, `ClientSDKConfig` | Removed, see steps 1 to 3 |
+| `QueryResult`, `BaseQueryResult`, `QueryStatus`, `BaseQueryOptions`, `BaseMutationOptions`, `QueryOptions['onSuccess']` | Removed, see step 3 |
+| `SubscribeOptions`, `SubscribeMap`, `SubscribeKey`, `StateQueryResult` | Removed, see step 2 |
+| `ClientSDKConfig`; `new ClientSDK(config)` with `targetOrigin`, `selfOrigin` and `events` | `ClientSDKInitConfig`. `new ClientSDK(options)` takes the options of `ClientSDK.init()`: `origin` instead of `targetOrigin`, see steps 1 and 2 |
+| `SDKModule` | Removed, see step 4 |
+| `await client.getValue()`: `any` | A `string` |
+| Client: `ApplicationMetadata`, `objectToJsonArrayBuffer`. Core: `MessageHandler`, `HandshakeResponse`, `IframeMetadata`, `BaseHostSchema`, `SecurityConfig`, `PortalSchema`, `AdditionalData` | Removed. Nothing used them. |
 | `experimental_Sites`, `experimental_Skills`, … | `Sites`, `Skills`, … from `@sitecore-marketplace-sdk/api`, see step 4 |
 | `ErrorCode.CONNECTION_ERROR`, `SUBSCRIPTION_ERROR`, `HOST_NOT_READY`, `CLIENT_NOT_READY` | Removed. Nothing ever raised them. |
 

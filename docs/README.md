@@ -1,36 +1,30 @@
-# Sitecore Marketplace SDK Documentation
+# Marketplace SDK documentation
 
-Welcome to the Sitecore Marketplace SDK documentation. This SDK provides tools for building applications that integrate with Sitecore's marketplace platform.
+This folder holds the guides of the Sitecore Marketplace SDK and its generated reference. It is for developers of Marketplace apps. For an overview of the SDK and a first example, start with the [root README](../README.md).
 
-## Migrating to v1
+## Guides
 
-- [Migrating to Marketplace SDK v1](./migrating-to-v1.md): every breaking change of `client` and `core` 1.0, the move from `xmc` and `ai` to `api`, and the codemod that rewrites most of them
-- [Versioning in 1.x](./versioning.md): what a 1.x release may change, and what waits for 2.0
+The table lists the guides and what each one covers.
 
-## 📚 SDK Packages
+| Guide                                 | What it covers                                                                                                                       |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| [Migrating to v1](migrating-to-v1.md) | Every breaking change of `client` and `core` 1.0, the move from `xmc` and `ai` to `api`, and the codemod that rewrites most of them. |
+| [Versioning in 1.x](versioning.md)    | What a 1.x release may change, and what waits for 2.0.                                                                               |
+| [Error reference](errors.md)          | What each error code means, what usually causes it, and how to fix it.                                                               |
 
-### Core SDK
+## Packages
 
-The foundation package providing core functionality and types.
+Each package has a README with its installation and usage. The table links them.
 
-- [Core SDK Documentation](./core-sdk/README.md)
+| Package                                    | What it is for                                                                                               |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| [`client`](../packages/client/README.md)   | Connects an app to its host: queries, mutations, events, and the direct methods with their capability names. |
+| [`api`](../packages/api/README.md)         | Typed clients for the Sitecore APIs, in the browser and on a server. It replaces `xmc` and `ai`.             |
+| [`core`](../packages/core/README.md)       | Internal. The messaging that the client and the host share.                                                  |
+| [`codemod`](../packages/codemod/README.md) | Rewrites the code of an app from 0.x to 1.0.                                                                 |
 
-### Client SDK
+## Generated reference
 
-React-based SDK for building client-side marketplace applications.
+The [`core-sdk`](core-sdk/README.md) and [`client`](client/README.md) folders are generated from the source code with `pnpm generate:docs` (TypeDoc). Don't edit them by hand. They cover core and client 1.0. The API package's reference is its [README](../packages/api/README.md) and the type declarations that come with it.
 
-- [Client SDK Documentation](./client/README.md)
-
-### API Package
-
-Type-safe interfaces for the Sitecore APIs a Marketplace app can call. In v1 it replaces the `xmc` and `ai` packages.
-
-- [API Package README](../packages/api/README.md)
-- The reference for `xmc` and `ai` 0.x, including the `experimental_XMC` server client, is on the [`release/0.x` branch](https://github.com/Sitecore/marketplace-sdk/tree/release/0.x/docs).
-
-## 🎯 Use Cases
-
-- **Client-Side Apps**: Use Client SDK for React applications
-- **Server-Side Apps**: On 0.x, use `experimental_XMC` from the `xmc` package for Node.js and serverless functions; its reference is on the `release/0.x` branch
-- **Microservices**: Direct API access for service-to-service communication
-- **Build Scripts**: Content deployment and automation scripts
+The reference for `xmc` and `ai` 0.x, including the `experimental_XMC` server client, is on the [`release/0.x` branch](https://github.com/Sitecore/marketplace-sdk/tree/release/0.x/docs).

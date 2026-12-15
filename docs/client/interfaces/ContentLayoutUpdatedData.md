@@ -6,7 +6,7 @@
 
 # Interface: ContentLayoutUpdatedData
 
-Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modules/@sitecore-marketplace-sdk/core/dist/shared-types.d.ts:228
+Defined in: packages/core/dist/index.d.ts:570
 
 ## Extends
 
@@ -18,7 +18,7 @@ Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modul
 
 > **itemId**: `string`
 
-Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modules/@sitecore-marketplace-sdk/core/dist/shared-types.d.ts:216
+Defined in: packages/core/dist/index.d.ts:558
 
 #### Inherited from
 
@@ -30,7 +30,7 @@ Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modul
 
 > **itemVersion**: `number`
 
-Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modules/@sitecore-marketplace-sdk/core/dist/shared-types.d.ts:218
+Defined in: packages/core/dist/index.d.ts:560
 
 #### Inherited from
 
@@ -42,7 +42,7 @@ Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modul
 
 > **language**: `string`
 
-Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modules/@sitecore-marketplace-sdk/core/dist/shared-types.d.ts:217
+Defined in: packages/core/dist/index.d.ts:559
 
 #### Inherited from
 
@@ -54,4 +54,4 @@ Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modul
 
 > **layout**: `Layout`
 
-Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+core@0.3.5/node\_modules/@sitecore-marketplace-sdk/core/dist/shared-types.d.ts:229
+Defined in: packages/core/dist/index.d.ts:571

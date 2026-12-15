@@ -142,7 +142,23 @@ export interface HandshakeResponseMessage extends HandshakeMessage {
 export interface RequestMessage<T = unknown> extends BaseMessage {
   /** Message type is always "request" */
   type: 'request';
-  /** The action to perform (e.g., "host.user") */
+  /**
+   * The action to perform, by its wire name. The client SDK names actions in two ways:
+   *
+   * - `client.query(key)` and `client.mutate(key)` send the key with a suffix, `<key>:query` or
+   *   `<key>:mutation`: `application.context:query`, `pages.reloadCanvas:mutation`.
+   * - A direct method sends its action without a suffix: `pages.getValue`, `pages.setValue`,
+   *   `pages.getPageHTML`, `pages.closeApp`, `host.logout`, `host.openProfile`,
+   *   `host.navigateTo.externalUrl`, `host.request` (`client.fetch()`) and
+   *   `host.setNavbarItems` (the `navbarItems` option).
+   *
+   * These are the names client 0.x sends too. Hosts on host-sdk 2.x accept both forms, because
+   * core's request router looks up a handler for the action as sent, then for the action
+   * without its `:query` or `:mutation` suffix. So a host registers a handler under the key, or under
+   * the action of a direct method, and its capabilities use the same names (see
+   * {@link PeerInfo.capabilities}). The names don't change: hosts and apps that are already
+   * deployed depend on them.
+   */
   action: string;
   /** Optional payload data for the request */
   payload?: T;

@@ -9,3 +9,5 @@ New package: `@sitecore-marketplace-sdk/api` replaces `@sitecore-marketplace-sdk
 - **No `experimental_` names.** Each API is generated once, so `experimental_Sites` and `Sites` are one namespace, `Sites`. The `XMC` and `AI` modules, the `xmc.*` and `ai.*` keys of `client.query` and `client.mutate`, and `experimental_createXMCClient` and `experimental_createAIClient` are not part of this package: the typed API client replaces them.
 - **`xmapp` is removed.** The namespace was deprecated in 0.x. Use the Sites and Pages APIs.
 - **Node.js 22 or later**, as for core and the client.
+
+To move an app from `xmc` and `ai`, see [Migrating to v1, step 4](https://github.com/Sitecore/marketplace-sdk/blob/main/docs/migrating-to-v1.md#step-4-call-sitecore-apis-through-the-api-client).
