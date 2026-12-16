@@ -5,6 +5,7 @@ import {
   PagesContextParams,
   ContentLayoutUpdatedData,
   ContentFieldsUpdatedData,
+  CanvasSelectionData,
   UrlStateGetResponse,
   UrlStateSetPayload,
   UrlStateSetResponse
@@ -13,7 +14,13 @@ import {
 // Re-export event data types from core
 export type {
   ContentLayoutUpdatedData,
-  ContentFieldsUpdatedData
+  ContentFieldsUpdatedData,
+  CanvasSelectedComponent,
+  CanvasComponentSelection,
+  CanvasFieldSelection,
+  CanvasPlaceholderSelection,
+  CanvasSelection,
+  CanvasSelectionData
 } from '@sitecore-marketplace-sdk/core';
 
 // --- Host state types ---
@@ -336,6 +343,14 @@ export interface SubscribeMap {
   };
   'pages.content.fieldsUpdated': {
     data: ContentFieldsUpdatedData;
+  };
+  /**
+   * Fires when the selection in the Pages canvas changes (component, field or placeholder),
+   * and with `selection: null` when nothing is selected.
+   * Only emitted by Pages versions that support canvas selection; on older versions it never fires.
+   */
+  'pages.canvas.selectionChanged': {
+    data: CanvasSelectionData;
   };
 }
 

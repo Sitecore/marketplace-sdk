@@ -283,3 +283,79 @@ export interface ContentLayoutUpdatedData extends BaseContentUpdatedData {
 export interface ContentFieldsUpdatedData extends BaseContentUpdatedData {
   fields: Field[];
 }
+
+/**
+ * A component (rendering) on the page in the Pages canvas.
+ */
+export interface CanvasSelectedComponent {
+  /** Rendering instance id: the `uid` of the rendering in presentation details. */
+  componentReferenceId: string;
+  /** Id of the rendering definition item. */
+  componentId: string;
+  /** Resolved datasource item id, or `null` if the component has no datasource. Never a path or a `local:` reference. */
+  datasourceId: string | null;
+  /** Key of the placeholder the component is in, as stored in presentation details. */
+  placeholderKey: string;
+}
+
+/**
+ * A component is selected in the Pages canvas.
+ */
+export interface CanvasComponentSelection {
+  type: 'component';
+  /** The selected component. */
+  component: CanvasSelectedComponent;
+}
+
+/**
+ * A field is selected in the Pages canvas.
+ */
+export interface CanvasFieldSelection {
+  type: 'field';
+  /** Component the field is rendered in, or `null` when the field is on the page item itself. */
+  component: CanvasSelectedComponent | null;
+  /** The selected field. `itemId` is the item that owns the field value (datasource or page item). */
+  field: {
+    fieldId: string;
+    itemId: string;
+    itemVersion: number;
+  };
+}
+
+/**
+ * A placeholder is selected in the Pages canvas.
+ */
+export interface CanvasPlaceholderSelection {
+  type: 'placeholder';
+  /** Component that contains the placeholder, or `null` for a top-level placeholder. */
+  component: CanvasSelectedComponent | null;
+  /** The selected placeholder. */
+  placeholder: {
+    placeholderKey: string;
+  };
+}
+
+/**
+ * The element selected in the Pages canvas, discriminated by `type`.
+ *
+ * New `type` values may be added in future versions. Apps must ignore selection types
+ * they don't recognize and should avoid exhaustive (`never`) checks on `type`.
+ */
+export type CanvasSelection =
+  | CanvasComponentSelection
+  | CanvasFieldSelection
+  | CanvasPlaceholderSelection;
+
+/**
+ * Payload of the `pages.canvas.selectionChanged` event.
+ */
+export interface CanvasSelectionData {
+  /** Id of the page item open in the canvas. */
+  itemId: string;
+  /** Language of the page open in the canvas. */
+  language: string;
+  /** Version of the page open in the canvas. */
+  itemVersion: number;
+  /** The current selection, or `null` when nothing is selected. */
+  selection: CanvasSelection | null;
+}

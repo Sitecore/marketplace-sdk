@@ -1,8 +1,9 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, expectTypeOf, vi, beforeEach, afterEach } from 'vitest';
 import { ClientSDK } from '../client';
 import { CoreSDK } from '@sitecore-marketplace-sdk/core';
 import { StateManager } from '../state';
 import { logger } from '../logger';
+import type { CanvasSelectedComponent, CanvasSelectionData } from '../sdk-types';
 
 vi.mock('@sitecore-marketplace-sdk/core');
 vi.mock('../state');
@@ -862,6 +863,97 @@ describe('ClientSDK', () => {
 
       expect(onData).toHaveBeenCalledWith(eventData);
       expect(mockOn).toHaveBeenCalledWith(eventKey, expect.any(Function));
+    });
+
+    describe('pages.canvas.selectionChanged', () => {
+      const eventKey = 'pages.canvas.selectionChanged';
+      const page = { itemId: 'page-id', language: 'en', itemVersion: 2 };
+      const component: CanvasSelectedComponent = {
+        componentReferenceId: 'rendering-uid',
+        componentId: 'rendering-definition-id',
+        datasourceId: 'datasource-id',
+        placeholderKey: 'headless-main',
+      };
+
+      const subscribeAndEmit = (eventData: CanvasSelectionData) => {
+        client = new ClientSDK(config);
+        let eventHandler: (data: any) => void;
+        const mockOn = vi.fn().mockImplementation((_key, handler) => {
+          eventHandler = handler;
+          return vi.fn();
+        });
+        client['coreSdk'] = { on: mockOn } as any;
+
+        const onData = vi.fn();
+        client.subscribe(eventKey, { onData });
+        eventHandler!(eventData);
+
+        expect(mockOn).toHaveBeenCalledWith(eventKey, expect.any(Function));
+        return onData;
+      };
+
+      it('should pass a component selection to onData unchanged', () => {
+        const eventData: CanvasSelectionData = {
+          ...page,
+          selection: { type: 'component', component },
+        };
+
+        expect(subscribeAndEmit(eventData)).toHaveBeenCalledWith(eventData);
+      });
+
+      it('should pass a field selection on the page item (component: null)', () => {
+        const eventData: CanvasSelectionData = {
+          ...page,
+          selection: {
+            type: 'field',
+            component: null,
+            field: { fieldId: 'title-field-id', itemId: 'page-id', itemVersion: 2 },
+          },
+        };
+
+        expect(subscribeAndEmit(eventData)).toHaveBeenCalledWith(eventData);
+      });
+
+      it('should pass a placeholder selection', () => {
+        const eventData: CanvasSelectionData = {
+          ...page,
+          selection: {
+            type: 'placeholder',
+            component,
+            placeholder: { placeholderKey: 'headless-main/column-1' },
+          },
+        };
+
+        expect(subscribeAndEmit(eventData)).toHaveBeenCalledWith(eventData);
+      });
+
+      it('should pass a deselect (selection: null)', () => {
+        const eventData: CanvasSelectionData = { ...page, selection: null };
+
+        expect(subscribeAndEmit(eventData)).toHaveBeenCalledWith(eventData);
+      });
+
+      it('should type onData data as CanvasSelectionData and narrow on selection.type', () => {
+        client = new ClientSDK(config);
+        client['coreSdk'] = { on: vi.fn().mockReturnValue(vi.fn()) } as any;
+
+        client.subscribe(eventKey, {
+          onData: (data) => {
+            expectTypeOf(data).toEqualTypeOf<CanvasSelectionData>();
+            if (data.selection?.type === 'field') {
+              expectTypeOf(data.selection.field).toEqualTypeOf<{
+                fieldId: string;
+                itemId: string;
+                itemVersion: number;
+              }>();
+              expectTypeOf(data.selection.component).toEqualTypeOf<CanvasSelectedComponent | null>();
+            }
+            if (data.selection?.type === 'component') {
+              expectTypeOf(data.selection.component).toEqualTypeOf<CanvasSelectedComponent>();
+            }
+          },
+        });
+      });
     });
   });
 });

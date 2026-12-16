@@ -445,6 +445,30 @@ export class ClientSDK {
    *
    * // Later: cleanup subscription
    * unsubscribe();
+   *
+   * // React to the selection in the Pages canvas, narrowing on `selection.type`
+   * client.subscribe('pages.canvas.selectionChanged', {
+   *   onData: ({ selection }) => {
+   *     if (!selection) {
+   *       // Nothing is selected
+   *       return;
+   *     }
+   *     switch (selection.type) {
+   *       case 'component':
+   *         console.log('Component:', selection.component.componentReferenceId);
+   *         break;
+   *       case 'field':
+   *         console.log('Field:', selection.field.fieldId, 'in', selection.component?.componentReferenceId);
+   *         break;
+   *       case 'placeholder':
+   *         console.log('Placeholder:', selection.placeholder.placeholderKey);
+   *         break;
+   *       default:
+   *         // Ignore selection types added in future versions
+   *         break;
+   *     }
+   *   }
+   * });
    * ```
    */
   subscribe<K extends SubscribeKey>(eventKey: K, options: SubscribeOptions<K>): () => void {

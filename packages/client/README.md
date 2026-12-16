@@ -303,6 +303,42 @@ try {
 - The host's URL holds the state of every app instance on the page. When it's full, the host removes the state of other instances, starting with the least recently saved, so state saved earlier may be missing from a later link.
 - Saving fails with `INVALID_REQUEST` and a `details.reason` of `NOT_PLAIN_OBJECT`, `NOT_SERIALIZABLE` or `STATE_TOO_LARGE`, with `INVALID_STATE` after the user switched organization or tenant on the page, and with `METHOD_NOT_FOUND` when the host doesn't support URL state or hasn't turned it on.
 
+### React to the selection in the Pages canvas
+
+Subscribe to `pages.canvas.selectionChanged` to know which component, field or placeholder the user selected in the XM Cloud page builder canvas. The event carries the page (`itemId`, `language`, `itemVersion`) and a `selection` that is `null` when nothing is selected.
+
+```typescript
+const unsubscribe = client.subscribe('pages.canvas.selectionChanged', {
+  onData: ({ itemId, selection }) => {
+    if (!selection) {
+      return; // Nothing selected
+    }
+    switch (selection.type) {
+      case 'component':
+        console.log('Component', selection.component.componentReferenceId, 'on page', itemId);
+        break;
+      case 'field':
+        // `component` is null when the field is on the page item itself
+        console.log('Field', selection.field.fieldId, 'of item', selection.field.itemId);
+        break;
+      case 'placeholder':
+        // `component` is null for a top-level placeholder
+        console.log('Placeholder', selection.placeholder.placeholderKey);
+        break;
+      default:
+        break; // Ignore selection types added in later versions
+    }
+  },
+});
+```
+
+`CanvasSelectionData`, `CanvasSelection` and the per-type selection interfaces are exported by this package.
+
+- `component.componentReferenceId` is the rendering's `uid` in presentation details (the rendering instance id). `component.datasourceId` is always a resolved item id or `null`, never a path or a `local:` reference.
+- New `selection.type` values may be added later. Ignore types you don't recognize, and don't use exhaustive `never` checks on `type`.
+- The event fires only on Pages versions that support canvas selection. On older versions it never fires.
+- Pages sends the current selection when your app loads, but this is best effort: the event isn't replayed, so if you subscribe after it was sent, you get the selection on the next change.
+
 ## Documentation
 
 For more information, refer to the reference documentation in the `/docs` folder, and the official [Marketplace developer documentation](https://doc.sitecore.com/mp/en/developers/marketplace/introduction-to-sitecore-marketplace.html) and [Marketplace SDK documentation](https://doc.sitecore.com/mp/en/developers/sdk/latest/sitecore-marketplace-sdk/sitecore-marketplace-sdk-for-javascript.html).
