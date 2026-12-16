@@ -31,7 +31,8 @@ export const createClient = (config: Config = {}): Client => {
     RequestOptions
   >();
 
-  // @ts-expect-error
+  // @ts-expect-error The implementation returns a plain union, which TypeScript can't match to
+  // the generic RequestResult<TData, TError, ThrowOnError> that Client['request'] declares.
   const request: Client['request'] = async (options) => {
     const opts = {
       ..._config,

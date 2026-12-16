@@ -1,13 +1,8 @@
 /**
- * @deprecated Use AllowedExtensionPoints instead
+ * The handshake protocol this version of core can speak. Protocol 2 adds the SDK versions and
+ * the host's capabilities to the handshake. SDKs that send no protocol count as protocol 1.
  */
-export enum AllowedTouchpoints {
-  standalone = 'standalone',
-  xmcFullscreen = 'xmc:fullscreen',
-  xmcPagesContextPanel = 'xmc:pages:contextpanel',
-  xmcPagesCustomField = 'xmc:pages:customfield',
-  xmcDashboardBlocks = 'xmc:dashboardblocks',
-}
+export const PROTOCOL_VERSION = 2;
 
 /**
  * Allowed extension points for Sitecore Marketplace applications.

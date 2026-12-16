@@ -4,7 +4,7 @@
     "rootDir": "src",
     "target": "ESNext",
     "module": "ESNext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "strict": true,
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
@@ -14,7 +14,6 @@
     "sourceMap": true,
     "declaration": true,
     "composite": true,
-    "baseUrl": ".",
     "resolveJsonModule": true,
     "importHelpers": true,
     "types": ["vitest"]

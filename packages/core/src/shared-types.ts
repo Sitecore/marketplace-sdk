@@ -117,23 +117,6 @@ export interface ApplicationResourceContext {
     live: string;
     preview: string;
   };
-  [key: string]: any;
-}
-
-/**
- * Represents a touchpoint metadata in an application runtime context.
- * @deprecated Use ApplicationExtensionPointMetaContext instead
- */
-export interface ApplicationTouchpointMetaContext {
-  route: string;
-  id: string;
-  title?: string;
-  description?: string;
-  iconUrl?: string;
-  pictureUrl?: string;
-  developerName?: string;
-  display?: string;
-  [key: string]: any;
 }
 
 /**
@@ -148,18 +131,6 @@ export interface ApplicationExtensionPointMetaContext {
   pictureUrl?: string;
   developerName?: string;
   display?: string;
-  [key: string]: any;
-}
-
-/**
- * Represents a touchpoint in an application runtime context.
- * @deprecated Use ApplicationExtensionPointContext instead
- */
-export interface ApplicationTouchpointContext {
-  touchpointId: string;
-  route?: string;
-  meta?: ApplicationTouchpointMetaContext[];
-  [key: string]: any;
 }
 
 /**
@@ -167,37 +138,40 @@ export interface ApplicationTouchpointContext {
  */
 export interface ApplicationExtensionPointContext {
   extensionPointId: string;
-  route?: string;
+  /** `null` when the extension point has no route of its own */
+  route?: string | null;
   meta?: ApplicationExtensionPointMetaContext[];
-  [key: string]: any;
 }
 
+/**
+ * What an app gets from `client.query('application.context')`: the host sends the
+ * {@link ApplicationRuntimeContext} it was given, with the fields of `application` at the top
+ * level.
+ *
+ * A field typed `| null` is sent as `null` when it is empty, so check it with `!= null` or `?.`,
+ * not `!== undefined`. `url` is never empty: a host doesn't start an app without it.
+ */
 export interface ApplicationContext {
   id: string;
   url: string;
   name?: string;
   type?: string;
-  iconUrl?: string;
-  state?: string;
+  iconUrl?: string | null;
+  state?: string | null;
   installationId?: string;
-  MarketplaceAppTenantId?: string;
+  marketplaceAppTenantId?: string | null;
   organizationId?: string;
-  permissions?: Permissions;
-  /** @deprecated Use resourceAccess instead */
-  resources?: ApplicationResourceContext[];
-  /** @deprecated Use extensionPoints instead */
-  touchpoints?: ApplicationTouchpointContext[];
+  permissions?: AppPermissions;
   resourceAccess?: ApplicationResourceContext[];
   extensionPoints?: ApplicationExtensionPointContext[];
-  [key: string]: any;
+  developer?: DeveloperInfo | null;
 }
 
 /**
  * Represents a collection of permission settings for different contexts.
  */
-export interface Permissions {
+export interface AppPermissions {
   iframe?: IFramePermission;
-  [key: string]: any;
 }
 
 /**
@@ -208,34 +182,28 @@ export interface IFramePermission {
   sandbox?: string[];
   /** Array of allow permissions (e.g., "clipboard-write", "clipboard-read") */
   allow?: string[];
-  [key: string]: any;
 }
 
 /**
- * Represents the runtime context of an application.
+ * Represents the runtime context of an application. A field typed `| null` is sent as `null`
+ * when it is empty.
  */
 export interface ApplicationRuntimeContext {
   installationId: string;
-  MarketplaceAppTenantId?: string;
+  marketplaceAppTenantId?: string | null;
   organizationId?: string;
   application: {
     id: string;
     name: string;
     type: string;
     url: string;
-    iconUrl?: string;
-    state: string;
-    [key: string]: any;
+    iconUrl?: string | null;
+    state: string | null;
   };
-  permissions?: Permissions;
-  /** @deprecated Use resourceAccess instead */
-  resources?: ApplicationResourceContext[];
-  /** @deprecated Use extensionPoints instead */
-  touchpoints?: ApplicationTouchpointContext[];
+  permissions?: AppPermissions;
   resourceAccess?: ApplicationResourceContext[];
   extensionPoints?: ApplicationExtensionPointContext[];
-  developer?: DeveloperInfo;
-  [key: string]: any;
+  developer?: DeveloperInfo | null;
 }
 
 /**
@@ -359,3 +327,169 @@ export interface CanvasSelectionData {
   /** The current selection, or `null` when nothing is selected. */
   selection: CanvasSelection | null;
 }
+
+// --- Pages context, sent by Pages in the `pages.context` query and event ---
+
+/**
+ * The site and the page that are open in Pages. The fields are the ones Pages sends; a field that
+ * is not declared here is a compile error, not `any`. Parts whose shape is not described are
+ * `unknown`: check them before use.
+ */
+export interface PagesContext {
+  siteInfo?: PagesContextSiteInfo;
+  pageInfo?: PagesContextPageInfo;
+}
+
+export interface PagesContextSiteInfo {
+  id?: string;
+  hostId?: string;
+  name?: string;
+  displayName?: string;
+  language?: string;
+  appName?: string;
+  /** The URL scheme of the site, such as `https` */
+  scheme?: string;
+  targetHostname?: string;
+  hostnames?: string[];
+  renderingHostName?: string;
+  mediaRoot?: string;
+  layoutServiceConfig?: string;
+  renderingEngineEndpointUrl?: string;
+  renderingEngineApplicationUrl?: string;
+  pointOfSale?: {
+    language?: string;
+    name?: string;
+  }[];
+  startItemId?: string;
+  supportedLanguages?: string[];
+  collectionId?: string;
+  properties?: {
+    isSxaSite?: boolean;
+    tagsFolderId?: string;
+    isLocalDatasourcesEnabled?: boolean;
+  };
+  description?: string;
+  thumbnail?: {
+    url?: string;
+    rootPath?: string;
+    autogenerated?: boolean;
+  };
+  created?: string;
+  createdBy?: string;
+  sortOrder?: number;
+  brandKitId?: string;
+  permissions?: {
+    canAdmin?: boolean;
+    canWrite?: boolean;
+    canCreate?: boolean;
+    canDelete?: boolean;
+    canRename?: boolean;
+    canRead?: boolean;
+    canPublish?: boolean;
+    canDuplicate?: boolean;
+  };
+  languages?: string[];
+  hosts?: unknown;
+  errorPagesConfiguration?: unknown;
+  settings?: {
+    thumbnailsRootPath?: string;
+    generateThumbnails?: string;
+  };
+}
+
+export interface PageInfoPageVersion {
+  name?: string;
+  id?: string;
+  version?: number;
+  versionName?: string;
+  revision?: string;
+  versions?: unknown;
+  displayName?: string;
+  icon?: string;
+  path?: string;
+  url?: string;
+  hasChildren?: boolean;
+  ancestors?: unknown;
+  language?: string;
+  parent?: {
+    id?: string;
+  };
+  workflow?: unknown;
+  template?: {
+    name?: string;
+    id?: string;
+    displayName?: string;
+    baseTemplateIds?: string[] | null;
+    path?: string;
+  };
+  fields?: unknown;
+  isFolder?: boolean;
+  hasPresentation?: boolean;
+  templateId?: string | null;
+  isLatestPublishableVersion?: boolean;
+  creationDate?: string;
+  updatedDate?: string;
+  createdBy?: string;
+  updatedBy?: string;
+  permissions?: {
+    canWrite?: boolean;
+    canDelete?: boolean;
+    canRename?: boolean;
+    canCreate?: boolean;
+    canPublish?: boolean;
+    canWriteLanguage?: boolean;
+  };
+  locking?: {
+    lockedByCurrentUser?: boolean;
+    isLocked?: boolean;
+  };
+  publishing?: {
+    hasPublishableVersion?: boolean;
+    isPublishable?: boolean;
+    validFromDate?: string;
+    validToDate?: string;
+    isAvailableToPublish?: boolean;
+  };
+  presentationDetails?: string;
+  layoutEditingKind?: unknown;
+  route?: string;
+}
+
+export interface PagesContextPageInfo extends PageInfoPageVersion {
+  versions?: PageInfoPageVersion[];
+  hasVersions?: boolean;
+  children?: unknown;
+  insertOptions?: unknown;
+}
+
+/**
+ * Payload of the `host.route` event, sent by the Portal shell when the user picks one of the
+ * app's top-bar menu items.
+ */
+export interface HostRouteEventData {
+  /** The route the app should show, such as `/settings` */
+  route: string;
+}
+
+/**
+ * The events a host sends to an app, keyed by wire name, with each one's payload. Host and
+ * client SDKs type `emit()` and `on()` with it. Wire names never change.
+ */
+export interface EventMap {
+  /** The open site and page in Pages changed */
+  'pages.context': PagesContext;
+  /** Fields of an item were saved in Pages */
+  'pages.content.fieldsUpdated': ContentFieldsUpdatedData;
+  /** The layout of an item was saved in Pages */
+  'pages.content.layoutUpdated': ContentLayoutUpdatedData;
+  /**
+   * The selection in the Pages canvas changed: a component, a field or a placeholder, or
+   * `selection: null` when nothing is selected. Only sent by Pages versions that support it.
+   */
+  'pages.canvas.selectionChanged': CanvasSelectionData;
+  /** The user picked one of the app's top-bar menu items in the Portal shell */
+  'host.route': HostRouteEventData;
+}
+
+/** Wire name of an event in {@link EventMap}. */
+export type EventName = keyof EventMap;

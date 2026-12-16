@@ -1,7 +1,6 @@
-import { CoreError, ErrorCode } from './errors';
+import { CoreError, ErrorCode, defaultSuggestion, isCoreError } from './errors';
 import { EventEmitter } from './event-emitter';
 import { HandshakeManager } from './handshake-manager';
-import { v4 as uuidV4 } from 'uuid';
 import {
   Message,
   RequestMessage,
@@ -11,9 +10,12 @@ import {
   HandshakeResponseMessage,
   CoreSDKConfig,
   HandshakeConfig,
+  PeerInfo,
 } from './types';
-import { AllowedOrigins } from './allowed-origins';
+import { createLogger, type Logger } from './logger';
+import { SITECORE_ORIGINS, isAllowedOrigin, isSecureOrigin } from './allowed-origins';
 import { URL_STATE_ACTION } from './url-state';
+import { createUuid } from './uuid';
 
 const DEFAULT_TIMEOUT = 30000; // 30 seconds
 const REDACTED = '[redacted]';
@@ -28,7 +30,7 @@ const REDACTED = '[redacted]';
  * - Handshake protocol for secure initialization
  */
 export class PostMessageBridge {
-  private eventEmitter = new EventEmitter();
+  private eventEmitter: EventEmitter;
   private handshakeManager: HandshakeManager | null = null;
 
   /**
@@ -41,6 +43,8 @@ export class PostMessageBridge {
       resolve: (value: any) => void;
       reject: (error: Error) => void;
       timeout: NodeJS.Timeout;
+      /** The action as it was sent, for errors that arrive without one. */
+      action: string;
     }
   >();
 
@@ -60,8 +64,14 @@ export class PostMessageBridge {
   private listenerMode = false;
   private sessionId?: string;
   private sdkType: 'host' | 'client' | undefined;
+  private logger: Logger;
+  /** What the other side sent in the last completed handshake. */
+  private peer: PeerInfo | null = null;
+  private handshakeListeners = new Set<(peer: PeerInfo) => void>();
 
   constructor(private config: CoreSDKConfig) {
+    this.logger = createLogger(config);
+    this.eventEmitter = new EventEmitter(this.logger);
     window.addEventListener('message', this.handleMessage);
     
     // If no target is provided, we're in listener mode
@@ -97,7 +107,7 @@ export class PostMessageBridge {
     // Process the buffered messages that came from the target, including its handshake. Messages
     // from other windows, such as another iframe of the same app, are dropped.
     if (this.bufferedMessages.length > 0) {
-      console.debug(`[${this.sdkType} PostMessageBridge] Processing ${this.bufferedMessages.length} buffered messages`);
+      this.logger.debug(`[${this.sdkType} PostMessageBridge] Processing ${this.bufferedMessages.length} buffered messages`);
 
       // Create a copy of the buffer to iterate over as we'll be clearing it
       const messagesToProcess = [...this.bufferedMessages];
@@ -118,7 +128,8 @@ export class PostMessageBridge {
    */
   private formatError(error: Error): Error {
     const sdkTypePrefix = this.sdkType ? `[${this.sdkType} SDK] ` : '[SDK] ';
-    error.message = sdkTypePrefix + error.message;
+    // Two callers can get the same error, for example two connect() calls that share a handshake.
+    if (!error.message.startsWith(sdkTypePrefix)) error.message = sdkTypePrefix + error.message;
     return error;
   }
 
@@ -134,6 +145,17 @@ export class PostMessageBridge {
     }
 
     this.sdkType = handshakeConfig.type;
+    // A message from this origin would never be accepted: say so now, not after a timeout.
+    const targetOrigin = this.config.targetOrigin;
+    if (!this.isNullOrEmpty(targetOrigin) && !isSecureOrigin(targetOrigin!)) {
+      throw this.formatError(
+        new CoreError(
+          ErrorCode.INVALID_ORIGIN,
+          `"${targetOrigin}" can't be the origin of the other side: it must use https:, or be http://localhost during development`,
+          { origin: targetOrigin },
+        ),
+      );
+    }
     this.initialized = true;
     
     // Create the handshake manager
@@ -143,6 +165,11 @@ export class PostMessageBridge {
       selfOrigin: handshakeConfig.selfOrigin,
       version: handshakeConfig.version,
       timeout: this.config.timeout || DEFAULT_TIMEOUT,
+      protocol: handshakeConfig.protocol,
+      sdk: handshakeConfig.sdk,
+      capabilities: handshakeConfig.capabilities,
+      logger: this.logger,
+      onComplete: (peer) => this.handshakeCompleted(peer),
     });
 
     // For the host, we just initialize the handshake manager
@@ -222,7 +249,7 @@ export class PostMessageBridge {
     if (action.split(':')[0] === URL_STATE_ACTION) this.urlStateRequestIds.add(id);
 
     // Log outbound request details.
-    console.debug(
+    this.logger.debug(
       `[${this.sdkType} PostMessageBridge] Outbound Request - Action: ${action}, Message:`,
       this.loggable(message),
     );
@@ -232,17 +259,11 @@ export class PostMessageBridge {
         if (this.pendingRequests.has(id)) {
           this.pendingRequests.delete(id);
           this.urlStateRequestIds.delete(id);
-          reject(
-            this.formatError(
-              CoreError.timeout(
-                `Request for action "${action}" timed out after ${timeoutMs} ms.`,
-              ),
-            ),
-          );
+          reject(this.formatError(CoreError.timeout({ action, timeoutMs })));
         }
       }, timeoutMs);
 
-      this.pendingRequests.set(id, { resolve, reject, timeout });
+      this.pendingRequests.set(id, { resolve, reject, timeout, action });
       this.postMessage(message);
     });
   }
@@ -279,17 +300,63 @@ export class PostMessageBridge {
   /**
    * Cleans up all resources used by the bridge.
    * Should be called when the bridge is no longer needed.
+   *
+   * Requests that still wait for an answer, and a `connect()` that still waits for the host,
+   * reject with `NOT_CONNECTED`: nothing can answer them any more.
    */
   destroy(): void {
     window.removeEventListener('message', this.handleMessage);
     this.eventEmitter.clear();
-    this.pendingRequests.forEach(({ timeout }) => clearTimeout(timeout));
+    const destroyed = (action?: string) =>
+      new CoreError(ErrorCode.NOT_CONNECTED, 'SDK destroyed', undefined, { action });
+    // connect() adds the SDK prefix to the error of a failed handshake itself.
+    this.handshakeManager?.cancel(destroyed());
+    const pending = [...this.pendingRequests.values()];
     this.pendingRequests.clear();
+    for (const { timeout, reject, action } of pending) {
+      clearTimeout(timeout);
+      reject(this.formatError(destroyed(action)));
+    }
     this.urlStateRequestIds.clear();
     this.bufferedMessages = [];
     this.handshakeManager = null;
+    this.handshakeListeners.clear();
+    this.peer = null;
     this.initialized = false;
     this.connected = false;
+  }
+
+  /**
+   * What the other side sent in the last completed handshake, or `null` before the first one.
+   */
+  getPeer(): PeerInfo | null {
+    return this.peer;
+  }
+
+  /**
+   * Calls `handler` each time a handshake completes, with what the other side sent. A host sees
+   * one call per handshake it answers, including a new one after the app reloads in its iframe.
+   * A client sees one call. Returns a function that removes the handler.
+   */
+  onHandshake(handler: (peer: PeerInfo) => void): () => void {
+    this.handshakeListeners.add(handler);
+    return () => {
+      this.handshakeListeners.delete(handler);
+    };
+  }
+
+  private handshakeCompleted(peer: PeerInfo): void {
+    this.peer = peer;
+    // A client's handshake is complete once the host answers, so its handlers can send requests.
+    // connect() sets this too, but only after they have run.
+    if (this.sdkType === 'client') this.connected = true;
+    for (const handler of [...this.handshakeListeners]) {
+      try {
+        handler(peer);
+      } catch (error) {
+        this.logger.error(`[${this.sdkType} PostMessageBridge] Error in handshake handler:`, error);
+      }
+    }
   }
 
   /**
@@ -299,6 +366,9 @@ export class PostMessageBridge {
   private handleMessage = (event: MessageEvent): void => {
     const message = event.data as Message;
 
+    // Any window can post anything here, `null` and strings included.
+    if (typeof message !== 'object' || message === null) return;
+
     if (!message.source || message.source !== this.source) {
       // This ensures that the message is from the SDK and not from another source.
       return;
@@ -306,15 +376,15 @@ export class PostMessageBridge {
 
     // Determine the expected origin.
     try {
-      let isValidOrigin = this.isValidOrigin(event, message);
+      const isValidOrigin = this.isValidOrigin(event, message);
       if (!isValidOrigin) {
-        const error = this.formatError(CoreError.invalidOrigin(event.origin));
-        console.warn(error);
+        const error = this.formatError(CoreError.invalidOrigin(event.origin, this.config.targetOrigin));
+        this.logger.warn(error);
         // If the message comes from an unexpected origin, simply ignore it.
         return;
       }
     } catch (error) {
-      console.warn(`[${this.sdkType} PostMessageBridge] Error parsing origin:`, error);
+      this.logger.warn(`[${this.sdkType} PostMessageBridge] Error parsing origin:`, error);
       return;
     }
     
@@ -322,7 +392,7 @@ export class PostMessageBridge {
     // handshake is buffered too: until the target is known, it may come from another iframe.
     if (this.listenerMode || !this.config.target) {
       this.bufferedMessages.push({ message, origin: event.origin, source: event.source });
-      console.debug(
+      this.logger.debug(
         `[${this.sdkType} PostMessageBridge] Buffering message in listener mode:`,
         this.loggable(message),
       );
@@ -357,28 +427,27 @@ export class PostMessageBridge {
   }
 
   private isValidOrigin(event: MessageEvent, message: Message): boolean {
-    let isValidOrigin = false;
+    let isValidOrigin: boolean;
 
-    // For client SDK, we need to validate the origin during the handshake.
+    // https: only, also for the Sitecore domains trusted by default. http: passes for a page on
+    // this machine, when it is the expected origin.
+    if (!isSecureOrigin(event.origin)) return false;
+
+    // A client that was given no origin for its host accepts the handshake of a host on its list
+    // of allowed origins: the production Sitecore domains, unless it was given another list.
     if (this.sdkType === 'client' && message.type === 'handshake' && this.isNullOrEmpty(this.config.targetOrigin)) {
-      try {
-        const { hostname } = new URL(event.origin);
-        isValidOrigin = AllowedOrigins.some(
-          allowedOrigin => hostname === allowedOrigin || hostname.endsWith('.' + allowedOrigin)
-        );
-      } catch {
-        isValidOrigin = false;
-      }
-      //Once origin is confirmed, targetOrigin will not be null
-      if (isValidOrigin) {
+      isValidOrigin = isAllowedOrigin(event.origin, this.config.allowedOrigins ?? SITECORE_ORIGINS);
+      // Once origin is confirmed, targetOrigin will not be null. Only the target window's
+      // handshake sets it: another frame on an allowed domain must not pin its own origin.
+      if (isValidOrigin && !this.isFromOtherWindow(event.source)) {
         this.config.targetOrigin = event.origin;
       }
     } else {
-      let expectedOrigin = this.config.targetOrigin!;
+      const expectedOrigin = this.config.targetOrigin!;
       const eventOriginUrl = new URL(event.origin);
       const expectedOriginUrl = new URL(expectedOrigin);
 
-      console.debug(
+      this.logger.debug(
         `[${this.sdkType} PostMessageBridge] Received message:`,
         this.loggable(message),
         `from origin: ${eventOriginUrl.origin}. Expected origin: ${expectedOriginUrl.origin}`,
@@ -394,9 +463,9 @@ export class PostMessageBridge {
    * Processes a message after origin validation.
    * 
    * @param message - The message to process
-   * @param origin - The origin the message came from
+   * @param _origin - The origin the message came from, already validated by the caller
    */
-  private processMessage(message: Message, origin: string): void {
+  private processMessage(message: Message, _origin: string): void {
     // Handle handshake messages
     if (message.type === 'handshake') {
       if (this.handshakeManager) {
@@ -411,9 +480,21 @@ export class PostMessageBridge {
       return;
     }
 
-    // Don't process other message types until connected
+    // A client handles nothing until its own handshake is answered.
     if (!this.connected && this.sdkType === 'client') {
-      console.warn(`[${this.sdkType} PostMessageBridge] Ignoring message, not connected yet:`, message);
+      // An event that comes earlier is one the app misses: a warning, without the payload.
+      // A request that comes earlier is expected. A host asks the page whether it is connected,
+      // and no answer is the answer; with two clients on one page, the question that follows the
+      // first client's handshake reaches the second one too.
+      if (message.type === 'event') {
+        this.logger.warn(
+          `[${this.sdkType} PostMessageBridge] Ignoring event "${message.event}", not connected yet`,
+        );
+      }
+      this.logger.debug(
+        `[${this.sdkType} PostMessageBridge] Ignoring ${message.type}, not connected yet:`,
+        this.loggable(message),
+      );
       return;
     }
 
@@ -437,7 +518,7 @@ export class PostMessageBridge {
    */
   private handleResponse(message: ResponseMessage): void {
     // Log inbound response details.
-    console.debug(
+    this.logger.debug(
       `[${this.sdkType} PostMessageBridge] Handling response for message ID: %s`,
       message.id,
       this.loggable(message),
@@ -446,7 +527,7 @@ export class PostMessageBridge {
     const pending = this.pendingRequests.get(message.id);
     if (!pending) return;
 
-    const { resolve, reject, timeout } = pending;
+    const { resolve, reject, timeout, action } = pending;
     clearTimeout(timeout);
     this.pendingRequests.delete(message.id);
     this.urlStateRequestIds.delete(message.id);
@@ -454,14 +535,19 @@ export class PostMessageBridge {
     if (message.success) {
       resolve(message.data);
     } else {
+      // An error from a side that sends no suggestion or action still gets both: the suggestion
+      // of its code, and the action of the request it answers.
       if (message.error) {
         reject(
           this.formatError(
-            new CoreError(message.error.code, message.error.message, message.error.details),
+            new CoreError(message.error.code, message.error.message, message.error.details, {
+              suggestion: this.stringOrUndefined(message.error.suggestion),
+              action: this.stringOrUndefined(message.error.action) ?? action,
+            }),
           ),
         );
       } else {
-        reject(this.formatError(new CoreError(ErrorCode.UNKNOWN_ERROR, 'Unknown error')));
+        reject(this.formatError(new CoreError(ErrorCode.UNKNOWN_ERROR, undefined, undefined, { action })));
       }
     }
   }
@@ -479,7 +565,7 @@ export class PostMessageBridge {
    * @param message - The received request message.
    */
   private async handleRequest(message: RequestMessage): Promise<void> {
-    console.debug(
+    this.logger.debug(
       `[${this.sdkType} PostMessageBridge] Handling request for action: %s`,
       message.action,
       this.loggable(message),
@@ -500,14 +586,12 @@ export class PostMessageBridge {
     const catchAllHandler = this.requestHandlers.get('*');
     if (!handler && !catchAllHandler) {
       // No handler registered for this action, send an error response.
+      const notFound = CoreError.methodNotFound(message.action);
       const response: ResponseMessage = {
         id: message.id,
         type: 'response',
         success: false,
-        error: {
-          code: ErrorCode.METHOD_NOT_FOUND,
-          message: `No handler found for request action "${message.action}".`,
-        },
+        error: { code: notFound.code, message: notFound.message, action: message.action },
         timestamp: Date.now(),
       };
       this.postMessage(response);
@@ -538,6 +622,7 @@ export class PostMessageBridge {
           ? {
               code: err.code,
               message: err.message || 'Error processing request',
+              ...this.publicContext(err),
               details: this.publicDetails(err.details),
             }
           : {
@@ -556,7 +641,8 @@ export class PostMessageBridge {
    * Matches CoreErrors from any bundled copy of core, not only this module's class.
    */
   private isCoreError(err: unknown): err is CoreError {
-    if (err instanceof CoreError) return true;
+    if (isCoreError(err)) return true;
+    // A copy of core from before 1.0 has no brand.
     const candidate = err as Partial<CoreError> | null;
     return (
       candidate?.name === 'CoreError' &&
@@ -574,6 +660,24 @@ export class PostMessageBridge {
   }
 
   /**
+   * A CoreError's string `suggestion` and `action` cross to the other window. The suggestion every
+   * error of its code gets stays here: the other side adds its own.
+   */
+  private publicContext(err: CoreError): { suggestion?: string; action?: string } {
+    const own = this.stringOrUndefined(err.suggestion);
+    const suggestion = own === defaultSuggestion(err.code) ? undefined : own;
+    const action = this.stringOrUndefined(err.action);
+    return {
+      ...(suggestion !== undefined ? { suggestion } : {}),
+      ...(action !== undefined ? { action } : {}),
+    };
+  }
+
+  private stringOrUndefined(value: unknown): string | undefined {
+    return typeof value === 'string' ? value : undefined;
+  }
+
+  /**
    * Sends a message to the other side through postMessage.
    */
   private postMessage(message: Message): void {
@@ -586,7 +690,7 @@ export class PostMessageBridge {
 
     // Detailed logging added for tracing sent messages.
     message.source = this.source;
-    console.debug(
+    this.logger.debug(
       `[${this.sdkType} PostMessageBridge] Sending message:`,
       this.loggable(message),
       `to targetOrigin: ${this.config.targetOrigin}`,
@@ -612,7 +716,7 @@ export class PostMessageBridge {
    * Generates a unique message ID.
    */
   private generateId(): string {
-    return uuidV4();
+    return createUuid();
   }
 
   /**

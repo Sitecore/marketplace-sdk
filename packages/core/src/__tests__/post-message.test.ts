@@ -1,5 +1,6 @@
 import { PostMessageBridge } from '../post-message';
 import { CoreError, ErrorCode } from '../errors';
+import { SITECORE_ORIGINS, SITECORE_STAGING_ORIGINS } from '../allowed-origins';
 import type { HandshakeMessage } from '../types';
 import { afterEach, beforeEach, describe, expect, test, vi, Mock } from 'vitest';
 import { source } from './shared';
@@ -20,7 +21,9 @@ describe('PostMessageBridge', () => {
       target: mockTarget,
       targetOrigin: mockTargetOrigin,
       selfOrigin: testSelfOrigin,
-      timeout: 5000
+      timeout: 5000,
+      // Several tests below read the debug lines.
+      debug: true,
     });
   });
 
@@ -206,10 +209,12 @@ describe('PostMessageBridge', () => {
     });
 
     describe('isValidOrigin - handshake hostname validation', () => {
+      // The production domains and the staging domain, as a client allows them during development.
       const makeClientBridge = () => {
         const b = new PostMessageBridge({
           target: mockTarget,
           targetOrigin: undefined,
+          allowedOrigins: [...SITECORE_ORIGINS, ...SITECORE_STAGING_ORIGINS],
           selfOrigin: testSelfOrigin,
           timeout: 5000,
         });
@@ -262,6 +267,18 @@ describe('PostMessageBridge', () => {
         expect(b['config'].targetOrigin).toBeUndefined();
       });
 
+      test('takes the origin only from the handshake of its target window, not of another frame on an allowed domain', () => {
+        const b = makeClientBridge();
+        const sibling = {} as Window;
+        const fromSibling = { origin: 'https://editor.sitecorecloud.io', source: sibling, data: handshakeMessage };
+        (b as any).isValidOrigin(fromSibling as unknown as MessageEvent, handshakeMessage);
+        expect(b['config'].targetOrigin).toBeUndefined();
+
+        const fromHost = { origin: 'https://pages.sitecorecloud.io', source: mockTarget, data: handshakeMessage };
+        expect((b as any).isValidOrigin(fromHost as unknown as MessageEvent, handshakeMessage)).toBe(true);
+        expect(b['config'].targetOrigin).toBe('https://pages.sitecorecloud.io');
+      });
+
       test('rejects opaque origin ("null" string)', () => {
         const b = makeClientBridge();
         const event = { origin: 'null', data: handshakeMessage } as unknown as MessageEvent;
@@ -277,6 +294,7 @@ describe('PostMessageBridge', () => {
         targetOrigin: 'https://trusted-origin.com',
         selfOrigin: 'https://self-origin.com',
         timeout: 5000,
+        debug: true,
       });
 
       bridge['connected'] = true;
@@ -310,6 +328,7 @@ describe('PostMessageBridge', () => {
         targetOrigin: 'https://trusted-origin.com',
         selfOrigin: 'https://self-origin.com',
         timeout: 5000,
+        debug: true,
       });
 
       bridge['connected'] = true;
@@ -399,39 +418,6 @@ describe('PostMessageBridge', () => {
     //         type: 'response',
     //         success: true,
     //         data: 'response data'
-    //       }),
-    //       mockTargetOrigin
-    //     );
-    //   });
-    //
-    //   test('handles request and sends error response when no handler is found', async () => {
-    //     const requestMessage = {
-    //       id: 'test-id',
-    //       type: 'request',
-    //       action: 'unknownAction',
-    //       payload: { key: 'value' },
-    //       timestamp: Date.now(),
-    //       source: source,
-    //     };
-    //
-    //     const event = new MessageEvent('message', {
-    //       data: requestMessage,
-    //       origin: mockTargetOrigin
-    //     });
-    //
-    //     window.dispatchEvent(event);
-    //
-    //     await new Promise((resolve) => setTimeout(resolve, 0));
-    //
-    //     expect(mockTarget.postMessage).toHaveBeenCalledWith(
-    //       expect.objectContaining({
-    //         id: 'test-id',
-    //         type: 'response',
-    //         success: false,
-    //         error: expect.objectContaining({
-    //           code: 'METHOD_NOT_FOUND',
-    //           message: 'No handler found for request action "unknownAction".'
-    //         })
     //       }),
     //       mockTargetOrigin
     //     );
@@ -530,6 +516,39 @@ describe('PostMessageBridge', () => {
     //     );
     //   });
     // });
+  });
+
+  test('handles request and sends error response when no handler is found', async () => {
+    bridge.initialize({
+      type: 'host',
+      targetOrigin: mockTargetOrigin,
+      selfOrigin: testSelfOrigin,
+      version: '1.0.0',
+    });
+    const requestMessage = {
+      id: 'test-id',
+      type: 'request',
+      action: 'unknownAction',
+      payload: { key: 'value' },
+      timestamp: Date.now(),
+      source: source,
+    };
+
+    window.dispatchEvent(new MessageEvent('message', { data: requestMessage, origin: mockTargetOrigin }));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(mockTarget.postMessage).toHaveBeenCalledWith(
+      expect.objectContaining({
+        id: 'test-id',
+        type: 'response',
+        success: false,
+        error: expect.objectContaining({
+          code: 'METHOD_NOT_FOUND',
+          message: 'No handler found for request action "unknownAction".',
+        }),
+      }),
+      mockTargetOrigin,
+    );
   });
 
   describe('request handler errors', () => {

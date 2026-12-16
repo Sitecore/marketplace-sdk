@@ -2,7 +2,7 @@
   "compilerOptions": {
     "target": "es2018",
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "strict": true,
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
@@ -12,16 +12,15 @@
     "sourceMap": true,
     "declaration": true,
     "composite": true,
-    "baseUrl": ".",
     "paths": {
-      "@sitecore-marketplace-sdk/*": ["packages/*/src"]
+      "@sitecore-marketplace-sdk/*": ["./packages/*/src"]
     },
     "resolveJsonModule": true
   },
   "references": [
     { "path": "packages/core" },
     { "path": "packages/client" },
-    { "path": "packages/ai" },
+    { "path": "packages/api" },
   ],
   "files": [],
   "exclude": [

@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - 'release/0.x'
 
 permissions:
   contents: write
@@ -38,5 +39,9 @@ jobs:
         uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
           version-script: pnpm changeset version
+          # Each line gets its own Version Packages PR against its own branch.
+          # The suffix tells the two apart; pre mode on main adds " (next)" itself.
+          pr-title: ${{ github.ref_name == 'main' && 'Version Packages' || format('Version Packages ({0})', github.ref_name) }}
+          commit-message: ${{ github.ref_name == 'main' && 'Version Packages' || format('Version Packages ({0})', github.ref_name) }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

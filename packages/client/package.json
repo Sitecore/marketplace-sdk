@@ -1,18 +1,14 @@
 {
   "name": "@sitecore-marketplace-sdk/client",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "",
   "type": "module",
-  "main": "./dist/index.cjs.js",
+  "main": "./dist/index.cjs",
   "module": "./dist/index.esm.js",
   "types": "./dist/index.d.ts",
   "scripts": {
     "build": "pnpm run clean && rollup -c",
-    "build:js": "node scripts/build.js",
-    "build:types": "tsc --emitDeclarationOnly",
-    "build:watch": "node scripts/build.js --watch",
     "clean": "rimraf dist tsconfig.tsbuildinfo",
-    "lint": "eslint src --ext .ts",
     "test": "vitest",
     "coverage": "vitest run --coverage",
     "generate:docs": "npx typedoc --options ../../typedoc.json --out ../../docs/client src/index.ts"
@@ -24,7 +20,7 @@
     "access": "public"
   },
   "engines": {
-    "node": ">=16"
+    "node": ">=22"
   },
   "license": "Apache-2.0",
   "repository": {
@@ -38,27 +34,35 @@
     "client"
   ],
   "dependencies": {
-    "@sitecore-marketplace-sdk/core": "workspace:*",
-    "tslib": "^2.8.1"
+    "@sitecore-marketplace-sdk/core": "workspace:^"
   },
   "devDependencies": {
     "@rollup/plugin-node-resolve": "^16.0.0",
+    "@rollup/plugin-replace": "^6.0.3",
     "@rollup/plugin-terser": "^1.0.0",
     "@rollup/plugin-typescript": "^12.1.2",
-    "@types/node": "^20.17.19",
-    "@vitest/coverage-v8": "^4.1.8",
-    "jsdom": "^30.0.1",
+    "@types/node": "^24.19.4",
+    "@vitest/coverage-v8": "^5.1.2",
+    "core-0.5.0": "npm:@sitecore-marketplace-sdk/core@0.5.0",
+    "jsdom": "^31.0.1",
     "prettier": "^3.5.1",
     "rimraf": "^6.0.1",
     "rollup": "^4.34.8",
-    "typescript": "^5.9.2",
-    "vitest": "^4.1.8"
+    "rollup-plugin-dts": "^6.5.1",
+    "tslib": "^2.8.1",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
   },
   "exports": {
     ".": {
-      "import": "./dist/index.esm.js",
-      "require": "./dist/index.cjs.js",
-      "types": "./dist/index.d.ts"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.esm.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     }
   }
 }

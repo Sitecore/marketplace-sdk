@@ -6,15 +6,34 @@
 
 # Interface: MutationMap
 
-Defined in: [packages/client/src/sdk-types.ts:300](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L300)
+Defined in: [packages/client/src/sdk-types.ts:188](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L188)
 
 ## Properties
+
+### application.urlState
+
+> **application.urlState**: `object`
+
+Defined in: [packages/client/src/sdk-types.ts:201](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L201)
+
+Saves this app instance's state in the host URL. `state: null` clears it.
+Resolves once the host has stored the value.
+
+#### params
+
+> **params**: [`UrlStateSetPayload`](UrlStateSetPayload.md)
+
+#### response
+
+> **response**: [`UrlStateSetResponse`](UrlStateSetResponse.md)
+
+***
 
 ### pages.context
 
 > **pages.context**: `object`
 
-Defined in: [packages/client/src/sdk-types.ts:306](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L306)
+Defined in: [packages/client/src/sdk-types.ts:193](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L193)
 
 #### params
 
@@ -24,17 +43,13 @@ Defined in: [packages/client/src/sdk-types.ts:306](https://github.com/Sitecore/m
 
 > **response**: `void`
 
-#### subscribe
-
-> **subscribe**: `false`
-
 ***
 
 ### pages.reloadCanvas
 
 > **pages.reloadCanvas**: `object`
 
-Defined in: [packages/client/src/sdk-types.ts:301](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L301)
+Defined in: [packages/client/src/sdk-types.ts:189](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L189)
 
 #### params
 
@@ -43,7 +58,3 @@ Defined in: [packages/client/src/sdk-types.ts:301](https://github.com/Sitecore/m
 #### response
 
 > **response**: `void`
-
-#### subscribe
-
-> **subscribe**: `false`

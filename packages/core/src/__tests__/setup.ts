@@ -1,4 +1,4 @@
-import { describe, test, beforeEach, afterEach, expect, vi, Mock } from 'vitest';
+import { beforeEach, afterEach, vi } from 'vitest';
 
 declare global {
   var __lastMessageId: string;

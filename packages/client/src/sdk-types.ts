@@ -1,17 +1,15 @@
-// Import shared types (e.g. User and ApplicationMetadata)
-import {
+import type {
+  AllowedExtensionPoints,
   ApplicationContext,
-  UserInfo,
   PagesContextParams,
-  ContentLayoutUpdatedData,
-  ContentFieldsUpdatedData,
-  CanvasSelectionData,
+  EventName,
+  PagesContext,
   UrlStateGetResponse,
   UrlStateSetPayload,
-  UrlStateSetResponse
+  UrlStateSetResponse,
 } from '@sitecore-marketplace-sdk/core';
 
-// Re-export event data types from core
+// Re-export the events, their payloads and the Pages context types from core
 export type {
   ContentLayoutUpdatedData,
   ContentFieldsUpdatedData,
@@ -20,52 +18,23 @@ export type {
   CanvasFieldSelection,
   CanvasPlaceholderSelection,
   CanvasSelection,
-  CanvasSelectionData
+  CanvasSelectionData,
+  EventMap,
+  EventName,
+  HostRouteEventData,
+  PagesContext,
+  PagesContextPageInfo,
+  PagesContextSiteInfo,
 } from '@sitecore-marketplace-sdk/core';
+export { AllowedExtensionPoints } from '@sitecore-marketplace-sdk/core';
 
-// --- Host state types ---
+// --- Host state: what `client.query('host.state')` answers ---
 
-// Define the allowed app types
-export type AppType = 'portal' | 'xmc:xmapps' | 'xmc:pages-contextview';
-
-// Define the host state type based on the app type.
-// For 'portal' state is null; for other app types, it is an object.
-export type HostState<T extends AppType = AppType> = T extends 'portal'
-  ? null
-  : T extends 'xmc:xmapps'
-    ? XmcXmAppsHostState
-    : T extends 'xmc:pages-contextview'
-      ? XmcPagesContextViewHostState
-      : never;
-
-export interface XmcXmAppsHostState {
-  environment: string;
-  language: string;
-  [key: string]: any;
-}
-
-export interface XmcPagesContextViewHostState {
-  organizationId?: string;
-  xmCloudTenantInfo?: XmcPagesContextViewTenantInfo;
-  userInfo?: XmcPagesContextViewUserInfo;
-  [key: string]: any;
-}
-
-export interface XmcPagesContextViewTenantInfo {
-  url?: string;
-  gqlEndpointUrl?: string;
-  cdpEmbeddedTenantId?: string;
-  aiEmbeddedTenantID?: string;
-  customerEnvironmentType?: string;
-  environmentId?: string;
-  environmentName?: string;
-  projectId?: string;
-  projectName?: string;
-  regionCode?: string;
-  [key: string]: any;
-}
-
-export interface XmcPagesContextViewUserInfo {
+/**
+ * The signed-in user, as the host knows them: the claims of the user's Sitecore Cloud identity.
+ * Every field is optional; a host sends the claims it has.
+ */
+export interface HostUserInfo {
   name?: string;
   given_name?: string;
   family_name?: string;
@@ -86,29 +55,87 @@ export interface XmcPagesContextViewUserInfo {
   address?: string;
   updated_at?: string;
   sub?: string;
-  [key: string]: any;
+  /** The region of the user's organization */
+  sc_org_region?: string;
+  sc_sys_id?: string;
+  'https://auth.sitecorecloud.io/claims/org_id'?: string;
+  'https://auth.sitecorecloud.io/claims/org_name'?: string;
+  'https://auth.sitecorecloud.io/claims/org_display_name'?: string;
+  'https://auth.sitecorecloud.io/claims/org_type'?: string;
+  'https://auth.sitecorecloud.io/claims/tenant_id'?: string;
+  'https://auth.sitecorecloud.io/claims/tenant_name'?: string;
+  'https://auth.sitecorecloud.io/claims/roles'?: string[];
 }
 
-// Application metadata type
-export interface ApplicationMetadata {
-  resources: Array<{
-    contextId: string;
-    tenantName: string;
-    tenantId: string;
-  }>;
-  appId: string;
-  appType: AppType;
+/** The SitecoreAI tenant the host works on. */
+export interface HostTenantInfo {
+  url?: string;
+  gqlEndpointUrl?: string;
+  cdpEmbeddedTenantId?: string;
+  aiEmbeddedTenantID?: string;
+  customerEnvironmentType?: string;
+  environmentId?: string;
+  environmentName?: string;
+  projectId?: string;
+  projectName?: string;
+  regionCode?: string;
 }
 
-// Define the NavBarItem interface
-interface NavBarItem {
+/** The host state at the `standalone` extension point, in the Cloud Portal. */
+export interface StandaloneHostState {
+  organizationId?: string;
+  userInfo?: HostUserInfo;
+}
+
+/** The host state at the `xmc:fullscreen` and `xmc:dashboardblocks` extension points, in SitecoreAI. */
+export interface FullscreenHostState {
+  organizationId?: string;
+  xmCloudTenantInfo?: HostTenantInfo;
+  userInfo?: HostUserInfo;
+}
+
+/** The host state at the `xmc:pages:contextpanel` and `xmc:pages:customfield` extension points, in Pages. */
+export interface PagesHostState {
+  organizationId?: string;
+  xmCloudTenantInfo?: HostTenantInfo;
+  userInfo?: HostUserInfo;
+}
+
+/**
+ * The host state of each extension point, keyed by the extension point's value
+ * (`AllowedExtensionPoints`).
+ */
+export interface HostStateMap {
+  standalone: StandaloneHostState;
+  'xmc:fullscreen': FullscreenHostState;
+  'xmc:pages:contextpanel': PagesHostState;
+  'xmc:pages:customfield': PagesHostState;
+  'xmc:dashboardblocks': FullscreenHostState;
+}
+
+/**
+ * What `client.query('host.state')` answers. An app that knows where it runs names the extension
+ * point: `HostState<AllowedExtensionPoints.xmcPagesContextPanel>`, or
+ * `HostState<'xmc:pages:contextpanel'>`, is `PagesHostState`. Without one it is the state of any
+ * extension point.
+ */
+export type HostState<
+  E extends AllowedExtensionPoints | `${AllowedExtensionPoints}` = AllowedExtensionPoints,
+> = HostStateMap[`${E}`];
+
+// --- Top bar ---
+
+/** One item of the app's menu in the top bar of the Cloud Portal. */
+export interface NavBarItem {
   label: string;
+  /** The app route the host sends back in the `host.route` event when the user picks the item */
   link?: string;
-  icon?: Element;
+  /** The URL of the item's icon. It travels to the host as text, so it can't be a DOM element. */
+  icon?: string;
   subMenu?: NavBarItem[];
 }
 
-// Define the NavbarItemsProps interface
+/** The app's items for the top bar of the Cloud Portal: the `navbarItems` option. */
 export interface NavbarItemsProps {
   appLogo: string;
   appName: string;
@@ -118,139 +145,8 @@ export interface NavbarItemsProps {
 
 // --- Sites and Pages types ---
 
-export interface PagesContext {
-  siteInfo?: PagesContextSiteInfo;
-  pageInfo?: PagesContextPageInfo;
-  [key: string]: any;
-}
-
-export interface PagesContextSiteInfo {
-  id?: string;
-  hostId?: string;
-  name?: string;
-  displayName?: string;
-  language?: string;
-  appName?: string;
-  layoutServiceConfig?: string;
-  renderingEngineEndpointUrl?: string;
-  renderingEngineApplicationUrl?: string;
-  pointOfSale?: {
-    language?: string;
-    name?: string;
-    [key: string]: any;
-  }[];
-  startItemId?: string;
-  supportedLanguages?: string[];
-  collectionId?: string;
-  properties?: {
-    isSxaSite?: boolean;
-    tagsFolderId?: string;
-    isLocalDatasourcesEnabled?: boolean;
-    [key: string]: any;
-  };
-  description?: string;
-  thumbnail?: {
-    url?: string;
-    rootPath?: string;
-    autogenerated?: boolean;
-    [key: string]: any;
-  };
-  created?: string;
-  createdBy?: string;
-  sortOrder?: number;
-  brandKitId?: string;
-  permissions?: {
-    canAdmin?: boolean;
-    canWrite?: boolean;
-    canCreate?: boolean;
-    canDelete?: boolean;
-    canRename?: boolean;
-    canRead?: boolean;
-    canPublish?: boolean;
-    canDuplicate?: boolean;
-    [key: string]: any;
-  };
-  languages?: string[];
-  hosts?: any;
-  errorPagesConfiguration?: any;
-  settings?: {
-    thumbnailsRootPath?: string;
-    generateThumbnails?: string;
-    [key: string]: any;
-  };
-  [key: string]: any;
-}
-
-interface PageInfoPageVersion {
-  name?: string;
-  id?: string;
-  version?: number;
-  versionName?: string;
-  revision?: string;
-  versions?: any;
-  displayName?: string;
-  icon?: string;
-  path?: string;
-  url?: string;
-  hasChildren?: boolean;
-  ancestors?: any;
-  language?: string;
-  parent?: {
-    id?: string;
-    [key: string]: any;
-  };
-  workflow?: any | null;
-  template?: {
-    name?: string;
-    id?: string;
-    displayName?: string;
-    baseTemplateIds?: string[] | null;
-    path?: string;
-    [key: string]: any;
-  };
-  fields?: any;
-  isFolder?: boolean;
-  isLatestPublishableVersion?: boolean;
-  creationDate?: string;
-  updatedDate?: string;
-  createdBy?: string;
-  updatedBy?: string;
-  permissions?: {
-    canWrite?: boolean;
-    canDelete?: boolean;
-    canRename?: boolean;
-    canCreate?: boolean;
-    canPublish?: boolean;
-    canWriteLanguage?: boolean;
-    [key: string]: any;
-  };
-  locking?: {
-    lockedByCurrentUser?: boolean;
-    isLocked?: boolean;
-    [key: string]: any;
-  };
-  publishing?: {
-    hasPublishableVersion?: boolean;
-    isPublishable?: boolean;
-    validFromDate?: string;
-    validToDate?: string;
-    isAvailableToPublish?: boolean;
-    [key: string]: any;
-  };
-  presentationDetails?: string;
-  layoutEditingKind?: any;
-  route?: string;
-  [key: string]: any;
-}
-
-interface PagesContextPageInfo extends PageInfoPageVersion {
-  versions?: PageInfoPageVersion[];
-  hasVersions?: boolean;
-  children?: any;
-  insertOptions?: any;
-}
-
-interface SiteContext {
+/** What `client.query('site.context')` answers. */
+export interface SiteContext {
   siteInfo: {
     siteId: string;
     name: string;
@@ -261,49 +157,30 @@ interface SiteContext {
       name: string;
       languageSettings: {
         defaultLanguage: string;
-        [key: string]: any;
       };
-      [key: string]: any;
     }[];
-    [key: string]: any;
   } | null;
-  [key: string]: any;
 }
 
 // --- Static mappings for queries and mutations ---
 
 export interface QueryMap {
-  'host.user': {
-    params: void;
-    response: UserInfo;
-    subscribe: false;
-  };
+  /** The host's own information: the organization, the tenant and the signed-in user. */
   'host.state': {
     params: void;
-    // In a real implementation the response depends on the configured app type.
-    // For now, we use the generic HostState type.
     response: HostState;
-    subscribe: true;
   };
   'pages.context': {
     params: void;
     response: PagesContext;
-    subscribe: true;
   };
   'application.context': {
     params: void;
     response: ApplicationContext;
-    subscribe: false;
   };
   'site.context': {
     params: void;
     response: SiteContext;
-    subscribe: false;
-  };
-  'host.route': {
-    params: void;
-    response: string;
-    subscribe: false; // subscribe feature isn't working properly, setting subscribable to false
   };
   /**
    * Current URL state of this app instance, or `null`. Always asks the host for its latest value.
@@ -311,7 +188,6 @@ export interface QueryMap {
   'application.urlState': {
     params: void;
     response: UrlStateGetResponse;
-    subscribe: false;
   };
 }
 
@@ -319,12 +195,10 @@ export interface MutationMap {
   'pages.reloadCanvas': {
     params: void;
     response: void;
-    subscribe: false;
   };
   'pages.context': {
     params: PagesContextParams;
     response: void;
-    subscribe: false;
   };
   /**
    * Saves this app instance's state in the host URL. `state: null` clears it.
@@ -333,33 +207,14 @@ export interface MutationMap {
   'application.urlState': {
     params: UrlStateSetPayload;
     response: UrlStateSetResponse;
-    subscribe: false;
-  };
-}
-
-export interface SubscribeMap {
-  'pages.content.layoutUpdated': {
-    data: ContentLayoutUpdatedData;
-  };
-  'pages.content.fieldsUpdated': {
-    data: ContentFieldsUpdatedData;
-  };
-  /**
-   * Fires when the selection in the Pages canvas changes (component, field or placeholder),
-   * and with `selection: null` when nothing is selected.
-   * Only emitted by Pages versions that support canvas selection; on older versions it never fires.
-   */
-  'pages.canvas.selectionChanged': {
-    data: CanvasSelectionData;
   };
 }
 
 // Utility types for keys
 export type QueryKey = keyof QueryMap;
 export type MutationKey = keyof MutationMap;
-export type SubscribeKey = keyof SubscribeMap;
-
-export interface SDKModule {
-  namespace: string;
-  invokeOperation: (operationName: string, ...args: any[]) => any;
-}
+/**
+ * The keys `client.watch()` takes: what a host both answers as a query and sends as an event when
+ * it changes.
+ */
+export type WatchKey = Extract<QueryKey, EventName>;

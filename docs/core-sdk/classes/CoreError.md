@@ -6,19 +6,22 @@
 
 # Class: CoreError
 
-Defined in: [packages/core/src/errors.ts:59](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L59)
+Defined in: [packages/core/src/errors.ts:197](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L197)
 
 Core error class that implements the SDKError interface.
 Provides static factory methods for creating common error types.
+
+Every error has a `code`, and a `suggestion` and a `docsUrl` for the codes this version knows.
+Match on `code`, not on the message text.
 
 ## Example
 
 ```typescript
 // Creating a timeout error
-throw CoreError.timeout();
+throw CoreError.timeout({ action: 'pages.context:query', timeoutMs: 30000 });
 
 // Creating a method not found error
-throw CoreError.methodNotFound('getUserInfo');
+throw CoreError.methodNotFound('pages.context');
 ```
 
 ## Extends
@@ -33,17 +36,18 @@ throw CoreError.methodNotFound('getUserInfo');
 
 ### Constructor
 
-> **new CoreError**(`code`, `message`, `details?`): `CoreError`
+> **new CoreError**(`code`, `message?`, `details?`, `options?`): `CoreError`
 
-Defined in: [packages/core/src/errors.ts:60](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L60)
+Defined in: [packages/core/src/errors.ts:202](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L202)
 
 #### Parameters
 
 | Parameter | Type |
 | ------ | ------ |
 | `code` | [`ErrorCode`](../enumerations/ErrorCode.md) |
-| `message` | `string` |
+| `message?` | `string` |
 | `details?` | `unknown` |
+| `options?` | [`CoreErrorOptions`](../interfaces/CoreErrorOptions.md) |
 
 #### Returns
 
@@ -55,11 +59,25 @@ Defined in: [packages/core/src/errors.ts:60](https://github.com/Sitecore/marketp
 
 ## Properties
 
+### action?
+
+> `optional` **action?**: `string`
+
+Defined in: [packages/core/src/errors.ts:199](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L199)
+
+The action the error belongs to, such as `pages.context`
+
+#### Implementation of
+
+[`SDKError`](../interfaces/SDKError.md).[`action`](../interfaces/SDKError.md#action)
+
+***
+
 ### cause?
 
-> `optional` **cause**: `unknown`
+> `optional` **cause?**: `unknown`
 
-Defined in: node\_modules/.pnpm/typescript@5.8.2/node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/.pnpm/typescript@6.0.3/node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 #### Implementation of
 
@@ -75,7 +93,7 @@ Defined in: node\_modules/.pnpm/typescript@5.8.2/node\_modules/typescript/lib/li
 
 > **code**: [`ErrorCode`](../enumerations/ErrorCode.md)
 
-Defined in: [packages/core/src/errors.ts:61](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L61)
+Defined in: [packages/core/src/errors.ts:203](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L203)
 
 #### Implementation of
 
@@ -85,9 +103,9 @@ Defined in: [packages/core/src/errors.ts:61](https://github.com/Sitecore/marketp
 
 ### details?
 
-> `optional` **details**: `unknown`
+> `optional` **details?**: `unknown`
 
-Defined in: [packages/core/src/errors.ts:63](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L63)
+Defined in: [packages/core/src/errors.ts:205](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L205)
 
 #### Implementation of
 
@@ -95,11 +113,25 @@ Defined in: [packages/core/src/errors.ts:63](https://github.com/Sitecore/marketp
 
 ***
 
+### docsUrl?
+
+> `optional` **docsUrl?**: `string`
+
+Defined in: [packages/core/src/errors.ts:200](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L200)
+
+A page that explains the error
+
+#### Implementation of
+
+[`SDKError`](../interfaces/SDKError.md).[`docsUrl`](../interfaces/SDKError.md#docsurl)
+
+***
+
 ### message
 
 > **message**: `string`
 
-Defined in: node\_modules/.pnpm/typescript@5.8.2/node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/.pnpm/typescript@6.0.3/node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 #### Implementation of
 
@@ -115,7 +147,7 @@ Defined in: node\_modules/.pnpm/typescript@5.8.2/node\_modules/typescript/lib/li
 
 > **name**: `string`
 
-Defined in: node\_modules/.pnpm/typescript@5.8.2/node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/.pnpm/typescript@6.0.3/node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 #### Implementation of
 
@@ -129,9 +161,9 @@ Defined in: node\_modules/.pnpm/typescript@5.8.2/node\_modules/typescript/lib/li
 
 ### stack?
 
-> `optional` **stack**: `string`
+> `optional` **stack?**: `string`
 
-Defined in: node\_modules/.pnpm/typescript@5.8.2/node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/.pnpm/typescript@6.0.3/node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 #### Implementation of
 
@@ -143,32 +175,17 @@ Defined in: node\_modules/.pnpm/typescript@5.8.2/node\_modules/typescript/lib/li
 
 ***
 
-### prepareStackTrace()?
+### suggestion?
 
-> `static` `optional` **prepareStackTrace**: (`err`, `stackTraces`) => `any`
+> `optional` **suggestion?**: `string`
 
-Defined in: node\_modules/.pnpm/@types+node@20.17.28/node\_modules/@types/node/globals.d.ts:98
+Defined in: [packages/core/src/errors.ts:198](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L198)
 
-Optional override for formatting stack traces
+What the developer can do about the error
 
-#### Parameters
+#### Implementation of
 
-| Parameter | Type |
-| ------ | ------ |
-| `err` | `Error` |
-| `stackTraces` | `CallSite`[] |
-
-#### Returns
-
-`any`
-
-#### See
-
-https://v8.dev/docs/stack-trace-api#customizing-stack-traces
-
-#### Inherited from
-
-`Error.prepareStackTrace`
+[`SDKError`](../interfaces/SDKError.md).[`suggestion`](../interfaces/SDKError.md#suggestion)
 
 ***
 
@@ -176,7 +193,17 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 > `static` **stackTraceLimit**: `number`
 
-Defined in: node\_modules/.pnpm/@types+node@20.17.28/node\_modules/@types/node/globals.d.ts:100
+Defined in: node\_modules/.pnpm/@types+node@24.19.4/node\_modules/@types/node/globals.d.ts:68
+
+The `Error.stackTraceLimit` property specifies the number of stack frames
+collected by a stack trace (whether generated by `new Error().stack` or
+`Error.captureStackTrace(obj)`).
+
+The default value is `10` but may be set to any valid JavaScript number. Changes
+will affect any stack trace captured _after_ the value has been changed.
+
+If set to a non-number value, or set to a negative number, stack traces will
+not capture any frames.
 
 #### Inherited from
 
@@ -188,7 +215,7 @@ Defined in: node\_modules/.pnpm/@types+node@20.17.28/node\_modules/@types/node/g
 
 > `static` **alreadyInitialized**(): `CoreError`
 
-Defined in: [packages/core/src/errors.ts:103](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L103)
+Defined in: [packages/core/src/errors.ts:266](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L266)
 
 Creates an already initialized error.
 
@@ -202,9 +229,51 @@ Creates an already initialized error.
 
 > `static` **captureStackTrace**(`targetObject`, `constructorOpt?`): `void`
 
-Defined in: node\_modules/.pnpm/@types+node@20.17.28/node\_modules/@types/node/globals.d.ts:91
+Defined in: node\_modules/.pnpm/@types+node@24.19.4/node\_modules/@types/node/globals.d.ts:52
 
-Create .stack property on a target object
+Creates a `.stack` property on `targetObject`, which when accessed returns
+a string representing the location in the code at which
+`Error.captureStackTrace()` was called.
+
+```js
+const myObject = {};
+Error.captureStackTrace(myObject);
+myObject.stack;  // Similar to `new Error().stack`
+```
+
+The first line of the trace will be prefixed with
+`${myObject.name}: ${myObject.message}`.
+
+The optional `constructorOpt` argument accepts a function. If given, all frames
+above `constructorOpt`, including `constructorOpt`, will be omitted from the
+generated stack trace.
+
+The `constructorOpt` argument is useful for hiding implementation
+details of error generation from the user. For instance:
+
+```js
+function a() {
+  b();
+}
+
+function b() {
+  c();
+}
+
+function c() {
+  // Create an error without stack trace to avoid calculating the stack trace twice.
+  const { stackTraceLimit } = Error;
+  Error.stackTraceLimit = 0;
+  const error = new Error();
+  Error.stackTraceLimit = stackTraceLimit;
+
+  // Capture the stack trace above function b
+  Error.captureStackTrace(error, b); // Neither function c, nor b is included in the stack trace
+  throw error;
+}
+
+a();
+```
 
 #### Parameters
 
@@ -227,7 +296,7 @@ Create .stack property on a target object
 
 > `static` **executionError**(`error`): `CoreError`
 
-Defined in: [packages/core/src/errors.ts:119](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L119)
+Defined in: [packages/core/src/errors.ts:301](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L301)
 
 Creates an execution error.
 
@@ -245,17 +314,17 @@ Creates an execution error.
 
 ### handshakeFailed()
 
-> `static` **handshakeFailed**(`details?`): `CoreError`
+> `static` **handshakeFailed**(`context?`): `CoreError`
 
-Defined in: [packages/core/src/errors.ts:81](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L81)
+Defined in: [packages/core/src/errors.ts:233](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L233)
 
-Creates a handshake failed error.
+Creates a handshake failed error: no host answered, or the host refused.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `details?` | `unknown` | Optional details about the failure |
+| `context` | [`HandshakeFailureContext`](../interfaces/HandshakeFailureContext.md) | How long the client waited, or why the host refused |
 
 #### Returns
 
@@ -265,9 +334,9 @@ Creates a handshake failed error.
 
 ### invalidOrigin()
 
-> `static` **invalidOrigin**(`origin`): `CoreError`
+> `static` **invalidOrigin**(`origin`, `expected?`): `CoreError`
 
-Defined in: [packages/core/src/errors.ts:89](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L89)
+Defined in: [packages/core/src/errors.ts:246](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L246)
 
 Creates an invalid origin error.
 
@@ -276,6 +345,7 @@ Creates an invalid origin error.
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `origin` | `string` | The invalid origin that was detected |
+| `expected?` | `string` | The origin messages are accepted from, when one is set |
 
 #### Returns
 
@@ -283,19 +353,43 @@ Creates an invalid origin error.
 
 ***
 
+### isError()
+
+> `static` **isError**(`error`): `error is Error`
+
+Defined in: node\_modules/.pnpm/typescript@6.0.3/node\_modules/typescript/lib/lib.esnext.error.d.ts:21
+
+Indicates whether the argument provided is a built-in Error instance or not.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `error` | `unknown` |
+
+#### Returns
+
+`error is Error`
+
+#### Inherited from
+
+`Error.isError`
+
+***
+
 ### methodNotFound()
 
-> `static` **methodNotFound**(`method`): `CoreError`
+> `static` **methodNotFound**(`action`): `CoreError`
 
-Defined in: [packages/core/src/errors.ts:111](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L111)
+Defined in: [packages/core/src/errors.ts:274](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L274)
 
-Creates a method not found error.
+Creates a method not found error: this side has no handler for the action.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `method` | `string` | The name of the method that wasn't found |
+| `action` | `string` | The action nobody handles, as it was requested |
 
 #### Returns
 
@@ -307,7 +401,7 @@ Creates a method not found error.
 
 > `static` **notInitialized**(): `CoreError`
 
-Defined in: [packages/core/src/errors.ts:96](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L96)
+Defined in: [packages/core/src/errors.ts:259](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L259)
 
 Creates a not initialized error.
 
@@ -317,11 +411,59 @@ Creates a not initialized error.
 
 ***
 
+### notSupported()
+
+> `static` **notSupported**(`action`, `suggestion?`): `CoreError`
+
+Defined in: [packages/core/src/errors.ts:288](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L288)
+
+Creates a not supported error: the action exists, but this side can't perform it.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `action` | `string` | The action that isn't supported, such as `pages.reloadCanvas` |
+| `suggestion?` | `string` | Optional advice for the developer |
+
+#### Returns
+
+`CoreError`
+
+***
+
+### prepareStackTrace()
+
+> `static` **prepareStackTrace**(`err`, `stackTraces`): `any`
+
+Defined in: node\_modules/.pnpm/@types+node@24.19.4/node\_modules/@types/node/globals.d.ts:56
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `err` | `Error` |
+| `stackTraces` | `CallSite`[] |
+
+#### Returns
+
+`any`
+
+#### See
+
+https://v8.dev/docs/stack-trace-api#customizing-stack-traces
+
+#### Inherited from
+
+`Error.prepareStackTrace`
+
+***
+
 ### timeout()
 
-> `static` **timeout**(`details?`): `CoreError`
+> `static` **timeout**(`context?`): `CoreError`
 
-Defined in: [packages/core/src/errors.ts:73](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L73)
+Defined in: [packages/core/src/errors.ts:222](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L222)
 
 Creates a timeout error.
 
@@ -329,7 +471,27 @@ Creates a timeout error.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `details?` | `unknown` | Optional details about the timeout |
+| `context` | [`TimeoutContext`](../interfaces/TimeoutContext.md) | The action that got no answer, and how long the request waited |
+
+#### Returns
+
+`CoreError`
+
+***
+
+### tokenError()
+
+> `static` **tokenError**(`cause?`): `CoreError`
+
+Defined in: [packages/core/src/errors.ts:309](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/core/src/errors.ts#L309)
+
+Creates a token error: an access token could not be fetched.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `cause?` | `unknown` | What the token provider threw. It stays in `details` on this side. |
 
 #### Returns
 

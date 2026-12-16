@@ -1,10 +1,9 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { createClient } from '@hey-api/openapi-ts';
-import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import ts from 'typescript';
-import { defaultAugmentationConfig, defineAugmentationConfig } from '../augmentation';
 import {
   defaultNamespaceTransformerConfig,
   defineNamespaceTransformerConfig,
@@ -77,11 +76,7 @@ const schema = {
 };
 
 describe('Hey API 0.99 plugin registration', () => {
-  it.each([
-    defaultAugmentationConfig,
-    defaultNamespaceTransformerConfig,
-    defaultSchemaPatcherConfig,
-  ])('registers the current handler and dependencies for $name', (config) => {
+  it.each([defaultNamespaceTransformerConfig, defaultSchemaPatcherConfig])('registers the current handler and dependencies for $name', (config) => {
     expect(config.handler).toBeTypeOf('function');
     expect(config.dependencies).toBeInstanceOf(Array);
     expect(config.config).toBeDefined();
@@ -91,76 +86,45 @@ describe('Hey API 0.99 plugin registration', () => {
   });
 
   it('keeps user options inside the normalized config', () => {
-    const plugin = defineAugmentationConfig({ namespaces: ['ai.skills'], deprecated: true });
-    expect(plugin.name).toBe('@sitecore-marketplace/augmentation');
+    const plugin = defineNamespaceTransformerConfig({ namespace: 'Skills', timeoutOptions: true });
+    expect(plugin.name).toBe('@sitecore-marketplace/namespace-transformer');
     expect(plugin.config).toMatchObject({
-      namespaces: ['ai.skills'],
-      deprecated: true,
-      output: 'augmentation',
-      includeInEntry: false,
+      namespace: 'Skills',
+      timeoutOptions: true,
+      output: 'client',
     });
   });
 });
 
 describe('actual Hey API generation', () => {
   it.each([
-    { namespace: 'Skills', operationNamespace: 'ai.skills', experimental: false },
-    { namespace: 'XmcTypes', operationNamespace: 'xmc.widgets', experimental: false },
-    { namespace: 'experimental_Skills', operationNamespace: 'ai.skills', experimental: true },
-    { namespace: 'experimental_XmcTypes', operationNamespace: 'xmc.widgets', experimental: true },
-    { namespace: '', operationNamespace: 'plain.widgets', experimental: false },
-    {
-      namespace: 'experimental_Skills',
-      operationNamespace: 'ai.skills',
-      experimental: true,
-      timeoutOptions: true,
-    },
-    { namespace: '', operationNamespace: 'plain.widgets', experimental: true, timeoutOptions: true },
+    { namespace: 'Skills' },
+    { namespace: 'ApiTypes' },
+    { namespace: '' },
+    { namespace: 'Skills', timeoutOptions: true },
+    { namespace: '', timeoutOptions: true },
   ])(
-    'generates and typechecks $namespace (experimental: $experimental, timeoutOptions: $timeoutOptions)',
-    async ({ namespace, operationNamespace, experimental, timeoutOptions }) => {
+    'generates and typechecks one tree for "$namespace" (timeoutOptions: $timeoutOptions)',
+    async ({ namespace, timeoutOptions }) => {
       const root = mkdtempSync(join(tmpdir(), 'marketplace-generator-'));
       temporaryDirectories.push(root);
       const output = join(root, 'generated');
-      writeFileSync(
-        join(root, 'client-sdk-fetch.ts'),
-        [
-          'export const clientSdkfetch: typeof fetch = fetch;',
-          'export const createClientConfig = <T extends object>(config: T) => ({ ...config, fetch: clientSdkfetch });',
-        ].join('\n'),
-      );
-      writeFileSync(
-        join(root, 'client.d.ts'),
-        "declare module '@sitecore-marketplace-sdk/client' { interface QueryMap {} interface MutationMap {} }",
-      );
 
       await createClient({
         input: structuredClone(schema),
         output: { path: output, postProcess: [], module: { resolve: resolveHttpClientModule } },
         plugins: [
           defineSchemaPatcherConfig({ baseUrl: 'https://override.example.com/authoring' }),
-          defineHttpClientConfig(
-            experimental ? {} : { runtimeConfigPath: join(root, 'client-sdk-fetch') },
-          ),
+          defineHttpClientConfig(),
           '@hey-api/schemas',
-          '@hey-api/sdk',
+          { name: '@hey-api/sdk', client: false },
           { name: '@hey-api/typescript', enums: 'javascript' },
-          ...(!experimental
-            ? [
-                defineAugmentationConfig({
-                  namespaces: [operationNamespace],
-                  deprecated: true,
-                  deprecationMessage: 'Use the replacement namespace.',
-                }),
-              ]
-            : []),
           defineNamespaceTransformerConfig({ namespace, ...(timeoutOptions ? { timeoutOptions } : {}) }),
         ],
       });
 
       const sdk = readFileSync(join(output, 'sdk.gen.ts'), 'utf8');
       const types = readFileSync(join(output, 'types.gen.ts'), 'utf8');
-      const client = readFileSync(join(output, 'client.gen.ts'), 'utf8');
       const index = readFileSync(join(output, 'index.ts'), 'utf8');
       expect(sdk).toContain('export const listWidgets');
       expect(sdk).toContain('export const createWidget');
@@ -169,9 +133,14 @@ describe('actual Hey API generation', () => {
       expect(sdk).not.toContain('oldCreateName');
       expect(sdk.includes('timeoutMs?: number')).toBe(Boolean(timeoutOptions));
       expect(types).toContain('sitecoreContextId?: string');
-      expect(client).toContain('https://override.example.com/authoring');
-      expect(client.includes("from '../client-sdk-fetch'")).toBe(!experimental);
-      expect(client.includes('createClientConfig(createConfig')).toBe(!experimental);
+      expect(types).toContain('https://override.example.com/authoring');
+      // No client is created when the module loads: every function takes one.
+      expect(existsSync(join(output, 'client.gen.ts'))).toBe(false);
+      expect(existsSync(join(output, 'augmentation.gen.ts'))).toBe(false);
+      expect(sdk).not.toContain('./client.gen');
+      expect(sdk).toContain('client: Client;');
+      expect(sdk).not.toContain('client?: Client');
+      expect(sdk).toContain('options.client.get');
       if (namespace) {
         expect(types).toContain(`export namespace ${namespace}`);
         expect(sdk).toContain(`import type { ${namespace} }`);
@@ -179,20 +148,11 @@ describe('actual Hey API generation', () => {
       } else {
         expect(types).not.toContain('export namespace');
       }
-      if (!experimental) {
-        const augmentation = readFileSync(join(output, 'augmentation.gen.ts'), 'utf8');
-        expect(augmentation).toContain(`"${operationNamespace}.listWidgets"`);
-        expect(augmentation).toContain(`"${operationNamespace}.createWidget"`);
-        expect(augmentation).toContain('typeof sdk.createWidget');
-        expect(augmentation).toContain('Use the replacement namespace.');
-        expect(augmentation).not.toContain('excludedOperation');
-        expect(index).not.toContain('augmentation');
-      }
 
       const generatedFiles = readdirSync(output)
         .filter((file) => file.endsWith('.ts'))
         .map((file) => join(output, file));
-      const program = ts.createProgram([...generatedFiles, join(root, 'client.d.ts')], {
+      const program = ts.createProgram(generatedFiles, {
         noEmit: true,
         strict: true,
         target: ts.ScriptTarget.ESNext,

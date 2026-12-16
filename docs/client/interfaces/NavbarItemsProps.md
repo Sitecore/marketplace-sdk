@@ -6,7 +6,9 @@
 
 # Interface: NavbarItemsProps
 
-Defined in: [packages/client/src/sdk-types.ts:102](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L102)
+Defined in: [packages/client/src/sdk-types.ts:133](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L133)
+
+The app's items for the top bar of the Cloud Portal: the `navbarItems` option.
 
 ## Properties
 
@@ -14,7 +16,7 @@ Defined in: [packages/client/src/sdk-types.ts:102](https://github.com/Sitecore/m
 
 > **appLogo**: `string`
 
-Defined in: [packages/client/src/sdk-types.ts:103](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L103)
+Defined in: [packages/client/src/sdk-types.ts:134](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L134)
 
 ***
 
@@ -22,20 +24,20 @@ Defined in: [packages/client/src/sdk-types.ts:103](https://github.com/Sitecore/m
 
 > **appName**: `string`
 
-Defined in: [packages/client/src/sdk-types.ts:104](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L104)
+Defined in: [packages/client/src/sdk-types.ts:135](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L135)
 
 ***
 
 ### helpLinks
 
-> **helpLinks**: `NavBarItem`[]
+> **helpLinks**: [`NavBarItem`](NavBarItem.md)[]
 
-Defined in: [packages/client/src/sdk-types.ts:106](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L106)
+Defined in: [packages/client/src/sdk-types.ts:137](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L137)
 
 ***
 
 ### menu
 
-> **menu**: `NavBarItem`[]
+> **menu**: [`NavBarItem`](NavBarItem.md)[]
 
-Defined in: [packages/client/src/sdk-types.ts:105](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L105)
+Defined in: [packages/client/src/sdk-types.ts:136](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L136)

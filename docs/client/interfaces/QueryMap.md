@@ -6,7 +6,7 @@
 
 # Interface: QueryMap
 
-Defined in: [packages/client/src/sdk-types.ts:265](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L265)
+Defined in: [packages/client/src/sdk-types.ts:161](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L161)
 
 ## Properties
 
@@ -14,7 +14,7 @@ Defined in: [packages/client/src/sdk-types.ts:265](https://github.com/Sitecore/m
 
 > **application.context**: `object`
 
-Defined in: [packages/client/src/sdk-types.ts:283](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L283)
+Defined in: [packages/client/src/sdk-types.ts:171](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L171)
 
 #### params
 
@@ -24,17 +24,15 @@ Defined in: [packages/client/src/sdk-types.ts:283](https://github.com/Sitecore/m
 
 > **response**: [`ApplicationContext`](ApplicationContext.md)
 
-#### subscribe
-
-> **subscribe**: `false`
-
 ***
 
-### host.route
+### application.urlState
 
-> **host.route**: `object`
+> **application.urlState**: `object`
 
-Defined in: [packages/client/src/sdk-types.ts:293](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L293)
+Defined in: [packages/client/src/sdk-types.ts:182](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L182)
+
+Current URL state of this app instance, or `null`. Always asks the host for its latest value.
 
 #### params
 
@@ -42,11 +40,7 @@ Defined in: [packages/client/src/sdk-types.ts:293](https://github.com/Sitecore/m
 
 #### response
 
-> **response**: `string`
-
-#### subscribe
-
-> **subscribe**: `false`
+> **response**: [`UrlStateGetResponse`](UrlStateGetResponse.md)
 
 ***
 
@@ -54,7 +48,9 @@ Defined in: [packages/client/src/sdk-types.ts:293](https://github.com/Sitecore/m
 
 > **host.state**: `object`
 
-Defined in: [packages/client/src/sdk-types.ts:271](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L271)
+Defined in: [packages/client/src/sdk-types.ts:163](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L163)
+
+The host's own information: the organization, the tenant and the signed-in user.
 
 #### params
 
@@ -62,31 +58,7 @@ Defined in: [packages/client/src/sdk-types.ts:271](https://github.com/Sitecore/m
 
 #### response
 
-> **response**: [`XmcXmAppsHostState`](XmcXmAppsHostState.md) \| [`XmcPagesContextViewHostState`](XmcPagesContextViewHostState.md) \| `null`
-
-#### subscribe
-
-> **subscribe**: `true`
-
-***
-
-### host.user
-
-> **host.user**: `object`
-
-Defined in: [packages/client/src/sdk-types.ts:266](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L266)
-
-#### params
-
-> **params**: `void`
-
-#### response
-
-> **response**: [`UserInfo`](UserInfo.md)
-
-#### subscribe
-
-> **subscribe**: `false`
+> **response**: [`HostState`](../type-aliases/HostState.md)
 
 ***
 
@@ -94,7 +66,7 @@ Defined in: [packages/client/src/sdk-types.ts:266](https://github.com/Sitecore/m
 
 > **pages.context**: `object`
 
-Defined in: [packages/client/src/sdk-types.ts:278](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L278)
+Defined in: [packages/client/src/sdk-types.ts:167](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L167)
 
 #### params
 
@@ -104,17 +76,13 @@ Defined in: [packages/client/src/sdk-types.ts:278](https://github.com/Sitecore/m
 
 > **response**: [`PagesContext`](PagesContext.md)
 
-#### subscribe
-
-> **subscribe**: `true`
-
 ***
 
 ### site.context
 
 > **site.context**: `object`
 
-Defined in: [packages/client/src/sdk-types.ts:288](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L288)
+Defined in: [packages/client/src/sdk-types.ts:175](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/client/src/sdk-types.ts#L175)
 
 #### params
 
@@ -122,8 +90,4 @@ Defined in: [packages/client/src/sdk-types.ts:288](https://github.com/Sitecore/m
 
 #### response
 
-> **response**: `SiteContext`
-
-#### subscribe
-
-> **subscribe**: `false`
+> **response**: [`SiteContext`](SiteContext.md)
