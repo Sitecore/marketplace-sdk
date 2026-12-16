@@ -433,6 +433,13 @@ export class ClientSDK {
    * const off = client.on('pages.content.fieldsUpdated', ({ itemId, fields }) => refresh(itemId, fields));
    * // Later:
    * off();
+   *
+   * // The selection in the Pages canvas: narrow on `selection.type`, and ignore types you don't know
+   * client.on('pages.canvas.selectionChanged', ({ selection }) => {
+   *   if (selection?.type === 'component') highlight(selection.component.componentReferenceId);
+   *   else if (selection?.type === 'field') editField(selection.field.itemId, selection.field.fieldId);
+   *   else if (selection?.type === 'placeholder') showPlaceholder(selection.placeholder.placeholderKey);
+   * });
    * ```
    */
   on<E extends EventName>(

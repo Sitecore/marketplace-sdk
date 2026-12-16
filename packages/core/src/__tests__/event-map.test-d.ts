@@ -1,5 +1,6 @@
 import { describe, expect, expectTypeOf, test } from 'vitest';
 import type {
+  CanvasSelectionData,
   ContentFieldsUpdatedData,
   ContentLayoutUpdatedData,
   EventMap,
@@ -9,13 +10,18 @@ import type {
 } from '../shared-types';
 
 describe('EventMap', () => {
-  test('lists the four events hosts send, with their payloads', () => {
+  test('lists the five events hosts send, with their payloads', () => {
     expectTypeOf<EventName>().toEqualTypeOf<
-      'pages.context' | 'pages.content.fieldsUpdated' | 'pages.content.layoutUpdated' | 'host.route'
+      | 'pages.context'
+      | 'pages.content.fieldsUpdated'
+      | 'pages.content.layoutUpdated'
+      | 'pages.canvas.selectionChanged'
+      | 'host.route'
     >();
     expectTypeOf<EventMap['pages.context']>().toEqualTypeOf<PagesContext>();
     expectTypeOf<EventMap['pages.content.fieldsUpdated']>().toEqualTypeOf<ContentFieldsUpdatedData>();
     expectTypeOf<EventMap['pages.content.layoutUpdated']>().toEqualTypeOf<ContentLayoutUpdatedData>();
+    expectTypeOf<EventMap['pages.canvas.selectionChanged']>().toEqualTypeOf<CanvasSelectionData>();
     expectTypeOf<EventMap['host.route']>().toEqualTypeOf<HostRouteEventData>();
   });
 

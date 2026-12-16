@@ -1,5 +1,7 @@
 import { describe, expectTypeOf, test } from 'vitest';
 import type {
+  CanvasSelectedComponent,
+  CanvasSelectionData,
   ClientSDK,
   ClientSDKInitConfig,
   ContentFieldsUpdatedData,
@@ -16,7 +18,11 @@ declare const client: ClientSDK;
 describe('client.on()', () => {
   test('takes the events hosts send, and types each payload', () => {
     expectTypeOf<EventName>().toEqualTypeOf<
-      'pages.context' | 'pages.content.fieldsUpdated' | 'pages.content.layoutUpdated' | 'host.route'
+      | 'pages.context'
+      | 'pages.content.fieldsUpdated'
+      | 'pages.content.layoutUpdated'
+      | 'pages.canvas.selectionChanged'
+      | 'host.route'
     >();
 
     client.on('pages.context', (context) => expectTypeOf(context).toEqualTypeOf<PagesContext>());
@@ -25,6 +31,9 @@ describe('client.on()', () => {
     );
     client.on('pages.content.layoutUpdated', (data) =>
       expectTypeOf(data).toEqualTypeOf<ContentLayoutUpdatedData>(),
+    );
+    client.on('pages.canvas.selectionChanged', (data) =>
+      expectTypeOf(data).toEqualTypeOf<CanvasSelectionData>(),
     );
     client.on('host.route', (data) => expectTypeOf(data).toEqualTypeOf<HostRouteEventData>());
     client.on('host.route', ({ route }) => expectTypeOf(route).toBeString());
@@ -44,6 +53,24 @@ describe('client.on()', () => {
     client.on('host.route', (route: string) => route);
     // @ts-expect-error fieldsUpdated has no layout
     client.on('pages.content.fieldsUpdated', ({ layout }) => layout);
+  });
+
+  test('narrows a canvas selection on its type', () => {
+    client.on('pages.canvas.selectionChanged', ({ selection }) => {
+      if (selection?.type === 'component') {
+        expectTypeOf(selection.component).toEqualTypeOf<CanvasSelectedComponent>();
+        // @ts-expect-error a component selection has no field
+        void selection.field;
+      }
+      if (selection?.type === 'field') {
+        expectTypeOf(selection.component).toEqualTypeOf<CanvasSelectedComponent | null>();
+        expectTypeOf(selection.field).toEqualTypeOf<{ fieldId: string; itemId: string; itemVersion: number }>();
+      }
+      if (selection?.type === 'placeholder') {
+        expectTypeOf(selection.component).toEqualTypeOf<CanvasSelectedComponent | null>();
+        expectTypeOf(selection.placeholder).toEqualTypeOf<{ placeholderKey: string }>();
+      }
+    });
   });
 
   test('returns a function that removes the listener, and takes a signal', () => {

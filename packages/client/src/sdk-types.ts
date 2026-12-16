@@ -13,6 +13,12 @@ import type {
 export type {
   ContentLayoutUpdatedData,
   ContentFieldsUpdatedData,
+  CanvasSelectedComponent,
+  CanvasComponentSelection,
+  CanvasFieldSelection,
+  CanvasPlaceholderSelection,
+  CanvasSelection,
+  CanvasSelectionData,
   EventMap,
   EventName,
   HostRouteEventData,

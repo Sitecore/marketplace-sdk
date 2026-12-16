@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CoreError, ErrorCode } from '@sitecore-marketplace-sdk/core';
-import type { PagesContext } from '../sdk-types';
+import type { CanvasSelectedComponent, CanvasSelectionData, PagesContext } from '../sdk-types';
 import { deferred, flush, testClient } from './test-client';
 
 const PAGE_1: PagesContext = { pageInfo: { id: 'page-1' } };
@@ -92,6 +92,47 @@ describe('client.on()', () => {
     emit('pages.context', PAGE_1);
 
     expect(handler).toHaveBeenCalledExactlyOnceWith(PAGE_1);
+  });
+});
+
+describe("client.on('pages.canvas.selectionChanged')", () => {
+  const page = { itemId: 'page-id', language: 'en', itemVersion: 2 };
+  const component: CanvasSelectedComponent = {
+    componentReferenceId: 'rendering-uid',
+    componentId: 'rendering-definition-id',
+    datasourceId: 'datasource-id',
+    placeholderKey: 'headless-main',
+  };
+
+  it.each<[string, CanvasSelectionData]>([
+    ['a component selection', { ...page, selection: { type: 'component', component } }],
+    [
+      'a field on the page item (component: null)',
+      {
+        ...page,
+        selection: {
+          type: 'field',
+          component: null,
+          field: { fieldId: 'title-field-id', itemId: 'page-id', itemVersion: 2 },
+        },
+      },
+    ],
+    [
+      'a placeholder selection',
+      {
+        ...page,
+        selection: { type: 'placeholder', component, placeholder: { placeholderKey: 'headless-main/column-1' } },
+      },
+    ],
+    ['nothing selected (selection: null)', { ...page, selection: null }],
+  ])('passes %s to the handler unchanged', (_, data) => {
+    const { client, emit } = testClient();
+    const handler = vi.fn();
+    client.on('pages.canvas.selectionChanged', handler);
+
+    emit('pages.canvas.selectionChanged', data);
+
+    expect(handler).toHaveBeenCalledExactlyOnceWith(data);
   });
 });
 

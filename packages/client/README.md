@@ -87,12 +87,13 @@ Both take `timeoutMs`, which replaces the client's `timeout` for one call: `clie
 
 `on` listens for an event and returns a function that removes the listener. `watch` follows a value the host both answers and updates: the handler gets the current value, then each update, in order. Both also stop when an `AbortSignal` passed as `{ signal }` aborts. The table lists the events.
 
-| Event                         | Sent when                                                          | Payload                    |
-| ----------------------------- | ------------------------------------------------------------------ | -------------------------- |
-| `pages.context`               | The site or the page open in Pages changed                         | `PagesContext`             |
-| `pages.content.fieldsUpdated` | Fields of an item were saved in Pages                              | `ContentFieldsUpdatedData` |
-| `pages.content.layoutUpdated` | The layout of an item was saved in Pages                           | `ContentLayoutUpdatedData` |
-| `host.route`                  | The user picked one of the app's top-bar items in the Cloud Portal | `{ route }`                |
+| Event                           | Sent when                                                                 | Payload                    |
+| ------------------------------- | ------------------------------------------------------------------------- | -------------------------- |
+| `pages.context`                 | The site or the page open in Pages changed                                | `PagesContext`             |
+| `pages.content.fieldsUpdated`   | Fields of an item were saved in Pages                                     | `ContentFieldsUpdatedData` |
+| `pages.content.layoutUpdated`   | The layout of an item was saved in Pages                                  | `ContentLayoutUpdatedData` |
+| `pages.canvas.selectionChanged` | The user selected a component, field or placeholder in the Pages canvas   | `CanvasSelectionData`      |
+| `host.route`                    | The user picked one of the app's top-bar items in the Cloud Portal        | `{ route }`                |
 
 ```ts
 const off = client.on('pages.content.fieldsUpdated', ({ itemId, fields }) =>
@@ -238,6 +239,40 @@ import { createAPIClient } from '@sitecore-marketplace-sdk/api';
 const api = createAPIClient(client);
 const sites = await api.sites.listSites({ query: { sitecoreContextId: contextId } });
 ```
+
+### React to the selection in the Pages canvas
+
+Listen for `pages.canvas.selectionChanged` to know which component, field or placeholder the user selected in the XM Cloud page builder canvas. The event carries the page (`itemId`, `language`, `itemVersion`) and a `selection` that is `null` when nothing is selected.
+
+```ts
+const off = client.on('pages.canvas.selectionChanged', ({ itemId, selection }) => {
+  if (!selection) {
+    return; // Nothing selected
+  }
+  switch (selection.type) {
+    case 'component':
+      console.log('Component', selection.component.componentReferenceId, 'on page', itemId);
+      break;
+    case 'field':
+      // `component` is null when the field is on the page item itself
+      console.log('Field', selection.field.fieldId, 'of item', selection.field.itemId);
+      break;
+    case 'placeholder':
+      // `component` is null for a top-level placeholder
+      console.log('Placeholder', selection.placeholder.placeholderKey);
+      break;
+    default:
+      break; // Ignore selection types added in later versions
+  }
+});
+```
+
+`CanvasSelectionData`, `CanvasSelection` and the per-type selection interfaces are exported by this package.
+
+- `component.componentReferenceId` is the rendering's `uid` in presentation details (the rendering instance id). `component.datasourceId` is always a resolved item id or `null`, never a path or a `local:` reference.
+- New `selection.type` values may be added later. Ignore types you don't recognize, and don't use exhaustive `never` checks on `type`.
+- The event fires only on Pages versions that support canvas selection. On older versions it never fires.
+- Pages sends the current selection when your app loads, but this is best effort: events aren't replayed. To not miss it, create the client with `ClientSDK.create()`, add the listener, then call `connect()`.
 
 ## Documentation
 
