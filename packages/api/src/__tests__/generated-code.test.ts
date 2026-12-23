@@ -17,7 +17,7 @@ const src = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 // One folder per schema, with the number of operations each one has today.
 const apis = {
-  agent: { sdk: agent, operations: 39 },
+  agent: { sdk: agent, operations: 66 },
   authoring: { sdk: authoring, operations: 1 },
   content: { sdk: content, operations: 1 },
   'content-transfer': { sdk: contentTransfer, operations: 8 },
