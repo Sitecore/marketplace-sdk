@@ -8,7 +8,7 @@
 
 > **PagesSearchSiteResponses** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:878](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L878)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6321](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6321)
 
 ## Properties
 
@@ -16,6 +16,8 @@ Defined in: [packages/xmc/src/client-agent/types.gen.ts:878](https://github.com/
 
 > **200**: [`PageSearchItemModel`](PageSearchItemModel.md)[]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:882](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L882)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6327](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6327)
 
-Successful Response
+Response Pages-Search Site
+
+Successful response

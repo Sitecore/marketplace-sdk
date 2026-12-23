@@ -8,4 +8,4 @@
 
 > **PersonalizationGetPersonalizationVersionsByPageResponse** = [`PersonalizationGetPersonalizationVersionsByPageResponses`](PersonalizationGetPersonalizationVersionsByPageResponses.md)\[keyof [`PersonalizationGetPersonalizationVersionsByPageResponses`](PersonalizationGetPersonalizationVersionsByPageResponses.md)\]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1729](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1729)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7864](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7864)

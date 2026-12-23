@@ -8,36 +8,54 @@
 
 > **NonVisualContentLocationModel** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:372](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L372)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3829](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3829)
+
+NonVisualContentLocationModel
 
 ## Properties
 
-### allowed\_child\_content\_templates
+### allowed\_child\_content\_templates?
 
-> **allowed\_child\_content\_templates**: [`AllowedChildTemplateModel`](AllowedChildTemplateModel.md)[]
+> `optional` **allowed\_child\_content\_templates?**: [`AllowedChildTemplateModel`](AllowedChildTemplateModel.md)[]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:376](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L376)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3853](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3853)
 
-***
+Allowed Child Content Templates
 
-### itemId
-
-> **itemId**: `string`
-
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:373](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L373)
+A list of allowed child content templates.
 
 ***
 
-### name
+### itemId?
 
-> **name**: `string`
+> `optional` **itemId?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:374](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L374)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3835](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3835)
+
+Itemid
+
+The unique identifier of the item.
 
 ***
 
-### path
+### name?
 
-> **path**: `string`
+> `optional` **name?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:375](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L375)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3841](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3841)
+
+Name
+
+The name of the item.
+
+***
+
+### path?
+
+> `optional` **path?**: `string`
+
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3847](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3847)
+
+Path
+
+The path to the item.

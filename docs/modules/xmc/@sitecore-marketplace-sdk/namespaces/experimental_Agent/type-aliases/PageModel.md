@@ -8,20 +8,30 @@
 
 > **PageModel** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:392](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L392)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:3953](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L3953)
+
+PageModel
 
 ## Properties
 
-### id
+### id?
 
-> **id**: `string`
+> `optional` **id?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:393](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L393)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:3959](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L3959)
+
+Id
+
+The unique identifier of the page.
 
 ***
 
-### path
+### path?
 
-> **path**: `string`
+> `optional` **path?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:394](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L394)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:3965](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L3965)
+
+Path
+
+The path to the page.

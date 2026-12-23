@@ -8,4 +8,4 @@
 
 > **ListLanguagesResponse** = [`ListLanguagesResponses`](ListLanguagesResponses.md)\[keyof [`ListLanguagesResponses`](ListLanguagesResponses.md)\]
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1443](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1443)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1438](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1438)

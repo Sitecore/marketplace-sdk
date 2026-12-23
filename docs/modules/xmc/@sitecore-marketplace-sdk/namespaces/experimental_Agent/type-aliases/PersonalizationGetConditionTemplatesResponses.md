@@ -8,14 +8,16 @@
 
 > **PersonalizationGetConditionTemplatesResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1756](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1756)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7893](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7893)
 
 ## Properties
 
 ### 200
 
-> **200**: [`ConditionTemplate`](ConditionTemplate.md)[]
+> **200**: [`Template`](Template.md)[]
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1760](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1760)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7899](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7899)
 
-Successful Response
+Response Personalization-Get Condition Templates
+
+Successful response

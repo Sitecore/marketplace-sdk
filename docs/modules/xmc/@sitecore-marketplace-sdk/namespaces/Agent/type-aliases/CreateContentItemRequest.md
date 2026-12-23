@@ -8,23 +8,33 @@
 
 > **CreateContentItemRequest** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:211](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L211)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:1678](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1678)
+
+CreateContentItemRequest
 
 ## Properties
 
 ### fields?
 
-> `optional` **fields**: \{\[`key`: `string`\]: `unknown`; \} \| `null`
+> `optional` **fields?**: \{\[`key`: `string`\]: `unknown`; \} \| `null`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:216](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L216)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:1708](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1708)
+
+Fields
+
+A key-value map of field names and their values for the content item, or null if none.
 
 ***
 
 ### language?
 
-> `optional` **language**: `string`
+> `optional` **language?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:215](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L215)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:1702](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1702)
+
+Language
+
+The language code for the content item.
 
 ***
 
@@ -32,7 +42,11 @@ Defined in: [packages/xmc/src/client-agent/types.gen.ts:215](https://github.com/
 
 > **name**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:213](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L213)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:1690](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1690)
+
+Name
+
+The name of the content item to create.
 
 ***
 
@@ -40,7 +54,11 @@ Defined in: [packages/xmc/src/client-agent/types.gen.ts:213](https://github.com/
 
 > **parentId**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:214](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L214)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:1696](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1696)
+
+Parentid
+
+The unique identifier of the parent item.
 
 ***
 
@@ -48,4 +66,8 @@ Defined in: [packages/xmc/src/client-agent/types.gen.ts:214](https://github.com/
 
 > **templateId**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:212](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L212)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:1684](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1684)
+
+Templateid
+
+The unique identifier of the template used to create the content item.

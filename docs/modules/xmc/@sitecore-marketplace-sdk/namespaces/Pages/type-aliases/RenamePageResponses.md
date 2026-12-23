@@ -8,7 +8,7 @@
 
 > **RenamePageResponses** = `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1548](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1548)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1540](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1540)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-pages/types.gen.ts:1548](https://github.com
 
 > **200**: [`PageOperationResult`](PageOperationResult.md)
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1552](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1552)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1544](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1544)
 
 Success

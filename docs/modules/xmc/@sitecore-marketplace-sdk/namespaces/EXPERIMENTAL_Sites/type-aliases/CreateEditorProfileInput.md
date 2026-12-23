@@ -8,7 +8,7 @@
 
 > **CreateEditorProfileInput** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:140](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L140)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:142](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L142)
 
 The profile creation request input
 
@@ -18,7 +18,7 @@ The profile creation request input
 
 > **name**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:145](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L145)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:147](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L147)
 
 The profile name
 Example value: Basic Editing
@@ -29,7 +29,7 @@ Example value: Basic Editing
 
 > **value**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:150](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L150)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:152](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L152)
 
 The editor toolbar profile configuration
 Example value: {"toolbar":{"items":["bold","italic","emphasis","underline","blockQuote",{"label":"Formatting","icon":"text","items":["strikethrough","subscript","superscript","|","removeFormat"]},"fontColor","fontBackgroundColor","|","heading","|","alignment","bulletedList","numberedList","|","outdent","indent","|","link","internalLink","phoneLink","|",{"label":"Insert","withText":false,"icon":"plus","items":["sitecoreSelectMedia","insertTable","horizontalLine"]},"|","sourceEditing","|","sitecoreResetFieldValue"]}}

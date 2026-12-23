@@ -8,7 +8,7 @@
 
 > **Job** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:321](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L321)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:323](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L323)
 
 A job response entity.
 
@@ -16,9 +16,9 @@ A job response entity.
 
 ### done?
 
-> `optional` **done**: `boolean`
+> `optional` **done?**: `boolean`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:330](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L330)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:332](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L332)
 
 Indicates whether the job has finished.
 
@@ -26,9 +26,9 @@ Indicates whether the job has finished.
 
 ### handle?
 
-> `optional` **handle**: `string` \| `null`
+> `optional` **handle?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:340](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L340)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:342](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L342)
 
 The handle of the job.
 Example value: 4d97d35a-b605-4fc6-8a03-5bb8e403cdaf;customer-tenant-env
@@ -37,9 +37,9 @@ Example value: 4d97d35a-b605-4fc6-8a03-5bb8e403cdaf;customer-tenant-env
 
 ### name?
 
-> `optional` **name**: `string` \| `null`
+> `optional` **name?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:326](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L326)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:328](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L328)
 
 The name of the job.
 Example value: Create site
@@ -48,9 +48,9 @@ Example value: Create site
 
 ### queueTime?
 
-> `optional` **queueTime**: `string`
+> `optional` **queueTime?**: `string`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:335](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L335)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:337](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L337)
 
 A timestamp of when the job was added to the queue.
 Example value: 2024-06-12T01:47:37.316Z
@@ -59,9 +59,9 @@ Example value: 2024-06-12T01:47:37.316Z
 
 ### site?
 
-> `optional` **site**: `string` \| `null`
+> `optional` **site?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:345](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L345)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:347](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L347)
 
 The name of the site.
 Example value: new-site
@@ -70,9 +70,9 @@ Example value: new-site
 
 ### siteCollection?
 
-> `optional` **siteCollection**: `string` \| `null`
+> `optional` **siteCollection?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:350](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L350)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:352](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L352)
 
 The identifier or name of the site collection.
 Example value: {81D27BA9-F798-4190-8536-CA20203AA6EA}

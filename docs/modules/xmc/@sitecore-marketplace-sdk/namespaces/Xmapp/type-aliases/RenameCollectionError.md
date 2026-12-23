@@ -8,4 +8,4 @@
 
 > **RenameCollectionError** = [`RenameCollectionErrors`](RenameCollectionErrors.md)\[keyof [`RenameCollectionErrors`](RenameCollectionErrors.md)\]
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1925](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1925)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1920](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1920)

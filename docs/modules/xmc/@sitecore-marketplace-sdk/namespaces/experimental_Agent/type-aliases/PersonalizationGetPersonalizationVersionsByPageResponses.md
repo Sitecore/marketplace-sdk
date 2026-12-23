@@ -8,14 +8,16 @@
 
 > **PersonalizationGetPersonalizationVersionsByPageResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1723](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1723)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7856](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7856)
 
 ## Properties
 
 ### 200
 
-> **200**: [`PersonalizationVariantDetailModel`](PersonalizationVariantDetailModel.md)[]
+> **200**: [`PersonalizationVariantDetailModelV2`](PersonalizationVariantDetailModelV2.md)[]
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1727](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1727)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7862](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7862)
 
-Successful Response
+Response Personalization-Get Personalization Versions By Page
+
+Successful response

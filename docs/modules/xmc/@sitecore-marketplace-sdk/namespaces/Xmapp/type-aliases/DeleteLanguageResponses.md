@@ -8,7 +8,7 @@
 
 > **DeleteLanguageResponses** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2018](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2018)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2013](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2013)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2018](https://github.com
 
 > **200**: `boolean`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2022](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2022)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2017](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2017)
 
 Successful operation

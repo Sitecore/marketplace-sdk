@@ -8,7 +8,7 @@
 
 > **UpdateHostData** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3380](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3380)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3378](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3378)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:3380](https://github.com
 
 > **body**: [`UpdateHostInput`](UpdateHostInput.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3384](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3384)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3382](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3382)
 
 New parameter values for the host.
 
@@ -26,7 +26,7 @@ New parameter values for the host.
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3385](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3385)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3383](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3383)
 
 #### hostId
 
@@ -44,19 +44,19 @@ The identifier of the site.
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3395](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3395)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3393](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3393)
 
 #### environmentId?
 
-> `optional` **environmentId**: `string`
+> `optional` **environmentId?**: `string`
 
 The identifier of the environment
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -66,4 +66,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/sites/{siteId}/hosts/{hostId}"`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3405](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3405)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3403](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3403)

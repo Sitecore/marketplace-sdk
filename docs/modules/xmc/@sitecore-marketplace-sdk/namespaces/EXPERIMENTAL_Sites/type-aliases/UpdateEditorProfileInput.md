@@ -8,7 +8,7 @@
 
 > **UpdateEditorProfileInput** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1381](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1381)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1377](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1377)
 
 The profile update request input
 
@@ -16,9 +16,9 @@ The profile update request input
 
 ### name?
 
-> `optional` **name**: `string` \| `null`
+> `optional` **name?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1386](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1386)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1382](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1382)
 
 The name of the profile.
 Example value: Advanced Editing
@@ -27,9 +27,9 @@ Example value: Advanced Editing
 
 ### profile?
 
-> `optional` **profile**: `string` \| `null`
+> `optional` **profile?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1391](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1391)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1387](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1387)
 
 The tools configured for this profile.
 Example value: {"toolbar":{"items":["bold","italic","underline","link","bulletedList","numberedList"]}}

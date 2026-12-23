@@ -8,15 +8,15 @@
 
 > **JobsRevertJobData** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1799](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1799)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:8818](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L8818)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: `never`
+> `optional` **body?**: `never`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1800](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1800)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:8819](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L8819)
 
 ***
 
@@ -24,23 +24,27 @@ Defined in: [packages/xmc/src/client-agent/types.gen.ts:1800](https://github.com
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1801](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1801)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:8820](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L8820)
 
 #### jobId
 
 > **jobId**: `string`
 
+Jobid
+
+The unique identifier of the job to be reverted.
+
 ***
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1804](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1804)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:8828](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L8828)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -50,4 +54,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/jobs/{jobId}/revert"`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1810](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1810)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:8834](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L8834)

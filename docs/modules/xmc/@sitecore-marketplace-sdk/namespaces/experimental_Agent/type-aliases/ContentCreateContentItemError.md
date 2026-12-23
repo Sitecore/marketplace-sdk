@@ -8,4 +8,4 @@
 
 > **ContentCreateContentItemError** = [`ContentCreateContentItemErrors`](ContentCreateContentItemErrors.md)\[keyof [`ContentCreateContentItemErrors`](ContentCreateContentItemErrors.md)\]
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1158](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1158)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6871](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6871)

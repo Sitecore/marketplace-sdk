@@ -8,24 +8,14 @@
 
 > **SitesGetSitesListErrors** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:553](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L553)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:5876](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L5876)
 
 ## Properties
-
-### 404
-
-> **404**: `unknown`
-
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:557](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L557)
-
-No sites found
-
-***
 
 ### 422
 
 > **422**: [`HttpValidationError`](HttpValidationError.md)
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:561](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L561)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:5880](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L5880)
 
-Validation Error
+Unprocessable entity

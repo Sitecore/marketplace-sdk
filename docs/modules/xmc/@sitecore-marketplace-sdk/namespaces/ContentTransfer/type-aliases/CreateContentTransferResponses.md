@@ -8,7 +8,7 @@
 
 > **CreateContentTransferResponses** = `object`
 
-Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:54](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L54)
+Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:53](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L53)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:54](https://g
 
 > **202**: `unknown`
 
-Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:58](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L58)
+Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:57](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L57)
 
 Transfer creation started.

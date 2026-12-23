@@ -8,7 +8,7 @@
 
 > **ValidateCollectionNameData** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2397](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2397)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2395](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2395)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2397](https
 
 > **body**: [`ValidateCollectionNameInput`](ValidateCollectionNameInput.md)
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2401](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2401)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2399](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2399)
 
 The site collection name to validate.
 
@@ -24,27 +24,27 @@ The site collection name to validate.
 
 ### path?
 
-> `optional` **path**: `never`
+> `optional` **path?**: `never`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2402](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2402)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2400](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2400)
 
 ***
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2403](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2403)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2401](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2401)
 
 #### environmentId?
 
-> `optional` **environmentId**: `string`
+> `optional` **environmentId?**: `string`
 
 The identifier of the environment.
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -54,4 +54,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/collections/name/validate"`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2413](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2413)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2411](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2411)

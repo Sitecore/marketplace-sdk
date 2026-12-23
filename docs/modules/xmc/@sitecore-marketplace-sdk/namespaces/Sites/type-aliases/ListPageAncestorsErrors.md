@@ -8,7 +8,7 @@
 
 > **ListPageAncestorsErrors** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3161](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3161)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3159](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3159)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:3161](https://github.com
 
 > **400**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3165](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3165)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3163](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3163)
 
 Bad request

@@ -8,7 +8,7 @@
 
 > **DuplicatePageResponses** = `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1507](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1507)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1499](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1499)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-pages/types.gen.ts:1507](https://github.com
 
 > **200**: [`PageOperationResult`](PageOperationResult.md)
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1511](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1511)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1503](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1503)
 
 Success

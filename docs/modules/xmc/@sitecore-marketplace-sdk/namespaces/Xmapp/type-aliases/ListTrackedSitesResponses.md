@@ -8,7 +8,7 @@
 
 > **ListTrackedSitesResponses** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2418](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2418)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2413](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2413)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2418](https://github.com
 
 > **200**: [`Site`](Site.md)[]
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2422](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2422)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2417](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2417)
 
 Successful operation

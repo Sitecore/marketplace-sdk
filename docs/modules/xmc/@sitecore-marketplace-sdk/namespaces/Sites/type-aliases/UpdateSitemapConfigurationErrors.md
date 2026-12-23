@@ -8,7 +8,7 @@
 
 > **UpdateSitemapConfigurationErrors** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3687](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3687)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3685](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3685)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:3687](https://github.com
 
 > **400**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3691](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3691)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3689](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3689)
 
 Bad request
 
@@ -26,6 +26,6 @@ Bad request
 
 > **404**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3695](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3695)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3693](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3693)
 
 Not found

@@ -8,4 +8,4 @@
 
 > **ComponentsCreateComponentDatasourceError** = [`ComponentsCreateComponentDatasourceErrors`](ComponentsCreateComponentDatasourceErrors.md)\[keyof [`ComponentsCreateComponentDatasourceErrors`](ComponentsCreateComponentDatasourceErrors.md)\]
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1376](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1376)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7262](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7262)

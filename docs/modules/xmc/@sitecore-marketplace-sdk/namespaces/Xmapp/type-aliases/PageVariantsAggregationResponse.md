@@ -8,14 +8,14 @@
 
 > **PageVariantsAggregationResponse** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:692](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L692)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:694](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L694)
 
 ## Properties
 
 ### pages?
 
-> `optional` **pages**: [`PageVariantsResponse`](PageVariantsResponse.md)[] \| `null`
+> `optional` **pages?**: [`PageVariantsResponse`](PageVariantsResponse.md)[] \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:696](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L696)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:698](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L698)
 
 Aggregated data of the currently active variants for this page.

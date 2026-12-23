@@ -8,7 +8,7 @@
 
 > **DeleteLanguageErrors** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2011](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2011)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2006](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2006)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2011](https://github.com
 
 > **400**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2015](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2015)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2010](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2010)
 
 Bad request

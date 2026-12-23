@@ -8,7 +8,7 @@
 
 > **SearchResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1104](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1104)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1096](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1096)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1104](https
 
 > **200**: [`PagesSearchResult`](PagesSearchResult.md)
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1108](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1108)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1100](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1100)
 
 Success

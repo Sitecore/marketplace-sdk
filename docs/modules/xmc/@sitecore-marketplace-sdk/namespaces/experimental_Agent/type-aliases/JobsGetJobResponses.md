@@ -8,7 +8,7 @@
 
 > **JobsGetJobResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1845](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1845)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:8876](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L8876)
 
 ## Properties
 
@@ -16,6 +16,8 @@ Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1845](https
 
 > **200**: `unknown`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1849](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1849)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:8882](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L8882)
 
-Successful Response
+Response Jobs-Get Job
+
+Successful response

@@ -8,7 +8,7 @@
 
 > **AssetsSearchAssetsResponses** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1550](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1550)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7481](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7481)
 
 ## Properties
 
@@ -16,6 +16,8 @@ Defined in: [packages/xmc/src/client-agent/types.gen.ts:1550](https://github.com
 
 > **200**: [`AssetSearchResultModel`](AssetSearchResultModel.md)[]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1554](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1554)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7487](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7487)
 
-Successful Response
+Response Assets-Search Assets
+
+Successful response

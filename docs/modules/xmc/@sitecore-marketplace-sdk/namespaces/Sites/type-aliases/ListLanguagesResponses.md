@@ -8,7 +8,7 @@
 
 > **ListLanguagesResponses** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1698](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1698)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1696](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1696)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:1698](https://github.com
 
 > **200**: [`Language`](Language.md)[]
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1702](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1702)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1700](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1700)
 
 Success

@@ -8,7 +8,7 @@
 
 > **AssetsUploadAssetResponses** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1515](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1515)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7429](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7429)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-agent/types.gen.ts:1515](https://github.com
 
 > **201**: [`UploadAssetResponse`](UploadAssetResponse.md)
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1519](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1519)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7433](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7433)
 
-Successful Response
+Successful response

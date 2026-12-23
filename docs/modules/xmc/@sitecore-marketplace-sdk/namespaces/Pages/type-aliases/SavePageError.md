@@ -8,15 +8,15 @@
 
 > **SavePageError** = `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:645](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L645)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:637](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L637)
 
 ## Properties
 
 ### errorCode?
 
-> `optional` **errorCode**: `string` \| `null`
+> `optional` **errorCode?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:650](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L650)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:642](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L642)
 
 The error code.
 Example value: ItemIsProtected
@@ -25,9 +25,9 @@ Example value: ItemIsProtected
 
 ### message?
 
-> `optional` **message**: `string` \| `null`
+> `optional` **message?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:655](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L655)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:647](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L647)
 
 The error message.
 Example value: The page item is protected.
@@ -36,9 +36,9 @@ Example value: The page item is protected.
 
 ### pageId?
 
-> `optional` **pageId**: `string` \| `null`
+> `optional` **pageId?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:660](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L660)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:652](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L652)
 
 The identifier of the page that caused the error.
 Example value: 8f0b81bc-7388-46be-b109-6e73d1114470

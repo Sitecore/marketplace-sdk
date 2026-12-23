@@ -8,4 +8,4 @@
 
 > **PagesGetPagePathByLiveUrlResponse** = [`PagesGetPagePathByLiveUrlResponses`](PagesGetPagePathByLiveUrlResponses.md)\[keyof [`PagesGetPagePathByLiveUrlResponses`](PagesGetPagePathByLiveUrlResponses.md)\]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:917](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L917)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6375](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6375)

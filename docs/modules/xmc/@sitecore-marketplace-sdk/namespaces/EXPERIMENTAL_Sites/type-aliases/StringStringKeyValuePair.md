@@ -8,20 +8,20 @@
 
 > **StringStringKeyValuePair** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1274](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1274)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1270](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1270)
 
 ## Properties
 
 ### key?
 
-> `optional` **key**: `string` \| `null`
+> `optional` **key?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1275](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1275)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1271](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1271)
 
 ***
 
 ### value?
 
-> `optional` **value**: `string` \| `null`
+> `optional` **value?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1276](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1276)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1272](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1272)

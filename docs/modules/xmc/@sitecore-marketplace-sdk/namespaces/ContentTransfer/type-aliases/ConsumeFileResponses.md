@@ -8,7 +8,7 @@
 
 > **ConsumeFileResponses** = `object`
 
-Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:326](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L326)
+Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:325](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L325)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:326](https://
 
 > **202**: `unknown`
 
-Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:330](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L330)
+Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:329](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L329)
 
 Raif file consuming started.

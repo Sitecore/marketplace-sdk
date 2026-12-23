@@ -8,15 +8,15 @@
 
 > **CreateCollectionData** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1794](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1794)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1792](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1792)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: [`CreateSiteCollectionInput`](CreateSiteCollectionInput.md)
+> `optional` **body?**: [`CreateSiteCollectionInput`](CreateSiteCollectionInput.md)
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1798](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1798)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1796](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1796)
 
 Input data containing name and the description of the site collection
 
@@ -24,25 +24,25 @@ Input data containing name and the description of the site collection
 
 ### path?
 
-> `optional` **path**: `never`
+> `optional` **path?**: `never`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1799](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1799)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1797](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1797)
 
 ***
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1800](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1800)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1798](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1798)
 
 #### environmentId?
 
-> `optional` **environmentId**: `string`
+> `optional` **environmentId?**: `string`
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -52,4 +52,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/collections"`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1807](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1807)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1805](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1805)

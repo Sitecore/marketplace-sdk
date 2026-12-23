@@ -8,15 +8,15 @@
 
 > **JobsListOperationsData** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1851](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1851)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:8884](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L8884)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: `never`
+> `optional` **body?**: `never`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1852](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1852)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:8885](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L8885)
 
 ***
 
@@ -24,23 +24,27 @@ Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1852](https
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1853](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1853)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:8886](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L8886)
 
 #### jobId
 
 > **jobId**: `string`
 
+Jobid
+
+The unique identifier of the job for which to list operations.
+
 ***
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1856](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1856)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:8894](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L8894)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -50,4 +54,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/jobs/{jobId}/operations"`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1862](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1862)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:8900](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L8900)

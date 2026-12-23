@@ -8,20 +8,30 @@
 
 > **FlowDefinitionSchedule** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:307](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L307)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3051](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3051)
+
+FlowDefinitionSchedule
 
 ## Properties
 
-### startDate
+### startDate?
 
-> **startDate**: `string`
+> `optional` **startDate?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:309](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L309)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3063](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3063)
+
+Startdate
+
+The start date of the schedule.
 
 ***
 
-### type
+### type?
 
-> **type**: `string`
+> `optional` **type?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:308](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L308)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3057](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3057)
+
+Type
+
+The type of schedule for the flow definition (A/B/n test or personalization).

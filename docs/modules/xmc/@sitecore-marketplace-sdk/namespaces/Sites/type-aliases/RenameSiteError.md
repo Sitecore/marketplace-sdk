@@ -8,4 +8,4 @@
 
 > **RenameSiteError** = [`RenameSiteErrors`](RenameSiteErrors.md)\[keyof [`RenameSiteErrors`](RenameSiteErrors.md)\]
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2841](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2841)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2839](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2839)

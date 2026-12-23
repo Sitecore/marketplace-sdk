@@ -8,7 +8,7 @@
 
 > **SortCollectionsResponses** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1958](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1958)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1953](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1953)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1958](https://github.com
 
 > **204**: `void`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1962](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1962)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1957](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1957)
 
 Site collections sort order updated successfully

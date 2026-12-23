@@ -8,7 +8,7 @@
 
 > **GetProfileErrors** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2197](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2197)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2195](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2195)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:2197](https://github.com
 
 > **400**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2201](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2201)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2199](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2199)
 
 Bad request
 
@@ -26,7 +26,7 @@ Bad request
 
 > **401**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2205](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2205)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2203](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2203)
 
 Unauthorized
 
@@ -36,7 +36,7 @@ Unauthorized
 
 > **403**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2209](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2209)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2207](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2207)
 
 Forbidden
 
@@ -46,6 +46,6 @@ Forbidden
 
 > **404**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2213](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2213)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2211](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2211)
 
 Not found

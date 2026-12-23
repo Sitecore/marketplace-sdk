@@ -8,7 +8,7 @@
 
 > **ErrorPagesConfiguration** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:330](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L330)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:333](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L333)
 
 An object containing the site error pages
 
@@ -16,14 +16,14 @@ An object containing the site error pages
 
 ### errorPage?
 
-> `optional` **errorPage**: [`ErrorPage`](ErrorPage.md)
+> `optional` **errorPage?**: [`ErrorPage`](ErrorPage.md)
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:331](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L331)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:334](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L334)
 
 ***
 
 ### notFoundPage?
 
-> `optional` **notFoundPage**: [`ErrorPage`](ErrorPage.md)
+> `optional` **notFoundPage?**: [`ErrorPage`](ErrorPage.md)
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:332](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L332)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:335](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L335)

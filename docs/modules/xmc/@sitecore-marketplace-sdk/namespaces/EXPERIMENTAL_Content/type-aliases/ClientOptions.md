@@ -8,7 +8,7 @@
 
 > **ClientOptions** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-content/types.gen.ts:64](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content/types.gen.ts#L64)
+Defined in: [packages/xmc/src/experimental/client-content/types.gen.ts:3](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content/types.gen.ts#L3)
 
 ## Properties
 
@@ -16,4 +16,4 @@ Defined in: [packages/xmc/src/experimental/client-content/types.gen.ts:64](https
 
 > **baseUrl**: `"https://example.com/content/api"` \| `string` & `object`
 
-Defined in: [packages/xmc/src/experimental/client-content/types.gen.ts:65](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content/types.gen.ts#L65)
+Defined in: [packages/xmc/src/experimental/client-content/types.gen.ts:4](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content/types.gen.ts#L4)

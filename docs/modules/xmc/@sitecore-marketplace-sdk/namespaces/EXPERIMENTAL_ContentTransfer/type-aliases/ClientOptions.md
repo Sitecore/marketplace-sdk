@@ -8,7 +8,7 @@
 
 > **ClientOptions** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:379](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L379)
+Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:3](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L3)
 
 ## Properties
 
@@ -16,4 +16,4 @@ Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:
 
 > **baseUrl**: `"https://example.com/authoring/transfer"` \| `string` & `object`
 
-Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:380](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L380)
+Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:4](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L4)

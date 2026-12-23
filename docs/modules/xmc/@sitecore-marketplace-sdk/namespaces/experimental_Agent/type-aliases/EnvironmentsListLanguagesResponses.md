@@ -8,7 +8,7 @@
 
 > **EnvironmentsListLanguagesResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1652](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1652)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7601](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7601)
 
 ## Properties
 
@@ -16,6 +16,8 @@ Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1652](https
 
 > **200**: [`LanguageModel`](LanguageModel.md)[]
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1656](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1656)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7607](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7607)
 
-Successful Response
+Response Environments-List Languages
+
+Successful response

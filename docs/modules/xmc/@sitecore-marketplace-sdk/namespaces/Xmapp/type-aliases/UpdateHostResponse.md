@@ -8,4 +8,4 @@
 
 > **UpdateHostResponse** = [`UpdateHostResponses`](UpdateHostResponses.md)\[keyof [`UpdateHostResponses`](UpdateHostResponses.md)\]
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2854](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2854)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2849](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2849)

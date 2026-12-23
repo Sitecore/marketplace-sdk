@@ -8,4 +8,4 @@
 
 > **CreateLanguageResponse** = [`CreateLanguageResponses`](CreateLanguageResponses.md)\[keyof [`CreateLanguageResponses`](CreateLanguageResponses.md)\]
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1736](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1736)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1734](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1734)

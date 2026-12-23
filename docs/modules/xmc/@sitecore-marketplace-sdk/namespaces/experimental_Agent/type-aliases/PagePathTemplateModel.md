@@ -8,20 +8,30 @@
 
 > **PagePathTemplateModel** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:407](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L407)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:4026](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L4026)
+
+PagePathTemplateModel
 
 ## Properties
 
-### name
+### name?
 
-> **name**: `string`
+> `optional` **name?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:409](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L409)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:4038](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L4038)
+
+Name
+
+The name of the template.
 
 ***
 
-### templateId
+### templateId?
 
-> **templateId**: `string`
+> `optional` **templateId?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:408](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L408)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:4032](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L4032)
+
+Templateid
+
+The unique identifier of the template.

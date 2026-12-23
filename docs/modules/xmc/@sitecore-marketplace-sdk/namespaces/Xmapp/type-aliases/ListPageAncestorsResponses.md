@@ -8,7 +8,7 @@
 
 > **ListPageAncestorsResponses** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2618](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2618)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2613](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2613)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2618](https://github.com
 
 > **200**: [`PageResponse`](PageResponse.md)[]
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2622](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2622)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2617](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2617)
 
 List of retrieved ancestor pages

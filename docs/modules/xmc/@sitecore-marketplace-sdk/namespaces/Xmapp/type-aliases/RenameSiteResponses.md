@@ -8,7 +8,7 @@
 
 > **RenameSiteResponses** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2324](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2324)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2319](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2319)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2324](https://github.com
 
 > **200**: `string`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2328](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2328)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2323](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2323)
 
 Successful operation

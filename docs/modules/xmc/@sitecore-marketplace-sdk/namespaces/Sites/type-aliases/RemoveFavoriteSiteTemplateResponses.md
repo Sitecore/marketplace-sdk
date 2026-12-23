@@ -8,7 +8,7 @@
 
 > **RemoveFavoriteSiteTemplateResponses** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2577](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2577)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2575](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2575)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:2577](https://github.com
 
 > **204**: `void`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2581](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2581)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2579](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2579)
 
 No content

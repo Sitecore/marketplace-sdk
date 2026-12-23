@@ -8,7 +8,7 @@
 
 > **RenameCollectionData** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2327](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2327)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2325](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2325)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2327](https
 
 > **body**: [`RenameSiteCollectionInput`](RenameSiteCollectionInput.md)
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2331](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2331)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2329](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2329)
 
 Input object containing the new system name of the site collection.
 
@@ -26,7 +26,7 @@ Input object containing the new system name of the site collection.
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2332](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2332)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2330](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2330)
 
 #### collectionId
 
@@ -38,17 +38,17 @@ The identifier of the site collection.
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2338](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2338)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2336](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2336)
 
 #### environmentId?
 
-> `optional` **environmentId**: `string`
+> `optional` **environmentId?**: `string`
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -58,4 +58,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/collections/{collectionId}/rename"`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2345](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2345)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2343](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2343)

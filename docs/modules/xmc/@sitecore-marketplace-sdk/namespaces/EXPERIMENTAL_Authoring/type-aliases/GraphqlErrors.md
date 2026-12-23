@@ -8,7 +8,7 @@
 
 > **GraphqlErrors** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-authoring/types.gen.ts:28](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-authoring/types.gen.ts#L28)
+Defined in: [packages/xmc/src/experimental/client-authoring/types.gen.ts:30](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-authoring/types.gen.ts#L30)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/experimental/client-authoring/types.gen.ts:28](htt
 
 > **400**: `unknown`
 
-Defined in: [packages/xmc/src/experimental/client-authoring/types.gen.ts:32](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-authoring/types.gen.ts#L32)
+Defined in: [packages/xmc/src/experimental/client-authoring/types.gen.ts:34](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-authoring/types.gen.ts#L34)
 
 Bad request (e.g., syntax error in query)
 
@@ -26,7 +26,7 @@ Bad request (e.g., syntax error in query)
 
 > **401**: `unknown`
 
-Defined in: [packages/xmc/src/experimental/client-authoring/types.gen.ts:36](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-authoring/types.gen.ts#L36)
+Defined in: [packages/xmc/src/experimental/client-authoring/types.gen.ts:38](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-authoring/types.gen.ts#L38)
 
 Unauthorized request (missing or invalid authentication)
 
@@ -36,6 +36,6 @@ Unauthorized request (missing or invalid authentication)
 
 > **500**: `unknown`
 
-Defined in: [packages/xmc/src/experimental/client-authoring/types.gen.ts:40](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-authoring/types.gen.ts#L40)
+Defined in: [packages/xmc/src/experimental/client-authoring/types.gen.ts:42](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-authoring/types.gen.ts#L42)
 
 Internal server error

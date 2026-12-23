@@ -8,7 +8,7 @@
 
 > **RetrieveCollectionResponses** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1680](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1680)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1675](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1675)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1680](https://github.com
 
 > **200**: [`SiteCollection`](SiteCollection.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1684](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1684)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1679](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1679)
 
 Successful operation

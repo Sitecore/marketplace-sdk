@@ -8,12 +8,18 @@
 
 > **AddLanguageResponse** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:22](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L22)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:104](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L104)
+
+AddLanguageResponse
 
 ## Properties
 
-### success
+### success?
 
-> **success**: `boolean`
+> `optional` **success?**: `boolean`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:23](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L23)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:110](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L110)
+
+Success
+
+Whether the language version was added successfully.

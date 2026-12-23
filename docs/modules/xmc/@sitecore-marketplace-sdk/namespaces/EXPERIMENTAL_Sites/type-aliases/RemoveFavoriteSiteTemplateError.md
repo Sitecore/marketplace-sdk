@@ -8,4 +8,4 @@
 
 > **RemoveFavoriteSiteTemplateError** = [`RemoveFavoriteSiteTemplateErrors`](RemoveFavoriteSiteTemplateErrors.md)\[keyof [`RemoveFavoriteSiteTemplateErrors`](RemoveFavoriteSiteTemplateErrors.md)\]
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2575](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2575)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2573](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2573)

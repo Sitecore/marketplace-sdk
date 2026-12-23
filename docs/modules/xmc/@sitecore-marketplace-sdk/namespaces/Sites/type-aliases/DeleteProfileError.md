@@ -8,4 +8,4 @@
 
 > **DeleteProfileError** = [`DeleteProfileErrors`](DeleteProfileErrors.md)\[keyof [`DeleteProfileErrors`](DeleteProfileErrors.md)\]
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2169](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2169)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2167](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2167)

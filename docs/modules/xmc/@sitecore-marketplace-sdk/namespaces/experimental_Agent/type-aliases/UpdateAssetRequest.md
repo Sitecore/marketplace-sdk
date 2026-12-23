@@ -8,15 +8,21 @@
 
 > **UpdateAssetRequest** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:480](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L480)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:5280](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L5280)
+
+UpdateAssetRequest
 
 ## Properties
 
 ### altText?
 
-> `optional` **altText**: `string` \| `null`
+> `optional` **altText?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:486](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L486)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:5306](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L5306)
+
+Alttext
+
+The new alt text for the asset. If null, the alt text will not be updated.
 
 ***
 
@@ -24,7 +30,11 @@ Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:486](https:
 
 > **fields**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:481](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L481)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:5286](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L5286)
+
+Fields
+
+A key-value map of metadata fields to update for the asset.
 
 #### Index Signature
 
@@ -36,12 +46,20 @@ Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:481](https:
 
 > **language**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:484](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L484)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:5294](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L5294)
+
+Language
+
+The new language code of the asset.
 
 ***
 
 ### name?
 
-> `optional` **name**: `string` \| `null`
+> `optional` **name?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:485](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L485)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:5300](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L5300)
+
+Name
+
+The new name for the asset. If null, the name will not be updated.

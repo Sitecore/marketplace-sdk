@@ -8,4 +8,4 @@
 
 > **DetachAnalyticsIdentifierResponse** = [`DetachAnalyticsIdentifierResponses`](DetachAnalyticsIdentifierResponses.md)\[keyof [`DetachAnalyticsIdentifierResponses`](DetachAnalyticsIdentifierResponses.md)\]
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3039](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3039)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3037](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3037)

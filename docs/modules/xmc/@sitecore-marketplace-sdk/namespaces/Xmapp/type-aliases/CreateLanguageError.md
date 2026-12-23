@@ -8,4 +8,4 @@
 
 > **CreateLanguageError** = [`CreateLanguageErrors`](CreateLanguageErrors.md)\[keyof [`CreateLanguageErrors`](CreateLanguageErrors.md)\]
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1464](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1464)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1459](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1459)

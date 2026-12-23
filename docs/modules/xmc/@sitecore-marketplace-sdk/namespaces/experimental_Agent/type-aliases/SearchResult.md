@@ -8,28 +8,42 @@
 
 > **SearchResult** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:445](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L445)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:4489](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L4489)
+
+SearchResult
 
 ## Properties
 
-### itemId
+### itemId?
 
-> **itemId**: `string`
+> `optional` **itemId?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:446](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L446)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:4495](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L4495)
 
-***
+Itemid
 
-### name
-
-> **name**: `string`
-
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:448](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L448)
+The unique identifier of the item.
 
 ***
 
-### templateId
+### name?
 
-> **templateId**: `string`
+> `optional` **name?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:447](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L447)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:4507](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L4507)
+
+Name
+
+The name of the item.
+
+***
+
+### templateId?
+
+> `optional` **templateId?**: `string`
+
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:4501](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L4501)
+
+Templateid
+
+The unique identifier of the template associated with the item.

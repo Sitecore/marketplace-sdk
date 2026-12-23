@@ -8,7 +8,7 @@
 
 > **ListHostsResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3245](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3245)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3243](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3243)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3245](https
 
 > **200**: [`Host`](Host.md)[]
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3249](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3249)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3247](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3247)
 
 Success

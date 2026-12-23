@@ -8,15 +8,15 @@
 
 > **SaveFieldsData** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1432](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1432)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1424](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1424)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: [`SavePageFieldsInput`](SavePageFieldsInput.md)
+> `optional` **body?**: [`SavePageFieldsInput`](SavePageFieldsInput.md)
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1436](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1436)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1428](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1428)
 
 Input data containing fields of the page
 
@@ -26,7 +26,7 @@ Input data containing fields of the page
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1437](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1437)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1429](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1429)
 
 #### pageId
 
@@ -38,19 +38,19 @@ The page identifier.
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1443](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1443)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1435](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1435)
 
 #### environmentId?
 
-> `optional` **environmentId**: `string`
+> `optional` **environmentId?**: `string`
 
 The identifier of the environment.
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -60,4 +60,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/pages/{pageId}/fields"`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1453](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1453)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1445](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1445)

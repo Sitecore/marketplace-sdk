@@ -8,15 +8,15 @@
 
 > **RetrievePageHierarchyData** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3085](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3085)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3083](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3083)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: `never`
+> `optional` **body?**: `never`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3086](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3086)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3084](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3084)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:3086](https://github.com
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3087](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3087)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3085](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3085)
 
 #### pageId
 
@@ -42,25 +42,25 @@ The identifier of the site.
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3097](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3097)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3095](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3095)
 
 #### environmentId?
 
-> `optional` **environmentId**: `string`
+> `optional` **environmentId?**: `string`
 
 The identifier of the environment
 
 #### language?
 
-> `optional` **language**: `string`
+> `optional` **language?**: `string`
 
 The ISO country-region language code for which to retrieve the hierarchy, for example: en-US, ar-AE.
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -70,4 +70,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/sites/{siteId}/hierarchy/{pageId}"`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3111](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3111)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3109](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3109)

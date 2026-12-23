@@ -8,7 +8,7 @@
 
 > **DeleteLanguageResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2462](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2462)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2460](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2460)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2462](https
 
 > **200**: `boolean`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2466](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2466)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2464](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2464)
 
 Success

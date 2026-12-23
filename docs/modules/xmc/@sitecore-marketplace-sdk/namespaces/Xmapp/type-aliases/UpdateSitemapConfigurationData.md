@@ -8,7 +8,7 @@
 
 > **UpdateSitemapConfigurationData** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:3028](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L3028)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:3023](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L3023)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:3028](https://github.com
 
 > **body**: [`UpdateSitemapConfigurationInput`](UpdateSitemapConfigurationInput.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:3032](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L3032)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:3027](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L3027)
 
 Configuration details of a sitemap.
 
@@ -26,7 +26,7 @@ Configuration details of a sitemap.
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:3033](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L3033)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:3028](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L3028)
 
 #### siteId
 
@@ -38,13 +38,13 @@ The site identifier.
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:3039](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L3039)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:3034](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L3034)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -54,4 +54,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/sites/{siteId}/configuration/sitemap"`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:3045](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L3045)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:3040](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L3040)

@@ -8,7 +8,7 @@
 
 > **RenameCollectionData** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1896](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1896)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1891](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1891)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1896](https://github.com
 
 > **body**: [`RenameSiteCollectionInput`](RenameSiteCollectionInput.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1900](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1900)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1895](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1895)
 
 Input object containing the new system name of the site collection.
 
@@ -26,7 +26,7 @@ Input object containing the new system name of the site collection.
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1901](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1901)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1896](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1896)
 
 #### collectionId
 
@@ -38,13 +38,13 @@ The identifier of the site collection.
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1907](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1907)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1902](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1902)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -54,4 +54,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/collections/{collectionId}/rename"`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1913](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1913)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1908](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1908)

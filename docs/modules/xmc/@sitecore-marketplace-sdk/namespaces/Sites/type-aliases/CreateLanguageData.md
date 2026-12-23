@@ -8,7 +8,7 @@
 
 > **CreateLanguageData** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1705](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1705)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1703](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1703)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:1705](https://github.com
 
 > **body**: [`AddLanguageModel`](AddLanguageModel.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1709](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1709)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1707](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1707)
 
 Input parameters
 
@@ -24,27 +24,27 @@ Input parameters
 
 ### path?
 
-> `optional` **path**: `never`
+> `optional` **path?**: `never`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1710](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1710)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1708](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1708)
 
 ***
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1711](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1711)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1709](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1709)
 
 #### environmentId?
 
-> `optional` **environmentId**: `string`
+> `optional` **environmentId?**: `string`
 
 The identifier of the environment.
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -54,4 +54,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/languages"`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1721](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1721)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1719](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1719)

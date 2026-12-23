@@ -8,7 +8,7 @@
 
 > **CreateBlueprintResponses** = `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1384](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1384)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1376](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1376)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-pages/types.gen.ts:1384](https://github.com
 
 > **200**: [`JobResponse`](JobResponse.md)
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1388](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1388)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1380](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1380)
 
 Success

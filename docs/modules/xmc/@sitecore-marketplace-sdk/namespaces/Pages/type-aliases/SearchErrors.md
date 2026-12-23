@@ -8,7 +8,7 @@
 
 > **SearchErrors** = `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1089](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1089)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1081](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1081)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-pages/types.gen.ts:1089](https://github.com
 
 > **400**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1093](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1093)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1085](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1085)
 
 Bad request
 
@@ -26,7 +26,7 @@ Bad request
 
 > **404**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1097](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1097)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1089](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1089)
 
 Not found
 
@@ -36,6 +36,6 @@ Not found
 
 > **503**: `unknown`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1101](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1101)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1093](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1093)
 
 Search service unavailable

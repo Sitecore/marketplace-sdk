@@ -8,4 +8,4 @@
 
 > **UpdateSitemapConfigurationError** = [`UpdateSitemapConfigurationErrors`](UpdateSitemapConfigurationErrors.md)\[keyof [`UpdateSitemapConfigurationErrors`](UpdateSitemapConfigurationErrors.md)\]
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:3057](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L3057)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:3052](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L3052)

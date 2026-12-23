@@ -8,7 +8,7 @@
 
 > **PagesGetPagePreviewUrlResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1022](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1022)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6565](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6565)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1022](https
 
 > **200**: [`GetPagePreviewUrlResponse`](GetPagePreviewUrlResponse.md)
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1026](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1026)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6569](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6569)
 
-Successful Response
+Successful response

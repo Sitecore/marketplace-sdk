@@ -8,29 +8,31 @@
 
 > **ComponentsSearchComponentDatasourcesData** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1386](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1386)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7272](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7272)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: `never`
+> `optional` **body?**: `never`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1387](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1387)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7273](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7273)
 
 ***
 
 ### headers?
 
-> `optional` **headers**: `object`
+> `optional` **headers?**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1388](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1388)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7274](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7274)
 
 #### x-sc-job-id?
 
-> `optional` **x-sc-job-id**: `unknown`
+> `optional` **x-sc-job-id?**: `unknown`
 
-Job ID for auditing purposes
+X-Sc-Job-Id
+
+A unique identifier for the job, used to trace, audit, and revert actions performed by an AI agent through the Agent API.
 
 ***
 
@@ -38,11 +40,15 @@ Job ID for auditing purposes
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1394](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1394)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7282](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7282)
 
 #### componentId
 
 > **componentId**: `string`
+
+Componentid
+
+The unique identifier of the component for which to search datasources. To get this ID, use the [List allowed components for a placeholder](#operation/pages-get_allowed_components_by_placeholder) endpoint.
 
 ***
 
@@ -50,11 +56,11 @@ Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1394](https
 
 > **query**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1397](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1397)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7290](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7290)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -62,10 +68,14 @@ The Sitecore context ID.
 
 > **term**: `string`
 
+Term
+
+The search term to filter available datasources.
+
 ***
 
 ### url
 
 > **url**: `"/api/v1/components/{componentId}/datasources/search"`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1404](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1404)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7302](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7302)

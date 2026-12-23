@@ -8,7 +8,7 @@
 
 > **DetachFromSitesInput** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:229](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L229)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:232](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L232)
 
 Analytics identifier detach request.
 
@@ -18,6 +18,6 @@ Analytics identifier detach request.
 
 > **sitesIdentifiers**: `string`[]
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:233](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L233)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:236](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L236)
 
 The list of sites, based on their identifier, for which the analytic identifier should be unassigned.

@@ -8,7 +8,7 @@
 
 > **CreateBlueprintErrors** = `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1377](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1377)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1369](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1369)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-pages/types.gen.ts:1377](https://github.com
 
 > **400**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1381](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1381)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1373](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1373)
 
 Bad request

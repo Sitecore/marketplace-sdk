@@ -8,7 +8,7 @@
 
 > **ValidateCollectionNameErrors** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2415](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2415)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2413](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2413)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2415](https
 
 > **400**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2419](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2419)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2417](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2417)
 
 Bad request
 
@@ -26,6 +26,6 @@ Bad request
 
 > **503**: `unknown`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2423](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2423)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2421](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2421)
 
 Search service unavailable

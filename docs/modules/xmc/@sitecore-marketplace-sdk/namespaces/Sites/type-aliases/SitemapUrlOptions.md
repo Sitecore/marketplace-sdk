@@ -8,7 +8,7 @@
 
 > **SitemapUrlOptions** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1235](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1235)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1231](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1231)
 
 URL property configurations in the sitemap.
 
@@ -16,9 +16,9 @@ URL property configurations in the sitemap.
 
 ### includeChangeFreq?
 
-> `optional` **includeChangeFreq**: `boolean` \| `null`
+> `optional` **includeChangeFreq?**: `boolean` \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1240](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1240)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1236](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1236)
 
 Whether to include change frequency attribute in the sitemap, that specifies how often the page changes its content.
 Example value: True
@@ -27,9 +27,9 @@ Example value: True
 
 ### includeLastMod?
 
-> `optional` **includeLastMod**: `boolean` \| `null`
+> `optional` **includeLastMod?**: `boolean` \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1245](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1245)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1241](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1241)
 
 Whether to include the last modification date in the sitemap.
 Example value: True
@@ -38,9 +38,9 @@ Example value: True
 
 ### includePriority?
 
-> `optional` **includePriority**: `boolean` \| `null`
+> `optional` **includePriority?**: `boolean` \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1250](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1250)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1246](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1246)
 
 Whether to include priority information in the sitemap. The priority is a number between 0 and 1 that represents the importance of a page.
 Example value: True

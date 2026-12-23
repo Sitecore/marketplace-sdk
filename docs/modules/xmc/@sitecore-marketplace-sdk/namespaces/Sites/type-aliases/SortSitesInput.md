@@ -8,7 +8,7 @@
 
 > **SortSitesInput** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1266](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1266)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1262](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1262)
 
 Sort sites request.
 
@@ -16,8 +16,8 @@ Sort sites request.
 
 ### sites?
 
-> `optional` **sites**: \{\[`key`: `string`\]: `number`; \} \| `null`
+> `optional` **sites?**: \{\[`key`: `string`\]: `number`; \} \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1270](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1270)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1266](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1266)
 
 A collection containing site IDs and sort order.

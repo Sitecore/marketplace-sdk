@@ -8,7 +8,7 @@
 
 > **RetrieveLocalizationStatisticsResponses** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3616](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3616)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3614](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3614)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:3616](https://github.com
 
 > **200**: [`LocalizationStatistics`](LocalizationStatistics.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3620](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3620)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3618](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3618)
 
 Success

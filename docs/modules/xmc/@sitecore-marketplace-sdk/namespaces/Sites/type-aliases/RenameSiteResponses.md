@@ -8,7 +8,7 @@
 
 > **RenameSiteResponses** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2842](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2842)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2840](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2840)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:2842](https://github.com
 
 > **200**: [`JobResponse`](JobResponse.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2846](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2846)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2844](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2844)
 
 Success

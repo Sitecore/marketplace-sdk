@@ -8,7 +8,7 @@
 
 > **ContentCreateContentItemData** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1135](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1135)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6846](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6846)
 
 ## Properties
 
@@ -16,41 +16,43 @@ Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1135](https
 
 > **body**: [`CreateContentItemRequest`](CreateContentItemRequest.md)
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1136](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1136)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6847](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6847)
 
 ***
 
 ### headers?
 
-> `optional` **headers**: `object`
+> `optional` **headers?**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1137](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1137)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6848](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6848)
 
 #### x-sc-job-id?
 
-> `optional` **x-sc-job-id**: `unknown`
+> `optional` **x-sc-job-id?**: `unknown`
 
-Job ID for auditing purposes
+X-Sc-Job-Id
+
+A unique identifier for the job, used to trace, audit, and revert actions performed by an AI agent through the Agent API.
 
 ***
 
 ### path?
 
-> `optional` **path**: `never`
+> `optional` **path?**: `never`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1143](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1143)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6856](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6856)
 
 ***
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1144](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1144)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6857](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6857)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -60,4 +62,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/content/create"`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1150](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1150)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6863](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6863)

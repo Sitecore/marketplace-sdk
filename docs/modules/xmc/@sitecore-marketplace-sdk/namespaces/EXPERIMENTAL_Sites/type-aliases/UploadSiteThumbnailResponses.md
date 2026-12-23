@@ -8,7 +8,7 @@
 
 > **UploadSiteThumbnailResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3572](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3572)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3570](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3570)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3572](https
 
 > **200**: [`UploadMediaOutput`](UploadMediaOutput.md)
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3576](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3576)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3574](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3574)
 
 Success

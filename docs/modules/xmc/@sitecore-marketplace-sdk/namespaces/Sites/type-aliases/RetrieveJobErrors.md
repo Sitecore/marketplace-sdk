@@ -8,7 +8,7 @@
 
 > **RetrieveJobErrors** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1662](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1662)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1660](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1660)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:1662](https://github.com
 
 > **404**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1666](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1666)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1664](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1664)
 
 Not Found

@@ -8,7 +8,7 @@
 
 > **UpdateHostResponses** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2848](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2848)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2843](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2843)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2848](https://github.com
 
 > **204**: `void`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2852](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2852)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2847](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2847)
 
 Host updated successfully

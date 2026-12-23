@@ -8,7 +8,7 @@
 
 > **ContentListAvailableInsertoptionsResponses** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1343](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1343)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7146](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7146)
 
 ## Properties
 
@@ -16,6 +16,8 @@ Defined in: [packages/xmc/src/client-agent/types.gen.ts:1343](https://github.com
 
 > **200**: [`InsertOptionModel`](InsertOptionModel.md)[]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1347](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1347)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7152](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7152)
 
-Successful Response
+Response Content-List Available Insertoptions
+
+Successful response

@@ -8,15 +8,15 @@
 
 > **RenamePageData** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1514](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1514)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1506](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1506)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: [`RenamePageInput`](RenamePageInput.md)
+> `optional` **body?**: [`RenamePageInput`](RenamePageInput.md)
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1518](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1518)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1510](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1510)
 
 Input data containing properties of the page
 
@@ -26,7 +26,7 @@ Input data containing properties of the page
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1519](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1519)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1511](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1511)
 
 #### pageId
 
@@ -38,19 +38,19 @@ The page identifier.
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1525](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1525)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1517](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1517)
 
 #### environmentId?
 
-> `optional` **environmentId**: `string`
+> `optional` **environmentId?**: `string`
 
 The identifier of the environment.
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -60,4 +60,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/pages/{pageId}/rename"`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1535](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1535)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1527](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1527)

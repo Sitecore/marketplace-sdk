@@ -8,44 +8,78 @@
 
 > **GetPageResponse** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:338](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L338)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3411](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3411)
+
+GetPageResponse
 
 ## Properties
 
-### insertOptions
+### editablePlaceholders?
 
-> **insertOptions**: [`PageInsertOptionModel`](PageInsertOptionModel.md)[]
+> `optional` **editablePlaceholders?**: [`EditablePlaceholderModel`](EditablePlaceholderModel.md)[]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:343](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L343)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3447](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3447)
 
-***
+Editableplaceholders
 
-### itemId
-
-> **itemId**: `string`
-
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:339](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L339)
+Editable placeholders on the page.
 
 ***
 
-### locationPath
+### insertOptions?
 
-> **locationPath**: `string`
+> `optional` **insertOptions?**: [`PageInsertOptionModel`](PageInsertOptionModel.md)[]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:342](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L342)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3441](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3441)
 
-***
+Insertoptions
 
-### name
-
-> **name**: `string`
-
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:340](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L340)
+A list of options for inserting the page.
 
 ***
 
-### templateId
+### itemId?
 
-> **templateId**: `string`
+> `optional` **itemId?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:341](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L341)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3417](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3417)
+
+Itemid
+
+The unique identifier of the item.
+
+***
+
+### locationPath?
+
+> `optional` **locationPath?**: `string`
+
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3435](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3435)
+
+Locationpath
+
+The location path of the page in the content tree.
+
+***
+
+### name?
+
+> `optional` **name?**: `string`
+
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3423](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3423)
+
+Name
+
+The name of the page.
+
+***
+
+### templateId?
+
+> `optional` **templateId?**: `string`
+
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3429](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3429)
+
+Templateid
+
+The template ID used for the page.

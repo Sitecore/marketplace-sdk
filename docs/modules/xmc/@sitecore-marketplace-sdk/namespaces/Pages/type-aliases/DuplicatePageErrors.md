@@ -8,7 +8,7 @@
 
 > **DuplicatePageErrors** = `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1496](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1496)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1488](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1488)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-pages/types.gen.ts:1496](https://github.com
 
 > **400**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1500](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1500)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1492](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1492)
 
 Bad request
 
@@ -26,6 +26,6 @@ Bad request
 
 > **404**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1504](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1504)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1496](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1496)
 
 Not found

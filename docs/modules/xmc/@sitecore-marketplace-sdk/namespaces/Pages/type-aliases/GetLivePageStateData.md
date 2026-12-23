@@ -8,15 +8,15 @@
 
 > **GetLivePageStateData** = `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1290](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1290)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1282](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1282)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: `never`
+> `optional` **body?**: `never`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1291](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1291)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1283](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1283)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [packages/xmc/src/client-pages/types.gen.ts:1291](https://github.com
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1292](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1292)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1284](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1284)
 
 #### pageId
 
@@ -38,11 +38,11 @@ The page identifier.
 
 > **query**: `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1298](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1298)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1290](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1290)
 
 #### environmentId?
 
-> `optional` **environmentId**: `string`
+> `optional` **environmentId?**: `string`
 
 The identifier of the environment.
 
@@ -54,7 +54,7 @@ The page language.
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -64,4 +64,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/pages/{pageId}/live"`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1312](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1312)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1304](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1304)

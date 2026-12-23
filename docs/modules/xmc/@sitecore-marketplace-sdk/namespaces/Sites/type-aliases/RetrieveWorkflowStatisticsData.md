@@ -8,15 +8,15 @@
 
 > **RetrieveWorkflowStatisticsData** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3707](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3707)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3705](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3705)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: `never`
+> `optional` **body?**: `never`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3708](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3708)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3706](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3706)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:3708](https://github.com
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3709](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3709)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3707](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3707)
 
 #### siteId
 
@@ -36,19 +36,19 @@ The site identifier.
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3715](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3715)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3713](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3713)
 
 #### environmentId?
 
-> `optional` **environmentId**: `string`
+> `optional` **environmentId?**: `string`
 
 Content Services environment identifier
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -58,4 +58,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/sites/{siteId}/statistics/workflow"`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3725](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3725)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3723](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3723)

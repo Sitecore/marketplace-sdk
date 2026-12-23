@@ -8,4 +8,4 @@
 
 > **CopySiteError** = [`CopySiteErrors`](CopySiteErrors.md)\[keyof [`CopySiteErrors`](CopySiteErrors.md)\]
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2800](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2800)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2798](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2798)

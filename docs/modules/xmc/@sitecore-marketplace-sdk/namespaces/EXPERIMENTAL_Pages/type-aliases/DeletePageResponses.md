@@ -8,7 +8,7 @@
 
 > **DeletePageResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:885](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L885)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:877](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L877)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:885](https:
 
 > **200**: `boolean`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:889](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L889)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:881](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L881)
 
 Success

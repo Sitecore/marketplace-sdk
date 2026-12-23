@@ -8,4 +8,4 @@
 
 > **ContentDeleteContentError** = [`ContentDeleteContentErrors`](ContentDeleteContentErrors.md)\[keyof [`ContentDeleteContentErrors`](ContentDeleteContentErrors.md)\]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1194](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1194)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6947](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6947)

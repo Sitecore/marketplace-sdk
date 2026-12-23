@@ -8,7 +8,7 @@
 
 > **RetrieveHostResponses** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3373](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3373)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3371](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3371)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:3373](https://github.com
 
 > **200**: [`Host`](Host.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3377](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3377)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3375](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3375)
 
 Success

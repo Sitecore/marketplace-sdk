@@ -8,4 +8,4 @@
 
 > **DetachAnalyticsIdentifierError** = [`DetachAnalyticsIdentifierErrors`](DetachAnalyticsIdentifierErrors.md)\[keyof [`DetachAnalyticsIdentifierErrors`](DetachAnalyticsIdentifierErrors.md)\]
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2489](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2489)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2484](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2484)

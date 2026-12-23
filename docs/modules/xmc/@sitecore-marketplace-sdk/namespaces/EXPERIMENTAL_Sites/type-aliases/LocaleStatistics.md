@@ -8,7 +8,7 @@
 
 > **LocaleStatistics** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:533](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L533)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:536](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L536)
 
 Represents the statistics for a locale.
 
@@ -16,17 +16,17 @@ Represents the statistics for a locale.
 
 ### data?
 
-> `optional` **data**: [`LanguageData`](LanguageData.md)
+> `optional` **data?**: [`LanguageData`](LanguageData.md)
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:534](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L534)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:537](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L537)
 
 ***
 
 ### pageCount?
 
-> `optional` **pageCount**: `number`
+> `optional` **pageCount?**: `number`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:539](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L539)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:542](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L542)
 
 The number of pages in this locale.
 Example value: 60

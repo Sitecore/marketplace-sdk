@@ -8,4 +8,4 @@
 
 > **DeleteLanguageResponse** = [`DeleteLanguageResponses`](DeleteLanguageResponses.md)\[keyof [`DeleteLanguageResponses`](DeleteLanguageResponses.md)\]
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2024](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2024)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2019](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2019)

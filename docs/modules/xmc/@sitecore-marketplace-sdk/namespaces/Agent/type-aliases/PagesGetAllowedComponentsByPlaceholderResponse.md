@@ -8,4 +8,4 @@
 
 > **PagesGetAllowedComponentsByPlaceholderResponse** = [`PagesGetAllowedComponentsByPlaceholderResponses`](PagesGetAllowedComponentsByPlaceholderResponses.md)\[keyof [`PagesGetAllowedComponentsByPlaceholderResponses`](PagesGetAllowedComponentsByPlaceholderResponses.md)\]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1133](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1133)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6722](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6722)

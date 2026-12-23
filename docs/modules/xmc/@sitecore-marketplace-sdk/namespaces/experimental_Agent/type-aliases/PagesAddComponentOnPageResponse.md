@@ -8,4 +8,4 @@
 
 > **PagesAddComponentOnPageResponse** = [`PagesAddComponentOnPageResponses`](PagesAddComponentOnPageResponses.md)\[keyof [`PagesAddComponentOnPageResponses`](PagesAddComponentOnPageResponses.md)\]
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:813](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L813)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6227](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6227)

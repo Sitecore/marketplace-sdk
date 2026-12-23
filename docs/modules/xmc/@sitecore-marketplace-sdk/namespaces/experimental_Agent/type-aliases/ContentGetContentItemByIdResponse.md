@@ -8,4 +8,4 @@
 
 > **ContentGetContentItemByIdResponse** = [`ContentGetContentItemByIdResponses`](ContentGetContentItemByIdResponses.md)\[keyof [`ContentGetContentItemByIdResponses`](ContentGetContentItemByIdResponses.md)\]
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1238](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1238)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7003](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7003)

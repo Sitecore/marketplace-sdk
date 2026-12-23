@@ -8,7 +8,7 @@
 
 > **SitesGetSiteIdFromItemResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:669](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L669)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6016](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6016)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:669](https:
 
 > **200**: [`SiteIdFromItemResponse`](SiteIdFromItemResponse.md)
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:673](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L673)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6020](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6020)
 
-Successful Response
+Successful response

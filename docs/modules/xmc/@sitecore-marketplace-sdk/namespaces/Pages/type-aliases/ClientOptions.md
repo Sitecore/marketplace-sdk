@@ -8,7 +8,7 @@
 
 > **ClientOptions** = `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1688](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1688)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:3](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L3)
 
 ## Properties
 
@@ -16,4 +16,4 @@ Defined in: [packages/xmc/src/client-pages/types.gen.ts:1688](https://github.com
 
 > **baseUrl**: `"https://example.com/authoring"` \| `string` & `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1689](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1689)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:4](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L4)

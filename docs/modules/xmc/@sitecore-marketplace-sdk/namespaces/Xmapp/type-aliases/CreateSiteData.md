@@ -8,7 +8,7 @@
 
 > **CreateSiteData** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2120](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2120)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2115](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2115)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2120](https://github.com
 
 > **body**: [`NewSiteInput`](NewSiteInput.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2124](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2124)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2119](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2119)
 
 Input model
 
@@ -24,21 +24,21 @@ Input model
 
 ### path?
 
-> `optional` **path**: `never`
+> `optional` **path?**: `never`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2125](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2125)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2120](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2120)
 
 ***
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2126](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2126)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2121](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2121)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -48,4 +48,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/sites"`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2132](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2132)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2127](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2127)

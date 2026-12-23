@@ -8,4 +8,4 @@
 
 > **GetFavoriteSiteTemplatesResponse** = [`GetFavoriteSiteTemplatesResponses`](GetFavoriteSiteTemplatesResponses.md)\[keyof [`GetFavoriteSiteTemplatesResponses`](GetFavoriteSiteTemplatesResponses.md)\]
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2026](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2026)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2024](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2024)

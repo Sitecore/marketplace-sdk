@@ -8,7 +8,7 @@
 
 > **RenameCollectionResponses** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1926](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1926)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1921](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1921)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1926](https://github.com
 
 > **200**: `string`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1930](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1930)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1925](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1925)
 
 Successful operation

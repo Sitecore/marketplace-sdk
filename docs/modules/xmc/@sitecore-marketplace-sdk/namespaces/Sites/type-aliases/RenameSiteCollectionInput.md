@@ -8,7 +8,7 @@
 
 > **RenameSiteCollectionInput** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:918](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L918)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:914](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L914)
 
 Site collection rename request.
 
@@ -18,7 +18,7 @@ Site collection rename request.
 
 > **systemName**: `string`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:923](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L923)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:919](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L919)
 
 The new system name for the site collection.
 Example value: skate-brand-sites

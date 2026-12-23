@@ -8,7 +8,7 @@
 
 > **CopySiteResponses** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2801](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2801)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2799](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2799)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:2801](https://github.com
 
 > **200**: [`JobResponse`](JobResponse.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2805](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2805)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2803](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2803)
 
 Success

@@ -8,44 +8,44 @@
 
 > **EditLanguageInput** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:235](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L235)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:238](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L238)
 
 ## Properties
 
 ### baseIsoCultureCode?
 
-> `optional` **baseIsoCultureCode**: `string` \| `null`
+> `optional` **baseIsoCultureCode?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:239](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L239)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:242](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L242)
 
 ***
 
 ### fallbackLanguageIso?
 
-> `optional` **fallbackLanguageIso**: `string` \| `null`
+> `optional` **fallbackLanguageIso?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:238](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L238)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:241](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L241)
 
 ***
 
 ### fallbackRegionDisplayName?
 
-> `optional` **fallbackRegionDisplayName**: `string` \| `null`
+> `optional` **fallbackRegionDisplayName?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:240](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L240)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:243](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L243)
 
 ***
 
 ### languageCode?
 
-> `optional` **languageCode**: `string` \| `null`
+> `optional` **languageCode?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:236](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L236)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:239](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L239)
 
 ***
 
 ### regionCode?
 
-> `optional` **regionCode**: `string` \| `null`
+> `optional` **regionCode?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:237](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L237)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:240](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L240)

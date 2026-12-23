@@ -8,4 +8,4 @@
 
 > **ListPageAncestorsError** = [`ListPageAncestorsErrors`](ListPageAncestorsErrors.md)\[keyof [`ListPageAncestorsErrors`](ListPageAncestorsErrors.md)\]
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2617](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2617)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2612](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2612)

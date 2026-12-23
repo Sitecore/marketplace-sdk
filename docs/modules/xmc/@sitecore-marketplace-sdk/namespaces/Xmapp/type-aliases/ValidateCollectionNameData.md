@@ -8,7 +8,7 @@
 
 > **ValidateCollectionNameData** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1965](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1965)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1960](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1960)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1965](https://github.com
 
 > **body**: [`ValidateCollectionNameInput`](ValidateCollectionNameInput.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1969](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1969)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1964](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1964)
 
 The site collection name to validate.
 
@@ -24,21 +24,21 @@ The site collection name to validate.
 
 ### path?
 
-> `optional` **path**: `never`
+> `optional` **path?**: `never`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1970](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1970)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1965](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1965)
 
 ***
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1971](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1971)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1966](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1966)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -48,4 +48,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/collections/name/validate"`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1977](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1977)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1972](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1972)

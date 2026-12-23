@@ -8,60 +8,86 @@
 
 > **AssetInformationResponse** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:35](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L35)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:257](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L257)
+
+AssetInformationResponse
 
 ## Properties
 
-### id
+### id?
 
-> **id**: `string`
+> `optional` **id?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:36](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L36)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:263](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L263)
+
+Id
+
+The unique identifier of the asset.
 
 ***
 
 ### innerItem?
 
-> `optional` **innerItem**: [`InnerItemModel`](InnerItemModel.md) \| `null`
+> `optional` **innerItem?**: [`InnerItemModel`](InnerItemModel.md) \| `null`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:42](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L42)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:295](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L295)
+
+Details about the inner item if the asset is a container item.
 
 ***
 
 ### metadata?
 
-> `optional` **metadata**: [`AssetInformationMetadata`](AssetInformationMetadata.md) \| `null`
+> `optional` **metadata?**: [`AssetInformationMetadata`](AssetInformationMetadata.md) \| `null`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:41](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L41)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:291](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L291)
+
+Additional metadata about the asset.
 
 ***
 
 ### name?
 
-> `optional` **name**: `string` \| `null`
+> `optional` **name?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:37](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L37)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:269](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L269)
+
+Name
+
+The name of the asset.
 
 ***
 
 ### size?
 
-> `optional` **size**: `number` \| `null`
+> `optional` **size?**: `number` \| `null`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:40](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L40)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:287](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L287)
+
+Size
+
+The size of the asset in bytes.
 
 ***
 
 ### type?
 
-> `optional` **type**: `string` \| `null`
+> `optional` **type?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:38](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L38)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:275](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L275)
+
+Type
+
+The type of asset, for example, image or document.
 
 ***
 
 ### url?
 
-> `optional` **url**: `string` \| `null`
+> `optional` **url?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:39](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L39)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:281](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L281)
+
+Url
+
+The URL where the asset can be accessed.

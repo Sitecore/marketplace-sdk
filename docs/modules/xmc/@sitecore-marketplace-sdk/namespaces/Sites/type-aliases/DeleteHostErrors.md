@@ -8,7 +8,7 @@
 
 > **DeleteHostErrors** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3321](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3321)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3319](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3319)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:3321](https://github.com
 
 > **400**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3325](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3325)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3323](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3323)
 
 Bad Request
 
@@ -26,6 +26,6 @@ Bad Request
 
 > **404**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3329](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3329)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3327](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3327)
 
 Not found

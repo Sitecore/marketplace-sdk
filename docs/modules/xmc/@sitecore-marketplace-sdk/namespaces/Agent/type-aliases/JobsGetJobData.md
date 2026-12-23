@@ -8,15 +8,15 @@
 
 > **JobsGetJobData** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1825](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1825)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:8851](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L8851)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: `never`
+> `optional` **body?**: `never`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1826](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1826)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:8852](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L8852)
 
 ***
 
@@ -24,23 +24,27 @@ Defined in: [packages/xmc/src/client-agent/types.gen.ts:1826](https://github.com
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1827](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1827)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:8853](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L8853)
 
 #### jobId
 
 > **jobId**: `string`
 
+Jobid
+
+The unique identifier of the job to retrieve.
+
 ***
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1830](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1830)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:8861](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L8861)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -50,4 +54,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/jobs/{jobId}"`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1836](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1836)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:8867](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L8867)

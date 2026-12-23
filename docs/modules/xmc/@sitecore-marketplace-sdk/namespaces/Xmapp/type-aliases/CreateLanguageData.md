@@ -8,7 +8,7 @@
 
 > **CreateLanguageData** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1444](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1444)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1439](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1439)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1444](https://github.com
 
 > **body**: [`AddLanguageModel`](AddLanguageModel.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1448](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1448)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1443](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1443)
 
 Input parameters
 
@@ -24,21 +24,21 @@ Input parameters
 
 ### path?
 
-> `optional` **path**: `never`
+> `optional` **path?**: `never`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1449](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1449)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1444](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1444)
 
 ***
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1450](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1450)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1445](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1445)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -48,4 +48,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/languages"`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1456](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1456)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1451](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1451)

@@ -8,76 +8,112 @@
 
 > **GetPageComponentsResponse** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:323](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L323)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3337](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3337)
+
+GetPageComponentsResponse
 
 ## Properties
 
 ### components?
 
-> `optional` **components**: [`ComponentModel`](ComponentModel.md)[] \| `null`
+> `optional` **components?**: [`ComponentModel`](ComponentModel.md)[] \| `null`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:332](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L332)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3389](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3389)
+
+Components
+
+A list of components on the page, or null if none.
 
 ***
 
-### language
+### language?
 
-> **language**: `string`
+> `optional` **language?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:328](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L328)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3367](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3367)
+
+Language
+
+The language code of the page.
 
 ***
 
 ### layoutEditingKind?
 
-> `optional` **layoutEditingKind**: `string` \| `null`
+> `optional` **layoutEditingKind?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:330](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L330)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3379](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3379)
 
-***
+Layouteditingkind
 
-### pageId
-
-> **pageId**: `string`
-
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:324](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L324)
+The layout editing kind of the page, or null if not applicable.
 
 ***
 
-### pageName
+### pageId?
 
-> **pageName**: `string`
+> `optional` **pageId?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:325](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L325)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3343](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3343)
+
+Pageid
+
+The unique identifier of the page.
 
 ***
 
-### pagePath
+### pageName?
 
-> **pagePath**: `string`
+> `optional` **pageName?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:326](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L326)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3349](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3349)
+
+Pagename
+
+The name of the page.
+
+***
+
+### pagePath?
+
+> `optional` **pagePath?**: `string`
+
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3355](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3355)
+
+Pagepath
+
+The path to the page.
 
 ***
 
 ### route?
 
-> `optional` **route**: `string` \| `null`
+> `optional` **route?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:329](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L329)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3373](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3373)
+
+Route
+
+The route of the page, or null if not applicable.
 
 ***
 
 ### template?
 
-> `optional` **template**: [`ModelsPagesTemplateModel`](ModelsPagesTemplateModel.md) \| `null`
+> `optional` **template?**: [`ModelsPagesTemplateModel`](ModelsPagesTemplateModel.md) \| `null`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:331](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L331)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3383](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3383)
+
+The template used for the page, or null if not applicable.
 
 ***
 
-### version
+### version?
 
-> **version**: `number`
+> `optional` **version?**: `number`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:327](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L327)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3361](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3361)
+
+Version
+
+The version number of the page.

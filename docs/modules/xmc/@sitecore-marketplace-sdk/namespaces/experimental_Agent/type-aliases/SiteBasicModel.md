@@ -8,36 +8,54 @@
 
 > **SiteBasicModel** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:461](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L461)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:4751](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L4751)
+
+SiteBasicModel
 
 ## Properties
 
-### id
+### id?
 
-> **id**: `string`
+> `optional` **id?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:462](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L462)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:4757](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L4757)
 
-***
+Id
 
-### name
-
-> **name**: `string`
-
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:463](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L463)
+The unique identifier of the site.
 
 ***
 
-### rootPath
+### name?
 
-> **rootPath**: `string`
+> `optional` **name?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:465](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L465)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:4763](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L4763)
+
+Name
+
+The name of the site.
 
 ***
 
-### targetHostname
+### rootPath?
 
-> **targetHostname**: `string`
+> `optional` **rootPath?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:464](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L464)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:4775](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L4775)
+
+Rootpath
+
+The root path of the site.
+
+***
+
+### targetHostname?
+
+> `optional` **targetHostname?**: `string`
+
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:4769](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L4769)
+
+Targethostname
+
+The target hostname of the site.

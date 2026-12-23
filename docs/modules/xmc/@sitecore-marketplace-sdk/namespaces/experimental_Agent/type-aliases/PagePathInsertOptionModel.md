@@ -8,20 +8,30 @@
 
 > **PagePathInsertOptionModel** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:403](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L403)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:4009](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L4009)
+
+PagePathInsertOptionModel
 
 ## Properties
 
-### name
+### name?
 
-> **name**: `string`
+> `optional` **name?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:404](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L404)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:4015](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L4015)
+
+Name
+
+The name of the insert option.
 
 ***
 
-### templateId
+### templateId?
 
-> **templateId**: `string`
+> `optional` **templateId?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:405](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L405)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:4021](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L4021)
+
+Templateid
+
+The unique identifier of the template.

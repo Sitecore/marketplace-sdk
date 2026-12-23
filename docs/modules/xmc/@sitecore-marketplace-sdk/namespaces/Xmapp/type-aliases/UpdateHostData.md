@@ -8,7 +8,7 @@
 
 > **UpdateHostData** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2810](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2810)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2805](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2805)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2810](https://github.com
 
 > **body**: [`UpdateHostInput`](UpdateHostInput.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2814](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2814)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2809](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2809)
 
 New parameter values for the host.
 
@@ -26,7 +26,7 @@ New parameter values for the host.
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2815](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2815)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2810](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2810)
 
 #### hostId
 
@@ -44,13 +44,13 @@ The identifier of the site.
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2825](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2825)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2820](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2820)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -60,4 +60,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/sites/{siteId}/hosts/{hostId}"`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2831](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2831)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2826](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2826)

@@ -8,15 +8,15 @@
 
 > **PageOperationResult** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:349](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L349)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:348](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L348)
 
 ## Properties
 
 ### displayName?
 
-> `optional` **displayName**: `string` \| `null`
+> `optional` **displayName?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:364](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L364)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:363](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L363)
 
 The display name of the page.
 Example value: Site Home
@@ -25,9 +25,9 @@ Example value: Site Home
 
 ### name?
 
-> `optional` **name**: `string` \| `null`
+> `optional` **name?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:359](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L359)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:358](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L358)
 
 The system name of the page.
 Example value: Home
@@ -36,9 +36,9 @@ Example value: Home
 
 ### pageId?
 
-> `optional` **pageId**: `string` \| `null`
+> `optional` **pageId?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:354](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L354)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:353](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L353)
 
 The page identifier.
 Example value: 8f0b81bc-7388-46be-b109-6e73d1114470
@@ -47,9 +47,9 @@ Example value: 8f0b81bc-7388-46be-b109-6e73d1114470
 
 ### path?
 
-> `optional` **path**: `string` \| `null`
+> `optional` **path?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:369](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L369)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:368](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L368)
 
 The path of the page.
 Example value: /sitecore/content/collection01/site01/Home/about

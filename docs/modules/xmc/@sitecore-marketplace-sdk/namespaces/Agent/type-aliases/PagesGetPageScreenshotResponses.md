@@ -8,7 +8,7 @@
 
 > **PagesGetPageScreenshotResponses** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:950](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L950)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6443](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6443)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-agent/types.gen.ts:950](https://github.com/
 
 > **200**: [`PageScreenshotResponse`](PageScreenshotResponse.md)
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:954](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L954)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6447](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6447)
 
-Successful Response
+Successful response

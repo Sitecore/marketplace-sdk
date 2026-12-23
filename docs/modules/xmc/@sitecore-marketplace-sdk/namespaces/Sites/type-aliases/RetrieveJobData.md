@@ -8,15 +8,15 @@
 
 > **RetrieveJobData** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1649](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1649)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1647](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1647)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: `never`
+> `optional` **body?**: `never`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1650](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1650)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1648](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1648)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:1650](https://github.com
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1651](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1651)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1649](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1649)
 
 #### jobHandle
 
@@ -34,13 +34,13 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:1651](https://github.com
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1654](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1654)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1652](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1652)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -50,4 +50,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/jobs/{jobHandle}/status"`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1660](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1660)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1658](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1658)

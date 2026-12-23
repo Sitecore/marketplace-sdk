@@ -8,36 +8,66 @@
 
 > **PageLocationModel** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:386](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L386)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:3918](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L3918)
+
+PageLocationModel
 
 ## Properties
 
-### allowed\_child\_page\_templates
+### allowed\_child\_page\_templates?
 
-> **allowed\_child\_page\_templates**: [`AllowedChildTemplateModel`](AllowedChildTemplateModel.md)[]
+> `optional` **allowed\_child\_page\_templates?**: [`AllowedChildTemplateModel`](AllowedChildTemplateModel.md)[]
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:390](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L390)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:3942](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L3942)
 
-***
+Allowed Child Page Templates
 
-### itemId
-
-> **itemId**: `string`
-
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:387](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L387)
+A list of allowed child page templates.
 
 ***
 
-### name
+### is\_page\_folder?
 
-> **name**: `string`
+> `optional` **is\_page\_folder?**: `boolean`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:388](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L388)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:3948](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L3948)
+
+Is Page Folder
+
+True when this location is a page folder (no presentation component); False for standard renderable pages.
 
 ***
 
-### path
+### itemId?
 
-> **path**: `string`
+> `optional` **itemId?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:389](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L389)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:3924](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L3924)
+
+Itemid
+
+The unique identifier of the item.
+
+***
+
+### name?
+
+> `optional` **name?**: `string`
+
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:3930](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L3930)
+
+Name
+
+The name of the item.
+
+***
+
+### path?
+
+> `optional` **path?**: `string`
+
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:3936](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L3936)
+
+Path
+
+The path to the item.

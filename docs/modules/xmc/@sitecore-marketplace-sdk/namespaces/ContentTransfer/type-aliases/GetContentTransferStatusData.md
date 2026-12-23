@@ -8,15 +8,15 @@
 
 > **GetContentTransferStatusData** = `object`
 
-Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:60](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L60)
+Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:59](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L59)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: `never`
+> `optional` **body?**: `never`
 
-Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:61](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L61)
+Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:60](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L60)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:61](https://g
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:62](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L62)
+Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:61](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L61)
 
 #### transferId
 
@@ -36,13 +36,13 @@ ID of the transfer to retrieve.
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:68](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L68)
+Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:67](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L67)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -52,4 +52,4 @@ The Sitecore context ID.
 
 > **url**: `"/content/v1/transfers/{transferId}/status"`
 
-Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:74](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L74)
+Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:73](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L73)

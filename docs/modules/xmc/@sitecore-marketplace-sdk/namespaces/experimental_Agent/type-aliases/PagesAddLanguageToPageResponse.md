@@ -8,4 +8,4 @@
 
 > **PagesAddLanguageToPageResponse** = [`PagesAddLanguageToPageResponses`](PagesAddLanguageToPageResponses.md)\[keyof [`PagesAddLanguageToPageResponses`](PagesAddLanguageToPageResponses.md)\]
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:741](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L741)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6097](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6097)

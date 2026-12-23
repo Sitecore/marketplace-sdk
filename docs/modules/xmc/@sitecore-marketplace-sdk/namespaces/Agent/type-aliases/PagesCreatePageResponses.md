@@ -8,7 +8,7 @@
 
 > **PagesCreatePageResponses** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:701](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L701)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6050](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6050)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-agent/types.gen.ts:701](https://github.com/
 
 > **201**: [`CreatePageResponse`](CreatePageResponse.md)
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:705](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L705)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6054](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6054)
 
-Successful Response
+Successful response

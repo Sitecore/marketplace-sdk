@@ -8,7 +8,7 @@
 
 > **DeleteCollectionResponses** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1851](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1851)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1849](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1849)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:1851](https://github.com
 
 > **200**: [`JobResponse`](JobResponse.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1855](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1855)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1853](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1853)
 
 Success

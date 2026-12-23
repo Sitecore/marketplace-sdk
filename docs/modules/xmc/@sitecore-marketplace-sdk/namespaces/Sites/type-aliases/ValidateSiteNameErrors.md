@@ -8,7 +8,7 @@
 
 > **ValidateSiteNameErrors** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2903](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2903)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2901](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2901)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:2903](https://github.com
 
 > **400**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2907](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2907)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2905](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2905)
 
 Bad request

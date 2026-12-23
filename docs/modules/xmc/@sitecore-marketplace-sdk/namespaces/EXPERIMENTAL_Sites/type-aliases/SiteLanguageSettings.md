@@ -8,7 +8,7 @@
 
 > **SiteLanguageSettings** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1106](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1106)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1102](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1102)
 
 The language settings of the host.
 
@@ -16,9 +16,9 @@ The language settings of the host.
 
 ### defaultLanguage?
 
-> `optional` **defaultLanguage**: `string` \| `null`
+> `optional` **defaultLanguage?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1111](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1111)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1107](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1107)
 
 The default language.
 Example value: en
@@ -27,9 +27,9 @@ Example value: en
 
 ### fieldLanguageFallback?
 
-> `optional` **fieldLanguageFallback**: `boolean` \| `null`
+> `optional` **fieldLanguageFallback?**: `boolean` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1126](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1126)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1122](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1122)
 
 Whether field language fallback is enabled.
 Example value: False
@@ -38,9 +38,9 @@ Example value: False
 
 ### itemLanguageFallback?
 
-> `optional` **itemLanguageFallback**: `boolean` \| `null`
+> `optional` **itemLanguageFallback?**: `boolean` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1121](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1121)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1117](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1117)
 
 Whether item language fallback is enabled.
 Example value: False
@@ -49,9 +49,9 @@ Example value: False
 
 ### languageEmbedding?
 
-> `optional` **languageEmbedding**: `boolean` \| `null`
+> `optional` **languageEmbedding?**: `boolean` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1116](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1116)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:1112](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L1112)
 
 Whether language embedding is enabled.
 Example value: False

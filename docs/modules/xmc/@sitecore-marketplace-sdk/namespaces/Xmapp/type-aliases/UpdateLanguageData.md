@@ -8,7 +8,7 @@
 
 > **UpdateLanguageData** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2025](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2025)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2020](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2020)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2025](https://github.com
 
 > **body**: [`EditLanguageInput`](EditLanguageInput.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2029](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2029)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2024](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2024)
 
 Input parameters
 
@@ -26,7 +26,7 @@ Input parameters
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2030](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2030)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2025](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2025)
 
 #### isoCode
 
@@ -38,13 +38,13 @@ Regional ISO code of the language to update
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2036](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2036)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2031](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2031)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -54,4 +54,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/languages/{isoCode}"`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2042](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2042)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2037](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2037)

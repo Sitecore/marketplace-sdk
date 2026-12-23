@@ -8,52 +8,78 @@
 
 > **SiteInformationResponse** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:472](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L472)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:4803](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L4803)
+
+SiteInformationResponse
 
 ## Properties
 
-### brand\_information
+### brand\_information?
 
-> **brand\_information**: `string`
+> `optional` **brand\_information?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:475](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L475)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:4821](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L4821)
 
-***
+Brand Information
 
-### itemId
-
-> **itemId**: `string`
-
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:473](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L473)
+Information about the brand associated with the site.
 
 ***
 
-### name
+### itemId?
 
-> **name**: `string`
+> `optional` **itemId?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:474](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L474)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:4809](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L4809)
 
-***
+Itemid
 
-### non\_visual\_content\_locations
-
-> **non\_visual\_content\_locations**: [`NonVisualContentLocationModel`](NonVisualContentLocationModel.md)[]
-
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:478](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L478)
+The unique identifier of the item.
 
 ***
 
-### page\_locations
+### name?
 
-> **page\_locations**: [`PageLocationModel`](PageLocationModel.md)[]
+> `optional` **name?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:477](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L477)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:4815](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L4815)
+
+Name
+
+The name of the site.
 
 ***
 
-### rootPath
+### non\_visual\_content\_locations?
 
-> **rootPath**: `string`
+> `optional` **non\_visual\_content\_locations?**: [`NonVisualContentLocationModel`](NonVisualContentLocationModel.md)[]
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:476](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L476)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:4839](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L4839)
+
+Non Visual Content Locations
+
+A list of non-visual content locations associated with the site.
+
+***
+
+### page\_locations?
+
+> `optional` **page\_locations?**: [`PageLocationModel`](PageLocationModel.md)[]
+
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:4833](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L4833)
+
+Page Locations
+
+A list of page locations (pages and page folders) associated with the site. The `is_page_folder` flag helps identify which ones are pages and which ones are page folders.
+
+***
+
+### rootPath?
+
+> `optional` **rootPath?**: `string`
+
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:4827](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L4827)
+
+Rootpath
+
+The root path of the site.

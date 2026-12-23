@@ -8,4 +8,4 @@
 
 > **ContentUpdateContentResponse** = [`ContentUpdateContentResponses`](ContentUpdateContentResponses.md)\[keyof [`ContentUpdateContentResponses`](ContentUpdateContentResponses.md)\]
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1273](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1273)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7045](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7045)

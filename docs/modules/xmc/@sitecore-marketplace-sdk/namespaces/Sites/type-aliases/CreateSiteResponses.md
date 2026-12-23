@@ -8,7 +8,7 @@
 
 > **CreateSiteResponses** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2639](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2639)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2637](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2637)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:2639](https://github.com
 
 > **200**: [`JobResponse`](JobResponse.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2643](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2643)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2641](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2641)
 
 Success

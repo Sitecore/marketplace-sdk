@@ -8,12 +8,18 @@
 
 > **ComponentFields** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:96](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L96)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:1066](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1066)
+
+ComponentFields
 
 ## Properties
 
-### nodes
+### nodes?
 
-> **nodes**: [`FieldModel`](FieldModel.md)[]
+> `optional` **nodes?**: [`ModelsPagesFieldModel`](ModelsPagesFieldModel.md)[]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:97](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L97)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:1072](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1072)
+
+Nodes
+
+A list of field nodes associated with the component.

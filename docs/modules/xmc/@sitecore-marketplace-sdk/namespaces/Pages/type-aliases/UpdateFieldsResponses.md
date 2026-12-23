@@ -8,7 +8,7 @@
 
 > **UpdateFieldsResponses** = `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:976](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L976)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:968](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L968)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-pages/types.gen.ts:976](https://github.com/
 
 > **200**: [`PageOperationResult`](PageOperationResult.md)
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:980](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L980)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:972](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L972)
 
 Success

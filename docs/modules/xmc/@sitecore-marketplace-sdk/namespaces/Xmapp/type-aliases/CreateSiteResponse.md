@@ -8,4 +8,4 @@
 
 > **CreateSiteResponse** = [`CreateSiteResponses`](CreateSiteResponses.md)\[keyof [`CreateSiteResponses`](CreateSiteResponses.md)\]
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2147](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2147)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2142](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2142)

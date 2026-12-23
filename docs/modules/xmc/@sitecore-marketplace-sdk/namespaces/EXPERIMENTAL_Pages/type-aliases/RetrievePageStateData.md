@@ -8,15 +8,15 @@
 
 > **RetrievePageStateData** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:983](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L983)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:975](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L975)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: `never`
+> `optional` **body?**: `never`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:984](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L984)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:976](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L976)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:984](https:
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:985](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L985)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:977](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L977)
 
 #### pageId
 
@@ -38,11 +38,11 @@ The page identifier.
 
 > **query**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:991](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L991)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:983](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L983)
 
 #### environmentId?
 
-> `optional` **environmentId**: `string`
+> `optional` **environmentId?**: `string`
 
 The identifier of the environment.
 
@@ -60,31 +60,31 @@ The site name.
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
 #### Version?
 
-> `optional` **Version**: `number`
+> `optional` **Version?**: `number`
 
 The version number of the page.
 
 #### WithLayout?
 
-> `optional` **WithLayout**: `boolean`
+> `optional` **WithLayout?**: `boolean`
 
 Whether to include layout information.
 
 #### WithVersions?
 
-> `optional` **WithVersions**: `boolean`
+> `optional` **WithVersions?**: `boolean`
 
 Whether to include page versions.
 
 #### WithWorkflow?
 
-> `optional` **WithWorkflow**: `boolean`
+> `optional` **WithWorkflow?**: `boolean`
 
 Whether to include workflow information.
 
@@ -94,4 +94,4 @@ Whether to include workflow information.
 
 > **url**: `"/api/v1/pages/{pageId}/state"`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1025](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1025)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1017](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1017)

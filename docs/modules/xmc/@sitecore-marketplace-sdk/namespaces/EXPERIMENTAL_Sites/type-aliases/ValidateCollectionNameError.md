@@ -8,4 +8,4 @@
 
 > **ValidateCollectionNameError** = [`ValidateCollectionNameErrors`](ValidateCollectionNameErrors.md)\[keyof [`ValidateCollectionNameErrors`](ValidateCollectionNameErrors.md)\]
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2425](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2425)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2423](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2423)

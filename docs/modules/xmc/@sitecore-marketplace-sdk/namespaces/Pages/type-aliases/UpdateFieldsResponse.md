@@ -8,4 +8,4 @@
 
 > **UpdateFieldsResponse** = [`UpdateFieldsResponses`](UpdateFieldsResponses.md)\[keyof [`UpdateFieldsResponses`](UpdateFieldsResponses.md)\]
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:982](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L982)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:974](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L974)

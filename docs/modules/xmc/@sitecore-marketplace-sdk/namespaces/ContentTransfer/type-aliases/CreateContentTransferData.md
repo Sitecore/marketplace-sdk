@@ -8,7 +8,7 @@
 
 > **CreateContentTransferData** = `object`
 
-Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:4](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L4)
+Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:6](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L6)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:4](https://gi
 
 > **body**: `object`
 
-Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:5](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L5)
+Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:7](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L7)
 
 #### configuration
 
@@ -24,7 +24,7 @@ Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:5](https://gi
 
 ##### configuration.dataTrees?
 
-> `optional` **dataTrees**: `object`[]
+> `optional` **dataTrees?**: `object`[]
 
 #### transferId
 
@@ -36,21 +36,21 @@ Id of the transfer to create.
 
 ### path?
 
-> `optional` **path**: `never`
+> `optional` **path?**: `never`
 
-Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:31](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L31)
+Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:30](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L30)
 
 ***
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:32](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L32)
+Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:31](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L31)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -60,4 +60,4 @@ The Sitecore context ID.
 
 > **url**: `"/content/v1/transfers"`
 
-Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:38](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L38)
+Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:37](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L37)

@@ -8,7 +8,7 @@
 
 > **WorkflowStateStatistics** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1589](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1589)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1587](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1587)
 
 Represents the statistics for a workflow state.
 
@@ -16,9 +16,9 @@ Represents the statistics for a workflow state.
 
 ### name?
 
-> `optional` **name**: `string` \| `null`
+> `optional` **name?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1594](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1594)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1592](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1592)
 
 The name of the workflow state.
 Example value: Draft
@@ -27,9 +27,9 @@ Example value: Draft
 
 ### pageCount?
 
-> `optional` **pageCount**: `number`
+> `optional` **pageCount?**: `number`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1599](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1599)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1597](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1597)
 
 The number of site pages that are currently in this workflow state.
 Example value: 60

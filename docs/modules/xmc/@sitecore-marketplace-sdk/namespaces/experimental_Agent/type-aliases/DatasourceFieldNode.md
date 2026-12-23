@@ -8,28 +8,42 @@
 
 > **DatasourceFieldNode** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:250](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L250)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1989](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1989)
+
+DatasourceFieldNode
 
 ## Properties
 
-### name
+### name?
 
-> **name**: `string`
+> `optional` **name?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:251](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L251)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1995](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1995)
 
-***
+Name
 
-### type
-
-> **type**: `string`
-
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:252](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L252)
+The name of the datasource field.
 
 ***
 
-### validation
+### type?
 
-> **validation**: `string`
+> `optional` **type?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:253](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L253)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:2001](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L2001)
+
+Type
+
+The type of datasource field.
+
+***
+
+### validation?
+
+> `optional` **validation?**: `string`
+
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:2007](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L2007)
+
+Validation
+
+Validation rules for the datasource field.

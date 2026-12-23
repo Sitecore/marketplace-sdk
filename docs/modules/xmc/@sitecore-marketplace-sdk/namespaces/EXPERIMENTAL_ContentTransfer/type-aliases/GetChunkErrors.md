@@ -8,7 +8,7 @@
 
 > **GetChunkErrors** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:141](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L141)
+Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:140](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L140)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:
 
 > **400**: `unknown`
 
-Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:145](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L145)
+Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:144](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L144)
 
 Invalid transfer id, chunk set id, or chunk id.
 
@@ -26,7 +26,7 @@ Invalid transfer id, chunk set id, or chunk id.
 
 > **401**: `unknown`
 
-Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:149](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L149)
+Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:148](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L148)
 
 Invalid access token.
 
@@ -36,6 +36,6 @@ Invalid access token.
 
 > **403**: `unknown`
 
-Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:153](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L153)
+Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:152](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L152)
 
 Authorization failed (required role is missing).

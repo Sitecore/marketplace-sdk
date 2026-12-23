@@ -8,7 +8,7 @@
 
 > **SaveFieldsResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1466](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1466)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1458](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1458)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1466](https
 
 > **200**: [`SavePageResult`](SavePageResult.md)
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1470](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1470)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1462](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1462)
 
 Success

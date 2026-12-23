@@ -8,7 +8,7 @@
 
 > **GraphqlResponses** = `object`
 
-Defined in: [packages/xmc/src/client-content/types.gen.ts:42](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content/types.gen.ts#L42)
+Defined in: [packages/xmc/src/client-content/types.gen.ts:44](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content/types.gen.ts#L44)
 
 ## Properties
 
@@ -16,13 +16,13 @@ Defined in: [packages/xmc/src/client-content/types.gen.ts:42](https://github.com
 
 > **200**: `object`
 
-Defined in: [packages/xmc/src/client-content/types.gen.ts:46](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content/types.gen.ts#L46)
+Defined in: [packages/xmc/src/client-content/types.gen.ts:48](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content/types.gen.ts#L48)
 
 Successful GraphQL response
 
 #### data?
 
-> `optional` **data**: `object`
+> `optional` **data?**: `object`
 
 GraphQL response data
 
@@ -32,4 +32,4 @@ GraphQL response data
 
 #### errors?
 
-> `optional` **errors**: `object`[]
+> `optional` **errors?**: `object`[]

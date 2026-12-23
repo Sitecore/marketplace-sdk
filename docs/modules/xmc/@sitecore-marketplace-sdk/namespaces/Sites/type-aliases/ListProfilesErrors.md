@@ -8,7 +8,7 @@
 
 > **ListProfilesErrors** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2077](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2077)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2075](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2075)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:2077](https://github.com
 
 > **400**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2081](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2081)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2079](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2079)
 
 Bad request
 
@@ -26,7 +26,7 @@ Bad request
 
 > **401**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2085](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2085)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2083](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2083)
 
 Unauthorized
 
@@ -36,6 +36,6 @@ Unauthorized
 
 > **403**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2089](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2089)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2087](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2087)
 
 Forbidden

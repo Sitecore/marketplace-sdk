@@ -8,44 +8,66 @@
 
 > **MediaItem** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:365](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L365)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:3726](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L3726)
+
+MediaItem
 
 ## Properties
 
-### dimensions
+### dimensions?
 
-> **dimensions**: `string`
+> `optional` **dimensions?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:369](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L369)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:3750](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L3750)
 
-***
+Dimensions
 
-### embedUrl
-
-> **embedUrl**: `string`
-
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:367](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L367)
+The dimensions of the media item.
 
 ***
 
-### extension
+### embedUrl?
 
-> **extension**: `string`
+> `optional` **embedUrl?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:370](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L370)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:3738](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L3738)
 
-***
+Embedurl
 
-### id
-
-> **id**: `string`
-
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:366](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L366)
+The URL to embed or access the media item.
 
 ***
 
-### size
+### extension?
 
-> **size**: `number`
+> `optional` **extension?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:368](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L368)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:3756](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L3756)
+
+Extension
+
+The file extension of the media item.
+
+***
+
+### id?
+
+> `optional` **id?**: `string`
+
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:3732](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L3732)
+
+Id
+
+The unique identifier of the media item.
+
+***
+
+### size?
+
+> `optional` **size?**: `number`
+
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:3744](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L3744)
+
+Size
+
+The size of the media item in bytes.

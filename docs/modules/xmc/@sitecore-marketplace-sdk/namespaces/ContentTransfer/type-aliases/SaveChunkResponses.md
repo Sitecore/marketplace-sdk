@@ -8,7 +8,7 @@
 
 > **SaveChunkResponses** = `object`
 
-Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:204](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L204)
+Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:203](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L203)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:204](https://
 
 > **201**: `unknown`
 
-Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:208](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L208)
+Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:207](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L207)
 
 The chunk is pushed.

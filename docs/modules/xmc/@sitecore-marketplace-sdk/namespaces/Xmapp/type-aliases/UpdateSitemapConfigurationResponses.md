@@ -8,7 +8,7 @@
 
 > **UpdateSitemapConfigurationResponses** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:3059](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L3059)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:3054](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L3054)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:3059](https://github.com
 
 > **200**: [`SitemapConfiguration`](SitemapConfiguration.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:3063](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L3063)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:3058](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L3058)
 
 Successful operation

@@ -8,4 +8,4 @@
 
 > **ComponentsGetComponentError** = [`ComponentsGetComponentErrors`](ComponentsGetComponentErrors.md)\[keyof [`ComponentsGetComponentErrors`](ComponentsGetComponentErrors.md)\]
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1481](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1481)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7393](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7393)

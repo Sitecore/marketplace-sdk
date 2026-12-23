@@ -8,20 +8,30 @@
 
 > **CreatePageResponse** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:236](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L236)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:1842](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1842)
+
+CreatePageResponse
 
 ## Properties
 
-### itemId
+### itemId?
 
-> **itemId**: `string`
+> `optional` **itemId?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:237](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L237)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:1848](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1848)
+
+Itemid
+
+The unique identifier of the created page.
 
 ***
 
-### name
+### name?
 
-> **name**: `string`
+> `optional` **name?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:238](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L238)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:1854](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1854)
+
+Name
+
+The name of the created page.

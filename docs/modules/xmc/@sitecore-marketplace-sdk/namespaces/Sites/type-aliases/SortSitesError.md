@@ -8,4 +8,4 @@
 
 > **SortSitesError** = [`SortSitesErrors`](SortSitesErrors.md)\[keyof [`SortSitesErrors`](SortSitesErrors.md)\]
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2877](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2877)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2875](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2875)

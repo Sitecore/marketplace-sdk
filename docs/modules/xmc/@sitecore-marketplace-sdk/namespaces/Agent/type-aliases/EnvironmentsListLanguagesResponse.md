@@ -8,4 +8,4 @@
 
 > **EnvironmentsListLanguagesResponse** = [`EnvironmentsListLanguagesResponses`](EnvironmentsListLanguagesResponses.md)\[keyof [`EnvironmentsListLanguagesResponses`](EnvironmentsListLanguagesResponses.md)\]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1658](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1658)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7609](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7609)

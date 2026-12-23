@@ -8,4 +8,4 @@
 
 > **PagesGetPagePreviewUrlResponse** = [`PagesGetPagePreviewUrlResponses`](PagesGetPagePreviewUrlResponses.md)\[keyof [`PagesGetPagePreviewUrlResponses`](PagesGetPagePreviewUrlResponses.md)\]
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1028](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1028)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6571](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6571)

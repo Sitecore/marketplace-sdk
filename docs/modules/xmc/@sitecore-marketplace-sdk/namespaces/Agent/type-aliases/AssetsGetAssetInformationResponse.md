@@ -8,4 +8,4 @@
 
 > **AssetsGetAssetInformationResponse** = [`AssetsGetAssetInformationResponses`](AssetsGetAssetInformationResponses.md)\[keyof [`AssetsGetAssetInformationResponses`](AssetsGetAssetInformationResponses.md)\]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1591](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1591)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7531](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7531)

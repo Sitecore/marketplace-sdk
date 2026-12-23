@@ -8,7 +8,7 @@
 
 > **ListSupportedLanguagesErrors** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1752](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1752)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1750](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1750)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:1752](https://github.com
 
 > **400**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1756](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1756)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1754](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1754)
 
 Bad request

@@ -8,4 +8,4 @@
 
 > **ListLanguagesError** = [`ListLanguagesErrors`](ListLanguagesErrors.md)\[keyof [`ListLanguagesErrors`](ListLanguagesErrors.md)\]
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1697](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1697)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1695](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1695)

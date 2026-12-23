@@ -8,7 +8,7 @@
 
 > **PageHierarchy** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:667](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L667)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:670](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L670)
 
 Page hierarchy response entity.
 
@@ -16,9 +16,9 @@ Page hierarchy response entity.
 
 ### ancestors?
 
-> `optional` **ancestors**: [`PageResponse`](PageResponse.md)[] \| `null`
+> `optional` **ancestors?**: [`PageResponse`](PageResponse.md)[] \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:676](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L676)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:679](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L679)
 
 Details of this page's ancestors.
 
@@ -26,9 +26,9 @@ Details of this page's ancestors.
 
 ### children?
 
-> `optional` **children**: [`PageResponse`](PageResponse.md)[] \| `null`
+> `optional` **children?**: [`PageResponse`](PageResponse.md)[] \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:672](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L672)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:675](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L675)
 
 Details of this page's children.
 
@@ -36,16 +36,16 @@ Details of this page's children.
 
 ### page?
 
-> `optional` **page**: [`PageResponse`](PageResponse.md)
+> `optional` **page?**: [`PageResponse`](PageResponse.md)
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:668](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L668)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:671](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L671)
 
 ***
 
 ### siblings?
 
-> `optional` **siblings**: [`PageResponse`](PageResponse.md)[] \| `null`
+> `optional` **siblings?**: [`PageResponse`](PageResponse.md)[] \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:680](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L680)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:683](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L683)
 
 Details of this page's siblings.

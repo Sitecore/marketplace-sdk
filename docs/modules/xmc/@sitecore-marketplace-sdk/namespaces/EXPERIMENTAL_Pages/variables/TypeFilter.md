@@ -6,9 +6,9 @@
 
 # Variable: TypeFilter
 
-> **TypeFilter**: `object`
+> `const` **TypeFilter**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:795](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L795)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:787](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L787)
 
 The search filter type.
 

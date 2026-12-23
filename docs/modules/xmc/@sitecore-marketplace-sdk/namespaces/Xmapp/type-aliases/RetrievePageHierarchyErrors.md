@@ -8,7 +8,7 @@
 
 > **RetrievePageHierarchyErrors** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2567](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2567)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2562](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2562)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2567](https://github.com
 
 > **400**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2571](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2571)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2566](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2566)
 
 Invalid input format
 
@@ -26,6 +26,6 @@ Invalid input format
 
 > **404**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2575](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2575)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2570](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2570)
 
 Invalid site ID or page ID

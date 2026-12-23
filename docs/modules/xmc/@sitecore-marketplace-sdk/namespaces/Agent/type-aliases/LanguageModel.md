@@ -8,28 +8,42 @@
 
 > **LanguageModel** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:357](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L357)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3557](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3557)
+
+LanguageModel
 
 ## Properties
 
-### displayName
+### displayName?
 
-> **displayName**: `string`
+> `optional` **displayName?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:358](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L358)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3563](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3563)
 
-***
+Displayname
 
-### iso
-
-> **iso**: `string`
-
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:359](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L359)
+The display name of the language.
 
 ***
 
-### name
+### iso?
 
-> **name**: `string`
+> `optional` **iso?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:360](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L360)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3569](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3569)
+
+Iso
+
+The ISO code of the language.
+
+***
+
+### name?
+
+> `optional` **name?**: `string`
+
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3575](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3575)
+
+Name
+
+The name of the language.

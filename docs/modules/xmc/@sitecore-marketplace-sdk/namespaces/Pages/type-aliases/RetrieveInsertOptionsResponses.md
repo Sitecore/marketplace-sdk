@@ -8,7 +8,7 @@
 
 > **RetrieveInsertOptionsResponses** = `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1155](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1155)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1147](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1147)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-pages/types.gen.ts:1155](https://github.com
 
 > **200**: [`PageInsertOption`](PageInsertOption.md)[]
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1159](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1159)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1151](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1151)
 
 Success

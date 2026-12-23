@@ -8,4 +8,4 @@
 
 > **RetrieveJobResponse** = [`RetrieveJobResponses`](RetrieveJobResponses.md)\[keyof [`RetrieveJobResponses`](RetrieveJobResponses.md)\]
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1836](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1836)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1831](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1831)

@@ -8,7 +8,7 @@
 
 > **Permissions** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:724](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L724)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:726](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L726)
 
 The access rights of the current user to the site.
 
@@ -16,9 +16,9 @@ The access rights of the current user to the site.
 
 ### canAdmin?
 
-> `optional` **canAdmin**: `boolean`
+> `optional` **canAdmin?**: `boolean`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:729](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L729)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:731](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L731)
 
 If set to true, canAdmin gives you admin rights. Being an admin means that you control access permissions for other users. The Administer access right requires Read and Write access rights.
 Example value: False
@@ -27,9 +27,9 @@ Example value: False
 
 ### canCreate?
 
-> `optional` **canCreate**: `boolean`
+> `optional` **canCreate?**: `boolean`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:739](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L739)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:741](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L741)
 
 If set to true, canCreate gives you permission to create entities.
 Example value: False
@@ -38,9 +38,9 @@ Example value: False
 
 ### canDelete?
 
-> `optional` **canDelete**: `boolean`
+> `optional` **canDelete?**: `boolean`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:744](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L744)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:746](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L746)
 
 If set to true, canDelete gives you permission to delete entities.
 Example value: False
@@ -49,9 +49,9 @@ Example value: False
 
 ### canDuplicate?
 
-> `optional` **canDuplicate**: `boolean`
+> `optional` **canDuplicate?**: `boolean`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:764](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L764)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:766](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L766)
 
 If set to true, canDuplicate gives you permission to duplicate entities.
 Example value: False
@@ -60,9 +60,9 @@ Example value: False
 
 ### canPublish?
 
-> `optional` **canPublish**: `boolean`
+> `optional` **canPublish?**: `boolean`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:759](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L759)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:761](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L761)
 
 If set to true, canPublish gives you permission to publish sites in this environment.
 Example value: False
@@ -71,9 +71,9 @@ Example value: False
 
 ### canRead?
 
-> `optional` **canRead**: `boolean`
+> `optional` **canRead?**: `boolean`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:754](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L754)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:756](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L756)
 
 If set to true, canRead gives you permission to see entities, including all their parameters.
 Example value: False
@@ -82,9 +82,9 @@ Example value: False
 
 ### canRename?
 
-> `optional` **canRename**: `boolean`
+> `optional` **canRename?**: `boolean`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:749](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L749)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:751](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L751)
 
 If set to true, canRename gives you permission to rename entities.
 Example value: False
@@ -93,9 +93,9 @@ Example value: False
 
 ### canWrite?
 
-> `optional` **canWrite**: `boolean`
+> `optional` **canWrite?**: `boolean`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:734](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L734)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:736](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L736)
 
 If set to true, canWrite gives you permission to edit values. The canWrite access right requires the canRead access right.
 Example value: False

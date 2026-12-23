@@ -8,7 +8,7 @@
 
 > **CreateHostErrors** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3275](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3275)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3273](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3273)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:3275](https://github.com
 
 > **400**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3279](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3279)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3277](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3277)
 
 Bad request
 
@@ -26,6 +26,6 @@ Bad request
 
 > **409**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3283](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3283)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3281](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3281)
 
 Conflict

@@ -8,20 +8,30 @@
 
 > **ComponentGroup** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:99](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L99)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1077](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1077)
+
+ComponentGroup
 
 ## Properties
 
-### components
+### components?
 
-> **components**: [`ComponentInfo`](ComponentInfo.md)[]
+> `optional` **components?**: [`ComponentInfo`](ComponentInfo.md)[]
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:101](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L101)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1089](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1089)
+
+Components
+
+A list of components in the group.
 
 ***
 
-### title
+### title?
 
-> **title**: `string`
+> `optional` **title?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:100](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L100)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1083](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1083)
+
+Title
+
+The title of the component group.

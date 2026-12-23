@@ -8,4 +8,4 @@
 
 > **EnvironmentsListLanguagesError** = [`EnvironmentsListLanguagesErrors`](EnvironmentsListLanguagesErrors.md)\[keyof [`EnvironmentsListLanguagesErrors`](EnvironmentsListLanguagesErrors.md)\]
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1650](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1650)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7599](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7599)

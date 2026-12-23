@@ -8,4 +8,4 @@
 
 > **PagesGetPageTemplateByIdResponse** = [`PagesGetPageTemplateByIdResponses`](PagesGetPageTemplateByIdResponses.md)\[keyof [`PagesGetPageTemplateByIdResponses`](PagesGetPageTemplateByIdResponses.md)\]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1062](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1062)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6612](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6612)

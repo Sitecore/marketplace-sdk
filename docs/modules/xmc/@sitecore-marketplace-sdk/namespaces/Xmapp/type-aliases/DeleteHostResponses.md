@@ -8,7 +8,7 @@
 
 > **DeleteHostResponses** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2766](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2766)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2761](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2761)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2766](https://github.com
 
 > **202**: `unknown`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2770](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2770)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2765](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2765)
 
 Host deleted successfully

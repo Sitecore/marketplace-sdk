@@ -8,7 +8,7 @@
 
 > **EnvironmentsListLanguagesErrors** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1644](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1644)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7593](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7593)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1644](https
 
 > **422**: [`HttpValidationError`](HttpValidationError.md)
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1648](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1648)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7597](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7597)
 
-Validation Error
+Unprocessable entity

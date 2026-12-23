@@ -8,4 +8,4 @@
 
 > **SortSitesResponse** = [`SortSitesResponses`](SortSitesResponses.md)\[keyof [`SortSitesResponses`](SortSitesResponses.md)\]
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2884](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2884)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2882](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2882)

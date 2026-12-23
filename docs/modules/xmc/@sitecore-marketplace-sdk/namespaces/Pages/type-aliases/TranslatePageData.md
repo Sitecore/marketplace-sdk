@@ -8,7 +8,7 @@
 
 > **TranslatePageData** = `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1596](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1596)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1588](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1588)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-pages/types.gen.ts:1596](https://github.com
 
 > **body**: [`TranslatePageInput`](TranslatePageInput.md)
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1600](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1600)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1592](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1592)
 
 The input model.
 
@@ -26,7 +26,7 @@ The input model.
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1601](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1601)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1593](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1593)
 
 #### pageId
 
@@ -38,25 +38,25 @@ The identifier of the page.
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1607](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1607)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1599](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1599)
 
 #### environmentId?
 
-> `optional` **environmentId**: `string`
+> `optional` **environmentId?**: `string`
 
 The identifier of the environment.
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
 #### siteId?
 
-> `optional` **siteId**: `string`
+> `optional` **siteId?**: `string`
 
 The site identifier.
 
@@ -66,4 +66,4 @@ The site identifier.
 
 > **url**: `"/api/v1/pages/{pageId}/translate"`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1621](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1621)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1613](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1613)

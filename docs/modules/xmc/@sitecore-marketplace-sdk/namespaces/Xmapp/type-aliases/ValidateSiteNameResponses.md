@@ -8,7 +8,7 @@
 
 > **ValidateSiteNameResponses** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2384](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2384)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2379](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2379)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2384](https://github.com
 
 > **200**: [`NameValidationResult`](NameValidationResult.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2388](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2388)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2383](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2383)
 
 Returns a NameValidationResult indicating the validation result.

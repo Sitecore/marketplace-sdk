@@ -8,4 +8,4 @@
 
 > **GetEditingHostsResponse** = [`GetEditingHostsResponses`](GetEditingHostsResponses.md)\[keyof [`GetEditingHostsResponses`](GetEditingHostsResponses.md)\]
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3505](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3505)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3503](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3503)

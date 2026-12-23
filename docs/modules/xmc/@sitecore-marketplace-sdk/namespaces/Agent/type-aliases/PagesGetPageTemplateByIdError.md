@@ -8,4 +8,4 @@
 
 > **PagesGetPageTemplateByIdError** = [`PagesGetPageTemplateByIdErrors`](PagesGetPageTemplateByIdErrors.md)\[keyof [`PagesGetPageTemplateByIdErrors`](PagesGetPageTemplateByIdErrors.md)\]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1054](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1054)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6604](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6604)

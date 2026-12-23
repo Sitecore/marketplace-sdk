@@ -8,4 +8,4 @@
 
 > **ListSupportedLanguagesError** = [`ListSupportedLanguagesErrors`](ListSupportedLanguagesErrors.md)\[keyof [`ListSupportedLanguagesErrors`](ListSupportedLanguagesErrors.md)\]
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1758](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1758)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1756](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1756)

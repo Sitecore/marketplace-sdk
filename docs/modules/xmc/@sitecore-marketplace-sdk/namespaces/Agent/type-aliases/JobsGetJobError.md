@@ -8,4 +8,4 @@
 
 > **JobsGetJobError** = [`JobsGetJobErrors`](JobsGetJobErrors.md)\[keyof [`JobsGetJobErrors`](JobsGetJobErrors.md)\]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1844](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1844)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:8875](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L8875)

@@ -8,7 +8,7 @@
 
 > **CreateHostInput** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:130](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L130)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:132](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L132)
 
 A host creation request
 
@@ -16,9 +16,9 @@ A host creation request
 
 ### analyticsIdentifiers?
 
-> `optional` **analyticsIdentifiers**: [`AnalyticsIdentifier`](AnalyticsIdentifier.md)[] \| `null`
+> `optional` **analyticsIdentifiers?**: [`AnalyticsIdentifier`](AnalyticsIdentifier.md)[] \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:166](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L166)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:168](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L168)
 
 The list of analytics tracker identifiers mapped to the host, per language.
 
@@ -26,9 +26,9 @@ The list of analytics tracker identifiers mapped to the host, per language.
 
 ### homePageId?
 
-> `optional` **homePageId**: `string` \| `null`
+> `optional` **homePageId?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:158](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L158)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:160](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L160)
 
 The identifier of the home page.
 Example value: 110d559fdea542ea9c1c8a5df7e70ef9
@@ -37,9 +37,9 @@ Example value: 110d559fdea542ea9c1c8a5df7e70ef9
 
 ### hostnames?
 
-> `optional` **hostnames**: `string`[] \| `null`
+> `optional` **hostnames?**: `string`[] \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:143](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L143)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:145](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L145)
 
 One or more hostnames.
 Example value: [
@@ -51,9 +51,9 @@ Example value: [
 
 ### languageSettings?
 
-> `optional` **languageSettings**: [`SiteLanguageSettings`](SiteLanguageSettings.md)
+> `optional` **languageSettings?**: [`SiteLanguageSettings`](SiteLanguageSettings.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:173](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L173)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:175](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L175)
 
 ***
 
@@ -61,7 +61,7 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:173](https://github.com/
 
 > **name**: `string`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:135](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L135)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:137](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L137)
 
 The name of the new host.
 Example value: skate-park
@@ -70,9 +70,9 @@ Example value: skate-park
 
 ### renderingHost?
 
-> `optional` **renderingHost**: `string` \| `null`
+> `optional` **renderingHost?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:153](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L153)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:155](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L155)
 
 The rendering host.
 Example value: Default
@@ -81,9 +81,9 @@ Example value: Default
 
 ### settings?
 
-> `optional` **settings**: \{\[`key`: `string`\]: `string`; \} \| `null`
+> `optional` **settings?**: \{\[`key`: `string`\]: `string`; \} \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:170](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L170)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:172](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L172)
 
 The host settings collection.
 
@@ -91,9 +91,9 @@ The host settings collection.
 
 ### targetHostname?
 
-> `optional` **targetHostname**: `string` \| `null`
+> `optional` **targetHostname?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:148](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L148)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:150](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L150)
 
 The target hostname.
 Example value: www.skate-park.com
@@ -102,8 +102,8 @@ Example value: www.skate-park.com
 
 ### thumbnail?
 
-> `optional` **thumbnail**: `string` \| `null`
+> `optional` **thumbnail?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:162](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L162)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:164](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L164)
 
 The thumbnail information.

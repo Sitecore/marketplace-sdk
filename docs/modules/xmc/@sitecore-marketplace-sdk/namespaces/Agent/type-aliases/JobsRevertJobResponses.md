@@ -8,7 +8,7 @@
 
 > **JobsRevertJobResponses** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1819](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1819)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:8843](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L8843)
 
 ## Properties
 
@@ -16,6 +16,8 @@ Defined in: [packages/xmc/src/client-agent/types.gen.ts:1819](https://github.com
 
 > **201**: `unknown`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1823](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1823)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:8849](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L8849)
 
-Successful Response
+Response Jobs-Revert Job
+
+Successful response

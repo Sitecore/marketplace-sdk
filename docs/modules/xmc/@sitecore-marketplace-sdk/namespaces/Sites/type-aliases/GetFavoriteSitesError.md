@@ -8,4 +8,4 @@
 
 > **GetFavoriteSitesError** = [`GetFavoriteSitesErrors`](GetFavoriteSitesErrors.md)\[keyof [`GetFavoriteSitesErrors`](GetFavoriteSitesErrors.md)\]
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1953](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1953)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1951](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1951)

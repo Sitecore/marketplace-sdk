@@ -8,7 +8,7 @@
 
 > **ListPageChildrenErrors** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3204](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3204)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3202](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3202)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:3204](https://github.com
 
 > **400**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3208](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3208)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3206](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3206)
 
 Bad request

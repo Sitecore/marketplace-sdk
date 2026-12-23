@@ -8,4 +8,4 @@
 
 > **SortCollectionsError** = [`SortCollectionsErrors`](SortCollectionsErrors.md)\[keyof [`SortCollectionsErrors`](SortCollectionsErrors.md)\]
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1957](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1957)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1952](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1952)

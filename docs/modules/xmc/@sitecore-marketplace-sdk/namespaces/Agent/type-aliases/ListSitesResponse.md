@@ -8,12 +8,18 @@
 
 > **ListSitesResponse** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:362](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L362)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3715](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3715)
+
+ListSitesResponse
 
 ## Properties
 
-### sites
+### sites?
 
-> **sites**: [`SiteBasicModel`](SiteBasicModel.md)[]
+> `optional` **sites?**: [`SiteBasicModel`](SiteBasicModel.md)[]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:363](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L363)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3721](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3721)
+
+Sites
+
+A list of sites.

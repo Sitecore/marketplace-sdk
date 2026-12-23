@@ -8,4 +8,4 @@
 
 > **GetRenderingHostsResponse** = [`GetRenderingHostsResponses`](GetRenderingHostsResponses.md)\[keyof [`GetRenderingHostsResponses`](GetRenderingHostsResponses.md)\]
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2888](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2888)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2883](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2883)

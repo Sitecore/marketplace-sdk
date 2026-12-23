@@ -8,15 +8,15 @@
 
 > **AddPageVersionData** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1555](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1555)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1547](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1547)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: [`AddPageVersionInput`](AddPageVersionInput.md)
+> `optional` **body?**: [`AddPageVersionInput`](AddPageVersionInput.md)
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1559](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1559)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1551](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1551)
 
 Input data containing properties of the page for which to create a new version.
 
@@ -26,7 +26,7 @@ Input data containing properties of the page for which to create a new version.
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1560](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1560)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1552](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1552)
 
 #### pageId
 
@@ -38,19 +38,19 @@ The page identifier.
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1566](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1566)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1558](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1558)
 
 #### environmentId?
 
-> `optional` **environmentId**: `string`
+> `optional` **environmentId?**: `string`
 
 The identifier of the environment.
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -60,4 +60,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/pages/{pageId}/version"`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1576](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1576)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1568](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1568)

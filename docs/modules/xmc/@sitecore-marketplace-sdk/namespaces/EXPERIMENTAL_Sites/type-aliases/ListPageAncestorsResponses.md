@@ -8,7 +8,7 @@
 
 > **ListPageAncestorsResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3168](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3168)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3166](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3166)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3168](https
 
 > **200**: [`PageResponse`](PageResponse.md)[]
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3172](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3172)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3170](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3170)
 
 Success

@@ -8,12 +8,12 @@
 
 > **JobResponse** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:114](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L114)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:116](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L116)
 
 ## Properties
 
 ### handle?
 
-> `optional` **handle**: `string` \| `null`
+> `optional` **handle?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:115](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L115)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:117](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L117)

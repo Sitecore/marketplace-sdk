@@ -8,7 +8,7 @@
 
 > **AssetsUploadAssetData** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1491](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1491)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7403](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7403)
 
 ## Properties
 
@@ -16,41 +16,43 @@ Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1491](https
 
 > **body**: [`BodyAssetsUploadAsset`](BodyAssetsUploadAsset.md)
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1492](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1492)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7404](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7404)
 
 ***
 
 ### headers?
 
-> `optional` **headers**: `object`
+> `optional` **headers?**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1493](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1493)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7405](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7405)
 
 #### x-sc-job-id?
 
-> `optional` **x-sc-job-id**: `unknown`
+> `optional` **x-sc-job-id?**: `unknown`
 
-Job ID for auditing purposes
+X-Sc-Job-Id
+
+A unique identifier for the job, used to trace, audit, and revert actions performed by an AI agent through the Agent API.
 
 ***
 
 ### path?
 
-> `optional` **path**: `never`
+> `optional` **path?**: `never`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1499](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1499)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7413](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7413)
 
 ***
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1500](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1500)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7414](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7414)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -60,4 +62,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/assets/upload"`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1506](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1506)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7420](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7420)

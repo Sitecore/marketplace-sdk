@@ -8,7 +8,7 @@
 
 > **RetrieveHostResponses** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2803](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2803)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2798](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2798)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2803](https://github.com
 
 > **200**: [`Host`](Host.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2807](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2807)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2802](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2802)
 
 Returns the host found by the host ID

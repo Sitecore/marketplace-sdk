@@ -8,4 +8,4 @@
 
 > **UpdateHostError** = [`UpdateHostErrors`](UpdateHostErrors.md)\[keyof [`UpdateHostErrors`](UpdateHostErrors.md)\]
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3421](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3421)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3419](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3419)

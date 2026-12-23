@@ -8,7 +8,7 @@
 
 > **PageRequest** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:717](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L717)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:720](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L720)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:717](https://github.com/
 
 > **id**: `string`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:722](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L722)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:725](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L725)
 
 The page identifier.
 Example value: 8f0b81bc-7388-46be-b109-6e73d1114470
@@ -27,7 +27,7 @@ Example value: 8f0b81bc-7388-46be-b109-6e73d1114470
 
 > **language**: `string`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:727](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L727)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:730](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L730)
 
 The language of the page.
 Example value: en-US

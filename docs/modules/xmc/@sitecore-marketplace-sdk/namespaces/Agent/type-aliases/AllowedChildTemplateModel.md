@@ -8,20 +8,30 @@
 
 > **AllowedChildTemplateModel** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:25](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L25)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:211](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L211)
+
+AllowedChildTemplateModel
 
 ## Properties
 
-### name
+### name?
 
-> **name**: `string`
+> `optional` **name?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:26](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L26)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:217](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L217)
+
+Name
+
+The name of the allowed child template.
 
 ***
 
-### templateId
+### templateId?
 
-> **templateId**: `string`
+> `optional` **templateId?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:27](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L27)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:223](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L223)
+
+Templateid
+
+The unique identifier of the allowed child template.

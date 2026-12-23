@@ -8,4 +8,4 @@
 
 > **CreateSiteError** = [`CreateSiteErrors`](CreateSiteErrors.md)\[keyof [`CreateSiteErrors`](CreateSiteErrors.md)\]
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2140](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2140)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2135](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2135)

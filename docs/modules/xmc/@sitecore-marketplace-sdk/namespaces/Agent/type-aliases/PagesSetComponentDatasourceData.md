@@ -8,7 +8,7 @@
 
 > **PagesSetComponentDatasourceData** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:815](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L815)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6229](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6229)
 
 ## Properties
 
@@ -16,21 +16,23 @@ Defined in: [packages/xmc/src/client-agent/types.gen.ts:815](https://github.com/
 
 > **body**: [`SetComponentDatasourceRequest`](SetComponentDatasourceRequest.md)
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:816](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L816)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6230](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6230)
 
 ***
 
 ### headers?
 
-> `optional` **headers**: `object`
+> `optional` **headers?**: `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:817](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L817)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6231](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6231)
 
 #### x-sc-job-id?
 
-> `optional` **x-sc-job-id**: `unknown`
+> `optional` **x-sc-job-id?**: `unknown`
 
-Job ID for auditing purposes
+X-Sc-Job-Id
+
+A unique identifier for the job, used to trace, audit, and revert actions performed by an AI agent through the Agent API.
 
 ***
 
@@ -38,27 +40,35 @@ Job ID for auditing purposes
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:823](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L823)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6239](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6239)
 
 #### componentId
 
 > **componentId**: `string`
 
+Componentid
+
+The unique identifier of the component on the page. To get this ID, use [Retrieve components on a page](#operation/pages-get_components_on_page).
+
 #### pageId
 
 > **pageId**: `string`
+
+Pageid
+
+The unique identifier of the page.To get this ID, use [List pages of a site](#operation/sites-get_all_pages_by_site).
 
 ***
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:827](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L827)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6253](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6253)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -68,4 +78,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/pages/{pageId}/components/{componentId}/datasource"`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:833](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L833)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6259](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6259)

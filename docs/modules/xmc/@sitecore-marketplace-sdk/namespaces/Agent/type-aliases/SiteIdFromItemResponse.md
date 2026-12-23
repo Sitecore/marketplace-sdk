@@ -8,28 +8,42 @@
 
 > **SiteIdFromItemResponse** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:467](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L467)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:4780](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L4780)
+
+SiteIdFromItemResponse
 
 ## Properties
 
-### siteRootDisplayName
+### siteRootDisplayName?
 
-> **siteRootDisplayName**: `string`
+> `optional` **siteRootDisplayName?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:469](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L469)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:4792](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L4792)
 
-***
+Siterootdisplayname
 
-### siteRootItemId
-
-> **siteRootItemId**: `string`
-
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:468](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L468)
+The display name of the site root.
 
 ***
 
-### siteRootName
+### siteRootItemId?
 
-> **siteRootName**: `string`
+> `optional` **siteRootItemId?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:470](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L470)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:4786](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L4786)
+
+Siterootitemid
+
+The unique identifier of the site root item.
+
+***
+
+### siteRootName?
+
+> `optional` **siteRootName?**: `string`
+
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:4798](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L4798)
+
+Siterootname
+
+The name of the site root.

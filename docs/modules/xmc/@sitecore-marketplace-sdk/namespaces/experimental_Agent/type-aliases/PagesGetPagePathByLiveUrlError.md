@@ -8,4 +8,4 @@
 
 > **PagesGetPagePathByLiveUrlError** = [`PagesGetPagePathByLiveUrlErrors`](PagesGetPagePathByLiveUrlErrors.md)\[keyof [`PagesGetPagePathByLiveUrlErrors`](PagesGetPagePathByLiveUrlErrors.md)\]
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:909](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L909)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6367](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6367)

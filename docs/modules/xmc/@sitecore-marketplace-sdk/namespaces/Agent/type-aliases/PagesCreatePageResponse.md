@@ -8,4 +8,4 @@
 
 > **PagesCreatePageResponse** = [`PagesCreatePageResponses`](PagesCreatePageResponses.md)\[keyof [`PagesCreatePageResponses`](PagesCreatePageResponses.md)\]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:707](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L707)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6056](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6056)

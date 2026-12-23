@@ -8,4 +8,4 @@
 
 > **UpdateSitemapConfigurationResponse** = [`UpdateSitemapConfigurationResponses`](UpdateSitemapConfigurationResponses.md)\[keyof [`UpdateSitemapConfigurationResponses`](UpdateSitemapConfigurationResponses.md)\]
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:3065](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L3065)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:3060](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L3060)

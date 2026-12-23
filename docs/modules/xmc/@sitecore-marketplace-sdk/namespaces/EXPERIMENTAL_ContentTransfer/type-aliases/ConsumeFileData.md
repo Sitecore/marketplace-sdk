@@ -8,23 +8,23 @@
 
 > **ConsumeFileData** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:293](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L293)
+Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:292](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L292)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: `never`
+> `optional` **body?**: `never`
 
-Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:294](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L294)
+Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:293](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L293)
 
 ***
 
 ### path?
 
-> `optional` **path**: `never`
+> `optional` **path?**: `never`
 
-Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:295](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L295)
+Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:294](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L294)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:
 
 > **query**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:296](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L296)
+Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:295](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L295)
 
 #### databaseName
 
@@ -48,7 +48,7 @@ The full path of the `.raif` file to consume.
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -58,4 +58,4 @@ The Sitecore context ID.
 
 > **url**: `"/items/v2/ConsumeFile"`
 
-Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:310](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L310)
+Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:309](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L309)

@@ -8,7 +8,7 @@
 
 > **LocalizationStatistics** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:544](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L544)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:547](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L547)
 
 Represents the localization statistics for a site.
 
@@ -16,9 +16,9 @@ Represents the localization statistics for a site.
 
 ### locales?
 
-> `optional` **locales**: [`LocaleStatistics`](LocaleStatistics.md)[] \| `null`
+> `optional` **locales?**: [`LocaleStatistics`](LocaleStatistics.md)[] \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:548](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L548)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:551](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L551)
 
 A collection of locales defined for the site and their statistics.
 
@@ -26,9 +26,9 @@ A collection of locales defined for the site and their statistics.
 
 ### totalPageCount?
 
-> `optional` **totalPageCount**: `number`
+> `optional` **totalPageCount?**: `number`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:553](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L553)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:556](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L556)
 
 The total number of pages across all locales.
 Example value: 60

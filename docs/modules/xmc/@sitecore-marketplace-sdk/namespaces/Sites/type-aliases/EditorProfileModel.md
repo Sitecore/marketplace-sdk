@@ -8,7 +8,7 @@
 
 > **EditorProfileModel** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:280](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L280)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:283](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L283)
 
 The profile data model
 
@@ -16,9 +16,9 @@ The profile data model
 
 ### id?
 
-> `optional` **id**: `string` \| `null`
+> `optional` **id?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:285](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L285)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:288](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L288)
 
 The identifier of the profile.
 Example value: 123e4567-e89b-12d3-a456-426614174000
@@ -27,9 +27,9 @@ Example value: 123e4567-e89b-12d3-a456-426614174000
 
 ### name?
 
-> `optional` **name**: `string` \| `null`
+> `optional` **name?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:290](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L290)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:293](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L293)
 
 The name of the profile.
 Example value: Basic Editing
@@ -38,9 +38,9 @@ Example value: Basic Editing
 
 ### profile?
 
-> `optional` **profile**: `string` \| `null`
+> `optional` **profile?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:295](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L295)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:298](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L298)
 
 The tools configured for this profile.
 Example value: {"toolbar":{"items":["bold","italic","underline","link","bulletedList","numberedList"]}}

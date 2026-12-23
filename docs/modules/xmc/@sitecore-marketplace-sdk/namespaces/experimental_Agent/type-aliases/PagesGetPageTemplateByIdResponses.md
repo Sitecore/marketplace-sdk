@@ -8,7 +8,7 @@
 
 > **PagesGetPageTemplateByIdResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1056](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1056)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6606](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6606)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1056](https
 
 > **200**: [`PageTemplateResponse`](PageTemplateResponse.md)
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1060](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1060)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6610](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6610)
 
-Successful Response
+Successful response

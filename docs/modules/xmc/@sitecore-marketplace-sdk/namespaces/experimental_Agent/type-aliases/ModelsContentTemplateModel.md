@@ -8,20 +8,30 @@
 
 > **ModelsContentTemplateModel** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:528](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L528)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:5809](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L5809)
+
+TemplateModel
 
 ## Properties
 
-### name
+### name?
 
-> **name**: `string`
+> `optional` **name?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:530](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L530)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:5821](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L5821)
+
+Name
+
+The name of the template.
 
 ***
 
-### templateId
+### templateId?
 
-> **templateId**: `string`
+> `optional` **templateId?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:529](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L529)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:5815](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L5815)
+
+Templateid
+
+The unique identifier of the template.

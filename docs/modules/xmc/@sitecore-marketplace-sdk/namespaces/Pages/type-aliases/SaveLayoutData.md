@@ -8,15 +8,15 @@
 
 > **SaveLayoutData** = `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1391](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1391)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1383](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1383)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: [`SavePageLayoutInput`](SavePageLayoutInput.md)
+> `optional` **body?**: [`SavePageLayoutInput`](SavePageLayoutInput.md)
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1395](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1395)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1387](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1387)
 
 Input data containing layout of the page
 
@@ -26,7 +26,7 @@ Input data containing layout of the page
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1396](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1396)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1388](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1388)
 
 #### pageId
 
@@ -38,19 +38,19 @@ The page identifier.
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1402](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1402)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1394](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1394)
 
 #### environmentId?
 
-> `optional` **environmentId**: `string`
+> `optional` **environmentId?**: `string`
 
 The identifier of the environment.
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -60,4 +60,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/pages/{pageId}/layout"`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1412](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1412)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1404](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1404)

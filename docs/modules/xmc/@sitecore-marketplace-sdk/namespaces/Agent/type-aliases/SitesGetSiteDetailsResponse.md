@@ -8,4 +8,4 @@
 
 > **SitesGetSiteDetailsResponse** = [`SitesGetSiteDetailsResponses`](SitesGetSiteDetailsResponses.md)\[keyof [`SitesGetSiteDetailsResponses`](SitesGetSiteDetailsResponses.md)\]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:604](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L604)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:5930](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L5930)
