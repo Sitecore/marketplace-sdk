@@ -1,0 +1,57 @@
+[**@sitecore-marketplace-sdk/api**](../../../../README.md)
+
+***
+
+[@sitecore-marketplace-sdk/api](../../../../README.md) / [Pages](../README.md) / CreateBlueprintData
+
+# Type Alias: CreateBlueprintData
+
+> **CreateBlueprintData** = `object`
+
+Defined in: [packages/api/src/pages/types.gen.ts:1351](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/pages/types.gen.ts#L1351)
+
+## Properties
+
+### body?
+
+> `optional` **body?**: [`CreatePageFromBlueprintInput`](CreatePageFromBlueprintInput.md)
+
+Defined in: [packages/api/src/pages/types.gen.ts:1355](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/pages/types.gen.ts#L1355)
+
+Input data containing properties of the page
+
+***
+
+### path?
+
+> `optional` **path?**: `never`
+
+Defined in: [packages/api/src/pages/types.gen.ts:1356](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/pages/types.gen.ts#L1356)
+
+***
+
+### query?
+
+> `optional` **query?**: `object`
+
+Defined in: [packages/api/src/pages/types.gen.ts:1357](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/pages/types.gen.ts#L1357)
+
+#### environmentId?
+
+> `optional` **environmentId?**: `string`
+
+The identifier of the environment.
+
+#### sitecoreContextId?
+
+> `optional` **sitecoreContextId?**: `string`
+
+The Sitecore context ID.
+
+***
+
+### url
+
+> **url**: `"/api/v1/pages/blueprint"`
+
+Defined in: [packages/api/src/pages/types.gen.ts:1367](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/pages/types.gen.ts#L1367)

@@ -1,0 +1,31 @@
+[**@sitecore-marketplace-sdk/api**](../../../../README.md)
+
+***
+
+[@sitecore-marketplace-sdk/api](../../../../README.md) / [Sites](../README.md) / RemoveFavoriteSiteTemplateErrors
+
+# Type Alias: RemoveFavoriteSiteTemplateErrors
+
+> **RemoveFavoriteSiteTemplateErrors** = `object`
+
+Defined in: [packages/api/src/sites/types.gen.ts:2563](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L2563)
+
+## Properties
+
+### 400
+
+> **400**: [`ProblemDetails`](ProblemDetails.md)
+
+Defined in: [packages/api/src/sites/types.gen.ts:2567](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L2567)
+
+Bad request
+
+***
+
+### 404
+
+> **404**: [`ProblemDetails`](ProblemDetails.md)
+
+Defined in: [packages/api/src/sites/types.gen.ts:2571](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L2571)
+
+Not found

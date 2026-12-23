@@ -1,0 +1,43 @@
+[**@sitecore-marketplace-sdk/api**](../../../../README.md)
+
+***
+
+[@sitecore-marketplace-sdk/api](../../../../README.md) / [Pages](../README.md) / UpdatePageInput
+
+# Type Alias: UpdatePageInput
+
+> **UpdatePageInput** = `object`
+
+Defined in: [packages/api/src/pages/types.gen.ts:796](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/pages/types.gen.ts#L796)
+
+## Properties
+
+### fields
+
+> **fields**: [`PageField`](PageField.md)[]
+
+Defined in: [packages/api/src/pages/types.gen.ts:810](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/pages/types.gen.ts#L810)
+
+The fields to update on the page.
+
+***
+
+### language?
+
+> `optional` **language?**: `string` \| `null`
+
+Defined in: [packages/api/src/pages/types.gen.ts:806](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/pages/types.gen.ts#L806)
+
+The language of the page to update.
+Example value: en-US
+
+***
+
+### versionNumber?
+
+> `optional` **versionNumber?**: `number` \| `null`
+
+Defined in: [packages/api/src/pages/types.gen.ts:801](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/pages/types.gen.ts#L801)
+
+The version number of the page to update.
+Example value: 2

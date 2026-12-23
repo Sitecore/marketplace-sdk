@@ -1,0 +1,31 @@
+[**@sitecore-marketplace-sdk/api**](../../../../README.md)
+
+***
+
+[@sitecore-marketplace-sdk/api](../../../../README.md) / [Pages](../README.md) / RetrieveInsertOptionsErrors
+
+# Type Alias: RetrieveInsertOptionsErrors
+
+> **RetrieveInsertOptionsErrors** = `object`
+
+Defined in: [packages/api/src/pages/types.gen.ts:1135](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/pages/types.gen.ts#L1135)
+
+## Properties
+
+### 400
+
+> **400**: [`ProblemDetails`](ProblemDetails.md)
+
+Defined in: [packages/api/src/pages/types.gen.ts:1139](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/pages/types.gen.ts#L1139)
+
+Bad request
+
+***
+
+### 404
+
+> **404**: [`ProblemDetails`](ProblemDetails.md)
+
+Defined in: [packages/api/src/pages/types.gen.ts:1143](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/pages/types.gen.ts#L1143)
+
+Not found

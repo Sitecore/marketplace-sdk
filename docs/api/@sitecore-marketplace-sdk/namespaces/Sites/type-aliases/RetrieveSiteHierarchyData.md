@@ -1,0 +1,67 @@
+[**@sitecore-marketplace-sdk/api**](../../../../README.md)
+
+***
+
+[@sitecore-marketplace-sdk/api](../../../../README.md) / [Sites](../README.md) / RetrieveSiteHierarchyData
+
+# Type Alias: RetrieveSiteHierarchyData
+
+> **RetrieveSiteHierarchyData** = `object`
+
+Defined in: [packages/api/src/sites/types.gen.ts:3039](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L3039)
+
+## Properties
+
+### body?
+
+> `optional` **body?**: `never`
+
+Defined in: [packages/api/src/sites/types.gen.ts:3040](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L3040)
+
+***
+
+### path
+
+> **path**: `object`
+
+Defined in: [packages/api/src/sites/types.gen.ts:3041](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L3041)
+
+#### siteId
+
+> **siteId**: `string`
+
+The identifier of the site.
+
+***
+
+### query?
+
+> `optional` **query?**: `object`
+
+Defined in: [packages/api/src/sites/types.gen.ts:3047](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L3047)
+
+#### environmentId?
+
+> `optional` **environmentId?**: `string`
+
+The identifier of the environment
+
+#### language?
+
+> `optional` **language?**: `string`
+
+The ISO country-region language code for which to retrieve the hierarchy, for example: en-US, ar-AE.
+
+#### sitecoreContextId?
+
+> `optional` **sitecoreContextId?**: `string`
+
+The Sitecore context ID.
+
+***
+
+### url
+
+> **url**: `"/api/v1/sites/{siteId}/hierarchy"`
+
+Defined in: [packages/api/src/sites/types.gen.ts:3061](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L3061)

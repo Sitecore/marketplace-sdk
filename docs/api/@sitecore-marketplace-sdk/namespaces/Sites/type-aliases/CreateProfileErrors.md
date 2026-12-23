@@ -1,0 +1,41 @@
+[**@sitecore-marketplace-sdk/api**](../../../../README.md)
+
+***
+
+[@sitecore-marketplace-sdk/api](../../../../README.md) / [Sites](../README.md) / CreateProfileErrors
+
+# Type Alias: CreateProfileErrors
+
+> **CreateProfileErrors** = `object`
+
+Defined in: [packages/api/src/sites/types.gen.ts:2111](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L2111)
+
+## Properties
+
+### 400
+
+> **400**: [`ProblemDetails`](ProblemDetails.md)
+
+Defined in: [packages/api/src/sites/types.gen.ts:2115](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L2115)
+
+Bad request
+
+***
+
+### 401
+
+> **401**: [`ProblemDetails`](ProblemDetails.md)
+
+Defined in: [packages/api/src/sites/types.gen.ts:2119](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L2119)
+
+Unauthorized
+
+***
+
+### 403
+
+> **403**: [`ProblemDetails`](ProblemDetails.md)
+
+Defined in: [packages/api/src/sites/types.gen.ts:2123](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L2123)
+
+Forbidden

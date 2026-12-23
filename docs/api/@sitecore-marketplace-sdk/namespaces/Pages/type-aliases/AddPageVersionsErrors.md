@@ -1,0 +1,31 @@
+[**@sitecore-marketplace-sdk/api**](../../../../README.md)
+
+***
+
+[@sitecore-marketplace-sdk/api](../../../../README.md) / [Pages](../README.md) / AddPageVersionsErrors
+
+# Type Alias: AddPageVersionsErrors
+
+> **AddPageVersionsErrors** = `object`
+
+Defined in: [packages/api/src/pages/types.gen.ts:1226](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/pages/types.gen.ts#L1226)
+
+## Properties
+
+### 400
+
+> **400**: [`ProblemDetails`](ProblemDetails.md)
+
+Defined in: [packages/api/src/pages/types.gen.ts:1230](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/pages/types.gen.ts#L1230)
+
+Bad request
+
+***
+
+### 404
+
+> **404**: [`ProblemDetails`](ProblemDetails.md)
+
+Defined in: [packages/api/src/pages/types.gen.ts:1234](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/pages/types.gen.ts#L1234)
+
+Not found

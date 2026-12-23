@@ -1,0 +1,69 @@
+[**@sitecore-marketplace-sdk/api**](../../../../README.md)
+
+***
+
+[@sitecore-marketplace-sdk/api](../../../../README.md) / [Pages](../README.md) / TranslatePageData
+
+# Type Alias: TranslatePageData
+
+> **TranslatePageData** = `object`
+
+Defined in: [packages/api/src/pages/types.gen.ts:1588](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/pages/types.gen.ts#L1588)
+
+## Properties
+
+### body
+
+> **body**: [`TranslatePageInput`](TranslatePageInput.md)
+
+Defined in: [packages/api/src/pages/types.gen.ts:1592](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/pages/types.gen.ts#L1592)
+
+The input model.
+
+***
+
+### path
+
+> **path**: `object`
+
+Defined in: [packages/api/src/pages/types.gen.ts:1593](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/pages/types.gen.ts#L1593)
+
+#### pageId
+
+> **pageId**: `string`
+
+The identifier of the page.
+
+***
+
+### query?
+
+> `optional` **query?**: `object`
+
+Defined in: [packages/api/src/pages/types.gen.ts:1599](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/pages/types.gen.ts#L1599)
+
+#### environmentId?
+
+> `optional` **environmentId?**: `string`
+
+The identifier of the environment.
+
+#### sitecoreContextId?
+
+> `optional` **sitecoreContextId?**: `string`
+
+The Sitecore context ID.
+
+#### siteId?
+
+> `optional` **siteId?**: `string`
+
+The site identifier.
+
+***
+
+### url
+
+> **url**: `"/api/v1/pages/{pageId}/translate"`
+
+Defined in: [packages/api/src/pages/types.gen.ts:1613](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/pages/types.gen.ts#L1613)
