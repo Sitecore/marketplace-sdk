@@ -1,0 +1,21 @@
+[**@sitecore-marketplace-sdk/api**](../../../../README.md)
+
+***
+
+[@sitecore-marketplace-sdk/api](../../../../README.md) / [Agent](../README.md) / PagesGetPageScreenshotErrors
+
+# Type Alias: PagesGetPageScreenshotErrors
+
+> **PagesGetPageScreenshotErrors** = `object`
+
+Defined in: [packages/api/src/agent/types.gen.ts:6435](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/agent/types.gen.ts#L6435)
+
+## Properties
+
+### 422
+
+> **422**: [`HttpValidationError`](HttpValidationError.md)
+
+Defined in: [packages/api/src/agent/types.gen.ts:6439](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/agent/types.gen.ts#L6439)
+
+Unprocessable entity

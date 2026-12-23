@@ -1,0 +1,21 @@
+[**@sitecore-marketplace-sdk/api**](../../../../README.md)
+
+***
+
+[@sitecore-marketplace-sdk/api](../../../../README.md) / [Sites](../README.md) / ListJobsResponses
+
+# Type Alias: ListJobsResponses
+
+> **ListJobsResponses** = `object`
+
+Defined in: [packages/api/src/sites/types.gen.ts:1640](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L1640)
+
+## Properties
+
+### 200
+
+> **200**: [`Job`](Job.md)[]
+
+Defined in: [packages/api/src/sites/types.gen.ts:1644](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L1644)
+
+OK

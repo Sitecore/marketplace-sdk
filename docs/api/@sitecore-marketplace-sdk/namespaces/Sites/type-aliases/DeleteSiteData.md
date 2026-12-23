@@ -1,0 +1,67 @@
+[**@sitecore-marketplace-sdk/api**](../../../../README.md)
+
+***
+
+[@sitecore-marketplace-sdk/api](../../../../README.md) / [Sites](../README.md) / DeleteSiteData
+
+# Type Alias: DeleteSiteData
+
+> **DeleteSiteData** = `object`
+
+Defined in: [packages/api/src/sites/types.gen.ts:2644](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L2644)
+
+## Properties
+
+### body?
+
+> `optional` **body?**: `never`
+
+Defined in: [packages/api/src/sites/types.gen.ts:2645](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L2645)
+
+***
+
+### path
+
+> **path**: `object`
+
+Defined in: [packages/api/src/sites/types.gen.ts:2646](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L2646)
+
+#### siteId
+
+> **siteId**: `string`
+
+The identifier of the site.
+
+***
+
+### query?
+
+> `optional` **query?**: `object`
+
+Defined in: [packages/api/src/sites/types.gen.ts:2652](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L2652)
+
+#### environmentId?
+
+> `optional` **environmentId?**: `string`
+
+The identifier of the environment
+
+#### force?
+
+> `optional` **force?**: `boolean`
+
+If this is set to true, the site will be deleted even if it is published to Edge.
+
+#### sitecoreContextId?
+
+> `optional` **sitecoreContextId?**: `string`
+
+The Sitecore context ID.
+
+***
+
+### url
+
+> **url**: `"/api/v1/sites/{siteId}"`
+
+Defined in: [packages/api/src/sites/types.gen.ts:2666](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L2666)

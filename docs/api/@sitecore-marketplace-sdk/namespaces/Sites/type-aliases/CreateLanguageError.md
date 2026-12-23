@@ -1,0 +1,11 @@
+[**@sitecore-marketplace-sdk/api**](../../../../README.md)
+
+***
+
+[@sitecore-marketplace-sdk/api](../../../../README.md) / [Sites](../README.md) / CreateLanguageError
+
+# Type Alias: CreateLanguageError
+
+> **CreateLanguageError** = [`CreateLanguageErrors`](CreateLanguageErrors.md)\[keyof [`CreateLanguageErrors`](CreateLanguageErrors.md)\]
+
+Defined in: [packages/api/src/sites/types.gen.ts:1727](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L1727)

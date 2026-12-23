@@ -1,0 +1,21 @@
+[**@sitecore-marketplace-sdk/api**](../../../../README.md)
+
+***
+
+[@sitecore-marketplace-sdk/api](../../../../README.md) / [Search](../README.md) / GetConfigsResponses
+
+# Type Alias: GetConfigsResponses
+
+> **GetConfigsResponses** = `object`
+
+Defined in: [packages/api/src/search/types.gen.ts:207](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/search/types.gen.ts#L207)
+
+## Properties
+
+### 200
+
+> **200**: [`Config`](Config.md)[]
+
+Defined in: [packages/api/src/search/types.gen.ts:211](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/search/types.gen.ts#L211)
+
+Successful operation

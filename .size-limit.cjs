@@ -15,12 +15,12 @@ const apis = {
   skills: 'createSkillsClient',
 };
 
-// Measured on 2026-12-09.
+// Measured on 2026-12-09, except where noted.
 const limits = {
   client: '9.5 kB', // measured 8619 B
-  index: '8 kB', // measured 7348 B
-  server: '9 kB', // measured 8083 B
-  agent: '6 kB', // measured 5392 B
+  index: '8.6 kB', // measured 8315 B on 2026-12-23
+  server: '9.2 kB', // measured 9045 B on 2026-12-23
+  agent: '6.7 kB', // measured 6402 B on 2026-12-23
   authoring: '5.2 kB', // measured 4664 B
   content: '5.2 kB', // measured 4667 B
   'content-transfer': '5.3 kB', // measured 4821 B

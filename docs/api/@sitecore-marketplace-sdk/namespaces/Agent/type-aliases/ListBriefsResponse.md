@@ -1,0 +1,35 @@
+[**@sitecore-marketplace-sdk/api**](../../../../README.md)
+
+***
+
+[@sitecore-marketplace-sdk/api](../../../../README.md) / [Agent](../README.md) / ListBriefsResponse
+
+# Type Alias: ListBriefsResponse
+
+> **ListBriefsResponse** = `object`
+
+Defined in: [packages/api/src/agent/types.gen.ts:3700](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/agent/types.gen.ts#L3700)
+
+ListBriefsResponse
+
+## Properties
+
+### data?
+
+> `optional` **data?**: [`GetBriefResponse`](GetBriefResponse.md)[]
+
+Defined in: [packages/api/src/agent/types.gen.ts:3710](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/agent/types.gen.ts#L3710)
+
+Data
+
+***
+
+### totalCount?
+
+> `optional` **totalCount?**: `number`
+
+Defined in: [packages/api/src/agent/types.gen.ts:3706](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/agent/types.gen.ts#L3706)
+
+Totalcount
+
+The total number of briefs matching the query criteria.

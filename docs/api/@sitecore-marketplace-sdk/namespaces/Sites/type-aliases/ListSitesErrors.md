@@ -1,0 +1,21 @@
+[**@sitecore-marketplace-sdk/api**](../../../../README.md)
+
+***
+
+[@sitecore-marketplace-sdk/api](../../../../README.md) / [Sites](../README.md) / ListSitesErrors
+
+# Type Alias: ListSitesErrors
+
+> **ListSitesErrors** = `object`
+
+Defined in: [packages/api/src/sites/types.gen.ts:2598](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L2598)
+
+## Properties
+
+### 400
+
+> **400**: [`ProblemDetails`](ProblemDetails.md)
+
+Defined in: [packages/api/src/sites/types.gen.ts:2602](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L2602)
+
+Bad request

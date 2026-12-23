@@ -1,0 +1,21 @@
+[**@sitecore-marketplace-sdk/api**](../../../../README.md)
+
+***
+
+[@sitecore-marketplace-sdk/api](../../../../README.md) / [Agent](../README.md) / PagesAddLanguageToPageResponses
+
+# Type Alias: PagesAddLanguageToPageResponses
+
+> **PagesAddLanguageToPageResponses** = `object`
+
+Defined in: [packages/api/src/agent/types.gen.ts:6091](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/agent/types.gen.ts#L6091)
+
+## Properties
+
+### 200
+
+> **200**: [`AddLanguageResponse`](AddLanguageResponse.md)
+
+Defined in: [packages/api/src/agent/types.gen.ts:6095](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/agent/types.gen.ts#L6095)
+
+Successful response

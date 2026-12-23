@@ -1,0 +1,21 @@
+[**@sitecore-marketplace-sdk/api**](../../../../README.md)
+
+***
+
+[@sitecore-marketplace-sdk/api](../../../../README.md) / [Sites](../README.md) / GetRenderingHostsResponses
+
+# Type Alias: GetRenderingHostsResponses
+
+> **GetRenderingHostsResponses** = `object`
+
+Defined in: [packages/api/src/sites/types.gen.ts:3458](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L3458)
+
+## Properties
+
+### 200
+
+> **200**: [`RenderingHost`](RenderingHost.md)[]
+
+Defined in: [packages/api/src/sites/types.gen.ts:3462](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L3462)
+
+Success

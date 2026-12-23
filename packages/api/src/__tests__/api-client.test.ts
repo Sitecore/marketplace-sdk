@@ -30,7 +30,7 @@ describe.each<[string, () => Setup]>([
 
     expect(Object.keys(api).sort()).toEqual(apiNames);
     expect(Object.keys(api.sites)).toHaveLength(58);
-    expect(Object.keys(api.agent)).toHaveLength(39);
+    expect(Object.keys(api.agent)).toHaveLength(66);
     expect(typeof api.sites.listSites).toBe('function');
   });
 

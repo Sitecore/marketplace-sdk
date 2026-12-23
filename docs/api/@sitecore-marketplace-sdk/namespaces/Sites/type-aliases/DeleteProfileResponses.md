@@ -1,0 +1,31 @@
+[**@sitecore-marketplace-sdk/api**](../../../../README.md)
+
+***
+
+[@sitecore-marketplace-sdk/api](../../../../README.md) / [Sites](../README.md) / DeleteProfileResponses
+
+# Type Alias: DeleteProfileResponses
+
+> **DeleteProfileResponses** = `object`
+
+Defined in: [packages/api/src/sites/types.gen.ts:2168](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L2168)
+
+## Properties
+
+### 200
+
+> **200**: `unknown`
+
+Defined in: [packages/api/src/sites/types.gen.ts:2172](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L2172)
+
+Success
+
+***
+
+### 204
+
+> **204**: `void`
+
+Defined in: [packages/api/src/sites/types.gen.ts:2176](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L2176)
+
+No Content

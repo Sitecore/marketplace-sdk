@@ -1,0 +1,61 @@
+[**@sitecore-marketplace-sdk/api**](../../../../README.md)
+
+***
+
+[@sitecore-marketplace-sdk/api](../../../../README.md) / [Sites](../README.md) / DeleteLanguageData
+
+# Type Alias: DeleteLanguageData
+
+> **DeleteLanguageData** = `object`
+
+Defined in: [packages/api/src/sites/types.gen.ts:2433](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L2433)
+
+## Properties
+
+### body?
+
+> `optional` **body?**: `never`
+
+Defined in: [packages/api/src/sites/types.gen.ts:2434](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L2434)
+
+***
+
+### path
+
+> **path**: `object`
+
+Defined in: [packages/api/src/sites/types.gen.ts:2435](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L2435)
+
+#### isoCode
+
+> **isoCode**: `string`
+
+Regional ISO code of the language to remove.
+
+***
+
+### query?
+
+> `optional` **query?**: `object`
+
+Defined in: [packages/api/src/sites/types.gen.ts:2441](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L2441)
+
+#### environmentId?
+
+> `optional` **environmentId?**: `string`
+
+The identifier of the environment.
+
+#### sitecoreContextId?
+
+> `optional` **sitecoreContextId?**: `string`
+
+The Sitecore context ID.
+
+***
+
+### url
+
+> **url**: `"/api/v1/languages/{isoCode}"`
+
+Defined in: [packages/api/src/sites/types.gen.ts:2451](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L2451)

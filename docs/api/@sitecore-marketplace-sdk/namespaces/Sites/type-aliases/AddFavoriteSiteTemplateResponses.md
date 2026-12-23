@@ -1,0 +1,21 @@
+[**@sitecore-marketplace-sdk/api**](../../../../README.md)
+
+***
+
+[@sitecore-marketplace-sdk/api](../../../../README.md) / [Sites](../README.md) / AddFavoriteSiteTemplateResponses
+
+# Type Alias: AddFavoriteSiteTemplateResponses
+
+> **AddFavoriteSiteTemplateResponses** = `object`
+
+Defined in: [packages/api/src/sites/types.gen.ts:2056](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L2056)
+
+## Properties
+
+### 201
+
+> **201**: [`FavoriteDto`](FavoriteDto.md)
+
+Defined in: [packages/api/src/sites/types.gen.ts:2060](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/sites/types.gen.ts#L2060)
+
+Success

@@ -1,0 +1,63 @@
+[**@sitecore-marketplace-sdk/api**](../../../../README.md)
+
+***
+
+[@sitecore-marketplace-sdk/api](../../../../README.md) / [Pages](../README.md) / UpdateFieldsData
+
+# Type Alias: UpdateFieldsData
+
+> **UpdateFieldsData** = `object`
+
+Defined in: [packages/api/src/pages/types.gen.ts:934](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/pages/types.gen.ts#L934)
+
+## Properties
+
+### body?
+
+> `optional` **body?**: [`UpdatePageInput`](UpdatePageInput.md)
+
+Defined in: [packages/api/src/pages/types.gen.ts:938](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/pages/types.gen.ts#L938)
+
+Input data containing page field values
+
+***
+
+### path
+
+> **path**: `object`
+
+Defined in: [packages/api/src/pages/types.gen.ts:939](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/pages/types.gen.ts#L939)
+
+#### pageId
+
+> **pageId**: `string`
+
+The page identifier.
+
+***
+
+### query?
+
+> `optional` **query?**: `object`
+
+Defined in: [packages/api/src/pages/types.gen.ts:945](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/pages/types.gen.ts#L945)
+
+#### environmentId?
+
+> `optional` **environmentId?**: `string`
+
+The identifier of the environment.
+
+#### sitecoreContextId?
+
+> `optional` **sitecoreContextId?**: `string`
+
+The Sitecore context ID.
+
+***
+
+### url
+
+> **url**: `"/api/v1/pages/{pageId}"`
+
+Defined in: [packages/api/src/pages/types.gen.ts:955](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/pages/types.gen.ts#L955)

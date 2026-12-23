@@ -1,0 +1,21 @@
+[**@sitecore-marketplace-sdk/api**](../../../../README.md)
+
+***
+
+[@sitecore-marketplace-sdk/api](../../../../README.md) / [Agent](../README.md) / PagesCreatePageResponses
+
+# Type Alias: PagesCreatePageResponses
+
+> **PagesCreatePageResponses** = `object`
+
+Defined in: [packages/api/src/agent/types.gen.ts:6050](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/agent/types.gen.ts#L6050)
+
+## Properties
+
+### 201
+
+> **201**: [`CreatePageResponse`](CreatePageResponse.md)
+
+Defined in: [packages/api/src/agent/types.gen.ts:6054](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/api/src/agent/types.gen.ts#L6054)
+
+Successful response

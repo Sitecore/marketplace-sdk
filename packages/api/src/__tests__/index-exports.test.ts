@@ -62,6 +62,7 @@ describe('package exports', () => {
     // Only namespaces with enums exist at run time; the others hold types only.
     expect(Object.keys(api).sort()).toEqual([
       'APIError',
+      'Agent',
       'Pages',
       'Sites',
       'Skills',
@@ -70,6 +71,7 @@ describe('package exports', () => {
       'isAPIError',
       'isCoreError',
     ]);
+    expect(api.Agent.ConditionOperator.EQUALS).toBe('EQUALS');
     expect(api.Skills.ImageMimeType.IMAGE_PNG).toBe('image/png');
   });
 });
