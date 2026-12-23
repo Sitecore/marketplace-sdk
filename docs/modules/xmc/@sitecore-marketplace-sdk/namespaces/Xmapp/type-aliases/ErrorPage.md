@@ -8,7 +8,7 @@
 
 > **ErrorPage** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:214](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L214)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:216](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L216)
 
 The error page response entity.
 
@@ -16,9 +16,9 @@ The error page response entity.
 
 ### id?
 
-> `optional` **id**: `string` \| `null`
+> `optional` **id?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:219](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L219)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:221](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L221)
 
 The identifier of the page.
 Example value: 68900348a3b84eb8ac7df4d179c25727
@@ -27,9 +27,9 @@ Example value: 68900348a3b84eb8ac7df4d179c25727
 
 ### path?
 
-> `optional` **path**: `string` \| `null`
+> `optional` **path?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:224](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L224)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:226](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L226)
 
 The path for the page.
 Example value: Sitecore/Content/Home/Categories/Products/MyProduct

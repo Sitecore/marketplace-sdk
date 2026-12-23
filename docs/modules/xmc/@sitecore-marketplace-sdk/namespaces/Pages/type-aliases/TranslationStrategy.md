@@ -6,8 +6,8 @@
 
 # Type Alias: TranslationStrategy
 
-> **TranslationStrategy** = `"AddVersion"` \| `"SkipIfExists"`
+> **TranslationStrategy** = *typeof* [`TranslationStrategy`](../variables/TranslationStrategy.md)\[keyof *typeof* [`TranslationStrategy`](../variables/TranslationStrategy.md)\]
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:784](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L784)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:776](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L776)
 
 Specifies the strategy to use when translating: add a new version or skip if a version exists.

@@ -8,15 +8,15 @@
 
 > **RetrieveInsertOptionsData** = `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1111](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1111)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1103](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1103)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: `never`
+> `optional` **body?**: `never`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1112](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1112)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1104](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1104)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [packages/xmc/src/client-pages/types.gen.ts:1112](https://github.com
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1113](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1113)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1105](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1105)
 
 #### pageId
 
@@ -38,11 +38,11 @@ The page identifier.
 
 > **query**: `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1119](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1119)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1111](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1111)
 
 #### environmentId?
 
-> `optional` **environmentId**: `string`
+> `optional` **environmentId?**: `string`
 
 The identifier of the environment.
 
@@ -66,7 +66,7 @@ The site identifier.
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -76,4 +76,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/pages/{pageId}/insertoptions"`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1141](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1141)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1133](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1133)

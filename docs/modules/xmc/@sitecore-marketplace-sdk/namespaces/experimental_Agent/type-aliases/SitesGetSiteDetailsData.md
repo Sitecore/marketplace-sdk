@@ -8,29 +8,31 @@
 
 > **SitesGetSiteDetailsData** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:572](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L572)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:5891](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L5891)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: `never`
+> `optional` **body?**: `never`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:573](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L573)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:5892](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L5892)
 
 ***
 
 ### headers?
 
-> `optional` **headers**: `object`
+> `optional` **headers?**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:574](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L574)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:5893](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L5893)
 
 #### x-sc-job-id?
 
-> `optional` **x-sc-job-id**: `unknown`
+> `optional` **x-sc-job-id?**: `unknown`
 
-Job ID for auditing purposes
+X-Sc-Job-Id
+
+A unique identifier for the job, used to trace, audit, and revert actions performed by an AI agent through the Agent API.
 
 ***
 
@@ -38,23 +40,27 @@ Job ID for auditing purposes
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:580](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L580)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:5901](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L5901)
 
 #### siteId
 
 > **siteId**: `string`
 
+Siteid
+
+The unique identifier of the site. To get this ID, use [List sites](#operation/sites-get_sites_list).
+
 ***
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:583](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L583)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:5909](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L5909)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -64,4 +70,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/sites/{siteId}"`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:589](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L589)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:5915](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L5915)

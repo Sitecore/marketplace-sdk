@@ -8,7 +8,7 @@
 
 > **RenameSiteInput** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:809](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L809)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:804](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L804)
 
 A site rename request.
 
@@ -18,7 +18,7 @@ A site rename request.
 
 > **name**: `string`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:814](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L814)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:809](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L809)
 
 The new name for the site.
 Example value: new-site

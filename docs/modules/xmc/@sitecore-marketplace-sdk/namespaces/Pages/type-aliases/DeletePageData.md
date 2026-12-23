@@ -8,15 +8,15 @@
 
 > **DeletePageData** = `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:854](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L854)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:846](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L846)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: [`DeletePageInput`](DeletePageInput.md)
+> `optional` **body?**: [`DeletePageInput`](DeletePageInput.md)
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:855](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L855)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:847](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L847)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [packages/xmc/src/client-pages/types.gen.ts:855](https://github.com/
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:856](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L856)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:848](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L848)
 
 #### pageId
 
@@ -36,19 +36,19 @@ The page identifier.
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:862](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L862)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:854](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L854)
 
 #### environmentId?
 
-> `optional` **environmentId**: `string`
+> `optional` **environmentId?**: `string`
 
 The identifier of the environment.
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -58,4 +58,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/pages/{pageId}"`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:872](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L872)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:864](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L864)

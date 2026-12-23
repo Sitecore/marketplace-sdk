@@ -8,7 +8,7 @@
 
 > **UpdateProfileData** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2223](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2223)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2221](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2221)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:2223](https://github.com
 
 > **body**: [`UpdateEditorProfileInput`](UpdateEditorProfileInput.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2227](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2227)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2225](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2225)
 
 Input data containing profile properties to update
 
@@ -26,7 +26,7 @@ Input data containing profile properties to update
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2228](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2228)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2226](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2226)
 
 #### id
 
@@ -38,13 +38,13 @@ The profile identifier.
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2234](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2234)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2232](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2232)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -54,4 +54,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/ui/v1/editorprofiles/{id}"`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2240](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2240)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2238](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2238)

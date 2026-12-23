@@ -6,9 +6,9 @@
 
 # Variable: TemplateType
 
-> **TemplateType**: `object`
+> `const` **TemplateType**: `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1323](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1323)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1319](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1319)
 
 The type of template.
 

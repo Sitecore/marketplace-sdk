@@ -8,4 +8,4 @@
 
 > **SitesGetAllPagesBySiteResponse** = [`SitesGetAllPagesBySiteResponses`](SitesGetAllPagesBySiteResponses.md)\[keyof [`SitesGetAllPagesBySiteResponses`](SitesGetAllPagesBySiteResponses.md)\]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:640](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L640)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:5980](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L5980)

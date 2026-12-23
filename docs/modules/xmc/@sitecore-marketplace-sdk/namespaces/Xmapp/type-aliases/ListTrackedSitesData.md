@@ -8,15 +8,15 @@
 
 > **ListTrackedSitesData** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2391](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2391)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2386](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2386)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: `never`
+> `optional` **body?**: `never`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2392](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2392)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2387](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2387)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2392](https://github.com
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2393](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2393)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2388](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2388)
 
 #### analyticsIdentifier
 
@@ -36,13 +36,13 @@ Analytics identifier.
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2399](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2399)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2394](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2394)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -52,4 +52,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/sites/analytics-identifiers/{analyticsIdentifier}"`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2405](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2405)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2400](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2400)

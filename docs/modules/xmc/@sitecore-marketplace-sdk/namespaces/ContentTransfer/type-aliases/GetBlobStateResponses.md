@@ -8,7 +8,7 @@
 
 > **GetBlobStateResponses** = `object`
 
-Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:361](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L361)
+Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:360](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L360)
 
 ## Properties
 
@@ -16,13 +16,13 @@ Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:361](https://
 
 > **200**: `object`
 
-Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:365](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L365)
+Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:364](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L364)
 
 File status successfully retrieved.
 
 #### details?
 
-> `optional` **details**: `object`
+> `optional` **details?**: `object`
 
 Additional details about the file status.
 
@@ -32,6 +32,6 @@ Additional details about the file status.
 
 #### status?
 
-> `optional` **status**: `string`
+> `optional` **status?**: `string`
 
 The status of the file (e.g., `OK`, `NotFound`, `Error`).

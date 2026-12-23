@@ -8,7 +8,7 @@
 
 > **GetContentTransferStatusResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:90](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L90)
+Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:89](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L89)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:
 
 > **200**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:94](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L94)
+Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:93](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L93)
 
 Transfer status successfully retrieved.
 

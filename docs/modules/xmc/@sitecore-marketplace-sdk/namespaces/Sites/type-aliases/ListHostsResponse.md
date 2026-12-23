@@ -8,4 +8,4 @@
 
 > **ListHostsResponse** = [`ListHostsResponses`](ListHostsResponses.md)\[keyof [`ListHostsResponses`](ListHostsResponses.md)\]
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3251](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3251)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3249](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3249)

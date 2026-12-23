@@ -8,7 +8,7 @@
 
 > **ContentGetContentItemByPathResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1303](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1303)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7092](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7092)
 
 ## Properties
 
@@ -16,6 +16,8 @@ Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1303](https
 
 > **200**: [`ContentItemResponse`](ContentItemResponse.md) \| \{\[`key`: `string`\]: `unknown`; \}
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1307](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1307)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7098](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7098)
 
-Successful Response
+Response Content-Get Content Item By Path
+
+Successful response

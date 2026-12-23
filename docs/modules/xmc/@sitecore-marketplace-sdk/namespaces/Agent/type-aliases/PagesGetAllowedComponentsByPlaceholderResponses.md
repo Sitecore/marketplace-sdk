@@ -8,7 +8,7 @@
 
 > **PagesGetAllowedComponentsByPlaceholderResponses** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1127](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1127)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6714](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6714)
 
 ## Properties
 
@@ -16,6 +16,8 @@ Defined in: [packages/xmc/src/client-agent/types.gen.ts:1127](https://github.com
 
 > **200**: [`ComponentShortInfo`](ComponentShortInfo.md)[]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1131](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1131)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6720](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6720)
 
-Successful Response
+Response Pages-Get Allowed Components By Placeholder
+
+Successful response

@@ -8,7 +8,7 @@
 
 > **GetLivePageStateErrors** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1553](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1553)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1548](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1548)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1553](https://github.com
 
 > **404**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1557](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1557)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1552](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1552)
 
 This page language version isn’t published to Edge.

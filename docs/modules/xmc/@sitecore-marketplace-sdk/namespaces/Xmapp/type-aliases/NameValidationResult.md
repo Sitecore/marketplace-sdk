@@ -8,15 +8,15 @@
 
 > **NameValidationResult** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:453](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L453)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:455](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L455)
 
 ## Properties
 
 ### isValid?
 
-> `optional` **isValid**: `boolean`
+> `optional` **isValid?**: `boolean`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:457](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L457)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:459](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L459)
 
 indicates whether the name is valid.
 
@@ -24,8 +24,8 @@ indicates whether the name is valid.
 
 ### message?
 
-> `optional` **message**: `string` \| `null`
+> `optional` **message?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:461](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L461)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:463](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L463)
 
 details about the request.

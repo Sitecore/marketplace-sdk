@@ -8,7 +8,7 @@
 
 > **CreateProfileData** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2099](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2099)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2097](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2097)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2099](https
 
 > **body**: [`CreateEditorProfileInput`](CreateEditorProfileInput.md)
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2103](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2103)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2101](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2101)
 
 Input data containing profile properties
 
@@ -24,21 +24,21 @@ Input data containing profile properties
 
 ### path?
 
-> `optional` **path**: `never`
+> `optional` **path?**: `never`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2104](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2104)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2102](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2102)
 
 ***
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2105](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2105)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2103](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2103)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -48,4 +48,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/ui/v1/editorprofiles"`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2111](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2111)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2109](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2109)

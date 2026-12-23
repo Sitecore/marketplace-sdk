@@ -8,7 +8,7 @@
 
 > **SaveFieldsErrors** = `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1455](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1455)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1447](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1447)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-pages/types.gen.ts:1455](https://github.com
 
 > **400**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1459](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1459)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1451](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1451)
 
 Bad request
 
@@ -26,6 +26,6 @@ Bad request
 
 > **404**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1463](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1463)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1455](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1455)
 
 Not found

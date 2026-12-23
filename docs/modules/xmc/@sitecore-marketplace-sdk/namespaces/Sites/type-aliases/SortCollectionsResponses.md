@@ -8,7 +8,7 @@
 
 > **SortCollectionsResponses** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2390](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2390)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2388](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2388)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:2390](https://github.com
 
 > **204**: `void`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2394](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2394)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2392](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2392)
 
 No content

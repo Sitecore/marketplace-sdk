@@ -8,15 +8,15 @@
 
 > **CompleteChunkSetTransferData** = `object`
 
-Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:210](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L210)
+Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:209](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L209)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: `never`
+> `optional` **body?**: `never`
 
-Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:211](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L211)
+Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:210](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L210)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:211](https://
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:212](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L212)
+Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:211](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L211)
 
 #### chunksetId
 
@@ -42,13 +42,13 @@ ID of the transfer.
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:222](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L222)
+Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:221](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L221)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -58,4 +58,4 @@ The Sitecore context ID.
 
 > **url**: `"/content/v1/transfers/{transferId}/chunksets/{chunksetId}/complete"`
 
-Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:228](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L228)
+Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:227](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L227)

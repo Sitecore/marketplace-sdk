@@ -8,7 +8,7 @@
 
 > **AggregatePageDataResponses** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1888](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1888)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1883](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1883)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1888](https://github.com
 
 > **200**: [`PagesAggregationResponse`](PagesAggregationResponse.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1892](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1892)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1887](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1887)
 
 Page details retrieved successfully.

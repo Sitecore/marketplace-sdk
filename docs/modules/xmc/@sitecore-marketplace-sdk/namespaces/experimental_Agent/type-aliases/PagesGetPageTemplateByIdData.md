@@ -8,37 +8,39 @@
 
 > **PagesGetPageTemplateByIdData** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1030](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1030)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6573](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6573)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: `never`
+> `optional` **body?**: `never`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1031](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1031)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6574](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6574)
 
 ***
 
 ### headers?
 
-> `optional` **headers**: `object`
+> `optional` **headers?**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1032](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1032)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6575](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6575)
 
 #### x-sc-job-id?
 
-> `optional` **x-sc-job-id**: `unknown`
+> `optional` **x-sc-job-id?**: `unknown`
 
-Job ID for auditing purposes
+X-Sc-Job-Id
+
+A unique identifier for the job, used to trace, audit, and revert actions performed by an AI agent through the Agent API.
 
 ***
 
 ### path?
 
-> `optional` **path**: `never`
+> `optional` **path?**: `never`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1038](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1038)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6583](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6583)
 
 ***
 
@@ -46,11 +48,11 @@ Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1038](https
 
 > **query**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1039](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1039)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6584](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6584)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -58,10 +60,14 @@ The Sitecore context ID.
 
 > **templateId**: `string`
 
+Templateid
+
+The unique identifier of the page template. To get this ID, you can use the [List templates of a site](#operation/sites-get_all_templates_by_site) endpoint.
+
 ***
 
 ### url
 
 > **url**: `"/api/v1/pages/template-by-id"`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1046](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1046)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6596](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6596)

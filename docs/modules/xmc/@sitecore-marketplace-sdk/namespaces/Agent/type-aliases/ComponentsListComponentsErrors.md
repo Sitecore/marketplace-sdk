@@ -8,7 +8,7 @@
 
 > **ComponentsListComponentsErrors** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1440](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1440)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7345](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7345)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-agent/types.gen.ts:1440](https://github.com
 
 > **422**: [`HttpValidationError`](HttpValidationError.md)
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1444](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1444)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7349](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7349)
 
-Validation Error
+Unprocessable entity

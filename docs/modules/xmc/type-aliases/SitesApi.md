@@ -8,4 +8,4 @@
 
 > **SitesApi** = *typeof* `experimental_sites_sdk`
 
-Defined in: [packages/xmc/src/experimental\_xmc.ts:41](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental_xmc.ts#L41)
+Defined in: [packages/xmc/src/experimental\_xmc.ts:42](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental_xmc.ts#L42)

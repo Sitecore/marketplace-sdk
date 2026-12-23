@@ -6,9 +6,9 @@
 
 # Variable: TranslationStrategy
 
-> **TranslationStrategy**: `object`
+> `const` **TranslationStrategy**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:784](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L784)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:776](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L776)
 
 Specifies the strategy to use when translating: add a new version or skip if a version exists.
 

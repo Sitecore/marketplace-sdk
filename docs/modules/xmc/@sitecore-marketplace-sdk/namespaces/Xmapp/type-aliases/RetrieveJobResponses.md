@@ -8,7 +8,7 @@
 
 > **RetrieveJobResponses** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1830](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1830)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1825](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1825)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1830](https://github.com
 
 > **200**: [`Job`](Job.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1834](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1834)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1829](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1829)
 
 Successful operation

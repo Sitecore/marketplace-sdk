@@ -8,15 +8,15 @@
 
 > **PageLocking** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:695](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L695)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:698](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L698)
 
 ## Properties
 
 ### canUnlock?
 
-> `optional` **canUnlock**: `boolean`
+> `optional` **canUnlock?**: `boolean`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:700](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L700)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:703](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L703)
 
 Whether the current user can unlock the page for editing.
 Example value: False
@@ -25,9 +25,9 @@ Example value: False
 
 ### isLocked?
 
-> `optional` **isLocked**: `boolean`
+> `optional` **isLocked?**: `boolean`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:705](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L705)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:708](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L708)
 
 Whether the page is currently locked for editing.
 Example value: False
@@ -36,9 +36,9 @@ Example value: False
 
 ### lockedBy?
 
-> `optional` **lockedBy**: `string` \| `null`
+> `optional` **lockedBy?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:710](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L710)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:713](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L713)
 
 If the page is locked, the user who locked it.
 Example value: john.smith@skate-park.com
@@ -47,9 +47,9 @@ Example value: john.smith@skate-park.com
 
 ### lockedByCurrentUser?
 
-> `optional` **lockedByCurrentUser**: `boolean`
+> `optional` **lockedByCurrentUser?**: `boolean`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:715](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L715)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:718](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L718)
 
 Whether the page was locked by the current user.
 Example value: False

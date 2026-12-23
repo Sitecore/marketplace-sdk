@@ -8,4 +8,4 @@
 
 > **ListCollectionSitesResponse** = [`ListCollectionSitesResponses`](ListCollectionSitesResponses.md)\[keyof [`ListCollectionSitesResponses`](ListCollectionSitesResponses.md)\]
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2992](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2992)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2990](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2990)

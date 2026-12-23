@@ -8,7 +8,7 @@
 
 > **GetBlobStateErrors** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:347](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L347)
+Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:346](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L346)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:
 
 > **400**: `unknown`
 
-Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:351](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L351)
+Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:350](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L350)
 
 Invalid file name.
 
@@ -26,7 +26,7 @@ Invalid file name.
 
 > **401**: `unknown`
 
-Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:355](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L355)
+Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:354](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L354)
 
 Invalid access token.
 
@@ -36,6 +36,6 @@ Invalid access token.
 
 > **403**: `unknown`
 
-Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:359](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L359)
+Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:358](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L358)
 
 Authorization failed (required role is missing).

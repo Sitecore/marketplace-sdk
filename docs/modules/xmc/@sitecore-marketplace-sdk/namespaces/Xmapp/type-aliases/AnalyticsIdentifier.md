@@ -8,7 +8,7 @@
 
 > **AnalyticsIdentifier** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:69](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L69)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:71](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L71)
 
 An Analytics tracker identifer for a site.
 
@@ -18,7 +18,7 @@ An Analytics tracker identifer for a site.
 
 > **language**: `string`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:79](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L79)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:81](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L81)
 
 The language for the analytics identifier.
 Example value: en
@@ -29,7 +29,7 @@ Example value: en
 
 > **name**: `string`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:74](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L74)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:76](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L76)
 
 The name of the analytics identifier.
 Example value: skate-park

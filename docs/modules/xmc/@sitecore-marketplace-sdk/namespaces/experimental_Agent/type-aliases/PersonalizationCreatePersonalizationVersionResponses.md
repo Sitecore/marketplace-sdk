@@ -8,14 +8,14 @@
 
 > **PersonalizationCreatePersonalizationVersionResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1687](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1687)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7762](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7762)
 
 ## Properties
 
 ### 201
 
-> **201**: [`FlowDefinitionResponse`](FlowDefinitionResponse.md)
+> **201**: [`ExperienceFlowResponseV2`](ExperienceFlowResponseV2.md)
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1691](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1691)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7766](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7766)
 
-Successful Response
+Successful response

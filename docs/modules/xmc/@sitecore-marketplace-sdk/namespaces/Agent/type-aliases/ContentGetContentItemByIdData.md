@@ -8,29 +8,31 @@
 
 > **ContentGetContentItemByIdData** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1204](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1204)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6957](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6957)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: `never`
+> `optional` **body?**: `never`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1205](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1205)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6958](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6958)
 
 ***
 
 ### headers?
 
-> `optional` **headers**: `object`
+> `optional` **headers?**: `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1206](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1206)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6959](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6959)
 
 #### x-sc-job-id?
 
-> `optional` **x-sc-job-id**: `unknown`
+> `optional` **x-sc-job-id?**: `unknown`
 
-Job ID for auditing purposes
+X-Sc-Job-Id
+
+A unique identifier for the job, used to trace, audit, and revert actions performed by an AI agent through the Agent API.
 
 ***
 
@@ -38,27 +40,35 @@ Job ID for auditing purposes
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1212](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1212)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6967](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6967)
 
 #### itemId
 
 > **itemId**: `string`
 
+Itemid
+
+The unique identifier of the content item to be retrieved.
+
 ***
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1215](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1215)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6975](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6975)
 
 #### language?
 
-> `optional` **language**: `string` \| `null`
+> `optional` **language?**: `string` \| `null`
+
+Language
+
+The language version of the content item to be retrieved. If not specified, the default language is used.
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -68,4 +78,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/content/{itemId}"`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1222](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1222)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6987](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6987)

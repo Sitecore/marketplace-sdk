@@ -8,7 +8,7 @@
 
 > **RemoveFavoriteSiteResponses** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2089](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2089)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2084](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2084)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2089](https://github.com
 
 > **202**: `unknown`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2093](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2093)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2088](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2088)
 
 Successful operation.

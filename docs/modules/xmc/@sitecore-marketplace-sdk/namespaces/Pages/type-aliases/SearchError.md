@@ -8,4 +8,4 @@
 
 > **SearchError** = [`SearchErrors`](SearchErrors.md)\[keyof [`SearchErrors`](SearchErrors.md)\]
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1103](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1103)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1095](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1095)

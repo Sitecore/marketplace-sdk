@@ -8,4 +8,4 @@
 
 > **PagesGetPagePreviewUrlError** = [`PagesGetPagePreviewUrlErrors`](PagesGetPagePreviewUrlErrors.md)\[keyof [`PagesGetPagePreviewUrlErrors`](PagesGetPagePreviewUrlErrors.md)\]
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1020](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1020)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6563](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6563)

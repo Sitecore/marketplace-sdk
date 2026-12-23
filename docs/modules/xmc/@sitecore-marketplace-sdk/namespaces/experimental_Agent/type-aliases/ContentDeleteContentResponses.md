@@ -8,7 +8,7 @@
 
 > **ContentDeleteContentResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1196](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1196)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6949](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6949)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1196](https
 
 > **200**: [`DeleteContentResponse`](DeleteContentResponse.md)
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1200](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1200)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6953](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6953)
 
-Successful Response
+Successful response

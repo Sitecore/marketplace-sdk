@@ -8,44 +8,66 @@
 
 > **PageScreenshotResponse** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:411](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L411)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:4043](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L4043)
+
+PageScreenshotResponse
 
 ## Properties
 
-### encoding
+### encoding?
 
-> **encoding**: `string`
+> `optional` **encoding?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:414](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L414)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:4061](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L4061)
 
-***
+Encoding
 
-### fullPage
-
-> **fullPage**: `boolean`
-
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:413](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L413)
+The encoding format of the screenshot.
 
 ***
 
-### screenshot\_base64
+### fullPage?
 
-> **screenshot\_base64**: `string`
+> `optional` **fullPage?**: `boolean`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:416](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L416)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:4055](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L4055)
 
-***
+Fullpage
 
-### timestamp
-
-> **timestamp**: `string`
-
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:415](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L415)
+Whether the screenshot is of the full page.
 
 ***
 
-### type
+### screenshot\_base64?
 
-> **type**: `string`
+> `optional` **screenshot\_base64?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:412](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L412)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:4073](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L4073)
+
+Screenshot Base64
+
+The base64-encoded screenshot data.
+
+***
+
+### timestamp?
+
+> `optional` **timestamp?**: `string`
+
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:4067](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L4067)
+
+Timestamp
+
+The timestamp when the screenshot was taken.
+
+***
+
+### type?
+
+> `optional` **type?**: `string`
+
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:4049](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L4049)
+
+Type
+
+The type of screenshot.

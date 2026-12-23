@@ -8,4 +8,4 @@
 
 > **GetContentTransferStatusResponse** = [`GetContentTransferStatusResponses`](GetContentTransferStatusResponses.md)\[keyof [`GetContentTransferStatusResponses`](GetContentTransferStatusResponses.md)\]
 
-Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:115](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L115)
+Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:114](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L114)

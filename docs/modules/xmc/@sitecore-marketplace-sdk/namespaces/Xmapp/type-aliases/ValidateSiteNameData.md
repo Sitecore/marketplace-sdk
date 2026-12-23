@@ -8,7 +8,7 @@
 
 > **ValidateSiteNameData** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2363](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2363)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2358](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2358)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2363](https://github.com
 
 > **body**: [`ValidateSiteNameInput`](ValidateSiteNameInput.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2367](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2367)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2362](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2362)
 
 The site name to validate.
 
@@ -24,21 +24,21 @@ The site name to validate.
 
 ### path?
 
-> `optional` **path**: `never`
+> `optional` **path?**: `never`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2368](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2368)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2363](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2363)
 
 ***
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2369](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2369)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2364](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2364)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -48,4 +48,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/sites/name/validate"`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2375](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2375)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2370](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2370)

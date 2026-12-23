@@ -8,15 +8,15 @@
 
 > **RetrievePageData** = `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:892](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L892)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:884](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L884)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: `never`
+> `optional` **body?**: `never`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:893](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L893)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:885](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L885)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [packages/xmc/src/client-pages/types.gen.ts:893](https://github.com/
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:894](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L894)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:886](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L886)
 
 #### pageId
 
@@ -38,11 +38,11 @@ The page identifier.
 
 > **query**: `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:900](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L900)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:892](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L892)
 
 #### environmentId?
 
-> `optional` **environmentId**: `string`
+> `optional` **environmentId?**: `string`
 
 The identifier of the environment.
 
@@ -60,13 +60,13 @@ The site identifier.
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
 #### version?
 
-> `optional` **version**: `number`
+> `optional` **version?**: `number`
 
 The page version number.
 
@@ -76,4 +76,4 @@ The page version number.
 
 > **url**: `"/api/v1/pages/{pageId}"`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:922](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L922)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:914](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L914)

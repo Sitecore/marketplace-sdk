@@ -8,4 +8,4 @@
 
 > **RemoveFavoriteSiteResponse** = [`RemoveFavoriteSiteResponses`](RemoveFavoriteSiteResponses.md)\[keyof [`RemoveFavoriteSiteResponses`](RemoveFavoriteSiteResponses.md)\]
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2547](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2547)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2545](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2545)

@@ -6,9 +6,9 @@
 
 # Variable: LayoutKind
 
-> **LayoutKind**: `object`
+> `const` **LayoutKind**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:120](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L120)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:122](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L122)
 
 The type of layout (Final or Shared).
 

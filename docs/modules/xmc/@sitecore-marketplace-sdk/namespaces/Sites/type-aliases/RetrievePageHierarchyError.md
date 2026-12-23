@@ -8,4 +8,4 @@
 
 > **RetrievePageHierarchyError** = [`RetrievePageHierarchyErrors`](RetrievePageHierarchyErrors.md)\[keyof [`RetrievePageHierarchyErrors`](RetrievePageHierarchyErrors.md)\]
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3123](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3123)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3121](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3121)

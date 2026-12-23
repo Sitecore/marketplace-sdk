@@ -8,7 +8,7 @@
 
 > **AddFavoriteSiteTemplateData** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2028](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2028)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2026](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2026)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:2028](https://github.com
 
 > **body**: [`AddFavoriteSiteTemplateInput`](AddFavoriteSiteTemplateInput.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2032](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2032)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2030](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2030)
 
 The input model.
 
@@ -24,27 +24,27 @@ The input model.
 
 ### path?
 
-> `optional` **path**: `never`
+> `optional` **path?**: `never`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2033](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2033)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2031](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2031)
 
 ***
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2034](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2034)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2032](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2032)
 
 #### environmentId?
 
-> `optional` **environmentId**: `string`
+> `optional` **environmentId?**: `string`
 
 The identifier of the environment
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -54,4 +54,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/favorites/sitetemplates"`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2044](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2044)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2042](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2042)

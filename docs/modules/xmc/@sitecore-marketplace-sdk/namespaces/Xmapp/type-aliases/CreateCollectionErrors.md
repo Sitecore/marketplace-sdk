@@ -8,7 +8,7 @@
 
 > **CreateCollectionErrors** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1605](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1605)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1600](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1600)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1605](https://github.com
 
 > **400**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1609](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1609)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1604](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1604)
 
 Invalid input format

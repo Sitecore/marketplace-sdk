@@ -8,7 +8,7 @@
 
 > **PagesAddLanguageToPageResponses** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:735](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L735)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6091](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6091)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-agent/types.gen.ts:735](https://github.com/
 
 > **200**: [`AddLanguageResponse`](AddLanguageResponse.md)
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:739](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L739)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6095](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6095)
 
-Successful Response
+Successful response

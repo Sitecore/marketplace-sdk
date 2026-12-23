@@ -8,4 +8,4 @@
 
 > **RetrieveWorkflowStatisticsResponse** = [`RetrieveWorkflowStatisticsResponses`](RetrieveWorkflowStatisticsResponses.md)\[keyof [`RetrieveWorkflowStatisticsResponses`](RetrieveWorkflowStatisticsResponses.md)\]
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:3097](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L3097)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:3092](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L3092)

@@ -8,7 +8,7 @@
 
 > **AddFavoriteSiteTemplateInput** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:17](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L17)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:19](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L19)
 
 The details of the site template to add to favorites.
 
@@ -18,7 +18,7 @@ The details of the site template to add to favorites.
 
 > **favoriteSiteTemplateId**: `string`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:22](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L22)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:24](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L24)
 
 The site template identifier.
 Example value: 5aae1eeaea2440bf96f11f43da82c77b

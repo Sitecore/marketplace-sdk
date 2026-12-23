@@ -8,7 +8,7 @@
 
 > **RetrieveCollectionErrors** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1669](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1669)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1664](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1664)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1669](https://github.com
 
 > **400**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1673](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1673)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1668](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1668)
 
 Invalid input format
 
@@ -26,6 +26,6 @@ Invalid input format
 
 > **404**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1677](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1677)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1672](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1672)
 
 Collection not found

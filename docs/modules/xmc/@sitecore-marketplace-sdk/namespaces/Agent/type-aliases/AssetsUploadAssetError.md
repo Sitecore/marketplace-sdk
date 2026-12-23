@@ -8,4 +8,4 @@
 
 > **AssetsUploadAssetError** = [`AssetsUploadAssetErrors`](AssetsUploadAssetErrors.md)\[keyof [`AssetsUploadAssetErrors`](AssetsUploadAssetErrors.md)\]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1514](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1514)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7428](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7428)

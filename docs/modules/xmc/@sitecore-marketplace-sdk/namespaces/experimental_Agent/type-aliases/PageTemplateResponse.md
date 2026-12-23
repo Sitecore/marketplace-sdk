@@ -8,28 +8,42 @@
 
 > **PageTemplateResponse** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:430](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L430)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:4136](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L4136)
+
+PageTemplateResponse
 
 ## Properties
 
-### fields
+### fields?
 
-> **fields**: [`PageTemplateFieldModel`](PageTemplateFieldModel.md)[]
+> `optional` **fields?**: [`PageTemplateFieldModel`](PageTemplateFieldModel.md)[]
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:433](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L433)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:4154](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L4154)
 
-***
+Fields
 
-### name
-
-> **name**: `string`
-
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:432](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L432)
+A list of fields associated with the template.
 
 ***
 
-### templateId
+### name?
 
-> **templateId**: `string`
+> `optional` **name?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:431](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L431)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:4148](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L4148)
+
+Name
+
+The name of the template.
+
+***
+
+### templateId?
+
+> `optional` **templateId?**: `string`
+
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:4142](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L4142)
+
+Templateid
+
+The unique identifier of the template.

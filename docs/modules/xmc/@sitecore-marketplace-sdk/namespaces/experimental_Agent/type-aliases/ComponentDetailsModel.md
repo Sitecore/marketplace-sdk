@@ -8,52 +8,74 @@
 
 > **ComponentDetailsModel** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:88](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L88)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1029](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1029)
+
+ComponentDetailsModel
 
 ## Properties
 
-### displayName
+### displayName?
 
-> **displayName**: `string`
+> `optional` **displayName?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:91](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L91)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1047](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1047)
 
-***
+Displayname
 
-### fields
-
-> **fields**: [`ComponentFields`](ComponentFields.md)
-
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:94](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L94)
+The display name of the item.
 
 ***
 
-### itemId
+### fields?
 
-> **itemId**: `string`
+> `optional` **fields?**: [`ComponentFields`](ComponentFields.md)
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:89](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L89)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1061](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1061)
 
-***
-
-### name
-
-> **name**: `string`
-
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:90](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L90)
+The fields associated with the component.
 
 ***
 
-### path
+### itemId?
 
-> **path**: `string`
+> `optional` **itemId?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:92](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L92)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1035](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1035)
+
+Itemid
+
+The unique identifier of the item.
 
 ***
 
-### template
+### name?
 
-> **template**: [`ComponentTemplateModel`](ComponentTemplateModel.md)
+> `optional` **name?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:93](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L93)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1041](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1041)
+
+Name
+
+The name of the item.
+
+***
+
+### path?
+
+> `optional` **path?**: `string`
+
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1053](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1053)
+
+Path
+
+The path to the item.
+
+***
+
+### template?
+
+> `optional` **template?**: [`ComponentTemplateModel`](ComponentTemplateModel.md)
+
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1057](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1057)
+
+The template used by the component.

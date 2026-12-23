@@ -8,4 +8,4 @@
 
 > **UpdateCollectionResponse** = [`UpdateCollectionResponses`](UpdateCollectionResponses.md)\[keyof [`UpdateCollectionResponses`](UpdateCollectionResponses.md)\]
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1724](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1724)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1719](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1719)

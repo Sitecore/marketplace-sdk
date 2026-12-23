@@ -8,4 +8,4 @@
 
 > **PagesGetPageScreenshotError** = [`PagesGetPageScreenshotErrors`](PagesGetPageScreenshotErrors.md)\[keyof [`PagesGetPageScreenshotErrors`](PagesGetPageScreenshotErrors.md)\]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:948](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L948)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6441](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6441)

@@ -8,4 +8,4 @@
 
 > **UpdateLanguageResponse** = [`UpdateLanguageResponses`](UpdateLanguageResponses.md)\[keyof [`UpdateLanguageResponses`](UpdateLanguageResponses.md)\]
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2061](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2061)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2056](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2056)

@@ -8,44 +8,66 @@
 
 > **CreateContentItemResponse** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:220](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L220)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:1715](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1715)
+
+CreateContentItemResponse
 
 ## Properties
 
-### itemId
+### itemId?
 
-> **itemId**: `string`
+> `optional` **itemId?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:221](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L221)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:1721](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1721)
 
-***
+Itemid
 
-### name
-
-> **name**: `string`
-
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:222](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L222)
+The unique identifier of the created content item.
 
 ***
 
-### path
+### name?
 
-> **path**: `string`
+> `optional` **name?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:223](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L223)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:1727](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1727)
 
-***
+Name
 
-### templateId
-
-> **templateId**: `string`
-
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:224](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L224)
+The name of the created content item.
 
 ***
 
-### version
+### path?
 
-> **version**: `number`
+> `optional` **path?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:225](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L225)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:1733](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1733)
+
+Path
+
+The path of the created content item.
+
+***
+
+### templateId?
+
+> `optional` **templateId?**: `string`
+
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:1739](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1739)
+
+Templateid
+
+The unique identifier of the template used for the content item.
+
+***
+
+### version?
+
+> `optional` **version?**: `number`
+
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:1745](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1745)
+
+Version
+
+The version number of the created content item.

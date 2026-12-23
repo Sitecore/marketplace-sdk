@@ -8,4 +8,4 @@
 
 > **AggregatePageDataError** = [`AggregatePageDataErrors`](AggregatePageDataErrors.md)\[keyof [`AggregatePageDataErrors`](AggregatePageDataErrors.md)\]
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1887](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1887)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1882](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1882)

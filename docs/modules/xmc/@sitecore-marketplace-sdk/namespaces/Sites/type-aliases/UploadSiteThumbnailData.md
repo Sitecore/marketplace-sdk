@@ -8,15 +8,15 @@
 
 > **UploadSiteThumbnailData** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3536](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3536)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3534](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3534)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: `object`
+> `optional` **body?**: `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3537](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3537)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3535](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3535)
 
 #### File
 
@@ -30,7 +30,7 @@ Image file to be used as a thumbnail. Should be sent as a [form data](https://de
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3543](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3543)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3541](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3541)
 
 #### siteId
 
@@ -42,19 +42,19 @@ The identifier of the site.
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3549](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3549)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3547](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3547)
 
 #### environmentId?
 
-> `optional` **environmentId**: `string`
+> `optional` **environmentId?**: `string`
 
 The identifier of the environment
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -64,4 +64,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/sites/{siteId}/upload-thumbnail"`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3559](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3559)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3557](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3557)

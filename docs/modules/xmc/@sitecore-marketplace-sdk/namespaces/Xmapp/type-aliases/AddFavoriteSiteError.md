@@ -8,4 +8,4 @@
 
 > **AddFavoriteSiteError** = [`AddFavoriteSiteErrors`](AddFavoriteSiteErrors.md)\[keyof [`AddFavoriteSiteErrors`](AddFavoriteSiteErrors.md)\]
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1774](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1774)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1769](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1769)

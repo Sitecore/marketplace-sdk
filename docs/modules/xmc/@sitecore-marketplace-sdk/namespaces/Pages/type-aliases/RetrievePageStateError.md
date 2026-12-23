@@ -8,4 +8,4 @@
 
 > **RetrievePageStateError** = [`RetrievePageStateErrors`](RetrievePageStateErrors.md)\[keyof [`RetrievePageStateErrors`](RetrievePageStateErrors.md)\]
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1037](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1037)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1029](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1029)

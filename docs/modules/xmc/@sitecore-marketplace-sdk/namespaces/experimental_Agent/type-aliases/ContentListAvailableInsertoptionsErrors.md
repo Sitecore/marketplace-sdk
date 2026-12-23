@@ -8,7 +8,7 @@
 
 > **ContentListAvailableInsertoptionsErrors** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1335](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1335)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7138](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7138)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1335](https
 
 > **422**: [`HttpValidationError`](HttpValidationError.md)
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1339](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1339)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7142](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7142)
 
-Validation Error
+Unprocessable entity

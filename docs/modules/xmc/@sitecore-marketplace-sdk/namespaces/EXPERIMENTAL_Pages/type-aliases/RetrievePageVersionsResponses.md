@@ -8,7 +8,7 @@
 
 > **RetrievePageVersionsResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1203](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1203)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1195](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1195)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1203](https
 
 > **200**: [`Page`](Page.md)[]
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1207](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1207)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1199](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1199)
 
 Success

@@ -8,7 +8,7 @@
 
 > **ClientOptions** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-authoring/types.gen.ts:64](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-authoring/types.gen.ts#L64)
+Defined in: [packages/xmc/src/experimental/client-authoring/types.gen.ts:3](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-authoring/types.gen.ts#L3)
 
 ## Properties
 
@@ -16,4 +16,4 @@ Defined in: [packages/xmc/src/experimental/client-authoring/types.gen.ts:64](htt
 
 > **baseUrl**: `"https://example.com/v1/authoring"` \| `string` & `object`
 
-Defined in: [packages/xmc/src/experimental/client-authoring/types.gen.ts:65](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-authoring/types.gen.ts#L65)
+Defined in: [packages/xmc/src/experimental/client-authoring/types.gen.ts:4](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-authoring/types.gen.ts#L4)

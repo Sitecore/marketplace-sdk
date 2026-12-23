@@ -8,4 +8,4 @@
 
 > **PagesGetPageHtmlResponse** = [`PagesGetPageHtmlResponses`](PagesGetPageHtmlResponses.md)\[keyof [`PagesGetPageHtmlResponses`](PagesGetPageHtmlResponses.md)\]
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:992](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L992)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6510](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6510)

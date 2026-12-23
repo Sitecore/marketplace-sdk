@@ -8,4 +8,4 @@
 
 > **PagesSearchSiteResponse** = [`PagesSearchSiteResponses`](PagesSearchSiteResponses.md)\[keyof [`PagesSearchSiteResponses`](PagesSearchSiteResponses.md)\]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:884](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L884)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6329](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6329)

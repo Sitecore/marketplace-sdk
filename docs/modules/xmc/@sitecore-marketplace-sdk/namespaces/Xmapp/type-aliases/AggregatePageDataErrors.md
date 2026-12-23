@@ -8,7 +8,7 @@
 
 > **AggregatePageDataErrors** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1881](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1881)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1876](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1876)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1881](https://github.com
 
 > **400**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1885](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1885)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1880](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1880)
 
 One or more validation errors occurred.

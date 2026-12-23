@@ -8,4 +8,4 @@
 
 > **ListPageChildrenError** = [`ListPageChildrenErrors`](ListPageChildrenErrors.md)\[keyof [`ListPageChildrenErrors`](ListPageChildrenErrors.md)\]
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3210](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3210)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3208](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3208)

@@ -8,15 +8,15 @@
 
 > **PageWorkflow** = `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:482](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L482)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:481](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L481)
 
 ## Properties
 
 ### canEdit?
 
-> `optional` **canEdit**: `boolean`
+> `optional` **canEdit?**: `boolean`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:502](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L502)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:501](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L501)
 
 Whether the page can be edited.
 Example value: True
@@ -25,9 +25,9 @@ Example value: True
 
 ### commands?
 
-> `optional` **commands**: [`WorkflowCommand`](WorkflowCommand.md)[] \| `null`
+> `optional` **commands?**: [`WorkflowCommand`](WorkflowCommand.md)[] \| `null`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:515](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L515)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:514](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L514)
 
 The list of commands available in the current workflow state.
 
@@ -35,9 +35,9 @@ The list of commands available in the current workflow state.
 
 ### displayName?
 
-> `optional` **displayName**: `string` \| `null`
+> `optional` **displayName?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:492](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L492)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:491](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L491)
 
 The display name of the workflow.
 Example value: Page Workflow
@@ -46,9 +46,9 @@ Example value: Page Workflow
 
 ### finalState?
 
-> `optional` **finalState**: `boolean`
+> `optional` **finalState?**: `boolean`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:497](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L497)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:496](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L496)
 
 Whether the page is in the final workflow state.
 Example value: True
@@ -57,9 +57,9 @@ Example value: True
 
 ### icon?
 
-> `optional` **icon**: `string` \| `null`
+> `optional` **icon?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:511](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L511)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:510](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L510)
 
 Path to the icon associated with the workflow.
 Example value: Applications/32x32/document_heart.png
@@ -68,9 +68,9 @@ Example value: Applications/32x32/document_heart.png
 
 ### id?
 
-> `optional` **id**: `string` \| `null`
+> `optional` **id?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:487](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L487)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:486](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L486)
 
 The identifier of the workflow state.
 Example value: 77ac7ce9-803a-42e3-bb05-f79fca73cbce
@@ -79,8 +79,8 @@ Example value: 77ac7ce9-803a-42e3-bb05-f79fca73cbce
 
 ### warnings?
 
-> `optional` **warnings**: [`WorkflowWarning`](WorkflowWarning.md)[] \| `null`
+> `optional` **warnings?**: [`WorkflowWarning`](WorkflowWarning.md)[] \| `null`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:506](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L506)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:505](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L505)
 
 The list of warnings associated with the workflow.

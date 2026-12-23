@@ -8,15 +8,15 @@
 
 > **PageInsertOption** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:682](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L682)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:685](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L685)
 
 ## Properties
 
 ### displayName?
 
-> `optional` **displayName**: `string` \| `null`
+> `optional` **displayName?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:692](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L692)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:695](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L695)
 
 Template display name
 Example value: Page
@@ -25,9 +25,9 @@ Example value: Page
 
 ### id?
 
-> `optional` **id**: `string` \| `null`
+> `optional` **id?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:687](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L687)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:690](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L690)
 
 Template ID
 Example value: 6fe7d655-1e3d-4c27-8010-5777f06c6c4f
@@ -36,6 +36,6 @@ Example value: 6fe7d655-1e3d-4c27-8010-5777f06c6c4f
 
 ### templateType?
 
-> `optional` **templateType**: [`TemplateType`](TemplateType.md)
+> `optional` **templateType?**: [`TemplateType`](TemplateType.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:693](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L693)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:696](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L696)

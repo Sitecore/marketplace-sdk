@@ -8,7 +8,7 @@
 
 > **ValidateSiteNameResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2910](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2910)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2908](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2908)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2910](https
 
 > **200**: [`NameValidationResult`](NameValidationResult.md)
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2914](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2914)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2912](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2912)
 
 Success

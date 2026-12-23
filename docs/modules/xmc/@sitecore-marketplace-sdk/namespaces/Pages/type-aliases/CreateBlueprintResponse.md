@@ -8,4 +8,4 @@
 
 > **CreateBlueprintResponse** = [`CreateBlueprintResponses`](CreateBlueprintResponses.md)\[keyof [`CreateBlueprintResponses`](CreateBlueprintResponses.md)\]
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1390](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1390)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1382](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1382)

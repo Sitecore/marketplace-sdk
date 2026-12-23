@@ -8,7 +8,7 @@
 
 > **SortSitesData** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2849](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2849)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2847](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2847)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2849](https
 
 > **body**: [`SortSitesInput`](SortSitesInput.md)
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2853](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2853)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2851](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2851)
 
 A _sites_ JSON object of key-value pairs where the site ID (string) is the key and the sort order (integer) is the value.
 
@@ -24,27 +24,27 @@ A _sites_ JSON object of key-value pairs where the site ID (string) is the key a
 
 ### path?
 
-> `optional` **path**: `never`
+> `optional` **path?**: `never`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2854](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2854)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2852](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2852)
 
 ***
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2855](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2855)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2853](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2853)
 
 #### environmentId?
 
-> `optional` **environmentId**: `string`
+> `optional` **environmentId?**: `string`
 
 The identifier of the environment
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -54,4 +54,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/sites/sort"`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2865](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2865)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2863](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2863)

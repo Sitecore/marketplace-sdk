@@ -8,7 +8,7 @@
 
 > **ValidateCollectionNameResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2427](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2427)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2425](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2425)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2427](https
 
 > **200**: [`NameValidationResult`](NameValidationResult.md)
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2431](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2431)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2429](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2429)
 
 Success

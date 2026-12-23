@@ -8,7 +8,7 @@
 
 > **ListProfilesResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2092](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2092)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2090](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2090)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2092](https
 
 > **200**: [`EditorProfileModel`](EditorProfileModel.md)[]
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2096](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2096)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2094](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2094)
 
 Success

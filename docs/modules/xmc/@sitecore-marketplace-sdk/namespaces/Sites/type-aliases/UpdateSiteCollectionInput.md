@@ -8,7 +8,7 @@
 
 > **UpdateSiteCollectionInput** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1450](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1450)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1447](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1447)
 
 Update site collection request
 
@@ -16,9 +16,9 @@ Update site collection request
 
 ### description?
 
-> `optional` **description**: `string` \| `null`
+> `optional` **description?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1460](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1460)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1457](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1457)
 
 The description of the site collection.
 Example value: Example site collection description.
@@ -27,9 +27,9 @@ Example value: Example site collection description.
 
 ### displayName?
 
-> `optional` **displayName**: `string` \| `null`
+> `optional` **displayName?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1455](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1455)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1452](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1452)
 
 The display name for the site collection.
 Example value: Skate Brand Websites
@@ -38,9 +38,9 @@ Example value: Skate Brand Websites
 
 ### sortOrder?
 
-> `optional` **sortOrder**: `number` \| `null`
+> `optional` **sortOrder?**: `number` \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1465](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1465)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1462](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1462)
 
 The sort order of the site collection.
 Example value: 100

@@ -8,4 +8,4 @@
 
 > **ContentGetContentItemByPathError** = [`ContentGetContentItemByPathErrors`](ContentGetContentItemByPathErrors.md)\[keyof [`ContentGetContentItemByPathErrors`](ContentGetContentItemByPathErrors.md)\]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1301](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1301)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7090](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7090)

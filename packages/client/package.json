@@ -45,13 +45,13 @@
     "@rollup/plugin-terser": "^1.0.0",
     "@rollup/plugin-typescript": "^12.1.2",
     "@types/node": "^20.17.19",
-    "@vitest/coverage-v8": "^4.1.8",
+    "@vitest/coverage-v8": "^4.1.12",
     "jsdom": "^30.0.1",
     "prettier": "^3.5.1",
     "rimraf": "^6.0.1",
     "rollup": "^4.34.8",
     "typescript": "^5.9.2",
-    "vitest": "^4.1.8"
+    "vitest": "^4.1.12"
   },
   "exports": {
     ".": {

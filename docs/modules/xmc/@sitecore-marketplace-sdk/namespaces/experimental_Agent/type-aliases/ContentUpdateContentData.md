@@ -8,7 +8,7 @@
 
 > **ContentUpdateContentData** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1240](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1240)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7005](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7005)
 
 ## Properties
 
@@ -16,21 +16,23 @@ Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1240](https
 
 > **body**: [`UpdateContentRequest`](UpdateContentRequest.md)
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1241](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1241)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7006](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7006)
 
 ***
 
 ### headers?
 
-> `optional` **headers**: `object`
+> `optional` **headers?**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1242](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1242)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7007](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7007)
 
 #### x-sc-job-id?
 
-> `optional` **x-sc-job-id**: `unknown`
+> `optional` **x-sc-job-id?**: `unknown`
 
-Job ID for auditing purposes
+X-Sc-Job-Id
+
+A unique identifier for the job, used to trace, audit, and revert actions performed by an AI agent through the Agent API.
 
 ***
 
@@ -38,23 +40,27 @@ Job ID for auditing purposes
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1248](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1248)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7015](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7015)
 
 #### itemId
 
 > **itemId**: `string`
 
+Itemid
+
+The unique identifier of the content item to be updated.
+
 ***
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1251](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1251)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7023](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7023)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -64,4 +70,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/content/{itemId}"`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1257](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1257)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7029](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7029)

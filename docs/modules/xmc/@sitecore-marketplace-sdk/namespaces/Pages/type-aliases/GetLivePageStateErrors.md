@@ -8,7 +8,7 @@
 
 > **GetLivePageStateErrors** = `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1314](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1314)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1306](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1306)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-pages/types.gen.ts:1314](https://github.com
 
 > **404**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1318](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1318)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1310](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1310)
 
 Not found

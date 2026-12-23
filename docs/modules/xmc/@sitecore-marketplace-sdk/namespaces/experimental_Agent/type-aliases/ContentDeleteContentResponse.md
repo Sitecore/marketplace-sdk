@@ -8,4 +8,4 @@
 
 > **ContentDeleteContentResponse** = [`ContentDeleteContentResponses`](ContentDeleteContentResponses.md)\[keyof [`ContentDeleteContentResponses`](ContentDeleteContentResponses.md)\]
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1202](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1202)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6955](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6955)

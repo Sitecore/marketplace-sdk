@@ -8,4 +8,4 @@
 
 > **CreateProfileError** = [`CreateProfileErrors`](CreateProfileErrors.md)\[keyof [`CreateProfileErrors`](CreateProfileErrors.md)\]
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2127](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2127)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2125](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2125)

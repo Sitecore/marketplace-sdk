@@ -8,4 +8,4 @@
 
 > **PagesSetComponentDatasourceResponse** = [`PagesSetComponentDatasourceResponses`](PagesSetComponentDatasourceResponses.md)\[keyof [`PagesSetComponentDatasourceResponses`](PagesSetComponentDatasourceResponses.md)\]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:849](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L849)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6275](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6275)

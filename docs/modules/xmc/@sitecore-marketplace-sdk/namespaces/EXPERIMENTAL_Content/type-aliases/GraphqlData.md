@@ -8,7 +8,7 @@
 
 > **GraphqlData** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-content/types.gen.ts:4](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content/types.gen.ts#L4)
+Defined in: [packages/xmc/src/experimental/client-content/types.gen.ts:6](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content/types.gen.ts#L6)
 
 ## Properties
 
@@ -16,23 +16,23 @@ Defined in: [packages/xmc/src/experimental/client-content/types.gen.ts:4](https:
 
 > **body**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-content/types.gen.ts:5](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content/types.gen.ts#L5)
+Defined in: [packages/xmc/src/experimental/client-content/types.gen.ts:7](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content/types.gen.ts#L7)
 
 #### operationName?
 
-> `optional` **operationName**: `string` \| `null`
+> `optional` **operationName?**: `string` \| `null`
 
 Name of the operation if multiple operations are provided
 
 #### query?
 
-> `optional` **query**: `string`
+> `optional` **query?**: `string`
 
 The GraphQL query string
 
 #### variables?
 
-> `optional` **variables**: `object`
+> `optional` **variables?**: `object`
 
 Optional variables for the GraphQL query
 
@@ -40,21 +40,21 @@ Optional variables for the GraphQL query
 
 ### path?
 
-> `optional` **path**: `never`
+> `optional` **path?**: `never`
 
-Defined in: [packages/xmc/src/experimental/client-content/types.gen.ts:19](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content/types.gen.ts#L19)
+Defined in: [packages/xmc/src/experimental/client-content/types.gen.ts:21](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content/types.gen.ts#L21)
 
 ***
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-content/types.gen.ts:20](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content/types.gen.ts#L20)
+Defined in: [packages/xmc/src/experimental/client-content/types.gen.ts:22](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content/types.gen.ts#L22)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -64,4 +64,4 @@ The Sitecore context ID.
 
 > **url**: `"/graphql/v1"`
 
-Defined in: [packages/xmc/src/experimental/client-content/types.gen.ts:26](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content/types.gen.ts#L26)
+Defined in: [packages/xmc/src/experimental/client-content/types.gen.ts:28](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content/types.gen.ts#L28)

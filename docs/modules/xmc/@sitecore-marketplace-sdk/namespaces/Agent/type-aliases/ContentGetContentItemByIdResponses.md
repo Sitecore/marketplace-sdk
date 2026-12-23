@@ -8,7 +8,7 @@
 
 > **ContentGetContentItemByIdResponses** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1232](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1232)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6997](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6997)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-agent/types.gen.ts:1232](https://github.com
 
 > **200**: [`ContentItemResponse`](ContentItemResponse.md)
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1236](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1236)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7001](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7001)
 
-Successful Response
+Successful response

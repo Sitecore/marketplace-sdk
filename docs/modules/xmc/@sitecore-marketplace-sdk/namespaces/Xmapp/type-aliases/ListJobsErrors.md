@@ -8,7 +8,7 @@
 
 > **ListJobsErrors** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1793](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1793)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1788](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1788)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1793](https://github.com
 
 > **400**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1797](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1797)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1792](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1792)
 
 Bad request

@@ -8,15 +8,15 @@
 
 > **RetrieveSiteHierarchyData** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2503](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2503)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2498](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2498)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: `never`
+> `optional` **body?**: `never`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2504](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2504)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2499](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2499)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2504](https://github.com
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2505](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2505)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2500](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2500)
 
 #### siteId
 
@@ -36,19 +36,19 @@ The identifier of the site.
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2511](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2511)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2506](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2506)
 
 #### language?
 
-> `optional` **language**: `string`
+> `optional` **language?**: `string`
 
 The ISO country-region language code for which to retrieve the hierarchy, for example: en-US, ar-AE.
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -58,4 +58,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/sites/{siteId}/hierarchy"`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2521](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2521)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2516](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2516)

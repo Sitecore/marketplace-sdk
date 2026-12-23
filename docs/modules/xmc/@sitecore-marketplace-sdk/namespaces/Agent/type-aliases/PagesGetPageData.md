@@ -8,29 +8,31 @@
 
 > **PagesGetPageData** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1064](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1064)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6614](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6614)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: `never`
+> `optional` **body?**: `never`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1065](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1065)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6615](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6615)
 
 ***
 
 ### headers?
 
-> `optional` **headers**: `object`
+> `optional` **headers?**: `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1066](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1066)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6616](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6616)
 
 #### x-sc-job-id?
 
-> `optional` **x-sc-job-id**: `unknown`
+> `optional` **x-sc-job-id?**: `unknown`
 
-Job ID for auditing purposes
+X-Sc-Job-Id
+
+A unique identifier for the job, used to trace, audit, and revert actions performed by an AI agent through the Agent API.
 
 ***
 
@@ -38,27 +40,35 @@ Job ID for auditing purposes
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1072](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1072)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6624](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6624)
 
 #### pageId
 
 > **pageId**: `string`
 
+Pageid
+
+The unique identifier of the page. To get this ID, use [List pages of a site](#operation/sites-get_all_pages_by_site).
+
 ***
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1075](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1075)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6632](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6632)
 
 #### language?
 
-> `optional` **language**: `string`
+> `optional` **language?**: `string`
+
+Language
+
+The language code for the page content.
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -68,4 +78,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/pages/{pageId}"`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1082](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1082)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6644](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6644)

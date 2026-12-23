@@ -8,4 +8,4 @@
 
 > **ListProfilesResponse** = [`ListProfilesResponses`](ListProfilesResponses.md)\[keyof [`ListProfilesResponses`](ListProfilesResponses.md)\]
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2098](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2098)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2096](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2096)

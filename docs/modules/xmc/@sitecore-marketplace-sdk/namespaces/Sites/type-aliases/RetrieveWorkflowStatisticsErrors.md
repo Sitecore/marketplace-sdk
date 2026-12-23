@@ -8,7 +8,7 @@
 
 > **RetrieveWorkflowStatisticsErrors** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3727](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3727)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3725](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3725)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:3727](https://github.com
 
 > **400**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3731](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3731)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3729](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3729)
 
 Bad request
 
@@ -26,7 +26,7 @@ Bad request
 
 > **404**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3735](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3735)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3733](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3733)
 
 Not found
 
@@ -36,6 +36,6 @@ Not found
 
 > **503**: `unknown`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3739](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3739)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3737](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3737)
 
 Search service unavailable

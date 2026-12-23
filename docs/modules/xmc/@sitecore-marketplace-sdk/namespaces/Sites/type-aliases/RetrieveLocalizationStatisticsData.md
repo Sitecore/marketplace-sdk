@@ -8,15 +8,15 @@
 
 > **RetrieveLocalizationStatisticsData** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3580](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3580)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3578](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3578)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: `never`
+> `optional` **body?**: `never`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3581](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3581)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3579](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3579)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:3581](https://github.com
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3582](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3582)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3580](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3580)
 
 #### siteId
 
@@ -36,19 +36,19 @@ The site identifier.
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3588](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3588)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3586](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3586)
 
 #### environmentId?
 
-> `optional` **environmentId**: `string`
+> `optional` **environmentId?**: `string`
 
 Content Services environment identifier
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -58,4 +58,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/sites/{siteId}/statistics/localization"`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3598](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3598)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3596](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3596)

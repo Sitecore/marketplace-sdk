@@ -8,4 +8,4 @@
 
 > **ComponentsListComponentsResponse** = [`ComponentsListComponentsResponses`](ComponentsListComponentsResponses.md)\[keyof [`ComponentsListComponentsResponses`](ComponentsListComponentsResponses.md)\]
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1454](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1454)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7359](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7359)

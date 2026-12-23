@@ -8,31 +8,31 @@
 
 > **UploadSiteThumbnailData** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2916](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2916)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2911](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2911)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: `object`
+> `optional` **body?**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2917](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2917)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2912](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2912)
 
 #### ContentDisposition?
 
-> `optional` **ContentDisposition**: `string`
+> `optional` **ContentDisposition?**: `string`
 
 #### ContentType?
 
-> `optional` **ContentType**: `string`
+> `optional` **ContentType?**: `string`
 
 #### FileName?
 
-> `optional` **FileName**: `string`
+> `optional` **FileName?**: `string`
 
 #### Headers?
 
-> `optional` **Headers**: `object`
+> `optional` **Headers?**: `object`
 
 ##### Index Signature
 
@@ -40,11 +40,11 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2917](https://github.com
 
 #### Length?
 
-> `optional` **Length**: `number`
+> `optional` **Length?**: `number`
 
 #### Name?
 
-> `optional` **Name**: `string`
+> `optional` **Name?**: `string`
 
 ***
 
@@ -52,7 +52,7 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2917](https://github.com
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2927](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2927)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2922](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2922)
 
 #### siteId
 
@@ -64,13 +64,13 @@ The identifier of the site.
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2933](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2933)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2928](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2928)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -80,4 +80,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/sites/{siteId}/upload-thumbnail"`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2939](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2939)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2934](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2934)

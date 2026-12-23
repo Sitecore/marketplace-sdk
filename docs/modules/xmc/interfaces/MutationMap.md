@@ -6,7 +6,7 @@
 
 # Interface: MutationMap
 
-Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+client@0.3.2/node\_modules/@sitecore-marketplace-sdk/client/dist/sdk-types.d.ts:252
+Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+client@0.4.1/node\_modules/@sitecore-marketplace-sdk/client/dist/sdk-types.d.ts:252
 
 ## Properties
 
@@ -14,7 +14,7 @@ Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+client@0.3.2/node\_mod
 
 > **pages.context**: `object`
 
-Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+client@0.3.2/node\_modules/@sitecore-marketplace-sdk/client/dist/sdk-types.d.ts:258
+Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+client@0.4.1/node\_modules/@sitecore-marketplace-sdk/client/dist/sdk-types.d.ts:258
 
 #### params
 
@@ -34,7 +34,7 @@ Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+client@0.3.2/node\_mod
 
 > **pages.reloadCanvas**: `object`
 
-Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+client@0.3.2/node\_modules/@sitecore-marketplace-sdk/client/dist/sdk-types.d.ts:253
+Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+client@0.4.1/node\_modules/@sitecore-marketplace-sdk/client/dist/sdk-types.d.ts:253
 
 #### params
 
@@ -54,17 +54,17 @@ Defined in: node\_modules/.pnpm/@sitecore-marketplace-sdk+client@0.3.2/node\_mod
 
 > **xmc.agent.assetsUpdateAsset**: `object`
 
-Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:257](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L257)
+Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:372](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L372)
 
-Updates the metadata and properties of an existing digital asset. This allows you to modify asset information such as alt text, titles, and custom field values.
+Updates the metadata and properties of an existing digital asset, such as alt text, description, and tags.
 
 #### params
 
-> **params**: `Options`\<[`AssetsUpdateAssetData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/AssetsUpdateAssetData.md), `boolean`\>
+> **params**: `Options`\<[`AssetsUpdateAssetData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/AssetsUpdateAssetData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`UpdateAssetResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/UpdateAssetResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: HttpValidationError; \} \| \{ data: UpdateAssetResponse; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`UpdateAssetResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/UpdateAssetResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: UpdateAssetResponse; error: undefined; \} \| \{ data: undefined; error: HttpValidationError; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -72,17 +72,91 @@ Updates the metadata and properties of an existing digital asset. This allows yo
 
 > **xmc.agent.assetsUploadAsset**: `object`
 
-Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:251](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L251)
+Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:366](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L366)
 
-Uploads a new digital asset to the system. The asset will be processed and stored in the specified location with the provided metadata.
+Uploads a new digital asset to the system and stores it with the provided metadata.
 
 #### params
 
-> **params**: `Options`\<[`AssetsUploadAssetData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/AssetsUploadAssetData.md), `boolean`\>
+> **params**: `Options`\<[`AssetsUploadAssetData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/AssetsUploadAssetData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`UploadAssetResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/UploadAssetResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: HttpValidationError; \} \| \{ data: UploadAssetResponse; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`UploadAssetResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/UploadAssetResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: UploadAssetResponse; error: undefined; \} \| \{ data: undefined; error: HttpValidationError; \}) & \{ request: Request; response: Response; \}
+
+***
+
+### xmc.agent.briefCreateBrief
+
+> **xmc.agent.briefCreateBrief**: `object`
+
+Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:428](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L428)
+
+Creates a brief using the specified brief type ID, locale, and provided data fields. The new brief is saved as a draft in the [Brief management tool](https://doc.sitecore.com/sai/en/users/sitecoreai/managing-briefs.html).
+
+#### params
+
+> **params**: `Options`\<[`BriefCreateBriefData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/BriefCreateBriefData.md), `boolean`, `unknown`\>
+
+#### response
+
+> **response**: \{ `data`: [`CreateBriefResponseModel`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/CreateBriefResponseModel.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: CreateBriefResponseModel; error: undefined; \} \| \{ data: undefined; error: HttpValidationError; \}) & \{ request: Request; response: Response; \}
+
+***
+
+### xmc.agent.briefsGenerateBrief
+
+> **xmc.agent.briefsGenerateBrief**: `object`
+
+Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:434](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L434)
+
+Generates a brief draft and the content of its fields, using the specified brief type, brand kit, and prompt. This endpoint does not save the generated draft. You can copy the response and use the [Create a brief](#operation/brief-create_brief) endpoint to save it in the [Brief management tool](https://doc.sitecore.com/sai/en/users/sitecoreai/managing-briefs.html).
+
+#### params
+
+> **params**: `Options`\<[`BriefsGenerateBriefData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/BriefsGenerateBriefData.md), `boolean`, `unknown`\>
+
+#### response
+
+> **response**: \{ `data`: [`GenerateBriefResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/GenerateBriefResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: GenerateBriefResponse; error: undefined; \} \| \{ data: undefined; error: HttpValidationError; \}) & \{ request: Request; response: Response; \}
+
+***
+
+### xmc.agent.briefsGenerateBriefDeprecated
+
+> **xmc.agent.briefsGenerateBriefDeprecated**: `object`
+
+Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:442](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L442)
+
+Generates a brief and the content of its fields, using the specified brief type, brand kit, and prompt. This endpoint does not save the generated draft. You can copy the response and use the [Create a brief](#operation/brief-create_brief) endpoint to save it in the [Brief management tool](https://doc.sitecore.com/sai/en/users/sitecoreai/managing-briefs.html).
+
+*Note:** This endpoint is maintained for backward compatibility and will be deprecated and removed on September 20, 2026. Use the [Generate a brief endpoint](https://api-docs.sitecore.com/sai/agent-api/briefs/briefs-generate_brief) going forward.
+
+#### params
+
+> **params**: `Options`\<[`BriefsGenerateBriefDeprecatedData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/BriefsGenerateBriefDeprecatedData.md), `boolean`, `unknown`\>
+
+#### response
+
+> **response**: \{ `data`: [`GenerateBriefResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/GenerateBriefResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: GenerateBriefResponse; error: undefined; \} \| \{ data: undefined; error: HttpValidationError; \}) & \{ request: Request; response: Response; \}
+
+***
+
+### xmc.agent.briefUpdateBrief
+
+> **xmc.agent.briefUpdateBrief**: `object`
+
+Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:448](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L448)
+
+Partially updates an existing brief using the provided fields. Only the fields included in the request body will be updated; all other existing fields will remain unchanged.
+
+#### params
+
+> **params**: `Options`\<[`BriefUpdateBriefData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/BriefUpdateBriefData.md), `boolean`, `unknown`\>
+
+#### response
+
+> **response**: \{ `data`: [`UpdateBriefResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/UpdateBriefResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: UpdateBriefResponse; error: undefined; \} \| \{ data: undefined; error: HttpValidationError; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -90,17 +164,17 @@ Uploads a new digital asset to the system. The asset will be processed and store
 
 > **xmc.agent.componentsCreateComponentDatasource**: `object`
 
-Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:245](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L245)
+Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:360](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L360)
 
-Creates a new datasource item for a specific component with the provided field values. The datasource will be created in the appropriate location based on the component's configuration.
+Creates a new datasource item for a specific component using the provided data field values. The datasource will be created in the appropriate location based on the component's configuration.
 
 #### params
 
-> **params**: `Options`\<[`ComponentsCreateComponentDatasourceData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/ComponentsCreateComponentDatasourceData.md), `boolean`\>
+> **params**: `Options`\<[`ComponentsCreateComponentDatasourceData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/ComponentsCreateComponentDatasourceData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`CreateComponentDatasourceResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/CreateComponentDatasourceResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: HttpValidationError; \} \| \{ data: CreateComponentDatasourceResponse; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`CreateComponentDatasourceResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/CreateComponentDatasourceResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: CreateComponentDatasourceResponse; error: undefined; \} \| \{ data: undefined; error: HttpValidationError; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -108,17 +182,17 @@ Creates a new datasource item for a specific component with the provided field v
 
 > **xmc.agent.contentCreateContentItem**: `object`
 
-Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:227](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L227)
+Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:342](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L342)
 
-Creates a new content item with the specified template, fields, and location.
+Creates a new content item using the specified template and field values.
 
 #### params
 
-> **params**: `Options`\<[`ContentCreateContentItemData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/ContentCreateContentItemData.md), `boolean`\>
+> **params**: `Options`\<[`ContentCreateContentItemData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/ContentCreateContentItemData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`CreateContentItemResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/CreateContentItemResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: HttpValidationError; \} \| \{ data: CreateContentItemResponse; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`CreateContentItemResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/CreateContentItemResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: CreateContentItemResponse; error: undefined; \} \| \{ data: undefined; error: HttpValidationError; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -126,17 +200,17 @@ Creates a new content item with the specified template, fields, and location.
 
 > **xmc.agent.contentDeleteContent**: `object`
 
-Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:233](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L233)
+Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:348](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L348)
 
-Deletes a content item and optionally all its child items.
+Deletes a content item and all its child items across all languages by moving them to the recycle bin, where they can be restored. If `remove_references=true`, all page components that use the item as a datasource are also removed. The response includes `archiveId` and `archiveName` to identify the item in the recycle bin.
 
 #### params
 
-> **params**: `Options`\<[`ContentDeleteContentData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/ContentDeleteContentData.md), `boolean`\>
+> **params**: `Options`\<[`ContentDeleteContentData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/ContentDeleteContentData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`DeleteContentResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/DeleteContentResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: HttpValidationError; \} \| \{ data: DeleteContentResponse; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`DeleteContentResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/DeleteContentResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: DeleteContentResponse; error: undefined; \} \| \{ data: undefined; error: unknown; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -144,17 +218,89 @@ Deletes a content item and optionally all its child items.
 
 > **xmc.agent.contentUpdateContent**: `object`
 
-Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:239](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L239)
+Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:354](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L354)
 
-Updates comprehensive information about a content item including its fields and metadata.
+Updates an existing content item, including its fields and language.
 
 #### params
 
-> **params**: `Options`\<[`ContentUpdateContentData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/ContentUpdateContentData.md), `boolean`\>
+> **params**: `Options`\<[`ContentUpdateContentData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/ContentUpdateContentData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`UpdateContentResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/UpdateContentResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: HttpValidationError; \} \| \{ data: UpdateContentResponse; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`UpdateContentResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/UpdateContentResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: UpdateContentResponse; error: undefined; \} \| \{ data: undefined; error: HttpValidationError; \}) & \{ request: Request; response: Response; \}
+
+***
+
+### xmc.agent.experimentsCreateComponentAbTest
+
+> **xmc.agent.experimentsCreateComponentAbTest**: `object`
+
+Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:378](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L378)
+
+Creates a new A/B/n test for a specific component on a page. This allows you to compare two or more variants of the component and determine which one performs better.
+
+#### params
+
+> **params**: `Options`\<[`ExperimentsCreateComponentAbTestData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/ExperimentsCreateComponentAbTestData.md), `boolean`, `unknown`\>
+
+#### response
+
+> **response**: \{ `data`: [`ExperimentFlowResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/ExperimentFlowResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: ExperimentFlowResponse; error: undefined; \} \| \{ data: undefined; error: HttpValidationError; \}) & \{ request: Request; response: Response; \}
+
+***
+
+### xmc.agent.experimentsUpdateAbTest
+
+> **xmc.agent.experimentsUpdateAbTest**: `object`
+
+Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:384](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L384)
+
+Updates an existing A/B/n test for a specific component on a page. This allows you to modify the variants, targeting rules, or other settings of the test.
+
+#### params
+
+> **params**: `Options`\<[`ExperimentsUpdateAbTestData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/ExperimentsUpdateAbTestData.md), `boolean`, `unknown`\>
+
+#### response
+
+> **response**: \{ `data`: [`ExperimentFlowResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/ExperimentFlowResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: ExperimentFlowResponse; error: undefined; \} \| \{ data: undefined; error: HttpValidationError; \}) & \{ request: Request; response: Response; \}
+
+***
+
+### xmc.agent.flowsResetComponentVariant
+
+> **xmc.agent.flowsResetComponentVariant**: `object`
+
+Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:416](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L416)
+
+Removes any applied personalization or A/B/n test variant set up, such as copy, hide, or swap, from a component and restores it to its original state.
+
+#### params
+
+> **params**: `Options`\<[`FlowsResetComponentVariantData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/FlowsResetComponentVariantData.md), `boolean`, `unknown`\>
+
+#### response
+
+> **response**: \{ `data`: [`ResetComponentResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/ResetComponentResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: ResetComponentResponse; error: undefined; \} \| \{ data: undefined; error: HttpValidationError; \}) & \{ request: Request; response: Response; \}
+
+***
+
+### xmc.agent.flowsSetupVariant
+
+> **xmc.agent.flowsSetupVariant**: `object`
+
+Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:422](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L422)
+
+Sets up a variant for a specific A/B/n test or personalization by copying, hiding, or swapping the original component.
+
+#### params
+
+> **params**: `Options`\<[`FlowsSetupVariantData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/FlowsSetupVariantData.md), `boolean`, `unknown`\>
+
+#### response
+
+> **response**: \{ `data`: [`SetupVariantResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/SetupVariantResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: SetupVariantResponse; error: undefined; \} \| \{ data: undefined; error: HttpValidationError; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -162,13 +308,13 @@ Updates comprehensive information about a content item including its fields and 
 
 > **xmc.agent.jobsRevertJob**: `object`
 
-Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:269](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L269)
+Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:454](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L454)
 
-Reverts the operations of the specified job.
+Reverts the operations linked to a specific job ID, restoring the state prior to execution. This is useful for undoing changes made by automated processes.
 
 #### params
 
-> **params**: `Options`\<[`JobsRevertJobData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/JobsRevertJobData.md), `boolean`\>
+> **params**: `Options`\<[`JobsRevertJobData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/JobsRevertJobData.md), `boolean`, `unknown`\>
 
 #### response
 
@@ -180,17 +326,17 @@ Reverts the operations of the specified job.
 
 > **xmc.agent.pagesAddComponentOnPage**: `object`
 
-Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:215](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L215)
+Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:318](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L318)
 
-Adds a component to a specific placeholder on a page. You can optionally specify a datasource for the component or create a new one.
+Adds a component to a specific placeholder on a page. You can specify the component type, placeholder location, and configure its initial settings. Optionally, you can specify its position relative to an existing component.
 
 #### params
 
-> **params**: `Options`\<[`PagesAddComponentOnPageData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/PagesAddComponentOnPageData.md), `boolean`\>
+> **params**: `Options`\<[`PagesAddComponentOnPageData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/PagesAddComponentOnPageData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`AddComponentResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/AddComponentResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: HttpValidationError; \} \| \{ data: AddComponentResponse; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`AddComponentResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/AddComponentResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: AddComponentResponse; error: undefined; \} \| \{ data: undefined; error: unknown; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -198,17 +344,17 @@ Adds a component to a specific placeholder on a page. You can optionally specify
 
 > **xmc.agent.pagesAddLanguageToPage**: `object`
 
-Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:209](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L209)
+Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:312](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L312)
 
-Creates a language version of an existing page. This allows you to have the same page content available in multiple languages.
+Adds a new language version for an existing page. This allows you to have the same page content available in multiple languages.
 
 #### params
 
-> **params**: `Options`\<[`PagesAddLanguageToPageData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/PagesAddLanguageToPageData.md), `boolean`\>
+> **params**: `Options`\<[`PagesAddLanguageToPageData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/PagesAddLanguageToPageData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`AddLanguageResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/AddLanguageResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: HttpValidationError; \} \| \{ data: AddLanguageResponse; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`AddLanguageResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/AddLanguageResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: AddLanguageResponse; error: undefined; \} \| \{ data: undefined; error: HttpValidationError; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -216,17 +362,53 @@ Creates a language version of an existing page. This allows you to have the same
 
 > **xmc.agent.pagesCreatePage**: `object`
 
-Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:203](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L203)
+Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:306](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L306)
 
-Creates a new page in the specified location with the given template, fields, and language. The page is created as a child of the specified parent page.
+Creates a new page using the specified template under the parent page. You can set field values and the language for the new page.
 
 #### params
 
-> **params**: `Options`\<[`PagesCreatePageData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/PagesCreatePageData.md), `boolean`\>
+> **params**: `Options`\<[`PagesCreatePageData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/PagesCreatePageData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`CreatePageResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/CreatePageResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: HttpValidationError; \} \| \{ data: CreatePageResponse; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`CreatePageResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/CreatePageResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: CreatePageResponse; error: undefined; \} \| \{ data: undefined; error: HttpValidationError; \}) & \{ request: Request; response: Response; \}
+
+***
+
+### xmc.agent.pagesMoveComponentOnPage
+
+> **xmc.agent.pagesMoveComponentOnPage**: `object`
+
+Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:330](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L330)
+
+Moves a component instance before or after another component instance on the base page layout. Components can move between compatible editable placeholders. Use targetPlaceholderPath when moving into an empty placeholder.
+
+#### params
+
+> **params**: `Options`\<[`PagesMoveComponentOnPageData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/PagesMoveComponentOnPageData.md), `boolean`, `unknown`\>
+
+#### response
+
+> **response**: \{ `data`: [`MoveComponentResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/MoveComponentResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: MoveComponentResponse; error: undefined; \} \| \{ data: undefined; error: unknown; \}) & \{ request: Request; response: Response; \}
+
+***
+
+### xmc.agent.pagesRemoveComponentOnPage
+
+> **xmc.agent.pagesRemoveComponentOnPage**: `object`
+
+Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:336](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L336)
+
+Removes a specific component from a page. Use this to clean up orphaned component references after deleting a datasource item.
+
+#### params
+
+> **params**: `Options`\<[`PagesRemoveComponentOnPageData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/PagesRemoveComponentOnPageData.md), `boolean`, `unknown`\>
+
+#### response
+
+> **response**: \{ `data`: [`RemoveComponentResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/RemoveComponentResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: RemoveComponentResponse; error: undefined; \} \| \{ data: undefined; error: HttpValidationError; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -234,17 +416,17 @@ Creates a new page in the specified location with the given template, fields, an
 
 > **xmc.agent.pagesSetComponentDatasource**: `object`
 
-Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:221](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L221)
+Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:324](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L324)
 
-Set component datasource
+Sets the datasource for a specific component on a page. You can specify a new data source item or clear the existing one.
 
 #### params
 
-> **params**: `Options`\<[`PagesSetComponentDatasourceData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/PagesSetComponentDatasourceData.md), `boolean`\>
+> **params**: `Options`\<[`PagesSetComponentDatasourceData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/PagesSetComponentDatasourceData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`SetComponentDatasourceResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/SetComponentDatasourceResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: HttpValidationError; \} \| \{ data: SetComponentDatasourceResponse; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`SetComponentDatasourceResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/SetComponentDatasourceResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: SetComponentDatasourceResponse; error: undefined; \} \| \{ data: undefined; error: HttpValidationError; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -252,17 +434,73 @@ Set component datasource
 
 > **xmc.agent.personalizationCreatePersonalizationVersion**: `object`
 
-Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:263](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L263)
+Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:398](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L398)
 
-Creates a new personalization definition with one or more variants.
+Creates a new personalization variant of a page, enabling you to define targeting rules for different audiences.
 
 #### params
 
-> **params**: `Options`\<[`PersonalizationCreatePersonalizationVersionData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/PersonalizationCreatePersonalizationVersionData.md), `boolean`\>
+> **params**: `Options`\<[`PersonalizationCreatePersonalizationVersionData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/PersonalizationCreatePersonalizationVersionData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`FlowDefinitionResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/FlowDefinitionResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: HttpValidationError; \} \| \{ data: FlowDefinitionResponse; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`ExperienceFlowResponseV2`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/ExperienceFlowResponseV2.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: ExperienceFlowResponseV2; error: undefined; \} \| \{ data: undefined; error: HttpValidationError; \}) & \{ request: Request; response: Response; \}
+
+***
+
+### xmc.agent.personalizationCreatePersonalizationVersionV1
+
+> **xmc.agent.personalizationCreatePersonalizationVersionV1**: `object`
+
+Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:392](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L392)
+
+Creates a new personalization variant of a page using a single condition template and parameters.
+
+*Note:** This endpoint is maintained for backward compatibility and will be deprecated and removed on August 4, 2026. Use the [Create a personalization variant v2 endpoint](https://api-docs.sitecore.com/sai/agent-api/personalization/personalization-create_personalization_version) going forward.
+
+#### params
+
+> **params**: `Options`\<[`PersonalizationCreatePersonalizationVersionV1Data`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/PersonalizationCreatePersonalizationVersionV1Data.md), `boolean`, `unknown`\>
+
+#### response
+
+> **response**: \{ `data`: [`ExperienceFlowResponseV1`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/ExperienceFlowResponseV1.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: ExperienceFlowResponseV1; error: undefined; \} \| \{ data: undefined; error: HttpValidationError; \}) & \{ request: Request; response: Response; \}
+
+***
+
+### xmc.agent.personalizationHideComponentOnDefaultPage
+
+> **xmc.agent.personalizationHideComponentOnDefaultPage**: `object`
+
+Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:410](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L410)
+
+Hides a component on the default page variant. Personalization must already exist on the page before you use this endpoint. A default page variant exists only after page variants have been created to personalize a page.
+
+#### params
+
+> **params**: `Options`\<[`PersonalizationHideComponentOnDefaultPageData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/PersonalizationHideComponentOnDefaultPageData.md), `boolean`, `unknown`\>
+
+#### response
+
+> **response**: \{ `data`: [`HideComponentResponse`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/HideComponentResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: HideComponentResponse; error: undefined; \} \| \{ data: undefined; error: HttpValidationError; \}) & \{ request: Request; response: Response; \}
+
+***
+
+### xmc.agent.personalizationUpdatePersonalizationVersion
+
+> **xmc.agent.personalizationUpdatePersonalizationVersion**: `object`
+
+Defined in: [packages/xmc/src/client-agent/augmentation.gen.ts:404](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/augmentation.gen.ts#L404)
+
+Updates the audience name, variant name, and targeting rules of an existing personalization variant.
+
+#### params
+
+> **params**: `Options`\<[`PersonalizationUpdatePersonalizationVersionData`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/PersonalizationUpdatePersonalizationVersionData.md), `boolean`, `unknown`\>
+
+#### response
+
+> **response**: \{ `data`: [`ExperienceFlowResponseV2`](../@sitecore-marketplace-sdk/namespaces/Agent/type-aliases/ExperienceFlowResponseV2.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: ExperienceFlowResponseV2; error: undefined; \} \| \{ data: undefined; error: HttpValidationError; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -270,13 +508,13 @@ Creates a new personalization definition with one or more variants.
 
 > **xmc.authoring.graphql**: `object`
 
-Defined in: [packages/xmc/src/client-authoring/augmentation.gen.ts:13](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-authoring/augmentation.gen.ts#L13)
+Defined in: [packages/xmc/src/client-authoring/augmentation.gen.ts:10](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-authoring/augmentation.gen.ts#L10)
 
 Send a GraphQL query or mutation request to the Sitecore Authoring API. Both queries and mutations are supported.
 
 #### params
 
-> **params**: `Options`\<[`GraphqlData`](../@sitecore-marketplace-sdk/namespaces/Authoring/type-aliases/GraphqlData.md), `boolean`\>
+> **params**: `Options`\<[`GraphqlData`](../@sitecore-marketplace-sdk/namespaces/Authoring/type-aliases/GraphqlData.md), `boolean`, `unknown`\>
 
 #### response
 
@@ -288,17 +526,17 @@ Send a GraphQL query or mutation request to the Sitecore Authoring API. Both que
 
 > **xmc.contentTransfer.completeChunkSetTransfer**: `object`
 
-Defined in: [packages/xmc/src/client-content-transfer/augmentation.gen.ts:54](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/augmentation.gen.ts#L54)
+Defined in: [packages/xmc/src/client-content-transfer/augmentation.gen.ts:51](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/augmentation.gen.ts#L51)
 
 Marks the specified chunk set as complete for the given transfer.
 
 #### params
 
-> **params**: `Options`\<[`CompleteChunkSetTransferData`](../@sitecore-marketplace-sdk/namespaces/ContentTransfer/type-aliases/CompleteChunkSetTransferData.md), `boolean`\>
+> **params**: `Options`\<[`CompleteChunkSetTransferData`](../@sitecore-marketplace-sdk/namespaces/ContentTransfer/type-aliases/CompleteChunkSetTransferData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: \{ `ContentTransferFileName`: `string`; \}; `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: unknown; \} \| \{ data: \{ ContentTransferFileName: string; \}; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: \{ `ContentTransferFileName`: `string`; \}; `request`: `Request`; `response`: `Response`; \} \| (\{ data: \{ ContentTransferFileName: string; \}; error: undefined; \} \| \{ data: undefined; error: unknown; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -306,17 +544,17 @@ Marks the specified chunk set as complete for the given transfer.
 
 > **xmc.contentTransfer.createContentTransfer**: `object`
 
-Defined in: [packages/xmc/src/client-content-transfer/augmentation.gen.ts:42](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/augmentation.gen.ts#L42)
+Defined in: [packages/xmc/src/client-content-transfer/augmentation.gen.ts:39](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/augmentation.gen.ts#L39)
 
 Creates a new transfer in the Source environment.
 
 #### params
 
-> **params**: `Options`\<[`CreateContentTransferData`](../@sitecore-marketplace-sdk/namespaces/ContentTransfer/type-aliases/CreateContentTransferData.md), `boolean`\>
+> **params**: `Options`\<[`CreateContentTransferData`](../@sitecore-marketplace-sdk/namespaces/ContentTransfer/type-aliases/CreateContentTransferData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: `unknown`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: unknown; \} \| \{ data: unknown; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: `unknown`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: unknown; error: undefined; \} \| \{ data: undefined; error: unknown; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -324,17 +562,17 @@ Creates a new transfer in the Source environment.
 
 > **xmc.contentTransfer.deleteContentTransfer**: `object`
 
-Defined in: [packages/xmc/src/client-content-transfer/augmentation.gen.ts:60](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/augmentation.gen.ts#L60)
+Defined in: [packages/xmc/src/client-content-transfer/augmentation.gen.ts:57](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/augmentation.gen.ts#L57)
 
 Deletes the content transfer by transfer ID. Starts a clean-up of all resources related to content transfer in Source or Target environments.
 
 #### params
 
-> **params**: `Options`\<[`DeleteContentTransferData`](../@sitecore-marketplace-sdk/namespaces/ContentTransfer/type-aliases/DeleteContentTransferData.md), `boolean`\>
+> **params**: `Options`\<[`DeleteContentTransferData`](../@sitecore-marketplace-sdk/namespaces/ContentTransfer/type-aliases/DeleteContentTransferData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: `unknown`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: unknown; \} \| \{ data: unknown; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: `unknown`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: unknown; error: undefined; \} \| \{ data: undefined; error: unknown; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -342,17 +580,17 @@ Deletes the content transfer by transfer ID. Starts a clean-up of all resources 
 
 > **xmc.contentTransfer.saveChunk**: `object`
 
-Defined in: [packages/xmc/src/client-content-transfer/augmentation.gen.ts:48](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/augmentation.gen.ts#L48)
+Defined in: [packages/xmc/src/client-content-transfer/augmentation.gen.ts:45](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/augmentation.gen.ts#L45)
 
 Saves the specified chunk from the specified chunk set in the Target environment.
 
 #### params
 
-> **params**: `Options`\<[`SaveChunkData`](../@sitecore-marketplace-sdk/namespaces/ContentTransfer/type-aliases/SaveChunkData.md), `boolean`\>
+> **params**: `Options`\<[`SaveChunkData`](../@sitecore-marketplace-sdk/namespaces/ContentTransfer/type-aliases/SaveChunkData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: `unknown`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: unknown; \} \| \{ data: unknown; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: `unknown`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: unknown; error: undefined; \} \| \{ data: undefined; error: unknown; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -360,17 +598,17 @@ Saves the specified chunk from the specified chunk set in the Target environment
 
 > **xmc.live.graphql**: `object`
 
-Defined in: [packages/xmc/src/client-content/augmentation.gen.ts:19](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content/augmentation.gen.ts#L19)
+Defined in: [packages/xmc/src/client-content/augmentation.gen.ts:16](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content/augmentation.gen.ts#L16)
 
 Send a GraphQL query request to the Sitecore GraphQL API. Mutations are not supported by the Preview API and Delivery API.
 
 #### params
 
-> **params**: `Options`\<[`GraphqlData`](../@sitecore-marketplace-sdk/namespaces/Content/type-aliases/GraphqlData.md), `boolean`\>
+> **params**: `Options`\<[`GraphqlData`](../@sitecore-marketplace-sdk/namespaces/Content/type-aliases/GraphqlData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: \{ `data?`: \{\[`key`: `string`\]: `unknown`; \}; `errors?`: `object`[]; \}; `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: unknown; \} \| \{ data: \{ data?: \{ \[key: string\]: unknown; \} \| undefined; errors?: \{ message?: string \| undefined; locations?: \{ line?: number \| undefined; column?: number \| undefined; \}\[\] \| undefined; path?: string\[\] \| undefined; \}\[\] \| undefined; \}; error: undefined; \}) & \{ ...; \}
+> **response**: \{ `data`: \{ `data?`: \{\[`key`: `string`\]: `unknown`; \}; `errors?`: `object`[]; \}; `request`: `Request`; `response`: `Response`; \} \| (\{ data: \{ data?: \{ \[key: string\]: unknown; \} \| undefined; errors?: \{ message?: string \| undefined; locations?: \{ line?: number \| undefined; column?: number \| undefined; \}\[\] \| undefined; path?: string\[\] \| undefined; \}\[\] \| undefined; \}; error: undefined; \} \| \{ ...; \}) & \{ ...; \}
 
 ***
 
@@ -378,17 +616,17 @@ Send a GraphQL query request to the Sitecore GraphQL API. Mutations are not supp
 
 > **xmc.pages.addPageVersion**: `object`
 
-Defined in: [packages/xmc/src/client-pages/augmentation.gen.ts:117](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/augmentation.gen.ts#L117)
+Defined in: [packages/xmc/src/client-pages/augmentation.gen.ts:114](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/augmentation.gen.ts#L114)
 
 Creates a new version of a page.
 
 #### params
 
-> **params**: `Options`\<[`AddPageVersionData`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/AddPageVersionData.md), `boolean`\>
+> **params**: `Options`\<[`AddPageVersionData`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/AddPageVersionData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: `number`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: number; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: `number`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: number; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -396,17 +634,17 @@ Creates a new version of a page.
 
 > **xmc.pages.addPageVersions**: `object`
 
-Defined in: [packages/xmc/src/client-pages/augmentation.gen.ts:75](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/augmentation.gen.ts#L75)
+Defined in: [packages/xmc/src/client-pages/augmentation.gen.ts:72](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/augmentation.gen.ts#L72)
 
 Creates a new version of a page.
 
 #### params
 
-> **params**: `Options`\<[`AddPageVersionsData`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/AddPageVersionsData.md), `boolean`\>
+> **params**: `Options`\<[`AddPageVersionsData`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/AddPageVersionsData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: `number`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: number; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: `number`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: number; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -414,17 +652,17 @@ Creates a new version of a page.
 
 > **xmc.pages.createBlueprint**: `object`
 
-Defined in: [packages/xmc/src/client-pages/augmentation.gen.ts:87](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/augmentation.gen.ts#L87)
+Defined in: [packages/xmc/src/client-pages/augmentation.gen.ts:84](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/augmentation.gen.ts#L84)
 
 Creates a new page from an existing blueprint.
 
 #### params
 
-> **params**: `Options`\<[`CreateBlueprintData`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/CreateBlueprintData.md), `boolean`\> \| `undefined`
+> **params**: `Options`\<[`CreateBlueprintData`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/CreateBlueprintData.md), `boolean`, `unknown`\> \| `undefined`
 
 #### response
 
-> **response**: \{ `data`: [`JobResponse`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/JobResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: JobResponse; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`JobResponse`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/JobResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: JobResponse; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -432,17 +670,17 @@ Creates a new page from an existing blueprint.
 
 > **xmc.pages.createPage**: `object`
 
-Defined in: [packages/xmc/src/client-pages/augmentation.gen.ts:81](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/augmentation.gen.ts#L81)
+Defined in: [packages/xmc/src/client-pages/augmentation.gen.ts:78](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/augmentation.gen.ts#L78)
 
 Creates a new page.
 
 #### params
 
-> **params**: `Options`\<[`CreatePageData`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/CreatePageData.md), `boolean`\> \| `undefined`
+> **params**: `Options`\<[`CreatePageData`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/CreatePageData.md), `boolean`, `unknown`\> \| `undefined`
 
 #### response
 
-> **response**: \{ `data`: [`PageOperationResult`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/PageOperationResult.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: PageOperationResult; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`PageOperationResult`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/PageOperationResult.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: PageOperationResult; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -450,13 +688,13 @@ Creates a new page.
 
 > **xmc.pages.deletePage**: `object`
 
-Defined in: [packages/xmc/src/client-pages/augmentation.gen.ts:63](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/augmentation.gen.ts#L63)
+Defined in: [packages/xmc/src/client-pages/augmentation.gen.ts:60](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/augmentation.gen.ts#L60)
 
 Deletes a page.
 
 #### params
 
-> **params**: `Options`\<[`DeletePageData`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/DeletePageData.md), `boolean`\>
+> **params**: `Options`\<[`DeletePageData`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/DeletePageData.md), `boolean`, `unknown`\>
 
 #### response
 
@@ -468,17 +706,17 @@ Deletes a page.
 
 > **xmc.pages.deletePageVersions**: `object`
 
-Defined in: [packages/xmc/src/client-pages/augmentation.gen.ts:129](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/augmentation.gen.ts#L129)
+Defined in: [packages/xmc/src/client-pages/augmentation.gen.ts:126](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/augmentation.gen.ts#L126)
 
 Deletes the specified version of a page.
 
 #### params
 
-> **params**: `Options`\<[`DeletePageVersionsData`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/DeletePageVersionsData.md), `boolean`\>
+> **params**: `Options`\<[`DeletePageVersionsData`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/DeletePageVersionsData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: `number`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: number; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: `number`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: number; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -486,17 +724,17 @@ Deletes the specified version of a page.
 
 > **xmc.pages.duplicatePage**: `object`
 
-Defined in: [packages/xmc/src/client-pages/augmentation.gen.ts:105](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/augmentation.gen.ts#L105)
+Defined in: [packages/xmc/src/client-pages/augmentation.gen.ts:102](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/augmentation.gen.ts#L102)
 
 Creates a copy of a page.
 
 #### params
 
-> **params**: `Options`\<[`DuplicatePageData`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/DuplicatePageData.md), `boolean`\>
+> **params**: `Options`\<[`DuplicatePageData`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/DuplicatePageData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`PageOperationResult`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/PageOperationResult.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: PageOperationResult; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`PageOperationResult`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/PageOperationResult.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: PageOperationResult; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -504,17 +742,17 @@ Creates a copy of a page.
 
 > **xmc.pages.renamePage**: `object`
 
-Defined in: [packages/xmc/src/client-pages/augmentation.gen.ts:111](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/augmentation.gen.ts#L111)
+Defined in: [packages/xmc/src/client-pages/augmentation.gen.ts:108](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/augmentation.gen.ts#L108)
 
 Changes the name of a page.
 
 #### params
 
-> **params**: `Options`\<[`RenamePageData`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/RenamePageData.md), `boolean`\>
+> **params**: `Options`\<[`RenamePageData`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/RenamePageData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`PageOperationResult`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/PageOperationResult.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: PageOperationResult; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`PageOperationResult`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/PageOperationResult.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: PageOperationResult; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -522,17 +760,17 @@ Changes the name of a page.
 
 > **xmc.pages.saveFields**: `object`
 
-Defined in: [packages/xmc/src/client-pages/augmentation.gen.ts:99](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/augmentation.gen.ts#L99)
+Defined in: [packages/xmc/src/client-pages/augmentation.gen.ts:96](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/augmentation.gen.ts#L96)
 
 Updates the fields of a page.
 
 #### params
 
-> **params**: `Options`\<[`SaveFieldsData`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/SaveFieldsData.md), `boolean`\>
+> **params**: `Options`\<[`SaveFieldsData`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/SaveFieldsData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`SavePageResult`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/SavePageResult.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: SavePageResult; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`SavePageResult`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/SavePageResult.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: SavePageResult; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -540,17 +778,17 @@ Updates the fields of a page.
 
 > **xmc.pages.saveLayout**: `object`
 
-Defined in: [packages/xmc/src/client-pages/augmentation.gen.ts:93](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/augmentation.gen.ts#L93)
+Defined in: [packages/xmc/src/client-pages/augmentation.gen.ts:90](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/augmentation.gen.ts#L90)
 
 Updates the layout of a page.
 
 #### params
 
-> **params**: `Options`\<[`SaveLayoutData`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/SaveLayoutData.md), `boolean`\>
+> **params**: `Options`\<[`SaveLayoutData`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/SaveLayoutData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`SavePageResult`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/SavePageResult.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: SavePageResult; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`SavePageResult`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/SavePageResult.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: SavePageResult; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -558,13 +796,13 @@ Updates the layout of a page.
 
 > **xmc.pages.translatePage**: `object`
 
-Defined in: [packages/xmc/src/client-pages/augmentation.gen.ts:123](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/augmentation.gen.ts#L123)
+Defined in: [packages/xmc/src/client-pages/augmentation.gen.ts:120](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/augmentation.gen.ts#L120)
 
 Creates a new translated version of a single page using the Stream API.
 
 #### params
 
-> **params**: `Options`\<[`TranslatePageData`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/TranslatePageData.md), `boolean`\>
+> **params**: `Options`\<[`TranslatePageData`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/TranslatePageData.md), `boolean`, `unknown`\>
 
 #### response
 
@@ -576,17 +814,17 @@ Creates a new translated version of a single page using the Stream API.
 
 > **xmc.pages.updateFields**: `object`
 
-Defined in: [packages/xmc/src/client-pages/augmentation.gen.ts:69](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/augmentation.gen.ts#L69)
+Defined in: [packages/xmc/src/client-pages/augmentation.gen.ts:66](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/augmentation.gen.ts#L66)
 
 Updates values of existing fields for a specific page.
 
 #### params
 
-> **params**: `Options`\<[`UpdateFieldsData`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/UpdateFieldsData.md), `boolean`\>
+> **params**: `Options`\<[`UpdateFieldsData`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/UpdateFieldsData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`PageOperationResult`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/PageOperationResult.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: PageOperationResult; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`PageOperationResult`](../@sitecore-marketplace-sdk/namespaces/Pages/type-aliases/PageOperationResult.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: PageOperationResult; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -594,17 +832,17 @@ Updates values of existing fields for a specific page.
 
 > **xmc.preview.graphql**: `object`
 
-Defined in: [packages/xmc/src/client-content/augmentation.gen.ts:13](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content/augmentation.gen.ts#L13)
+Defined in: [packages/xmc/src/client-content/augmentation.gen.ts:10](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content/augmentation.gen.ts#L10)
 
 Send a GraphQL query request to the Sitecore GraphQL API. Mutations are not supported by the Preview API and Delivery API.
 
 #### params
 
-> **params**: `Options`\<[`GraphqlData`](../@sitecore-marketplace-sdk/namespaces/Content/type-aliases/GraphqlData.md), `boolean`\>
+> **params**: `Options`\<[`GraphqlData`](../@sitecore-marketplace-sdk/namespaces/Content/type-aliases/GraphqlData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: \{ `data?`: \{\[`key`: `string`\]: `unknown`; \}; `errors?`: `object`[]; \}; `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: unknown; \} \| \{ data: \{ data?: \{ \[key: string\]: unknown; \} \| undefined; errors?: \{ message?: string \| undefined; locations?: \{ line?: number \| undefined; column?: number \| undefined; \}\[\] \| undefined; path?: string\[\] \| undefined; \}\[\] \| undefined; \}; error: undefined; \}) & \{ ...; \}
+> **response**: \{ `data`: \{ `data?`: \{\[`key`: `string`\]: `unknown`; \}; `errors?`: `object`[]; \}; `request`: `Request`; `response`: `Response`; \} \| (\{ data: \{ data?: \{ \[key: string\]: unknown; \} \| undefined; errors?: \{ message?: string \| undefined; locations?: \{ line?: number \| undefined; column?: number \| undefined; \}\[\] \| undefined; path?: string\[\] \| undefined; \}\[\] \| undefined; \}; error: undefined; \} \| \{ ...; \}) & \{ ...; \}
 
 ***
 
@@ -612,13 +850,13 @@ Send a GraphQL query request to the Sitecore GraphQL API. Mutations are not supp
 
 > **xmc.sites.addFavoriteSite**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:224](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L224)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:221](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L221)
 
 Adds a site to your list of favorites
 
 #### params
 
-> **params**: `Options`\<[`AddFavoriteSiteData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/AddFavoriteSiteData.md), `boolean`\>
+> **params**: `Options`\<[`AddFavoriteSiteData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/AddFavoriteSiteData.md), `boolean`, `unknown`\>
 
 #### response
 
@@ -630,17 +868,17 @@ Adds a site to your list of favorites
 
 > **xmc.sites.addFavoriteSiteTemplate**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:230](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L230)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:227](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L227)
 
 Adds a site template to your list of favorites
 
 #### params
 
-> **params**: `Options`\<[`AddFavoriteSiteTemplateData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/AddFavoriteSiteTemplateData.md), `boolean`\>
+> **params**: `Options`\<[`AddFavoriteSiteTemplateData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/AddFavoriteSiteTemplateData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`FavoriteDto`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/FavoriteDto.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: FavoriteDto; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`FavoriteDto`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/FavoriteDto.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: FavoriteDto; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -648,17 +886,17 @@ Adds a site template to your list of favorites
 
 > **xmc.sites.aggregateLivePageVariants**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:254](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L254)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:251](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L251)
 
 Returns currently active personalization variants for the requested pages.
 
 #### params
 
-> **params**: `Options`\<[`AggregateLivePageVariantsData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/AggregateLivePageVariantsData.md), `boolean`\> \| `undefined`
+> **params**: `Options`\<[`AggregateLivePageVariantsData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/AggregateLivePageVariantsData.md), `boolean`, `unknown`\> \| `undefined`
 
 #### response
 
-> **response**: \{ `data`: [`PageVariantsAggregationResponse`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/PageVariantsAggregationResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: PageVariantsAggregationResponse; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`PageVariantsAggregationResponse`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/PageVariantsAggregationResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: PageVariantsAggregationResponse; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -666,17 +904,17 @@ Returns currently active personalization variants for the requested pages.
 
 > **xmc.sites.aggregatePageData**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:260](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L260)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:257](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L257)
 
 Aggregates data about multiple pages and their components.
 
 #### params
 
-> **params**: `Options`\<[`AggregatePageDataData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/AggregatePageDataData.md), `boolean`\> \| `undefined`
+> **params**: `Options`\<[`AggregatePageDataData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/AggregatePageDataData.md), `boolean`, `unknown`\> \| `undefined`
 
 #### response
 
-> **response**: \{ `data`: [`PagesAggregationResponse`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/PagesAggregationResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: PagesAggregationResponse; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`PagesAggregationResponse`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/PagesAggregationResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: PagesAggregationResponse; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -684,17 +922,17 @@ Aggregates data about multiple pages and their components.
 
 > **xmc.sites.copySite**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:339](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L339)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:336](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L336)
 
 You can create a site by duplicating an existing one. When you duplicate a site, its content items (such as pages and images, folder structure, and links) are copied. Most of the settings are also copied, but you can change those later. The new site's path parameters and response body schema will be the same as the original site.
 
 #### params
 
-> **params**: `Options`\<[`CopySiteData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/CopySiteData.md), `boolean`\>
+> **params**: `Options`\<[`CopySiteData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/CopySiteData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`JobResponse`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/JobResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: JobResponse; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`JobResponse`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/JobResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: JobResponse; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -702,17 +940,17 @@ You can create a site by duplicating an existing one. When you duplicate a site,
 
 > **xmc.sites.createCollection**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:206](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L206)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:203](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L203)
 
 Creates a collection by specifying a name and, optionally, a display name and description.
 
 #### params
 
-> **params**: `Options`\<[`CreateCollectionData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/CreateCollectionData.md), `boolean`\> \| `undefined`
+> **params**: `Options`\<[`CreateCollectionData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/CreateCollectionData.md), `boolean`, `unknown`\> \| `undefined`
 
 #### response
 
-> **response**: \{ `data`: [`JobResponse`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/JobResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: JobResponse; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`JobResponse`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/JobResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: JobResponse; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -720,17 +958,17 @@ Creates a collection by specifying a name and, optionally, a display name and de
 
 > **xmc.sites.createHost**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:375](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L375)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:372](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L372)
 
 Creates a host for a site.
 
 #### params
 
-> **params**: `Options`\<[`CreateHostData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/CreateHostData.md), `boolean`\>
+> **params**: `Options`\<[`CreateHostData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/CreateHostData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`Host`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/Host.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: Host; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`Host`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/Host.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: Host; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -738,7 +976,7 @@ Creates a host for a site.
 
 > **xmc.sites.createLanguage**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:200](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L200)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:197](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L197)
 
 Adds a language to your environment, so you can create content and build websites in that language. You can choose from the language supported by SitecoreAI. If you do not know the language code of the language, first retrieve the list of languages supported in SitecoreAI.
            To add a language to the system, you must provide the language code. You can optionally input additional parameters, such as region code and spell checker.
@@ -746,11 +984,11 @@ Adds a language to your environment, so you can create content and build website
 
 #### params
 
-> **params**: `Options`\<[`CreateLanguageData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/CreateLanguageData.md), `boolean`\>
+> **params**: `Options`\<[`CreateLanguageData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/CreateLanguageData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`Language`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/Language.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: Language; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`Language`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/Language.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: Language; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -758,17 +996,17 @@ Adds a language to your environment, so you can create content and build website
 
 > **xmc.sites.createProfile**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:236](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L236)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:233](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L233)
 
 Creates a new profile in the environment.
 
 #### params
 
-> **params**: `Options`\<[`CreateProfileData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/CreateProfileData.md), `boolean`\>
+> **params**: `Options`\<[`CreateProfileData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/CreateProfileData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`EditorProfileModel`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/EditorProfileModel.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: EditorProfileModel; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`EditorProfileModel`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/EditorProfileModel.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: EditorProfileModel; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -776,7 +1014,7 @@ Creates a new profile in the environment.
 
 > **xmc.sites.createSite**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:318](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L318)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:315](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L315)
 
 [Creates a site](https://doc.sitecore.com/xmc/en/users/xm-cloud/create-a-site.html) for the environment.
            Sites are created using  [site templates](https://doc.sitecore.com/xmc/en/developers/xm-cloud/create-a-site-template-for-the-xm-cloud-dashboard.html). Every site belongs to a [site collection](https://doc.sitecore.com/xmc/en/users/xm-cloud/create-a-site-collection.html). You can either create a site inside an existing collection or create a new one.
@@ -784,11 +1022,11 @@ Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:318](https://gith
 
 #### params
 
-> **params**: `Options`\<[`CreateSiteData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/CreateSiteData.md), `boolean`\>
+> **params**: `Options`\<[`CreateSiteData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/CreateSiteData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`JobResponse`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/JobResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: JobResponse; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`JobResponse`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/JobResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: JobResponse; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -796,17 +1034,17 @@ Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:318](https://gith
 
 > **xmc.sites.deleteCollection**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:212](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L212)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:209](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L209)
 
 Deletes a site collection, including sites in that collection.
 
 #### params
 
-> **params**: `Options`\<[`DeleteCollectionData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/DeleteCollectionData.md), `boolean`\>
+> **params**: `Options`\<[`DeleteCollectionData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/DeleteCollectionData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`JobResponse`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/JobResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: JobResponse; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`JobResponse`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/JobResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: JobResponse; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -814,13 +1052,13 @@ Deletes a site collection, including sites in that collection.
 
 > **xmc.sites.deleteHost**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:381](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L381)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:378](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L378)
 
 Deletes a site using a hostID. Deletes a site, including its pages, settings, media files, data sources, presentation elements, dictionaries, components, variants, and page designs. Everyone in the environment will lose access to the deleted site.
 
 #### params
 
-> **params**: `Options`\<[`DeleteHostData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/DeleteHostData.md), `boolean`\>
+> **params**: `Options`\<[`DeleteHostData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/DeleteHostData.md), `boolean`, `unknown`\>
 
 #### response
 
@@ -832,14 +1070,14 @@ Deletes a site using a hostID. Deletes a site, including its pages, settings, me
 
 > **xmc.sites.deleteLanguage**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:291](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L291)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:288](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L288)
 
 Deletes a language from the SitecoreAI environment.
            To delete a language from the system, you must provide the regional ISO code of the language. If you do not know the ISO code of the language, first retrieve the list of languages added to the environment.
 
 #### params
 
-> **params**: `Options`\<[`DeleteLanguageData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/DeleteLanguageData.md), `boolean`\>
+> **params**: `Options`\<[`DeleteLanguageData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/DeleteLanguageData.md), `boolean`, `unknown`\>
 
 #### response
 
@@ -851,13 +1089,13 @@ Deletes a language from the SitecoreAI environment.
 
 > **xmc.sites.deleteProfile**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:242](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L242)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:239](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L239)
 
 Deletes a profile, including the toolbar configuration associated with that profile.
 
 #### params
 
-> **params**: `Options`\<[`DeleteProfileData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/DeleteProfileData.md), `boolean`\>
+> **params**: `Options`\<[`DeleteProfileData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/DeleteProfileData.md), `boolean`, `unknown`\>
 
 #### response
 
@@ -869,7 +1107,7 @@ Deletes a profile, including the toolbar configuration associated with that prof
 
 > **xmc.sites.deleteSite**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:327](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L327)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:324](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L324)
 
 Deletes a site, including its pages, settings, media files, data sources, presentation elements, dictionaries, components, variants, and page designs. Everyone in the environment will lose access to the deleted site.
           Deleting a site affects related websites in the collection:
@@ -878,11 +1116,11 @@ Deletes a site, including its pages, settings, media files, data sources, presen
 
 #### params
 
-> **params**: `Options`\<[`DeleteSiteData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/DeleteSiteData.md), `boolean`\>
+> **params**: `Options`\<[`DeleteSiteData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/DeleteSiteData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`JobResponse`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/JobResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: JobResponse; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`JobResponse`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/JobResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: JobResponse; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -890,13 +1128,13 @@ Deletes a site, including its pages, settings, media files, data sources, presen
 
 > **xmc.sites.detachAnalyticsIdentifier**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:369](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L369)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:366](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L366)
 
 Removes the analytics identifiers from one or more sites.
 
 #### params
 
-> **params**: `Options`\<[`DetachAnalyticsIdentifierData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/DetachAnalyticsIdentifierData.md), `boolean`\>
+> **params**: `Options`\<[`DetachAnalyticsIdentifierData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/DetachAnalyticsIdentifierData.md), `boolean`, `unknown`\>
 
 #### response
 
@@ -908,13 +1146,13 @@ Removes the analytics identifiers from one or more sites.
 
 > **xmc.sites.removeFavoriteSite**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:304](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L304)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:301](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L301)
 
 Removes a site from your list of favorites
 
 #### params
 
-> **params**: `Options`\<[`RemoveFavoriteSiteData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/RemoveFavoriteSiteData.md), `boolean`\>
+> **params**: `Options`\<[`RemoveFavoriteSiteData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/RemoveFavoriteSiteData.md), `boolean`, `unknown`\>
 
 #### response
 
@@ -926,13 +1164,13 @@ Removes a site from your list of favorites
 
 > **xmc.sites.removeFavoriteSiteTemplate**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:310](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L310)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:307](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L307)
 
 Removes a site template from your list of favorites
 
 #### params
 
-> **params**: `Options`\<[`RemoveFavoriteSiteTemplateData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/RemoveFavoriteSiteTemplateData.md), `boolean`\>
+> **params**: `Options`\<[`RemoveFavoriteSiteTemplateData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/RemoveFavoriteSiteTemplateData.md), `boolean`, `unknown`\>
 
 #### response
 
@@ -944,17 +1182,17 @@ Removes a site template from your list of favorites
 
 > **xmc.sites.renameCollection**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:266](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L266)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:263](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L263)
 
 Changes the system name of a site collection.
 
 #### params
 
-> **params**: `Options`\<[`RenameCollectionData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/RenameCollectionData.md), `boolean`\>
+> **params**: `Options`\<[`RenameCollectionData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/RenameCollectionData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`JobResponse`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/JobResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: JobResponse; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`JobResponse`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/JobResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: JobResponse; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -962,17 +1200,17 @@ Changes the system name of a site collection.
 
 > **xmc.sites.renameSite**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:345](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L345)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:342](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L342)
 
 Changes the system name of a site.
 
 #### params
 
-> **params**: `Options`\<[`RenameSiteData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/RenameSiteData.md), `boolean`\>
+> **params**: `Options`\<[`RenameSiteData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/RenameSiteData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`JobResponse`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/JobResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: JobResponse; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`JobResponse`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/JobResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: JobResponse; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -980,13 +1218,13 @@ Changes the system name of a site.
 
 > **xmc.sites.sortCollections**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:272](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L272)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:269](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L269)
 
 By assigning a sort value to site collection IDs, you can use this endpoint to apply an order by which collections are sorted in the Sites user interface and in Content Editor. The lower the sort value, the higher the site appears in the interface.
 
 #### params
 
-> **params**: `Options`\<[`SortCollectionsData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/SortCollectionsData.md), `boolean`\>
+> **params**: `Options`\<[`SortCollectionsData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/SortCollectionsData.md), `boolean`, `unknown`\>
 
 #### response
 
@@ -998,13 +1236,13 @@ By assigning a sort value to site collection IDs, you can use this endpoint to a
 
 > **xmc.sites.sortSites**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:351](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L351)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:348](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L348)
 
 By assigning a sort value to site IDs, you can use this endpoint to apply an order by which sites are sorted in the Sites user interface and in Content Editor. The lower the sort value, the higher the site appears in the interface.
 
 #### params
 
-> **params**: `Options`\<[`SortSitesData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/SortSitesData.md), `boolean`\>
+> **params**: `Options`\<[`SortSitesData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/SortSitesData.md), `boolean`, `unknown`\>
 
 #### response
 
@@ -1016,13 +1254,13 @@ By assigning a sort value to site IDs, you can use this endpoint to apply an ord
 
 > **xmc.sites.translateSite**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:405](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L405)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:402](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L402)
 
 Creates new translated versions of all items for a specific site using the Stream API.
 
 #### params
 
-> **params**: `Options`\<[`TranslateSiteData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/TranslateSiteData.md), `boolean`\>
+> **params**: `Options`\<[`TranslateSiteData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/TranslateSiteData.md), `boolean`, `unknown`\>
 
 #### response
 
@@ -1034,17 +1272,17 @@ Creates new translated versions of all items for a specific site using the Strea
 
 > **xmc.sites.updateCollection**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:218](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L218)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:215](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L215)
 
 Updates the display name and the description of the site collection. To change the system name of a collection, see [rename a site collection](#tag/Collections/operation/Rename).
 
 #### params
 
-> **params**: `Options`\<[`UpdateCollectionData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/UpdateCollectionData.md), `boolean`\>
+> **params**: `Options`\<[`UpdateCollectionData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/UpdateCollectionData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`SiteCollection`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/SiteCollection.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: SiteCollection; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`SiteCollection`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/SiteCollection.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: SiteCollection; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -1052,13 +1290,13 @@ Updates the display name and the description of the site collection. To change t
 
 > **xmc.sites.updateHost**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:387](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L387)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:384](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L384)
 
 Modifies the properties of a host.
 
 #### params
 
-> **params**: `Options`\<[`UpdateHostData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/UpdateHostData.md), `boolean`\>
+> **params**: `Options`\<[`UpdateHostData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/UpdateHostData.md), `boolean`, `unknown`\>
 
 #### response
 
@@ -1070,18 +1308,18 @@ Modifies the properties of a host.
 
 > **xmc.sites.updateLanguage**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:298](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L298)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:295](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L295)
 
 Updates a [language supported](https://doc.sitecore.com/xmc/en/users/xm-cloud/add-a-language-to-your-xm-cloud-environment.html#add-a-custom-language) by SitecoreAI.
            To update a language, you must provide the regional ISO code of the language. If you do not know the ISO code of the language, first retrieve the list of languages supported in SitecoreAI.
 
 #### params
 
-> **params**: `Options`\<[`UpdateLanguageData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/UpdateLanguageData.md), `boolean`\>
+> **params**: `Options`\<[`UpdateLanguageData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/UpdateLanguageData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: `void`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: void; error: undefined; \} \| \{ data: undefined; error: UpdateLanguageError; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: `void`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: void; error: undefined; \} \| \{ data: undefined; error: Language \| ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -1089,17 +1327,17 @@ Updates a [language supported](https://doc.sitecore.com/xmc/en/users/xm-cloud/ad
 
 > **xmc.sites.updateProfile**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:248](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L248)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:245](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L245)
 
 Updates the properties of a profile.
 
 #### params
 
-> **params**: `Options`\<[`UpdateProfileData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/UpdateProfileData.md), `boolean`\>
+> **params**: `Options`\<[`UpdateProfileData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/UpdateProfileData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`EditorProfileModel`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/EditorProfileModel.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: EditorProfileModel; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`EditorProfileModel`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/EditorProfileModel.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: EditorProfileModel; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -1107,17 +1345,17 @@ Updates the properties of a profile.
 
 > **xmc.sites.updateSite**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:333](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L333)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:330](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L330)
 
 Updates various parameters of a site. To change the name of a site, see [rename a site](#tag/Sites/operation/Rename).
 
 #### params
 
-> **params**: `Options`\<[`UpdateSiteData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/UpdateSiteData.md), `boolean`\>
+> **params**: `Options`\<[`UpdateSiteData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/UpdateSiteData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`Site`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/Site.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: Site; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`Site`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/Site.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: Site; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -1125,17 +1363,17 @@ Updates various parameters of a site. To change the name of a site, see [rename 
 
 > **xmc.sites.updateSitemapConfiguration**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:399](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L399)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:396](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L396)
 
 Updates a [sitemap](https://doc.sitecore.com/xmc/en/developers/xm-cloud/configure-a-sitemap.html) configuration.
 
 #### params
 
-> **params**: `Options`\<[`UpdateSitemapConfigurationData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/UpdateSitemapConfigurationData.md), `boolean`\>
+> **params**: `Options`\<[`UpdateSitemapConfigurationData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/UpdateSitemapConfigurationData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`SitemapConfiguration`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/SitemapConfiguration.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: SitemapConfiguration; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`SitemapConfiguration`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/SitemapConfiguration.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: SitemapConfiguration; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -1143,17 +1381,17 @@ Updates a [sitemap](https://doc.sitecore.com/xmc/en/developers/xm-cloud/configur
 
 > **xmc.sites.uploadSiteThumbnail**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:393](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L393)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:390](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L390)
 
 Uploads an image to be used as [thumbnail](https://doc.sitecore.com/xmc/en/users/ea-xm-cloud/manage-sites.html#manage-general-site-settings) for a site when it is displayed in the [SitecoreAI Sites application](https://doc.sitecore.com/xmc/en/users/xm-cloud/sites.html).
 
 #### params
 
-> **params**: `Options`\<[`UploadSiteThumbnailData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/UploadSiteThumbnailData.md), `boolean`\>
+> **params**: `Options`\<[`UploadSiteThumbnailData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/UploadSiteThumbnailData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`UploadMediaOutput`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/UploadMediaOutput.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: UploadMediaOutput; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`UploadMediaOutput`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/UploadMediaOutput.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: UploadMediaOutput; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -1161,7 +1399,7 @@ Uploads an image to be used as [thumbnail](https://doc.sitecore.com/xmc/en/users
 
 > **xmc.sites.validateCollectionName**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:284](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L284)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:281](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L281)
 
 Validates a site collection name to ensure it meets the required criteria. The validations applied to the collection name:
 - Is a string and can't be null.
@@ -1173,11 +1411,11 @@ Validates a site collection name to ensure it meets the required criteria. The v
 
 #### params
 
-> **params**: `Options`\<[`ValidateCollectionNameData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/ValidateCollectionNameData.md), `boolean`\>
+> **params**: `Options`\<[`ValidateCollectionNameData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/ValidateCollectionNameData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`NameValidationResult`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/NameValidationResult.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: unknown; \} \| \{ data: NameValidationResult; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`NameValidationResult`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/NameValidationResult.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: NameValidationResult; error: undefined; \} \| \{ data: undefined; error: unknown; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -1185,7 +1423,7 @@ Validates a site collection name to ensure it meets the required criteria. The v
 
 > **xmc.sites.validateSiteName**: `object`
 
-Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:363](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L363)
+Defined in: [packages/xmc/src/client-sites/augmentation.gen.ts:360](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/augmentation.gen.ts#L360)
 
 Validates a site name to ensure it meets the required criteria. The validations applied to the site name:
 - Is a string and can't be null.
@@ -1197,11 +1435,11 @@ Validates a site name to ensure it meets the required criteria. The validations 
 
 #### params
 
-> **params**: `Options`\<[`ValidateSiteNameData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/ValidateSiteNameData.md), `boolean`\>
+> **params**: `Options`\<[`ValidateSiteNameData`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/ValidateSiteNameData.md), `boolean`, `unknown`\>
 
 #### response
 
-> **response**: \{ `data`: [`NameValidationResult`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/NameValidationResult.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: NameValidationResult; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`NameValidationResult`](../@sitecore-marketplace-sdk/namespaces/Sites/type-aliases/NameValidationResult.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: NameValidationResult; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 ***
 
@@ -1209,15 +1447,15 @@ Validates a site name to ensure it meets the required criteria. The validations 
 
 > **xmc.xmapp.addFavoriteSite**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:237](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L237)
+Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:234](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L234)
 
 #### ~~params~~
 
-> **params**: `Options`\<[`AddFavoriteSiteData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/AddFavoriteSiteData.md), `boolean`\>
+> **params**: `Options`\<[`AddFavoriteSiteData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/AddFavoriteSiteData.md), `boolean`, `unknown`\>
 
 #### ~~response~~
 
-> **response**: \{ `data`: `string`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: string; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: `string`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: string; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 #### Deprecated
 
@@ -1231,15 +1469,15 @@ Adds a site to your list of favorites
 
 > **xmc.xmapp.aggregateLivePageVariants**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:244](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L244)
+Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:241](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L241)
 
 #### ~~params~~
 
-> **params**: `Options`\<[`AggregateLivePageVariantsData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/AggregateLivePageVariantsData.md), `boolean`\> \| `undefined`
+> **params**: `Options`\<[`AggregateLivePageVariantsData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/AggregateLivePageVariantsData.md), `boolean`, `unknown`\> \| `undefined`
 
 #### ~~response~~
 
-> **response**: \{ `data`: [`PageVariantsAggregationResponse`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/PageVariantsAggregationResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: PageVariantsAggregationResponse; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`PageVariantsAggregationResponse`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/PageVariantsAggregationResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: PageVariantsAggregationResponse; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 #### Deprecated
 
@@ -1253,15 +1491,15 @@ Returns currently active personalization variants for the requested pages.
 
 > **xmc.xmapp.aggregatePageData**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:251](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L251)
+Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:248](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L248)
 
 #### ~~params~~
 
-> **params**: `Options`\<[`AggregatePageDataData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/AggregatePageDataData.md), `boolean`\> \| `undefined`
+> **params**: `Options`\<[`AggregatePageDataData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/AggregatePageDataData.md), `boolean`, `unknown`\> \| `undefined`
 
 #### ~~response~~
 
-> **response**: \{ `data`: [`PagesAggregationResponse`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/PagesAggregationResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: PagesAggregationResponse; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`PagesAggregationResponse`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/PagesAggregationResponse.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: PagesAggregationResponse; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 #### Deprecated
 
@@ -1275,15 +1513,15 @@ Aggregates data about multiple pages and their components.
 
 > **xmc.xmapp.copySite**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:334](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L334)
+Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:331](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L331)
 
 #### ~~params~~
 
-> **params**: `Options`\<[`CopySiteData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/CopySiteData.md), `boolean`\>
+> **params**: `Options`\<[`CopySiteData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/CopySiteData.md), `boolean`, `unknown`\>
 
 #### ~~response~~
 
-> **response**: \{ `data`: `string`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: string; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: `string`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: string; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 #### Deprecated
 
@@ -1297,15 +1535,15 @@ You can create a site by duplicating an existing one. When you duplicate a site,
 
 > **xmc.xmapp.createCollection**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:216](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L216)
+Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:213](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L213)
 
 #### ~~params~~
 
-> **params**: `Options`\<[`CreateCollectionData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/CreateCollectionData.md), `boolean`\> \| `undefined`
+> **params**: `Options`\<[`CreateCollectionData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/CreateCollectionData.md), `boolean`, `unknown`\> \| `undefined`
 
 #### ~~response~~
 
-> **response**: \{ `data`: `string`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: string; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: `string`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: string; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 #### Deprecated
 
@@ -1319,15 +1557,15 @@ Creates a collection by specifying a name and, optionally, a display name and de
 
 > **xmc.xmapp.createHost**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:375](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L375)
+Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:372](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L372)
 
 #### ~~params~~
 
-> **params**: `Options`\<[`CreateHostData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/CreateHostData.md), `boolean`\>
+> **params**: `Options`\<[`CreateHostData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/CreateHostData.md), `boolean`, `unknown`\>
 
 #### ~~response~~
 
-> **response**: \{ `data`: [`Host`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/Host.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: Host; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`Host`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/Host.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: Host; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 #### Deprecated
 
@@ -1341,15 +1579,15 @@ Creates a host for a site.
 
 > **xmc.xmapp.createLanguage**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:209](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L209)
+Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:206](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L206)
 
 #### ~~params~~
 
-> **params**: `Options`\<[`CreateLanguageData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/CreateLanguageData.md), `boolean`\>
+> **params**: `Options`\<[`CreateLanguageData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/CreateLanguageData.md), `boolean`, `unknown`\>
 
 #### ~~response~~
 
-> **response**: \{ `data`: [`Language`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/Language.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: Language; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`Language`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/Language.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: Language; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 #### Deprecated
 
@@ -1365,15 +1603,15 @@ Adds a language to your environment, so you can create content and build website
 
 > **xmc.xmapp.createSite**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:310](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L310)
+Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:307](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L307)
 
 #### ~~params~~
 
-> **params**: `Options`\<[`CreateSiteData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/CreateSiteData.md), `boolean`\>
+> **params**: `Options`\<[`CreateSiteData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/CreateSiteData.md), `boolean`, `unknown`\>
 
 #### ~~response~~
 
-> **response**: \{ `data`: `string`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: string; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: `string`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: string; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 #### Deprecated
 
@@ -1389,15 +1627,15 @@ The 'xmc.xmapp' namespace is deprecated. Use 'xmc.sites' or 'xmc.pages' instead.
 
 > **xmc.xmapp.deleteCollection**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:223](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L223)
+Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:220](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L220)
 
 #### ~~params~~
 
-> **params**: `Options`\<[`DeleteCollectionData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/DeleteCollectionData.md), `boolean`\>
+> **params**: `Options`\<[`DeleteCollectionData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/DeleteCollectionData.md), `boolean`, `unknown`\>
 
 #### ~~response~~
 
-> **response**: \{ `data`: `string`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: string; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: `string`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: string; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 #### Deprecated
 
@@ -1411,11 +1649,11 @@ Deletes a site collection, including sites in that collection.
 
 > **xmc.xmapp.deleteHost**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:382](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L382)
+Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:379](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L379)
 
 #### ~~params~~
 
-> **params**: `Options`\<[`DeleteHostData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/DeleteHostData.md), `boolean`\>
+> **params**: `Options`\<[`DeleteHostData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/DeleteHostData.md), `boolean`, `unknown`\>
 
 #### ~~response~~
 
@@ -1433,15 +1671,15 @@ Deletes a site using a hostID. Deletes a site, including its pages, settings, me
 
 > **xmc.xmapp.deleteLanguage**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:286](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L286)
+Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:283](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L283)
 
 #### ~~params~~
 
-> **params**: `Options`\<[`DeleteLanguageData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/DeleteLanguageData.md), `boolean`\>
+> **params**: `Options`\<[`DeleteLanguageData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/DeleteLanguageData.md), `boolean`, `unknown`\>
 
 #### ~~response~~
 
-> **response**: \{ `data`: `boolean`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: boolean; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: `boolean`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: boolean; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 #### Deprecated
 
@@ -1456,15 +1694,15 @@ Deletes a language from the XM Cloud environment.
 
 > **xmc.xmapp.deleteSite**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:320](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L320)
+Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:317](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L317)
 
 #### ~~params~~
 
-> **params**: `Options`\<[`DeleteSiteData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/DeleteSiteData.md), `boolean`\>
+> **params**: `Options`\<[`DeleteSiteData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/DeleteSiteData.md), `boolean`, `unknown`\>
 
 #### ~~response~~
 
-> **response**: \{ `data`: `string`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: string; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: `string`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: string; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 #### Deprecated
 
@@ -1481,11 +1719,11 @@ Deletes a site, including its pages, settings, media files, data sources, presen
 
 > **xmc.xmapp.detachAnalyticsIdentifier**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:368](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L368)
+Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:365](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L365)
 
 #### ~~params~~
 
-> **params**: `Options`\<[`DetachAnalyticsIdentifierData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/DetachAnalyticsIdentifierData.md), `boolean`\>
+> **params**: `Options`\<[`DetachAnalyticsIdentifierData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/DetachAnalyticsIdentifierData.md), `boolean`, `unknown`\>
 
 #### ~~response~~
 
@@ -1503,11 +1741,11 @@ Removes the analytics identifiers from one or more sites.
 
 > **xmc.xmapp.removeFavoriteSite**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:301](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L301)
+Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:298](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L298)
 
 #### ~~params~~
 
-> **params**: `Options`\<[`RemoveFavoriteSiteData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/RemoveFavoriteSiteData.md), `boolean`\>
+> **params**: `Options`\<[`RemoveFavoriteSiteData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/RemoveFavoriteSiteData.md), `boolean`, `unknown`\>
 
 #### ~~response~~
 
@@ -1525,15 +1763,15 @@ Removes a site from your list of favorites
 
 > **xmc.xmapp.renameCollection**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:258](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L258)
+Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:255](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L255)
 
 #### ~~params~~
 
-> **params**: `Options`\<[`RenameCollectionData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/RenameCollectionData.md), `boolean`\>
+> **params**: `Options`\<[`RenameCollectionData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/RenameCollectionData.md), `boolean`, `unknown`\>
 
 #### ~~response~~
 
-> **response**: \{ `data`: `string`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: string; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: `string`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: string; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 #### Deprecated
 
@@ -1547,15 +1785,15 @@ Changes the system name of a site collection.
 
 > **xmc.xmapp.renameSite**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:341](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L341)
+Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:338](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L338)
 
 #### ~~params~~
 
-> **params**: `Options`\<[`RenameSiteData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/RenameSiteData.md), `boolean`\>
+> **params**: `Options`\<[`RenameSiteData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/RenameSiteData.md), `boolean`, `unknown`\>
 
 #### ~~response~~
 
-> **response**: \{ `data`: `string`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: string; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: `string`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: string; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 #### Deprecated
 
@@ -1569,15 +1807,15 @@ Changes the system name of a site.
 
 > **xmc.xmapp.sortCollections**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:265](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L265)
+Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:262](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L262)
 
 #### ~~params~~
 
-> **params**: `Options`\<[`SortCollectionsData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/SortCollectionsData.md), `boolean`\>
+> **params**: `Options`\<[`SortCollectionsData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/SortCollectionsData.md), `boolean`, `unknown`\>
 
 #### ~~response~~
 
-> **response**: \{ `data`: `void`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: void; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: `void`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: void; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 #### Deprecated
 
@@ -1591,15 +1829,15 @@ By assigning a sort value to site collection IDs, you can use this endpoint to a
 
 > **xmc.xmapp.sortSites**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:348](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L348)
+Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:345](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L345)
 
 #### ~~params~~
 
-> **params**: `Options`\<[`SortSitesData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/SortSitesData.md), `boolean`\>
+> **params**: `Options`\<[`SortSitesData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/SortSitesData.md), `boolean`, `unknown`\>
 
 #### ~~response~~
 
-> **response**: \{ `data`: `void`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: void; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: `void`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: void; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 #### Deprecated
 
@@ -1613,15 +1851,15 @@ By assigning a sort value to site IDs, you can use this endpoint to apply an ord
 
 > **xmc.xmapp.updateCollection**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:230](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L230)
+Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:227](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L227)
 
 #### ~~params~~
 
-> **params**: `Options`\<[`UpdateCollectionData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/UpdateCollectionData.md), `boolean`\>
+> **params**: `Options`\<[`UpdateCollectionData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/UpdateCollectionData.md), `boolean`, `unknown`\>
 
 #### ~~response~~
 
-> **response**: \{ `data`: [`SiteCollection`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/SiteCollection.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: SiteCollection; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`SiteCollection`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/SiteCollection.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: SiteCollection; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 #### Deprecated
 
@@ -1635,15 +1873,15 @@ Updates the display name and the description of the site collection. To change t
 
 > **xmc.xmapp.updateHost**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:389](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L389)
+Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:386](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L386)
 
 #### ~~params~~
 
-> **params**: `Options`\<[`UpdateHostData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/UpdateHostData.md), `boolean`\>
+> **params**: `Options`\<[`UpdateHostData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/UpdateHostData.md), `boolean`, `unknown`\>
 
 #### ~~response~~
 
-> **response**: \{ `data`: `void`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: void; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: `void`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: void; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 #### Deprecated
 
@@ -1657,15 +1895,15 @@ Modifies the properties of a host.
 
 > **xmc.xmapp.updateLanguage**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:294](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L294)
+Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:291](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L291)
 
 #### ~~params~~
 
-> **params**: `Options`\<[`UpdateLanguageData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/UpdateLanguageData.md), `boolean`\>
+> **params**: `Options`\<[`UpdateLanguageData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/UpdateLanguageData.md), `boolean`, `unknown`\>
 
 #### ~~response~~
 
-> **response**: \{ `data`: `void`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: void; error: undefined; \} \| \{ data: undefined; error: UpdateLanguageError; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: `void`; `request`: `Request`; `response`: `Response`; \} \| (\{ data: void; error: undefined; \} \| \{ data: undefined; error: Language \| ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 #### Deprecated
 
@@ -1680,15 +1918,15 @@ Updates a [language supported](https://doc.sitecore.com/xmc/en/users/xm-cloud/ad
 
 > **xmc.xmapp.updateSite**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:327](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L327)
+Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:324](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L324)
 
 #### ~~params~~
 
-> **params**: `Options`\<[`UpdateSiteData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/UpdateSiteData.md), `boolean`\>
+> **params**: `Options`\<[`UpdateSiteData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/UpdateSiteData.md), `boolean`, `unknown`\>
 
 #### ~~response~~
 
-> **response**: \{ `data`: [`Site`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/Site.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: Site; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`Site`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/Site.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: Site; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 #### Deprecated
 
@@ -1702,15 +1940,15 @@ Updates various parameters of a site. To change the name of a site, see [rename 
 
 > **xmc.xmapp.updateSitemapConfiguration**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:403](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L403)
+Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:400](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L400)
 
 #### ~~params~~
 
-> **params**: `Options`\<[`UpdateSitemapConfigurationData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/UpdateSitemapConfigurationData.md), `boolean`\>
+> **params**: `Options`\<[`UpdateSitemapConfigurationData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/UpdateSitemapConfigurationData.md), `boolean`, `unknown`\>
 
 #### ~~response~~
 
-> **response**: \{ `data`: [`SitemapConfiguration`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/SitemapConfiguration.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: SitemapConfiguration; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`SitemapConfiguration`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/SitemapConfiguration.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: SitemapConfiguration; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 #### Deprecated
 
@@ -1724,15 +1962,15 @@ Updates a [sitemap](https://doc.sitecore.com/xmc/en/developers/xm-cloud/configur
 
 > **xmc.xmapp.uploadSiteThumbnail**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:396](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L396)
+Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:393](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L393)
 
 #### ~~params~~
 
-> **params**: `Options`\<[`UploadSiteThumbnailData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/UploadSiteThumbnailData.md), `boolean`\>
+> **params**: `Options`\<[`UploadSiteThumbnailData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/UploadSiteThumbnailData.md), `boolean`, `unknown`\>
 
 #### ~~response~~
 
-> **response**: \{ `data`: [`UploadMediaOutput`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/UploadMediaOutput.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: UploadMediaOutput; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`UploadMediaOutput`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/UploadMediaOutput.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: UploadMediaOutput; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 #### Deprecated
 
@@ -1746,15 +1984,15 @@ Uploads an image to be used as [thumbnail](https://doc.sitecore.com/xmc/en/users
 
 > **xmc.xmapp.validateCollectionName**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:278](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L278)
+Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:275](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L275)
 
 #### ~~params~~
 
-> **params**: `Options`\<[`ValidateCollectionNameData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/ValidateCollectionNameData.md), `boolean`\>
+> **params**: `Options`\<[`ValidateCollectionNameData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/ValidateCollectionNameData.md), `boolean`, `unknown`\>
 
 #### ~~response~~
 
-> **response**: \{ `data`: [`NameValidationResult`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/NameValidationResult.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: NameValidationResult; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`NameValidationResult`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/NameValidationResult.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: NameValidationResult; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 #### Deprecated
 
@@ -1774,15 +2012,15 @@ Validates a site collection name to ensure it meets the required criteria. The v
 
 > **xmc.xmapp.validateSiteName**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:361](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L361)
+Defined in: [packages/xmc/src/client-xmapp/augmentation.gen.ts:358](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/augmentation.gen.ts#L358)
 
 #### ~~params~~
 
-> **params**: `Options`\<[`ValidateSiteNameData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/ValidateSiteNameData.md), `boolean`\>
+> **params**: `Options`\<[`ValidateSiteNameData`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/ValidateSiteNameData.md), `boolean`, `unknown`\>
 
 #### ~~response~~
 
-> **response**: \{ `data`: [`NameValidationResult`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/NameValidationResult.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: undefined; error: ProblemDetails; \} \| \{ data: NameValidationResult; error: undefined; \}) & \{ request: Request; response: Response; \}
+> **response**: \{ `data`: [`NameValidationResult`](../@sitecore-marketplace-sdk/namespaces/Xmapp/type-aliases/NameValidationResult.md); `request`: `Request`; `response`: `Response`; \} \| (\{ data: NameValidationResult; error: undefined; \} \| \{ data: undefined; error: ProblemDetails; \}) & \{ request: Request; response: Response; \}
 
 #### Deprecated
 

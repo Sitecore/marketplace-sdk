@@ -8,7 +8,7 @@
 
 > **UpdateSitemapConfigurationInput** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1323](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1323)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1318](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1318)
 
 A sitemap configuration update request
 
@@ -16,25 +16,25 @@ A sitemap configuration update request
 
 ### alternateLinksOptions?
 
-> `optional` **alternateLinksOptions**: [`SitemapAlternateLinksOptions`](SitemapAlternateLinksOptions.md)
+> `optional` **alternateLinksOptions?**: [`SitemapAlternateLinksOptions`](SitemapAlternateLinksOptions.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1339](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1339)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1334](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1334)
 
 ***
 
 ### cacheOptions?
 
-> `optional` **cacheOptions**: [`SitemapCacheOptions`](SitemapCacheOptions.md)
+> `optional` **cacheOptions?**: [`SitemapCacheOptions`](SitemapCacheOptions.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1341](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1341)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1336](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1336)
 
 ***
 
 ### enabled?
 
-> `optional` **enabled**: `boolean` \| `null`
+> `optional` **enabled?**: `boolean` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1333](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1333)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1328](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1328)
 
 Indicates whether sitemap generation is enabled.
 Example value: True
@@ -45,7 +45,7 @@ Example value: True
 
 > **id**: `string`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1328](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1328)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1323](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1323)
 
 The identifier of the sitemap configuration item.
 Example value: da570793-3539-4923-88ca-8314ddd193f7
@@ -54,9 +54,9 @@ Example value: da570793-3539-4923-88ca-8314ddd193f7
 
 ### maxNumberOfPages?
 
-> `optional` **maxNumberOfPages**: `number` \| `null`
+> `optional` **maxNumberOfPages?**: `number` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1338](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1338)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1333](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1333)
 
 Maximum number of pages to include in a single sitemap file.
 Example value: 1000
@@ -65,6 +65,6 @@ Example value: 1000
 
 ### urlOptions?
 
-> `optional` **urlOptions**: [`SitemapUrlOptions`](SitemapUrlOptions.md)
+> `optional` **urlOptions?**: [`SitemapUrlOptions`](SitemapUrlOptions.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1340](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1340)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1335](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1335)

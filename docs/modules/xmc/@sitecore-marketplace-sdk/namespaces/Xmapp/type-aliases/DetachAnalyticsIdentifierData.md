@@ -8,7 +8,7 @@
 
 > **DetachAnalyticsIdentifierData** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2460](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2460)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2455](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2455)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2460](https://github.com
 
 > **body**: [`DetachFromSitesInput`](DetachFromSitesInput.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2464](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2464)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2459](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2459)
 
 Input containing an array of site identifiers.
 
@@ -26,7 +26,7 @@ Input containing an array of site identifiers.
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2465](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2465)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2460](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2460)
 
 #### analyticsIdentifier
 
@@ -38,13 +38,13 @@ Analytics identifier.
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2471](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2471)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2466](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2466)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -54,4 +54,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/sites/analytics-identifiers/{analyticsIdentifier}/detach"`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2477](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2477)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2472](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2472)

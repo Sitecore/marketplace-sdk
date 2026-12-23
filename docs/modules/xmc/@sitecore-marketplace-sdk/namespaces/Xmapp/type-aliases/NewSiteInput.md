@@ -8,7 +8,7 @@
 
 > **NewSiteInput** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:466](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L466)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:468](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L468)
 
 A site creation request.
 
@@ -16,9 +16,9 @@ A site creation request.
 
 ### collectionDescription?
 
-> `optional` **collectionDescription**: `string` \| `null`
+> `optional` **collectionDescription?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:529](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L529)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:531](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L531)
 
 If you want to create a new site collection while creating a new site, you can provide a collection description.
 Example value: Sample description for the site collection containing Sites for Brand A
@@ -27,9 +27,9 @@ Example value: Sample description for the site collection containing Sites for B
 
 ### collectionDisplayName?
 
-> `optional` **collectionDisplayName**: `string` \| `null`
+> `optional` **collectionDisplayName?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:524](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L524)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:526](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L526)
 
 The display name for the collection.
 Example value: Skate Park Site
@@ -38,9 +38,9 @@ Example value: Skate Park Site
 
 ### collectionId?
 
-> `optional` **collectionId**: `string` \| `null`
+> `optional` **collectionId?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:488](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L488)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:490](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L490)
 
 The ID of the collection you want the new site to belong to. If you don't know the collection ID, first [retrieve collections](#tag/Collections/operation/Get).
 Required if Sitecore.XmApps.Sites.Models.REST.NewSiteInput.CollectionName is not provided. If left empty, you must provide collectionName instead and a new collection will be created along with the newly created site.
@@ -51,9 +51,9 @@ Example value: 5aae1eeaea2440bf96f11f43da82c77b
 
 ### collectionName?
 
-> `optional` **collectionName**: `string` \| `null`
+> `optional` **collectionName?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:519](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L519)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:521](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L521)
 
 The name of the new collection you want the new site to belong to.
 Required if Sitecore.XmApps.Sites.Models.REST.NewSiteInput.CollectionId is not provided. If left empty, you must provide collectionId of an existing collection you want the new site to belong to.
@@ -64,9 +64,9 @@ Example value: Brand A
 
 ### description?
 
-> `optional` **description**: `string` \| `null`
+> `optional` **description?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:512](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L512)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:514](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L514)
 
 Optional text that provides a meaningful description of the site.
 Example value: New site for Brand A in English-speaking countries.
@@ -75,9 +75,9 @@ Example value: New site for Brand A in English-speaking countries.
 
 ### displayName?
 
-> `optional` **displayName**: `string` \| `null`
+> `optional` **displayName?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:476](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L476)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:478](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L478)
 
 The display name for the site.
 Example value: Skate Park Site
@@ -86,9 +86,9 @@ Example value: Skate Park Site
 
 ### hostName?
 
-> `optional` **hostName**: `string` \| `null`
+> `optional` **hostName?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:507](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L507)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:509](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L509)
 
 Optional hostname for the new site. Default value: *
 Example value: dev.skate-park.com
@@ -99,7 +99,7 @@ Example value: dev.skate-park.com
 
 > **language**: `string`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:494](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L494)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:496](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L496)
 
 The language for the site. If you do not know what languages are available in the environment, first [retrieve the list of languages](#tag/Languages/operation/Get).
 If the language you want is not available in the environment, [add the language](#tag/Languages/operation/Create) first.
@@ -109,9 +109,9 @@ Example value: en
 
 ### languages?
 
-> `optional` **languages**: `string`[] \| `null`
+> `optional` **languages?**: `string`[] \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:502](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L502)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:504](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L504)
 
 The list of supported languages for the site.
 Example value: [
@@ -123,9 +123,9 @@ Example value: [
 
 ### posMappings?
 
-> `optional` **posMappings**: [`AnalyticsIdentifier`](AnalyticsIdentifier.md)[] \| `null`
+> `optional` **posMappings?**: [`AnalyticsIdentifier`](AnalyticsIdentifier.md)[] \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:534](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L534)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:536](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L536)
 
 The [site identifier](https://doc.sitecore.com/xmc/en/users/xm-cloud/manage-personalization-and-analytics-for-sites.html) for the site.
 This identifier lets you control analytics and personalization for the site.
@@ -136,7 +136,7 @@ This identifier lets you control analytics and personalization for the site.
 
 > **siteName**: `string`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:471](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L471)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:473](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L473)
 
 The name of the site.
 Example value: skate-park
@@ -147,7 +147,7 @@ Example value: skate-park
 
 > **templateId**: `string`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:481](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L481)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:483](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L483)
 
 The ID of the template used to create the site. If you don't know the template ID, first [retrieve site templates](#tag/Sites/operation/GetTemplates).
 Example value: 5aae1eeaea2440bf96f11f43da82c77b

@@ -8,4 +8,4 @@
 
 > **AssetsUpdateAssetResponse** = [`AssetsUpdateAssetResponses`](AssetsUpdateAssetResponses.md)\[keyof [`AssetsUpdateAssetResponses`](AssetsUpdateAssetResponses.md)\]
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1625](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1625)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7572](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7572)

@@ -8,7 +8,7 @@
 
 > **GetRenderingHostsErrors** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2871](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2871)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2866](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2866)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2871](https://github.com
 
 > **400**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2875](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2875)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2870](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2870)
 
 Incorrect site ID format
 
@@ -26,6 +26,6 @@ Incorrect site ID format
 
 > **404**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2879](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2879)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2874](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2874)
 
 Site could not be found from the provided ID

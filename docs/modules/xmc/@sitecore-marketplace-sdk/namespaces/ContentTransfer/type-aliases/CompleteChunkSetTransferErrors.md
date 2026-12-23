@@ -8,7 +8,7 @@
 
 > **CompleteChunkSetTransferErrors** = `object`
 
-Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:230](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L230)
+Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:229](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L229)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:230](https://
 
 > **400**: `unknown`
 
-Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:234](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L234)
+Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:233](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L233)
 
 Invalid transfer id or chunk set id.
 
@@ -26,7 +26,7 @@ Invalid transfer id or chunk set id.
 
 > **401**: `unknown`
 
-Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:238](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L238)
+Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:237](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L237)
 
 Invalid access token.
 
@@ -36,6 +36,6 @@ Invalid access token.
 
 > **403**: `unknown`
 
-Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:242](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L242)
+Defined in: [packages/xmc/src/client-content-transfer/types.gen.ts:241](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-content-transfer/types.gen.ts#L241)
 
 Authorization failed (required role is missing).

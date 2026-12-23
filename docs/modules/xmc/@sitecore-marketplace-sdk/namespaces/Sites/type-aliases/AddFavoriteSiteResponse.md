@@ -8,4 +8,4 @@
 
 > **AddFavoriteSiteResponse** = [`AddFavoriteSiteResponses`](AddFavoriteSiteResponses.md)\[keyof [`AddFavoriteSiteResponses`](AddFavoriteSiteResponses.md)\]
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1996](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1996)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1994](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1994)

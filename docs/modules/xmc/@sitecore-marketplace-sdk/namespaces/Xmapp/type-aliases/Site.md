@@ -8,7 +8,7 @@
 
 > **Site** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:854](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L854)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:849](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L849)
 
 A site response entity.
 
@@ -16,9 +16,9 @@ A site response entity.
 
 ### brandKitId?
 
-> `optional` **brandKitId**: `string` \| `null`
+> `optional` **brandKitId?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:900](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L900)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:895](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L895)
 
 The identifier of the brand kit associated with this site.
 Example value: e3f1c5a2-4b6d-4a3e-9f1b-2d3c4b5a6e7f
@@ -27,9 +27,9 @@ Example value: e3f1c5a2-4b6d-4a3e-9f1b-2d3c4b5a6e7f
 
 ### collectionId?
 
-> `optional` **collectionId**: `string` \| `null`
+> `optional` **collectionId?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:880](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L880)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:875](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L875)
 
 The identifier of the collection to which the site belongs.
 Example value: 5aae1eeaea2440bf96f11f43da82c77b
@@ -38,9 +38,9 @@ Example value: 5aae1eeaea2440bf96f11f43da82c77b
 
 ### created?
 
-> `optional` **created**: `string`
+> `optional` **created?**: `string`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:885](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L885)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:880](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L880)
 
 The date when the site was created.
 Example value: 2019-08-24T14:15:22Z
@@ -49,9 +49,9 @@ Example value: 2019-08-24T14:15:22Z
 
 ### createdBy?
 
-> `optional` **createdBy**: `string` \| `null`
+> `optional` **createdBy?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:890](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L890)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:885](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L885)
 
 The ID of the user who created the site.
 Example value: L6kfw52ZVf
@@ -60,9 +60,9 @@ Example value: L6kfw52ZVf
 
 ### description?
 
-> `optional` **description**: `string` \| `null`
+> `optional` **description?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:869](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L869)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:864](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L864)
 
 The description of the site.
 Example value: New site for Brand A in English-speaking countries
@@ -71,9 +71,9 @@ Example value: New site for Brand A in English-speaking countries
 
 ### displayName?
 
-> `optional` **displayName**: `string` \| `null`
+> `optional` **displayName?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:874](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L874)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:869](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L869)
 
 The display name of the site.
 Example value: Skate Park Website
@@ -82,17 +82,17 @@ Example value: Skate Park Website
 
 ### errorPagesConfiguration?
 
-> `optional` **errorPagesConfiguration**: [`ErrorPagesConfiguration`](ErrorPagesConfiguration.md)
+> `optional` **errorPagesConfiguration?**: [`ErrorPagesConfiguration`](ErrorPagesConfiguration.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:922](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L922)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:917](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L917)
 
 ***
 
 ### hosts?
 
-> `optional` **hosts**: [`Host`](Host.md)[] \| `null`
+> `optional` **hosts?**: [`Host`](Host.md)[] \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:913](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L913)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:908](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L908)
 
 The list of hosts that the site resolves to.
 
@@ -100,9 +100,9 @@ The list of hosts that the site resolves to.
 
 ### id?
 
-> `optional` **id**: `string` \| `null`
+> `optional` **id?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:859](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L859)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:854](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L854)
 
 The identifier of the site.
 Example value: 497f6eca-6276-4993-bfeb-53cbbbba6f08
@@ -111,9 +111,9 @@ Example value: 497f6eca-6276-4993-bfeb-53cbbbba6f08
 
 ### languages?
 
-> `optional` **languages**: `string`[] \| `null`
+> `optional` **languages?**: `string`[] \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:909](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L909)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:904](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L904)
 
 The list of languages in use by the site.
 Example value: [
@@ -125,9 +125,9 @@ Example value: [
 
 ### name?
 
-> `optional` **name**: `string` \| `null`
+> `optional` **name?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:864](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L864)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:859](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L859)
 
 The name of the site.
 Example value: skate-park
@@ -136,17 +136,17 @@ Example value: skate-park
 
 ### permissions?
 
-> `optional` **permissions**: [`Permissions`](Permissions.md)
+> `optional` **permissions?**: [`Permissions`](Permissions.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:901](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L901)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:896](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L896)
 
 ***
 
 ### properties?
 
-> `optional` **properties**: \{\[`key`: `string`\]: `string`; \} \| `null`
+> `optional` **properties?**: \{\[`key`: `string`\]: `string`; \} \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:932](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L932)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:927](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L927)
 
 The read-only properties of the site.
 
@@ -154,9 +154,9 @@ The read-only properties of the site.
 
 ### settings?
 
-> `optional` **settings**: \{\[`key`: `string`\]: `string`; \} \| `null`
+> `optional` **settings?**: \{\[`key`: `string`\]: `string`; \} \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:926](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L926)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:921](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L921)
 
 The settings for the site.
 
@@ -164,9 +164,9 @@ The settings for the site.
 
 ### sortOrder?
 
-> `optional` **sortOrder**: `number` \| `null`
+> `optional` **sortOrder?**: `number` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:895](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L895)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:890](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L890)
 
 Sort order of the site.
 Example value: 100
@@ -175,9 +175,9 @@ Example value: 100
 
 ### supportedLanguages?
 
-> `optional` **supportedLanguages**: `string`[] \| `null`
+> `optional` **supportedLanguages?**: `string`[] \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:921](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L921)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:916](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L916)
 
 The list of languages supported by Sitecore.
 Example value: [
@@ -189,6 +189,6 @@ Example value: [
 
 ### thumbnail?
 
-> `optional` **thumbnail**: [`Thumbnail`](Thumbnail.md)
+> `optional` **thumbnail?**: [`Thumbnail`](Thumbnail.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:875](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L875)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:870](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L870)

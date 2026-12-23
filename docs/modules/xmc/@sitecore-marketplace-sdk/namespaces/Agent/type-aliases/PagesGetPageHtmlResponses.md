@@ -8,7 +8,7 @@
 
 > **PagesGetPageHtmlResponses** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:986](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L986)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6504](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6504)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-agent/types.gen.ts:986](https://github.com/
 
 > **200**: [`PageHtmlResponse`](PageHtmlResponse.md)
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:990](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L990)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6508](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6508)
 
-Successful Response
+Successful response

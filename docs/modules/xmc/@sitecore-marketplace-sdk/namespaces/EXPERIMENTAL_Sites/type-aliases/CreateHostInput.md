@@ -8,7 +8,7 @@
 
 > **CreateHostInput** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:155](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L155)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:157](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L157)
 
 A host creation request
 
@@ -16,9 +16,9 @@ A host creation request
 
 ### analyticsIdentifiers?
 
-> `optional` **analyticsIdentifiers**: [`AnalyticsIdentifier`](AnalyticsIdentifier.md)[] \| `null`
+> `optional` **analyticsIdentifiers?**: [`AnalyticsIdentifier`](AnalyticsIdentifier.md)[] \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:197](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L197)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:200](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L200)
 
 The list of analytics tracker identifiers mapped to the host, per language.
 
@@ -26,9 +26,9 @@ The list of analytics tracker identifiers mapped to the host, per language.
 
 ### editingHost?
 
-> `optional` **editingHost**: `string` \| `null`
+> `optional` **editingHost?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:184](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L184)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:187](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L187)
 
 The rendering host.
 Example value: Default
@@ -37,9 +37,9 @@ Example value: Default
 
 ### homePageId?
 
-> `optional` **homePageId**: `string` \| `null`
+> `optional` **homePageId?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:189](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L189)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:192](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L192)
 
 The identifier of the home page.
 Example value: 110d559fdea542ea9c1c8a5df7e70ef9
@@ -48,9 +48,9 @@ Example value: 110d559fdea542ea9c1c8a5df7e70ef9
 
 ### hostnames?
 
-> `optional` **hostnames**: `string`[] \| `null`
+> `optional` **hostnames?**: `string`[] \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:168](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L168)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:170](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L170)
 
 One or more hostnames.
 Example value: [
@@ -62,9 +62,9 @@ Example value: [
 
 ### languageSettings?
 
-> `optional` **languageSettings**: [`SiteLanguageSettings`](SiteLanguageSettings.md)
+> `optional` **languageSettings?**: [`SiteLanguageSettings`](SiteLanguageSettings.md)
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:204](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L204)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:207](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L207)
 
 ***
 
@@ -72,7 +72,7 @@ Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:204](https:
 
 > **name**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:160](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L160)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:162](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L162)
 
 The name of the new host.
 Example value: skate-park
@@ -81,9 +81,9 @@ Example value: skate-park
 
 ### ~~renderingHost?~~
 
-> `optional` **renderingHost**: `string` \| `null`
+> `optional` **renderingHost?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:179](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L179)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:182](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L182)
 
 The rendering host.
 Example value: Default
@@ -94,9 +94,9 @@ Example value: Default
 
 ### settings?
 
-> `optional` **settings**: \{\[`key`: `string`\]: `string`; \} \| `null`
+> `optional` **settings?**: \{\[`key`: `string`\]: `string`; \} \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:201](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L201)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:204](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L204)
 
 The host settings collection.
 
@@ -104,9 +104,9 @@ The host settings collection.
 
 ### targetHostname?
 
-> `optional` **targetHostname**: `string` \| `null`
+> `optional` **targetHostname?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:173](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L173)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:175](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L175)
 
 The target hostname.
 Example value: www.skate-park.com
@@ -115,8 +115,8 @@ Example value: www.skate-park.com
 
 ### thumbnail?
 
-> `optional` **thumbnail**: `string` \| `null`
+> `optional` **thumbnail?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:193](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L193)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:196](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L196)
 
 The thumbnail information.

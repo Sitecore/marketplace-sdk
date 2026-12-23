@@ -8,7 +8,7 @@
 
 > **AssetsGetAssetInformationResponses** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1585](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1585)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7525](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7525)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-agent/types.gen.ts:1585](https://github.com
 
 > **200**: [`AssetInformationResponse`](AssetInformationResponse.md)
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1589](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1589)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7529](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7529)
 
-Successful Response
+Successful response

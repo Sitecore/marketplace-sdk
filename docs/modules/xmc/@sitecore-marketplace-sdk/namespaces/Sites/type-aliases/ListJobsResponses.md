@@ -8,7 +8,7 @@
 
 > **ListJobsResponses** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1642](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1642)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1640](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1640)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:1642](https://github.com
 
 > **200**: [`Job`](Job.md)[]
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1646](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1646)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1644](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1644)
 
 OK

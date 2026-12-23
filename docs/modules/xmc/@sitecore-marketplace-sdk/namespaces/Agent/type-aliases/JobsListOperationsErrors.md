@@ -8,7 +8,7 @@
 
 > **JobsListOperationsErrors** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1864](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1864)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:8902](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L8902)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-agent/types.gen.ts:1864](https://github.com
 
 > **422**: [`HttpValidationError`](HttpValidationError.md)
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1868](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1868)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:8906](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L8906)
 
-Validation Error
+Unprocessable entity

@@ -8,15 +8,15 @@
 
 > **PageVariantsResponse** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:812](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L812)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:815](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L815)
 
 ## Properties
 
 ### language?
 
-> `optional` **language**: `string` \| `null`
+> `optional` **language?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:822](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L822)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:825](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L825)
 
 The language of the page.
 Example value: en-US
@@ -25,9 +25,9 @@ Example value: en-US
 
 ### pageId?
 
-> `optional` **pageId**: `string` \| `null`
+> `optional` **pageId?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:817](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L817)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:820](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L820)
 
 The page identifier.
 Example value: 8f0b81bc-7388-46be-b109-6e73d1114470
@@ -36,9 +36,9 @@ Example value: 8f0b81bc-7388-46be-b109-6e73d1114470
 
 ### variantIds?
 
-> `optional` **variantIds**: `string`[] \| `null`
+> `optional` **variantIds?**: `string`[] \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:830](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L830)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:833](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L833)
 
 The list of page personalization variant identifiers.
 Example value: [

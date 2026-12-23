@@ -8,7 +8,7 @@
 
 > **TranslateSiteInput** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1354](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1354)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1350](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1350)
 
 The translations options
 
@@ -18,7 +18,7 @@ The translations options
 
 > **sourceLanguage**: `string`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1359](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1359)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1355](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1355)
 
 Source language
 Example value: en
@@ -29,7 +29,7 @@ Example value: en
 
 > **targetLanguage**: `string`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1364](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1364)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1360](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1360)
 
 Target language
 Example value: ja-JP
@@ -40,4 +40,4 @@ Example value: ja-JP
 
 > **translationStrategy**: [`TranslationStrategy`](TranslationStrategy.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1365](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1365)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1361](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1361)

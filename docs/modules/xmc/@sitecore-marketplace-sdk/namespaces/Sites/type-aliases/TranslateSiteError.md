@@ -8,4 +8,4 @@
 
 > **TranslateSiteError** = [`TranslateSiteErrors`](TranslateSiteErrors.md)\[keyof [`TranslateSiteErrors`](TranslateSiteErrors.md)\]
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3784](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3784)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3782](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3782)

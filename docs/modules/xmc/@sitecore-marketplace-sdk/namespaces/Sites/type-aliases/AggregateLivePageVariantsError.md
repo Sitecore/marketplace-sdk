@@ -8,4 +8,4 @@
 
 > **AggregateLivePageVariantsError** = [`AggregateLivePageVariantsErrors`](AggregateLivePageVariantsErrors.md)\[keyof [`AggregateLivePageVariantsErrors`](AggregateLivePageVariantsErrors.md)\]
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2288](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2288)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2286](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2286)

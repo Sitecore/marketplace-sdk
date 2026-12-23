@@ -8,7 +8,7 @@
 
 > **CopySiteInput** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:116](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L116)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:118](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L118)
 
 A site duplication request.
 
@@ -16,9 +16,9 @@ A site duplication request.
 
 ### description?
 
-> `optional` **description**: `string` \| `null`
+> `optional` **description?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:131](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L131)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:133](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L133)
 
 Description for the new site.
 Example value: Sample showcase website description.
@@ -27,9 +27,9 @@ Example value: Sample showcase website description.
 
 ### displayName?
 
-> `optional` **displayName**: `string` \| `null`
+> `optional` **displayName?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:126](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L126)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:128](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L128)
 
 Display name for the new site.
 Example value: Skate Park
@@ -40,7 +40,7 @@ Example value: Skate Park
 
 > **name**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:121](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L121)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:123](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L123)
 
 Name for the new site.
 Example value: skate-park
@@ -49,8 +49,8 @@ Example value: skate-park
 
 ### posMappings?
 
-> `optional` **posMappings**: [`AnalyticsIdentifier`](AnalyticsIdentifier.md)[] \| `null`
+> `optional` **posMappings?**: [`AnalyticsIdentifier`](AnalyticsIdentifier.md)[] \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:135](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L135)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:137](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L137)
 
 Analytics identifiers for the new site.

@@ -8,7 +8,7 @@
 
 > **AddFavoriteSiteResponses** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1775](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1775)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1770](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1770)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1775](https://github.com
 
 > **200**: `string`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1779](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1779)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1774](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1774)
 
 Successful operation.

@@ -8,7 +8,7 @@
 
 > **AssetsGetAssetInformationErrors** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1577](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1577)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7517](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7517)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1577](https
 
 > **422**: [`HttpValidationError`](HttpValidationError.md)
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1581](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1581)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7521](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7521)
 
-Validation Error
+Unprocessable entity

@@ -8,4 +8,4 @@
 
 > **DeletePageError** = [`DeletePageErrors`](DeletePageErrors.md)\[keyof [`DeletePageErrors`](DeletePageErrors.md)\]
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:884](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L884)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:876](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L876)

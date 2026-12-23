@@ -8,20 +8,78 @@
 
 > **DeleteContentResponse** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:255](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L255)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:2082](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L2082)
+
+DeleteContentResponse
 
 ## Properties
 
-### deletedId
+### affectedComponents?
 
-> **deletedId**: `string`
+> `optional` **affectedComponents?**: [`AffectedComponent`](AffectedComponent.md)[]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:257](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L257)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:2100](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L2100)
+
+Affectedcomponents
+
+The components that referenced the deleted item. This is always populated regardless of `remove_references`.  You will see `removed=True` when the component was cleaned up.
 
 ***
 
-### success
+### affectedExperiments?
 
-> **success**: `boolean`
+> `optional` **affectedExperiments?**: [`AffectedExperiment`](AffectedExperiment.md)[]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:256](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L256)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:2106](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L2106)
+
+Affectedexperiments
+
+The A/B tests found on affected components. You will see `archived=True` only when the component was actually removed and the test was successfully archived.
+
+***
+
+### archiveId?
+
+> `optional` **archiveId?**: `string` \| `null`
+
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:2112](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L2112)
+
+Archiveid
+
+The unique ID of the recycle bin entry the item was moved to. Use it to find or restore the item.
+
+***
+
+### archiveName?
+
+> `optional` **archiveName?**: `string` \| `null`
+
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:2118](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L2118)
+
+Archivename
+
+Name of the Sitecore archive the item was moved to.
+
+***
+
+### deletedId?
+
+> `optional` **deletedId?**: `string`
+
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:2094](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L2094)
+
+Deletedid
+
+The unique identifier of the deleted content item.
+
+***
+
+### success?
+
+> `optional` **success?**: `boolean`
+
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:2088](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L2088)
+
+Success
+
+Whether the content item was deleted successfully.

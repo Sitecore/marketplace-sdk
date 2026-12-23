@@ -8,7 +8,7 @@
 
 > **ComponentsGetComponentResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1483](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1483)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7395](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7395)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1483](https
 
 > **200**: [`ComponentResponse`](ComponentResponse.md)
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1487](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1487)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7399](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7399)
 
-Successful Response
+Successful response

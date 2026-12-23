@@ -8,15 +8,15 @@
 
 > **PageLocking** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:592](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L592)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:594](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L594)
 
 ## Properties
 
 ### canUnlock?
 
-> `optional` **canUnlock**: `boolean`
+> `optional` **canUnlock?**: `boolean`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:597](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L597)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:599](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L599)
 
 If set to true, canUnlock gives you permission to unlock a Page entity.
 Example value: False
@@ -25,9 +25,9 @@ Example value: False
 
 ### isLocked?
 
-> `optional` **isLocked**: `boolean`
+> `optional` **isLocked?**: `boolean`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:602](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L602)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:604](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L604)
 
 If set to true, isLocked denotes that the Page entity has been locked.
 Example value: False
@@ -36,9 +36,9 @@ Example value: False
 
 ### lockedBy?
 
-> `optional` **lockedBy**: `string` \| `null`
+> `optional` **lockedBy?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:607](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L607)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:609](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L609)
 
 If the Page entity is locked, lockedBy provides information about which user locked the entity.
 Example value: john.smith@skate-park.com
@@ -47,9 +47,9 @@ Example value: john.smith@skate-park.com
 
 ### lockedByCurrentUser?
 
-> `optional` **lockedByCurrentUser**: `boolean`
+> `optional` **lockedByCurrentUser?**: `boolean`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:612](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L612)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:614](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L614)
 
 If set to true, lockedByCurrentUser denotes whether the Page entity was locked by the currently authenticated user.
 Example value: False

@@ -8,15 +8,15 @@
 
 > **PageAggregationResponse** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:536](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L536)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:538](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L538)
 
 ## Properties
 
 ### components?
 
-> `optional` **components**: [`ComponentAggregationResponse`](ComponentAggregationResponse.md)[] \| `null`
+> `optional` **components?**: [`ComponentAggregationResponse`](ComponentAggregationResponse.md)[] \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:560](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L560)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:562](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L562)
 
 A collection of the page components.
 
@@ -24,9 +24,9 @@ A collection of the page components.
 
 ### displayName?
 
-> `optional` **displayName**: `string` \| `null`
+> `optional` **displayName?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:556](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L556)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:558](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L558)
 
 The display name of the page for the specified language.
 Example value: Home
@@ -35,9 +35,9 @@ Example value: Home
 
 ### id?
 
-> `optional` **id**: `string` \| `null`
+> `optional` **id?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:541](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L541)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:543](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L543)
 
 The page identifier.
 Example value: 8f0b81bc-7388-46be-b109-6e73d1114470
@@ -46,9 +46,9 @@ Example value: 8f0b81bc-7388-46be-b109-6e73d1114470
 
 ### language?
 
-> `optional` **language**: `string` \| `null`
+> `optional` **language?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:546](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L546)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:548](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L548)
 
 The language of the page.
 Example value: en-US
@@ -57,9 +57,9 @@ Example value: en-US
 
 ### name?
 
-> `optional` **name**: `string` \| `null`
+> `optional` **name?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:551](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L551)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:553](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L553)
 
 The page name.
 Example value: Home

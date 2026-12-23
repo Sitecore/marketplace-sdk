@@ -8,7 +8,7 @@
 
 > **ComponentsCreateComponentDatasourceResponses** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1378](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1378)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7264](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7264)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-agent/types.gen.ts:1378](https://github.com
 
 > **201**: [`CreateComponentDatasourceResponse`](CreateComponentDatasourceResponse.md)
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1382](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1382)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7268](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7268)
 
-Successful Response
+Successful response

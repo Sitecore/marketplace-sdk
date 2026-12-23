@@ -8,7 +8,7 @@
 
 > **GetFavoriteSiteTemplatesResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2020](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2020)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2018](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2018)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2020](https
 
 > **200**: [`SiteTemplate`](SiteTemplate.md)[]
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2024](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2024)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2022](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2022)
 
 Success

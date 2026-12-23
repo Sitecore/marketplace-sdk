@@ -8,7 +8,7 @@
 
 > **UpdateLanguageResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2503](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2503)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2501](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2501)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2503](https
 
 > **204**: `void`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2507](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2507)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2505](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2505)
 
 No content

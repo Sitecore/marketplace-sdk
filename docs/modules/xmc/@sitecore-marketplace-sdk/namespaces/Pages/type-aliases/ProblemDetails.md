@@ -8,19 +8,19 @@
 
 > **ProblemDetails** = `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:581](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L581)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:580](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L580)
 
 ## Indexable
 
-\[`key`: `string`\]: `unknown`
+> \[`key`: `string`\]: `unknown`
 
 ## Properties
 
 ### detail?
 
-> `optional` **detail**: `string` \| `null`
+> `optional` **detail?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:597](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L597)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:596](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L596)
 
 A detailed explanation, specific to this occurrence of the problem.
 
@@ -28,9 +28,9 @@ A detailed explanation, specific to this occurrence of the problem.
 
 ### instance?
 
-> `optional` **instance**: `string` \| `null`
+> `optional` **instance?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:601](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L601)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:600](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L600)
 
 If available, a URI reference that identifies the specific occurrence of the problem.
 
@@ -38,9 +38,9 @@ If available, a URI reference that identifies the specific occurrence of the pro
 
 ### status?
 
-> `optional` **status**: `number` \| `null`
+> `optional` **status?**: `number` \| `null`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:593](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L593)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:592](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L592)
 
 The response status code.
 
@@ -48,9 +48,9 @@ The response status code.
 
 ### title?
 
-> `optional` **title**: `string` \| `null`
+> `optional` **title?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:589](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L589)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:588](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L588)
 
 The title of the error response entity.
 
@@ -58,8 +58,8 @@ The title of the error response entity.
 
 ### type?
 
-> `optional` **type**: `string` \| `null`
+> `optional` **type?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:585](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L585)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:584](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L584)
 
 The type of the error response entity.

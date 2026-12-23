@@ -8,39 +8,57 @@
 
 > **UpdateAssetResponse** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:488](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L488)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:5311](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L5311)
+
+UpdateAssetResponse
 
 ## Properties
 
-### itemId
+### itemId?
 
-> **itemId**: `string`
+> `optional` **itemId?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:489](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L489)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:5317](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L5317)
 
-***
+Itemid
 
-### name
-
-> **name**: `string`
-
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:490](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L490)
+The unique identifier of the asset.
 
 ***
 
-### path
+### name?
 
-> **path**: `string`
+> `optional` **name?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:491](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L491)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:5323](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L5323)
+
+Name
+
+The updated name of the asset.
 
 ***
 
-### updatedFields
+### path?
 
-> **updatedFields**: `object`
+> `optional` **path?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:492](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L492)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:5329](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L5329)
+
+Path
+
+The path to the asset.
+
+***
+
+### updatedFields?
+
+> `optional` **updatedFields?**: `object`
+
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:5335](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L5335)
+
+Updatedfields
+
+The fields that were updated in the asset.
 
 #### Index Signature
 

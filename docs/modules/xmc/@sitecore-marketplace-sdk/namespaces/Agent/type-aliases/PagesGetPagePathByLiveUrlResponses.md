@@ -8,7 +8,7 @@
 
 > **PagesGetPagePathByLiveUrlResponses** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:911](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L911)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6369](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6369)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-agent/types.gen.ts:911](https://github.com/
 
 > **200**: [`PagePathByLiveUrlResponse`](PagePathByLiveUrlResponse.md)
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:915](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L915)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6373](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6373)
 
-Successful Response
+Successful response

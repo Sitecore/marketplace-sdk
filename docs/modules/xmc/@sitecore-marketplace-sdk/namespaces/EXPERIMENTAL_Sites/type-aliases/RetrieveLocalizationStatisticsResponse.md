@@ -8,4 +8,4 @@
 
 > **RetrieveLocalizationStatisticsResponse** = [`RetrieveLocalizationStatisticsResponses`](RetrieveLocalizationStatisticsResponses.md)\[keyof [`RetrieveLocalizationStatisticsResponses`](RetrieveLocalizationStatisticsResponses.md)\]
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3622](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3622)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3620](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3620)

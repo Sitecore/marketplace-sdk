@@ -8,44 +8,66 @@
 
 > **SetComponentDatasourceResponse** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:454](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L454)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:4562](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L4562)
+
+SetComponentDatasourceResponse
 
 ## Properties
 
-### componentId
+### componentId?
 
-> **componentId**: `string`
+> `optional` **componentId?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:457](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L457)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:4580](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L4580)
 
-***
+Componentid
 
-### datasourceId
-
-> **datasourceId**: `string`
-
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:459](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L459)
+The unique identifier of the component.
 
 ***
 
-### message
+### datasourceId?
 
-> **message**: `string`
+> `optional` **datasourceId?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:456](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L456)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:4592](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L4592)
 
-***
+Datasourceid
 
-### pageId
-
-> **pageId**: `string`
-
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:458](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L458)
+The unique identifier of the datasource.
 
 ***
 
-### success
+### message?
 
-> **success**: `boolean`
+> `optional` **message?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:455](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L455)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:4574](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L4574)
+
+Message
+
+A message providing additional information about the operation.
+
+***
+
+### pageId?
+
+> `optional` **pageId?**: `string`
+
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:4586](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L4586)
+
+Pageid
+
+The unique identifier of the page.
+
+***
+
+### success?
+
+> `optional` **success?**: `boolean`
+
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:4568](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L4568)
+
+Success
+
+Whether the datasource was set successfully.

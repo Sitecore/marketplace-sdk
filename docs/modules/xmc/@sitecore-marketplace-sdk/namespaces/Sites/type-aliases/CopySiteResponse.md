@@ -8,4 +8,4 @@
 
 > **CopySiteResponse** = [`CopySiteResponses`](CopySiteResponses.md)\[keyof [`CopySiteResponses`](CopySiteResponses.md)\]
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2807](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2807)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2805](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2805)

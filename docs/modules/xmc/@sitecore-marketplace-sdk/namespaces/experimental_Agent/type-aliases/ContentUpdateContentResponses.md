@@ -8,7 +8,7 @@
 
 > **ContentUpdateContentResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1267](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1267)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7039](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7039)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1267](https
 
 > **200**: [`UpdateContentResponse`](UpdateContentResponse.md)
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1271](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1271)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7043](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7043)
 
-Successful Response
+Successful response

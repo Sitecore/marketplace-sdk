@@ -8,4 +8,4 @@
 
 > **SaveLayoutError** = [`SaveLayoutErrors`](SaveLayoutErrors.md)\[keyof [`SaveLayoutErrors`](SaveLayoutErrors.md)\]
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1424](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1424)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1416](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1416)

@@ -8,4 +8,4 @@
 
 > **TranslateSiteResponse** = [`TranslateSiteResponses`](TranslateSiteResponses.md)\[keyof [`TranslateSiteResponses`](TranslateSiteResponses.md)\]
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3791](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3791)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3789](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3789)

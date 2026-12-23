@@ -8,7 +8,7 @@
 
 > **CopySiteData** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2257](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2257)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2252](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2252)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2257](https://github.com
 
 > **body**: [`CopySiteInput`](CopySiteInput.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2261](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2261)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2256](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2256)
 
 Input object containing the name and description of the new site
 
@@ -26,7 +26,7 @@ Input object containing the name and description of the new site
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2262](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2262)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2257](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2257)
 
 #### siteId
 
@@ -38,13 +38,13 @@ The identifier of the site you want to duplicate.
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2268](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2268)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2263](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2263)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -54,4 +54,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/sites/{siteId}/copy"`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2274](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2274)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2269](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2269)

@@ -6,9 +6,9 @@
 
 # Variable: JobStatus
 
-> **JobStatus**: `object`
+> `const` **JobStatus**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:446](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L446)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:449](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L449)
 
 ## Type Declaration
 

@@ -8,7 +8,7 @@
 
 > **GetEditingHostsResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3499](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3499)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3497](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3497)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3499](https
 
 > **200**: [`EditingHost`](EditingHost.md)[]
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3503](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3503)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3501](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3501)
 
 Success

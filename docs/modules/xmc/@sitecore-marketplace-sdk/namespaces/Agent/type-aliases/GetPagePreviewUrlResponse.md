@@ -8,20 +8,30 @@
 
 > **GetPagePreviewUrlResponse** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:334](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L334)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3394](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3394)
+
+GetPagePreviewUrlResponse
 
 ## Properties
 
-### pageId
+### pageId?
 
-> **pageId**: `string`
+> `optional` **pageId?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:335](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L335)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3400](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3400)
+
+Pageid
+
+The unique identifier of the page.
 
 ***
 
-### previewUrl
+### previewUrl?
 
-> **previewUrl**: `string`
+> `optional` **previewUrl?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:336](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L336)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:3406](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L3406)
+
+Previewurl
+
+The preview URL of the page.

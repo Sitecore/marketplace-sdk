@@ -8,4 +8,4 @@
 
 > **PagesGetComponentsOnPageError** = [`PagesGetComponentsOnPageErrors`](PagesGetComponentsOnPageErrors.md)\[keyof [`PagesGetComponentsOnPageErrors`](PagesGetComponentsOnPageErrors.md)\]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:770](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L770)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6157](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6157)

@@ -8,7 +8,7 @@
 
 > **GetRenderingHostsResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3460](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3460)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3458](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3458)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3460](https
 
 > **200**: [`RenderingHost`](RenderingHost.md)[]
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3464](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3464)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3462](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3462)
 
 Success

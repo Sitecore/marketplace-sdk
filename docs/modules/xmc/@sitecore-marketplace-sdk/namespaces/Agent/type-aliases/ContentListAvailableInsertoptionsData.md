@@ -8,29 +8,31 @@
 
 > **ContentListAvailableInsertoptionsData** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1315](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1315)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7106](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7106)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: `never`
+> `optional` **body?**: `never`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1316](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1316)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7107](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7107)
 
 ***
 
 ### headers?
 
-> `optional` **headers**: `object`
+> `optional` **headers?**: `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1317](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1317)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7108](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7108)
 
 #### x-sc-job-id?
 
-> `optional` **x-sc-job-id**: `unknown`
+> `optional` **x-sc-job-id?**: `unknown`
 
-Job ID for auditing purposes
+X-Sc-Job-Id
+
+A unique identifier for the job, used to trace, audit, and revert actions performed by an AI agent through the Agent API.
 
 ***
 
@@ -38,27 +40,35 @@ Job ID for auditing purposes
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1323](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1323)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7116](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7116)
 
 #### itemId
 
 > **itemId**: `string`
 
+Itemid
+
+The unique identifier of the parent item under which new items can be inserted.
+
 ***
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1326](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1326)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7124](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7124)
 
 #### language?
 
-> `optional` **language**: `string`
+> `optional` **language?**: `string`
+
+Language
+
+The language code for filtering insert options.
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -68,4 +78,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/content/{itemId}/insert-options"`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1333](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1333)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7136](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7136)

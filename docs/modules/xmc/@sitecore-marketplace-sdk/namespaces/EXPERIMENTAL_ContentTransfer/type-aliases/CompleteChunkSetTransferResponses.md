@@ -8,7 +8,7 @@
 
 > **CompleteChunkSetTransferResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:244](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L244)
+Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:243](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L243)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:
 
 > **200**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:248](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L248)
+Defined in: [packages/xmc/src/experimental/client-content-transfer/types.gen.ts:247](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content-transfer/types.gen.ts#L247)
 
 Chunk set transfer completed.
 

@@ -8,7 +8,7 @@
 
 > **SortSitesData** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2331](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2331)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2326](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2326)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2331](https://github.com
 
 > **body**: [`SortSitesInput`](SortSitesInput.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2335](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2335)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2330](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2330)
 
 A _sites_ JSON object of key-value pairs where the site ID (string) is the key and the sort order (integer) is the value.
 
@@ -24,21 +24,21 @@ A _sites_ JSON object of key-value pairs where the site ID (string) is the key a
 
 ### path?
 
-> `optional` **path**: `never`
+> `optional` **path?**: `never`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2336](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2336)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2331](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2331)
 
 ***
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2337](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2337)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2332](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2332)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -48,4 +48,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/sites/sort"`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2343](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2343)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2338](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2338)

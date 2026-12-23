@@ -8,7 +8,7 @@
 
 > **TranslatePageResponses** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1634](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1634)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1626](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1626)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1634](https
 
 > **200**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1638](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1638)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:1630](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L1630)
 
 Success

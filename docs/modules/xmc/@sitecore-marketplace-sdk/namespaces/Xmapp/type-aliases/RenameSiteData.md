@@ -8,7 +8,7 @@
 
 > **RenameSiteData** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2294](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2294)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2289](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2289)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2294](https://github.com
 
 > **body**: [`RenameSiteInput`](RenameSiteInput.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2298](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2298)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2293](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2293)
 
 Input object containing new name of the site
 
@@ -26,7 +26,7 @@ Input object containing new name of the site
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2299](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2299)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2294](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2294)
 
 #### siteId
 
@@ -38,13 +38,13 @@ The identifier of the site you want to rename.
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2305](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2305)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2300](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2300)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -54,4 +54,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/sites/{siteId}/rename"`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2311](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2311)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2306](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2306)

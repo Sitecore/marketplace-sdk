@@ -8,7 +8,7 @@
 
 > **GetFavoriteSiteTemplatesErrors** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2012](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2012)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2010](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2010)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:2012](https://github.com
 
 > **400**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2016](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2016)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2014](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2014)
 
 Bad request

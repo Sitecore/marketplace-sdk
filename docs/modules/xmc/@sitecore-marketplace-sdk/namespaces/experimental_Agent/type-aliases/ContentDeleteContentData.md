@@ -8,29 +8,31 @@
 
 > **ContentDeleteContentData** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1168](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1168)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6881](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6881)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: `never`
+> `optional` **body?**: `never`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1169](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1169)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6882](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6882)
 
 ***
 
 ### headers?
 
-> `optional` **headers**: `object`
+> `optional` **headers?**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1170](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1170)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6883](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6883)
 
 #### x-sc-job-id?
 
-> `optional` **x-sc-job-id**: `unknown`
+> `optional` **x-sc-job-id?**: `unknown`
 
-Job ID for auditing purposes
+X-Sc-Job-Id
+
+A unique identifier for the job, used to trace, audit, and revert actions performed by an AI agent through the Agent API.
 
 ***
 
@@ -38,27 +40,45 @@ Job ID for auditing purposes
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1176](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1176)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6891](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6891)
 
 #### itemId
 
 > **itemId**: `string`
 
+Itemid
+
+The unique identifier of the content item to be deleted.
+
 ***
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1179](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1179)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6899](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6899)
 
 #### language?
 
-> `optional` **language**: `string`
+> `optional` **language?**: `string`
+
+Language
+
+The language used to check (and, with `remove_references=true`, remove) page references to the item.
+
+**Note:** Deleting a content item removes the item across all language versions. The `language` parameter does not limit deletion to a specific language version.
+
+#### remove\_references?
+
+> `optional` **remove\_references?**: `boolean`
+
+Remove References
+
+Whether to remove references to the content item from other items.
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -68,4 +88,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/content/{itemId}"`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1186](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1186)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6919](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6919)

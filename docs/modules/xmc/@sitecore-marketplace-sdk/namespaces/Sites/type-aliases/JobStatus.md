@@ -6,6 +6,6 @@
 
 # Type Alias: JobStatus
 
-> **JobStatus** = `"Queued"` \| `"Running"` \| `"Completed"` \| `"Failed"`
+> **JobStatus** = *typeof* [`JobStatus`](../variables/JobStatus.md)\[keyof *typeof* [`JobStatus`](../variables/JobStatus.md)\]
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:446](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L446)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:449](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L449)

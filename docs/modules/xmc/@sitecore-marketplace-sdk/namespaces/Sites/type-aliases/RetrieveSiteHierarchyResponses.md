@@ -8,7 +8,7 @@
 
 > **RetrieveSiteHierarchyResponses** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3077](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3077)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3075](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3075)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:3077](https://github.com
 
 > **200**: [`PageHierarchy`](PageHierarchy.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3081](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3081)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3079](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3079)
 
 Success

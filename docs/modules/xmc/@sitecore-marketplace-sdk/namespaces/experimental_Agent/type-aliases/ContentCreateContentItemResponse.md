@@ -8,4 +8,4 @@
 
 > **ContentCreateContentItemResponse** = [`ContentCreateContentItemResponses`](ContentCreateContentItemResponses.md)\[keyof [`ContentCreateContentItemResponses`](ContentCreateContentItemResponses.md)\]
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1166](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1166)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:6879](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L6879)

@@ -8,7 +8,7 @@
 
 > **UpdateSiteInput** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1470](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1470)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1467](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1467)
 
 A site update request.
 
@@ -16,9 +16,9 @@ A site update request.
 
 ### brandKitId?
 
-> `optional` **brandKitId**: `string` \| `null`
+> `optional` **brandKitId?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1510](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1510)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1508](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1508)
 
 The identifier of the brand kit associated with this site.
 Example value: e3f1c5a2-4b6d-4a3e-9f1b-2d3c4b5a6e7f
@@ -27,9 +27,9 @@ Example value: e3f1c5a2-4b6d-4a3e-9f1b-2d3c4b5a6e7f
 
 ### description?
 
-> `optional` **description**: `string` \| `null`
+> `optional` **description?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1480](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1480)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1477](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1477)
 
 The description for the site.
 Example value: New site for Brand A in English-speaking countries.
@@ -38,9 +38,9 @@ Example value: New site for Brand A in English-speaking countries.
 
 ### displayName?
 
-> `optional` **displayName**: `string` \| `null`
+> `optional` **displayName?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1475](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1475)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1472](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1472)
 
 The display name for the site.
 Example value: Skate Park Site
@@ -49,9 +49,9 @@ Example value: Skate Park Site
 
 ### editorProfiles?
 
-> `optional` **editorProfiles**: `string`[] \| `null`
+> `optional` **editorProfiles?**: `string`[] \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1523](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1523)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1521](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1521)
 
 The list of text editor profiles associated with the site.
 Example value: [
@@ -63,17 +63,17 @@ Example value: [
 
 ### errorPages?
 
-> `optional` **errorPages**: [`ErrorPages`](ErrorPages.md)
+> `optional` **errorPages?**: [`ErrorPages`](ErrorPages.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1494](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1494)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1491](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1491)
 
 ***
 
 ### resetThumbnail?
 
-> `optional` **resetThumbnail**: `boolean` \| `null`
+> `optional` **resetThumbnail?**: `boolean` \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1515](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1515)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1513](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1513)
 
 Whether the thumbnail should be reset. True - thumbnail will be reset to automatic. False - thumbnail will not be reset.
 Example value: True
@@ -82,9 +82,9 @@ Example value: True
 
 ### shared?
 
-> `optional` **shared**: `boolean` \| `null`
+> `optional` **shared?**: `boolean` \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1493](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1493)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1490](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1490)
 
 Whether the site should be marked as shared or not. True - site will be shared. False - site will not be marked as shared.
 Example value: True
@@ -93,9 +93,9 @@ Example value: True
 
 ### sortOrder?
 
-> `optional` **sortOrder**: `number` \| `null`
+> `optional` **sortOrder?**: `number` \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1499](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1499)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1496](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1496)
 
 The sort order of the site.
 Example value: 100
@@ -104,9 +104,9 @@ Example value: 100
 
 ### supportedLanguages?
 
-> `optional` **supportedLanguages**: `string`[] \| `null`
+> `optional` **supportedLanguages?**: `string`[] \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1488](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1488)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1485](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1485)
 
 The list of languages supported by Sitecore.
 Example value: [
@@ -118,9 +118,9 @@ Example value: [
 
 ### ~~targetHostname?~~
 
-> `optional` **targetHostname**: `string` \| `null`
+> `optional` **targetHostname?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1505](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1505)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1503](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1503)
 
 The target hostname of the site.
 Example value: skatepark.local

@@ -8,4 +8,4 @@
 
 > **DeleteSiteResponse** = [`DeleteSiteResponses`](DeleteSiteResponses.md)\[keyof [`DeleteSiteResponses`](DeleteSiteResponses.md)\]
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:2687](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2687)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:2685](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L2685)

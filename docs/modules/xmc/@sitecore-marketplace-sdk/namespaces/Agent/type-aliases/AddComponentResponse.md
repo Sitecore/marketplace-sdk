@@ -8,36 +8,54 @@
 
 > **AddComponentResponse** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:13](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L13)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:64](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L64)
+
+AddComponentResponse
 
 ## Properties
 
-### componentId
+### componentId?
 
-> **componentId**: `string`
+> `optional` **componentId?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:14](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L14)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:70](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L70)
+
+Componentid
+
+The unique identifier of the newly added component.
 
 ***
 
 ### datasourceId?
 
-> `optional` **datasourceId**: `string` \| `null`
+> `optional` **datasourceId?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:17](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L17)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:88](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L88)
+
+Datasourceid
+
+The unique identifier of the datasource used by the component, if applicable.
 
 ***
 
-### pageId
+### pageId?
 
-> **pageId**: `string`
+> `optional` **pageId?**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:15](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L15)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:76](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L76)
+
+Pageid
+
+The unique identifier of the page to which the component was added.
 
 ***
 
 ### placeholderId?
 
-> `optional` **placeholderId**: `string` \| `null`
+> `optional` **placeholderId?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:16](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L16)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:82](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L82)
+
+Placeholderid
+
+The unique identifier of the placeholder where the component was placed.

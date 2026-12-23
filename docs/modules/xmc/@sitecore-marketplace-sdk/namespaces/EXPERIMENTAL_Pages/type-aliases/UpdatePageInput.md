@@ -8,7 +8,7 @@
 
 > **UpdatePageInput** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:804](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L804)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:796](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L796)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:804](https:
 
 > **fields**: [`PageField`](PageField.md)[]
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:818](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L818)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:810](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L810)
 
 The fields to update on the page.
 
@@ -24,9 +24,9 @@ The fields to update on the page.
 
 ### language?
 
-> `optional` **language**: `string` \| `null`
+> `optional` **language?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:814](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L814)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:806](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L806)
 
 The language of the page to update.
 Example value: en-US
@@ -35,9 +35,9 @@ Example value: en-US
 
 ### versionNumber?
 
-> `optional` **versionNumber**: `number` \| `null`
+> `optional` **versionNumber?**: `number` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:809](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L809)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:801](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L801)
 
 The version number of the page to update.
 Example value: 2

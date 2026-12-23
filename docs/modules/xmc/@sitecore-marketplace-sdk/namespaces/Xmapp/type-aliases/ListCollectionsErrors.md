@@ -8,7 +8,7 @@
 
 > **ListCollectionsErrors** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1577](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1577)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1572](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1572)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1577](https://github.com
 
 > **400**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1581](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1581)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1576](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1576)
 
 Bad Request

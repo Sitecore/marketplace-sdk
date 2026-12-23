@@ -8,7 +8,7 @@
 
 > **ListSiteTemplatesErrors** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3521](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3521)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3519](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3519)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:3521](https://github.com
 
 > **400**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3525](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3525)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3523](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3523)
 
 Bad request

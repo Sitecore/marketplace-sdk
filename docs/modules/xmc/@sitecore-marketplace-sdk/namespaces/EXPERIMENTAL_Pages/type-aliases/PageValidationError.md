@@ -8,15 +8,15 @@
 
 > **PageValidationError** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:443](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L443)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:442](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L442)
 
 ## Properties
 
 ### aborted?
 
-> `optional` **aborted**: `string` \| `null`
+> `optional` **aborted?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:448](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L448)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:447](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L447)
 
 Whether the operation was aborted.
 Example value: true
@@ -25,9 +25,9 @@ Example value: true
 
 ### errorLevel?
 
-> `optional` **errorLevel**: `string` \| `null`
+> `optional` **errorLevel?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:453](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L453)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:452](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L452)
 
 The level of the error.
 Example value: High
@@ -36,9 +36,9 @@ Example value: High
 
 ### errorMessage?
 
-> `optional` **errorMessage**: `string` \| `null`
+> `optional` **errorMessage?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:458](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L458)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:457](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L457)
 
 The error message.
 Example value: Field value is required.
@@ -47,9 +47,9 @@ Example value: Field value is required.
 
 ### fieldId?
 
-> `optional` **fieldId**: `string` \| `null`
+> `optional` **fieldId?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:463](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L463)
+Defined in: [packages/xmc/src/experimental/client-pages/types.gen.ts:462](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-pages/types.gen.ts#L462)
 
 The identifier of the field that caused the error.
 Example value: a73d057e-20e3-4ac3-9c06-5f34bfcb6847

@@ -8,15 +8,15 @@
 
 > **AggregateLivePageVariantsData** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1837](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1837)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1832](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1832)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: [`PageRequest`](PageRequest.md)[]
+> `optional` **body?**: [`PageRequest`](PageRequest.md)[]
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1841](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1841)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1836](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1836)
 
 The collection of pages (by their identifier and language) for which to get personalization variants.
 
@@ -24,21 +24,21 @@ The collection of pages (by their identifier and language) for which to get pers
 
 ### path?
 
-> `optional` **path**: `never`
+> `optional` **path?**: `never`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1842](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1842)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1837](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1837)
 
 ***
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1843](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1843)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1838](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1838)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -48,4 +48,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/aggregation/pages/live/variants"`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1849](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1849)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1844](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1844)

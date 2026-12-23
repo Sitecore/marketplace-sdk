@@ -8,4 +8,4 @@
 
 > **ListSitesError** = [`ListSitesErrors`](ListSitesErrors.md)\[keyof [`ListSitesErrors`](ListSitesErrors.md)\]
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2112](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2112)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2107](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2107)

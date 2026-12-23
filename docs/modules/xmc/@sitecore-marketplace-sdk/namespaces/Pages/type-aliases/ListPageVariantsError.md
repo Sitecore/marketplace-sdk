@@ -8,4 +8,4 @@
 
 > **ListPageVariantsError** = [`ListPageVariantsErrors`](ListPageVariantsErrors.md)\[keyof [`ListPageVariantsErrors`](ListPageVariantsErrors.md)\]
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1282](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1282)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1274](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1274)

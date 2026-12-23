@@ -8,7 +8,7 @@
 
 > **ListPageChildrenErrors** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2650](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2650)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2645](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2645)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2650](https://github.com
 
 > **400**: [`ProblemDetails`](ProblemDetails.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2654](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2654)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2649](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2649)
 
 Invalid input format

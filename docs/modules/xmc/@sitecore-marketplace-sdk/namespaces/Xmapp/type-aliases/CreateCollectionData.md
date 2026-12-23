@@ -8,15 +8,15 @@
 
 > **CreateCollectionData** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1591](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1591)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1586](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1586)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: [`CreateSiteCollectionInput`](CreateSiteCollectionInput.md)
+> `optional` **body?**: [`CreateSiteCollectionInput`](CreateSiteCollectionInput.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1595](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1595)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1590](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1590)
 
 Input data containing name and the description of the site collection
 
@@ -24,21 +24,21 @@ Input data containing name and the description of the site collection
 
 ### path?
 
-> `optional` **path**: `never`
+> `optional` **path?**: `never`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1596](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1596)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1591](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1591)
 
 ***
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1597](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1597)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1592](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1592)
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -48,4 +48,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/collections"`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1603](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1603)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1598](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1598)

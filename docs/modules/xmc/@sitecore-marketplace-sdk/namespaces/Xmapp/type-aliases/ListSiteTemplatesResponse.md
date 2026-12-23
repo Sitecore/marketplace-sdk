@@ -8,4 +8,4 @@
 
 > **ListSiteTemplatesResponse** = [`ListSiteTemplatesResponses`](ListSiteTemplatesResponses.md)\[keyof [`ListSiteTemplatesResponses`](ListSiteTemplatesResponses.md)\]
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2914](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2914)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2909](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2909)

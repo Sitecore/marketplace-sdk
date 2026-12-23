@@ -8,68 +8,100 @@
 
 > **AssetSearchResultModel** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:52](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L52)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:341](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L341)
+
+AssetSearchResultModel
 
 ## Properties
 
 ### displayName?
 
-> `optional` **displayName**: `string` \| `null`
+> `optional` **displayName?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:56](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L56)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:365](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L365)
+
+Displayname
+
+The display name of the asset, or null if not set.
 
 ***
 
 ### innerItem?
 
-> `optional` **innerItem**: [`AssetMetadataModel`](AssetMetadataModel.md) \| `null`
+> `optional` **innerItem?**: [`AssetMetadataModel`](AssetMetadataModel.md) \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:60](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L60)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:387](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L387)
 
-***
-
-### itemId
-
-> **itemId**: `string`
-
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:53](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L53)
+Metadata about the asset.
 
 ***
 
-### name
+### itemId?
 
-> **name**: `string`
+> `optional` **itemId?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:55](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L55)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:347](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L347)
 
-***
+Itemid
 
-### path
-
-> **path**: `string`
-
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:54](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L54)
+The unique identifier of the asset.
 
 ***
 
-### templateId
+### name?
 
-> **templateId**: `string`
+> `optional` **name?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:58](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L58)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:359](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L359)
+
+Name
+
+The name of the asset.
 
 ***
 
-### templateName
+### path?
 
-> **templateName**: `string`
+> `optional` **path?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:59](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L59)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:353](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L353)
+
+Path
+
+The path of the asset in the content tree.
+
+***
+
+### templateId?
+
+> `optional` **templateId?**: `string`
+
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:377](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L377)
+
+Templateid
+
+The unique identifier of the template used by the asset.
+
+***
+
+### templateName?
+
+> `optional` **templateName?**: `string`
+
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:383](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L383)
+
+Templatename
+
+The name of the template used by the asset.
 
 ***
 
 ### type?
 
-> `optional` **type**: `string` \| `null`
+> `optional` **type?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:57](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L57)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:371](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L371)
+
+Type
+
+The type of asset such as image or document.

@@ -8,7 +8,7 @@
 
 > **SiteCollection** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:939](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L939)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:934](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L934)
 
 Site collection response entity.
 
@@ -16,9 +16,9 @@ Site collection response entity.
 
 ### created?
 
-> `optional` **created**: `string`
+> `optional` **created?**: `string`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:974](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L974)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:969](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L969)
 
 The date when the site collection was created.
 Example value: 2019-08-24T14:15:22Z
@@ -27,9 +27,9 @@ Example value: 2019-08-24T14:15:22Z
 
 ### createdBy?
 
-> `optional` **createdBy**: `string` \| `null`
+> `optional` **createdBy?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:969](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L969)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:964](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L964)
 
 The ID of the user who created the site collection.
 Example value: L6kfw52ZVf
@@ -38,9 +38,9 @@ Example value: L6kfw52ZVf
 
 ### description?
 
-> `optional` **description**: `string` \| `null`
+> `optional` **description?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:954](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L954)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:949](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L949)
 
 The description of the site collection.
 Example value: Collection for all Skate Park brand websites.
@@ -49,9 +49,9 @@ Example value: Collection for all Skate Park brand websites.
 
 ### displayName?
 
-> `optional` **displayName**: `string` \| `null`
+> `optional` **displayName?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:959](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L959)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:954](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L954)
 
 The display name of the site collection.
 Example value: Skate Park Websites
@@ -60,9 +60,9 @@ Example value: Skate Park Websites
 
 ### id?
 
-> `optional` **id**: `string` \| `null`
+> `optional` **id?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:944](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L944)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:939](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L939)
 
 The identifier of the site collection.
 Example value: 497f6eca-6276-4993-bfeb-53cbbbba6f08
@@ -71,9 +71,9 @@ Example value: 497f6eca-6276-4993-bfeb-53cbbbba6f08
 
 ### name?
 
-> `optional` **name**: `string` \| `null`
+> `optional` **name?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:949](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L949)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:944](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L944)
 
 The unique system name of the site collection.
 Example value: skate-park-sites
@@ -82,17 +82,17 @@ Example value: skate-park-sites
 
 ### permissions?
 
-> `optional` **permissions**: [`Permissions`](Permissions.md)
+> `optional` **permissions?**: [`Permissions`](Permissions.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:975](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L975)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:970](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L970)
 
 ***
 
 ### settings?
 
-> `optional` **settings**: \{\[`key`: `string`\]: `string`; \} \| `null`
+> `optional` **settings?**: \{\[`key`: `string`\]: `string`; \} \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:979](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L979)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:974](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L974)
 
 The site collection settings.
 
@@ -100,9 +100,9 @@ The site collection settings.
 
 ### sortOrder?
 
-> `optional` **sortOrder**: `number` \| `null`
+> `optional` **sortOrder?**: `number` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:964](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L964)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:959](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L959)
 
 Sort order of the site collection.
 Example value: 100

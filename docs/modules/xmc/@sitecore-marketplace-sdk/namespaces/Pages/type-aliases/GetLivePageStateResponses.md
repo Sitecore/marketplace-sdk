@@ -8,7 +8,7 @@
 
 > **GetLivePageStateResponses** = `object`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1321](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1321)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1313](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1313)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-pages/types.gen.ts:1321](https://github.com
 
 > **200**: `unknown`
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:1325](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1325)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:1317](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L1317)
 
 Success

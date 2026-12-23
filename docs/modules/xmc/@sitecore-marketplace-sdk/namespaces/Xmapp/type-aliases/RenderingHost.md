@@ -8,7 +8,7 @@
 
 > **RenderingHost** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:819](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L819)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:814](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L814)
 
 The rendering host response entity.
 
@@ -16,9 +16,9 @@ The rendering host response entity.
 
 ### appName?
 
-> `optional` **appName**: `string` \| `null`
+> `optional` **appName?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:834](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L834)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:829](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L829)
 
 The name of the app.
 Example value: Default
@@ -27,9 +27,9 @@ Example value: Default
 
 ### id?
 
-> `optional` **id**: `string` \| `null`
+> `optional` **id?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:824](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L824)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:819](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L819)
 
 The rendering host ID.
 Example value: 5aae1eeaea2440bf96f11f43da82c77b
@@ -38,9 +38,9 @@ Example value: 5aae1eeaea2440bf96f11f43da82c77b
 
 ### layoutServiceConfiguration?
 
-> `optional` **layoutServiceConfiguration**: `string` \| `null`
+> `optional` **layoutServiceConfiguration?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:839](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L839)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:834](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L834)
 
 The server side rendering engine configuration URL.
 Example value: https://xmc-eh-uniqueid.sitecorecloud.io:443/api/editing/config
@@ -49,9 +49,9 @@ Example value: https://xmc-eh-uniqueid.sitecorecloud.io:443/api/editing/config
 
 ### name?
 
-> `optional` **name**: `string` \| `null`
+> `optional` **name?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:829](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L829)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:824](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L824)
 
 The name of the rendering host.
 Example value: Default
@@ -60,9 +60,9 @@ Example value: Default
 
 ### serverSideRenderingEngineApplicationUrl?
 
-> `optional` **serverSideRenderingEngineApplicationUrl**: `string` \| `null`
+> `optional` **serverSideRenderingEngineApplicationUrl?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:849](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L849)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:844](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L844)
 
 The server side rendering engine application URL.
 Example value: https://xmc-eh-uniqueid.sitecorecloud.io/
@@ -71,9 +71,9 @@ Example value: https://xmc-eh-uniqueid.sitecorecloud.io/
 
 ### serverSideRenderingEngineEndpointUrl?
 
-> `optional` **serverSideRenderingEngineEndpointUrl**: `string` \| `null`
+> `optional` **serverSideRenderingEngineEndpointUrl?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:844](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L844)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:839](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L839)
 
 The server side rendering engine endpoint URL.
 Example value: https://xmc-eh-uniqueid.sitecorecloud.io:443/api/editing/render

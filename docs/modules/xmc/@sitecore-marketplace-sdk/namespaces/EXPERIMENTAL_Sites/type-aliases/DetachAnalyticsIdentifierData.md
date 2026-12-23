@@ -8,7 +8,7 @@
 
 > **DetachAnalyticsIdentifierData** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2994](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2994)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2992](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2992)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2994](https
 
 > **body**: [`DetachFromSitesInput`](DetachFromSitesInput.md)
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2998](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2998)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2996](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2996)
 
 Input containing an array of site identifiers.
 
@@ -26,7 +26,7 @@ Input containing an array of site identifiers.
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2999](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2999)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:2997](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L2997)
 
 #### analyticsIdentifier
 
@@ -38,19 +38,19 @@ Analytics identifier.
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3005](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3005)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3003](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3003)
 
 #### environmentId?
 
-> `optional` **environmentId**: `string`
+> `optional` **environmentId?**: `string`
 
 The identifier of the environment
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -60,4 +60,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/sites/analytics-identifiers/{analyticsIdentifier}/detach"`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3015](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3015)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3013](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3013)

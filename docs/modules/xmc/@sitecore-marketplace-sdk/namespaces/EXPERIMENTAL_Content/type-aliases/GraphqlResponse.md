@@ -8,4 +8,4 @@
 
 > **GraphqlResponse** = [`GraphqlResponses`](GraphqlResponses.md)\[keyof [`GraphqlResponses`](GraphqlResponses.md)\]
 
-Defined in: [packages/xmc/src/experimental/client-content/types.gen.ts:63](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content/types.gen.ts#L63)
+Defined in: [packages/xmc/src/experimental/client-content/types.gen.ts:65](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-content/types.gen.ts#L65)

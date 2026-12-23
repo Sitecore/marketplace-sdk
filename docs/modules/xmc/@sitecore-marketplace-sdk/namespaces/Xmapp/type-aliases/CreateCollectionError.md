@@ -8,4 +8,4 @@
 
 > **CreateCollectionError** = [`CreateCollectionErrors`](CreateCollectionErrors.md)\[keyof [`CreateCollectionErrors`](CreateCollectionErrors.md)\]
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1611](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1611)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1606](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1606)

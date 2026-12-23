@@ -8,7 +8,7 @@
 
 > **DeleteHostResponses** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3332](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3332)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3330](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3330)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:3332](https://github.com
 
 > **202**: `unknown`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3336](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3336)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3334](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3334)
 
 Accepted

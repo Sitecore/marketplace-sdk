@@ -8,37 +8,39 @@
 
 > **PagesSearchSiteData** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:851](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L851)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6277](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6277)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: `never`
+> `optional` **body?**: `never`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:852](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L852)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6278](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6278)
 
 ***
 
 ### headers?
 
-> `optional` **headers**: `object`
+> `optional` **headers?**: `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:853](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L853)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6279](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6279)
 
 #### x-sc-job-id?
 
-> `optional` **x-sc-job-id**: `unknown`
+> `optional` **x-sc-job-id?**: `unknown`
 
-Job ID for auditing purposes
+X-Sc-Job-Id
+
+A unique identifier for the job, used to trace, audit, and revert actions performed by an AI agent through the Agent API.
 
 ***
 
 ### path?
 
-> `optional` **path**: `never`
+> `optional` **path?**: `never`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:859](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L859)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6287](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6287)
 
 ***
 
@@ -46,23 +48,35 @@ Defined in: [packages/xmc/src/client-agent/types.gen.ts:859](https://github.com/
 
 > **query**: `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:860](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L860)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6288](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6288)
 
 #### language?
 
-> `optional` **language**: `string`
+> `optional` **language?**: `string`
+
+Language
+
+The language code for filtering pages.
 
 #### search\_query
 
 > **search\_query**: `string`
 
+Search Query
+
+The search term to look for in page titles and content.
+
 #### site\_name
 
 > **site\_name**: `string`
 
+Site Name
+
+The unique name of the site to search within.
+
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -72,4 +86,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/pages/search"`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:869](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L869)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:6312](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L6312)

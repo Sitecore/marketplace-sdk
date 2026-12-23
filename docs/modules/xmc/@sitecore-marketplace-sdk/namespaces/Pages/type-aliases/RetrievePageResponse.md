@@ -8,4 +8,4 @@
 
 > **RetrievePageResponse** = [`RetrievePageResponses`](RetrievePageResponses.md)\[keyof [`RetrievePageResponses`](RetrievePageResponses.md)\]
 
-Defined in: [packages/xmc/src/client-pages/types.gen.ts:941](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L941)
+Defined in: [packages/xmc/src/client-pages/types.gen.ts:933](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-pages/types.gen.ts#L933)

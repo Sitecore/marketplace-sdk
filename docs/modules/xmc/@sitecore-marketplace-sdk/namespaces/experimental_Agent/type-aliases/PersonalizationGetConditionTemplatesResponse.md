@@ -8,4 +8,4 @@
 
 > **PersonalizationGetConditionTemplatesResponse** = [`PersonalizationGetConditionTemplatesResponses`](PersonalizationGetConditionTemplatesResponses.md)\[keyof [`PersonalizationGetConditionTemplatesResponses`](PersonalizationGetConditionTemplatesResponses.md)\]
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1762](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1762)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7901](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7901)

@@ -8,37 +8,39 @@
 
 > **ComponentsListComponentsData** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1422](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1422)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7320](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7320)
 
 ## Properties
 
 ### body?
 
-> `optional` **body**: `never`
+> `optional` **body?**: `never`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1423](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1423)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7321](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7321)
 
 ***
 
 ### headers?
 
-> `optional` **headers**: `object`
+> `optional` **headers?**: `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1424](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1424)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7322](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7322)
 
 #### x-sc-job-id?
 
-> `optional` **x-sc-job-id**: `unknown`
+> `optional` **x-sc-job-id?**: `unknown`
 
-Job ID for auditing purposes
+X-Sc-Job-Id
+
+A unique identifier for the job, used to trace, audit, and revert actions performed by an AI agent through the Agent API.
 
 ***
 
 ### path?
 
-> `optional` **path**: `never`
+> `optional` **path?**: `never`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1430](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1430)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7330](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7330)
 
 ***
 
@@ -46,15 +48,19 @@ Defined in: [packages/xmc/src/client-agent/types.gen.ts:1430](https://github.com
 
 > **query**: `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1431](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1431)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7331](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7331)
 
 #### site\_name
 
 > **site\_name**: `string`
 
+Site Name
+
+The name of the site for which to list available components.
+
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -64,4 +70,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/components"`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:1438](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L1438)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:7343](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L7343)

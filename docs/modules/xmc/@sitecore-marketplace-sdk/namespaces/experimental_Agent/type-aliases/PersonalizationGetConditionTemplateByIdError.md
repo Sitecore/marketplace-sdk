@@ -8,4 +8,4 @@
 
 > **PersonalizationGetConditionTemplateByIdError** = [`PersonalizationGetConditionTemplateByIdErrors`](PersonalizationGetConditionTemplateByIdErrors.md)\[keyof [`PersonalizationGetConditionTemplateByIdErrors`](PersonalizationGetConditionTemplateByIdErrors.md)\]
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1789](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1789)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:7935](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L7935)

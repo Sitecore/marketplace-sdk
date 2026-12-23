@@ -8,7 +8,7 @@
 
 > **UpdateSitemapConfigurationData** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3664](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3664)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3662](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3662)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3664](https
 
 > **body**: [`UpdateSitemapConfigurationInput`](UpdateSitemapConfigurationInput.md)
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3668](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3668)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3666](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3666)
 
 Configuration details of a sitemap.
 
@@ -26,7 +26,7 @@ Configuration details of a sitemap.
 
 > **path**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3669](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3669)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3667](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3667)
 
 #### siteId
 
@@ -38,19 +38,19 @@ The site identifier.
 
 ### query?
 
-> `optional` **query**: `object`
+> `optional` **query?**: `object`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3675](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3675)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3673](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3673)
 
 #### environmentId?
 
-> `optional` **environmentId**: `string`
+> `optional` **environmentId?**: `string`
 
 Content Services environment identifier
 
 #### sitecoreContextId?
 
-> `optional` **sitecoreContextId**: `string`
+> `optional` **sitecoreContextId?**: `string`
 
 The Sitecore context ID.
 
@@ -60,4 +60,4 @@ The Sitecore context ID.
 
 > **url**: `"/api/v1/sites/{siteId}/configuration/sitemap"`
 
-Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3685](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3685)
+Defined in: [packages/xmc/src/experimental/client-sites/types.gen.ts:3683](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-sites/types.gen.ts#L3683)

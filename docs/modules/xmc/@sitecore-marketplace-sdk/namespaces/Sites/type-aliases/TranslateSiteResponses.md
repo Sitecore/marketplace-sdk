@@ -8,7 +8,7 @@
 
 > **TranslateSiteResponses** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3785](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3785)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3783](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3783)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-sites/types.gen.ts:3785](https://github.com
 
 > **200**: `string`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:3789](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3789)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:3787](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L3787)
 
 Success

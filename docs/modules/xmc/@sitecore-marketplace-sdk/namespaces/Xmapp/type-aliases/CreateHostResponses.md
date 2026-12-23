@@ -8,7 +8,7 @@
 
 > **CreateHostResponses** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2724](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2724)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2719](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2719)
 
 ## Properties
 
@@ -16,6 +16,6 @@ Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2724](https://github.com
 
 > **201**: [`Host`](Host.md)
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2728](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2728)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:2723](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L2723)
 
 Host created successfully

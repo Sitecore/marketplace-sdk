@@ -8,20 +8,30 @@
 
 > **CreateComponentDatasourceResponse** = `object`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:207](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L207)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1661](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1661)
+
+CreateComponentDatasourceResponse
 
 ## Properties
 
-### datasourceId
+### datasourceId?
 
-> **datasourceId**: `string`
+> `optional` **datasourceId?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:208](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L208)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1667](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1667)
+
+Datasourceid
+
+The unique identifier of the created datasource.
 
 ***
 
-### datasourceLocation
+### datasourceLocation?
 
-> **datasourceLocation**: `string`
+> `optional` **datasourceLocation?**: `string`
 
-Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:209](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L209)
+Defined in: [packages/xmc/src/experimental/client-agent/types.gen.ts:1673](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/experimental/client-agent/types.gen.ts#L1673)
+
+Datasourcelocation
+
+The location path of the created datasource.

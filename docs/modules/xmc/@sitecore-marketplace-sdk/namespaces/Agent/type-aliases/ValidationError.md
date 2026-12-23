@@ -8,28 +8,70 @@
 
 > **ValidationError** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:516](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L516)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:5616](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L5616)
+
+ValidationError
 
 ## Properties
 
-### loc
+### ctx?
 
-> **loc**: (`string` \| `number`)[]
+> `optional` **ctx?**: `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:517](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L517)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:5646](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L5646)
+
+Context
+
+The context in which the error occurred.
+
+#### Index Signature
+
+\[`key`: `string`\]: `unknown`
 
 ***
 
-### msg
+### input?
 
-> **msg**: `string`
+> `optional` **input?**: `unknown`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:518](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L518)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:5640](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L5640)
+
+Input
+
+The input that caused the error.
 
 ***
 
-### type
+### loc?
 
-> **type**: `string`
+> `optional` **loc?**: (`string` \| `number`)[]
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:519](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L519)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:5622](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L5622)
+
+Location
+
+The location of the error in the request.
+
+***
+
+### msg?
+
+> `optional` **msg?**: `string`
+
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:5628](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L5628)
+
+Message
+
+The error message.
+
+***
+
+### type?
+
+> `optional` **type?**: `string`
+
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:5634](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L5634)
+
+Error Type
+
+The type of error.

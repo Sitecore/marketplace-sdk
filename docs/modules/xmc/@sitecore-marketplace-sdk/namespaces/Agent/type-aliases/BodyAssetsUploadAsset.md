@@ -8,7 +8,9 @@
 
 > **BodyAssetsUploadAsset** = `object`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:62](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L62)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:495](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L495)
+
+Body_assets-upload_asset
 
 ## Properties
 
@@ -16,7 +18,11 @@ Defined in: [packages/xmc/src/client-agent/types.gen.ts:62](https://github.com/S
 
 > **file**: `Blob` \| `File`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:63](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L63)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:501](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L501)
+
+File
+
+The file to upload as an asset. You must select a file from your local machine.
 
 ***
 
@@ -24,23 +30,28 @@ Defined in: [packages/xmc/src/client-agent/types.gen.ts:63](https://github.com/S
 
 > **upload\_request**: `string`
 
-Defined in: [packages/xmc/src/client-agent/types.gen.ts:86](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L86)
+Defined in: [packages/xmc/src/client-agent/types.gen.ts:530](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-agent/types.gen.ts#L530)
 
-JSON string containing document creation parameters.
-Expected structure:
-{
-"name":  "string (required) - Name of the asset",
-"itemPath": "string (required) - Path to the asset item",
-"language": "string (required) - Language of the asset",
-"extension": "string (required) - File extension of the asset",
-"siteName": "string (required) - Name of the site"
-}
+Upload Request
 
-Example:
+A JSON string containing the following parameters for uploading an asset:
+-  `name` - the name of the asset.
+
+- `itemPath` - the path to the asset.
+
+- `language` - the language code of the asset.
+
+- `extension` - the asset's file extension.
+
+- `siteName` - the name of the site. process.
+
+JSON structure with example values:
+
+```json
 {
-"name": "example.jpg",
+"name":  "{YOUR_ASSETNAME}.jpg",
 "itemPath": "/sitecore/Media Library/Images",
 "language": "en",
 "extension": "jpg",
-"siteName": "MySite"
+"siteName": "skate-park"
 }

@@ -8,20 +8,20 @@
 
 > **StringStringKeyValuePair** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1147](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1147)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1142](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1142)
 
 ## Properties
 
 ### key?
 
-> `optional` **key**: `string` \| `null`
+> `optional` **key?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1148](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1148)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1143](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1143)
 
 ***
 
 ### value?
 
-> `optional` **value**: `string` \| `null`
+> `optional` **value?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1149](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1149)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1144](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1144)

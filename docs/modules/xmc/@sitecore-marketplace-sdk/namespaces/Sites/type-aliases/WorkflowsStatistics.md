@@ -8,7 +8,7 @@
 
 > **WorkflowsStatistics** = `object`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1618](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1618)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1616](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1616)
 
 Represents the workflows statistics for a site.
 
@@ -16,8 +16,8 @@ Represents the workflows statistics for a site.
 
 ### workflows?
 
-> `optional` **workflows**: [`WorkflowStatistics`](WorkflowStatistics.md)[] \| `null`
+> `optional` **workflows?**: [`WorkflowStatistics`](WorkflowStatistics.md)[] \| `null`
 
-Defined in: [packages/xmc/src/client-sites/types.gen.ts:1622](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1622)
+Defined in: [packages/xmc/src/client-sites/types.gen.ts:1620](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-sites/types.gen.ts#L1620)
 
 Collection of workflow statistics for the site.

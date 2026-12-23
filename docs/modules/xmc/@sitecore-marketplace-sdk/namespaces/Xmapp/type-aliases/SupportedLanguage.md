@@ -8,15 +8,15 @@
 
 > **SupportedLanguage** = `object`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1151](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1151)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1146](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1146)
 
 ## Properties
 
 ### charSet?
 
-> `optional` **charSet**: `string` \| `null`
+> `optional` **charSet?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1171](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1171)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1166](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1166)
 
 The character encoding, that specifies how characters are represented in a document or web page.
 Example value: iso-8859-1
@@ -25,9 +25,9 @@ Example value: iso-8859-1
 
 ### codePage?
 
-> `optional` **codePage**: `string` \| `null`
+> `optional` **codePage?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1176](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1176)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1171](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1171)
 
 The code of the page.
 Example value: 65001
@@ -36,9 +36,9 @@ Example value: 65001
 
 ### displayName?
 
-> `optional` **displayName**: `string` \| `null`
+> `optional` **displayName?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1166](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1166)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1161](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1161)
 
 The display name of the language.
 Example value: German (Germany) : Deutsch (Deutschland)
@@ -47,9 +47,9 @@ Example value: German (Germany) : Deutsch (Deutschland)
 
 ### encoding?
 
-> `optional` **encoding**: `string` \| `null`
+> `optional` **encoding?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1181](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1181)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1176](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1176)
 
 The encoding.
 Example value: utf-8
@@ -58,9 +58,9 @@ Example value: utf-8
 
 ### englishName?
 
-> `optional` **englishName**: `string` \| `null`
+> `optional` **englishName?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1161](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1161)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1156](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1156)
 
 The english name of the language.
 Example value: German (Germany)
@@ -69,9 +69,9 @@ Example value: German (Germany)
 
 ### languageCode?
 
-> `optional` **languageCode**: `string` \| `null`
+> `optional` **languageCode?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1186](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1186)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1181](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1181)
 
 The code for the language.
 Example value: de
@@ -80,9 +80,9 @@ Example value: de
 
 ### name?
 
-> `optional` **name**: `string` \| `null`
+> `optional` **name?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1156](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1156)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1151](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1151)
 
 The full name of the language.
 Example value: de-DE
@@ -91,9 +91,9 @@ Example value: de-DE
 
 ### regionCode?
 
-> `optional` **regionCode**: `string` \| `null`
+> `optional` **regionCode?**: `string` \| `null`
 
-Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1191](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1191)
+Defined in: [packages/xmc/src/client-xmapp/types.gen.ts:1186](https://github.com/Sitecore/marketplace-sdk/blob/main/packages/xmc/src/client-xmapp/types.gen.ts#L1186)
 
 The regional ISO code of the language. For example, US for the USA, or DK for Denmark.
 Example value: DE
