@@ -42,7 +42,7 @@
     "typedoc-plugin-markdown": "^4.9.0",
     "typescript": "^5.9.2",
     "typescript-eslint": "^8.74.0",
-    "vite": "^8.2.4"
+    "vite": "^8.3.7"
   },
   "packageManager": "pnpm@10.6.3"
 }
